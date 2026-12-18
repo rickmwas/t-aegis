@@ -1,7 +1,7 @@
 # Image configuration
 DOCKER_REGISTRY ?= ghcr.io
-DOCKER_REPO ?= agentgateway
-IMAGE_NAME ?= agentgateway
+DOCKER_REPO ?= t-aegis
+IMAGE_NAME ?= t-aegis
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || jj log -r @ -T 'commit_id.shortest(12)' --no-graph 2>/dev/null || echo unknown)
 GIT_REVISION ?= $(shell git rev-parse HEAD 2>/dev/null || jj log -r @ -T 'commit_id' --no-graph 2>/dev/null || echo unknown)
 IMAGE_TAG ?= $(VERSION)

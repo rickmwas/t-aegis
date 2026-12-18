@@ -6,7 +6,7 @@ edition = { workspace = true }
 publish = { workspace = true }
 
 [[bin]]
-name = "agentgateway"
+name = "t-aegis"
 path = "src/main.rs"
 bench = false
 # main.rs only delegates to the library and has no tests of its own. Avoid

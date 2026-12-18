@@ -14,8 +14,8 @@ import (
 func main() {
 	var agentgatewayVersion bool
 	cmd := &cobra.Command{
-		Use:          "agentgateway",
-		Short:        "Runs the agentgateway controller",
+		Use:          "t-aegis",
+		Short:        "Runs the t-aegis controller",
 		SilenceUsage: true,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if agentgatewayVersion {
@@ -24,7 +24,7 @@ func main() {
 			}
 			s, err := setup.New(setup.Options{})
 			if err != nil {
-				return fmt.Errorf("error setting up agentgateway: %w", err)
+				return fmt.Errorf("error setting up t-aegis: %w", err)
 			}
 			if err := s.Start(cmd.Context()); err != nil {
 				return fmt.Errorf("err in main: %w", err)
@@ -33,7 +33,7 @@ func main() {
 			return nil
 		},
 	}
-	cmd.Flags().BoolVarP(&agentgatewayVersion, "version", "v", false, "Print the version of agentgateway")
+	cmd.Flags().BoolVarP(&agentgatewayVersion, "version", "v", false, "Print the version of t-aegis")
 
 	if flag.Lookup("kubeconfig") == nil {
 		flag.String("kubeconfig", "", "Path to a kubeconfig file")
