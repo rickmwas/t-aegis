@@ -1,33 +1,20 @@
 <div align="center">
   <h1>t-aegis</h1>
-  <p><em>Based on <a href="https://github.com/agentgateway/agentgateway">agentgateway</a>, licensed under Apache 2.0.</em></p>
+  <p><strong>Security, observability, and governance for Agentic AI.</strong></p>
   <div>
     <a href="https://opensource.org/licenses/Apache-2.0">
       <img src="https://img.shields.io/badge/License-Apache2.0-brightgreen.svg?style=flat" alt="License: Apache 2.0">
     </a>
   </div>
-  <div>
-    The <strong>first complete</strong> connectivity solution for Agentic AI.
-  </div>
 </div>
 
 ---
 
-**t-aegis** is an open source proxy built on AI-native protocols ([MCP](https://modelcontextprotocol.io/introduction) & [A2A](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)) that provides drop-in security, observability, and governance for agent-to-LLM, agent-to-tool, and agent-to-agent communication across any framework and environment.
-
-<br> 
-<div align="center">
-  <img alt="agentgateway UI" src="img/architecture.svg" width="800">
-</div>
-<br>
-
-## Intro to Agentgateway Video
+**t-aegis** is an AI-native proxy built on [MCP](https://modelcontextprotocol.io/introduction) and [A2A](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/) protocols that provides drop-in security, observability, and governance for agent-to-LLM, agent-to-tool, and agent-to-agent communication across any framework and environment.
 
 <br>
 <div align="center">
-  <a href="https://youtu.be/SomP92JWPmE">
-    <img alt="Agentgateway Intro Video" src="https://img.youtube.com/vi/SomP92JWPmE/hqdefault.jpg">
-  </a>
+  <img alt="t-aegis architecture" src="img/architecture.svg" width="800">
 </div>
 <br>
 
@@ -50,67 +37,32 @@
 
 - **Security & Observability**<br>
   Auth (JWT, API keys, OAuth), fine-grained RBAC with CEL policy engine, rate limiting, TLS, and OpenTelemetry metrics/logs/tracing.
-<br>
 
-## Getting Started
+## Built-in UI
 
-- [Standalone Quickstart](https://agentgateway.dev/docs/standalone/latest/documentation/quickstart) — Get started with agentgateway in minutes.
-- [Kubernetes Quickstart](https://agentgateway.dev/docs/kubernetes/latest/documentation/quickstart) — Deploy on Kubernetes using the built-in controller and Gateway API.
-
-## Documentation
-
-Depending on your deployment environment, check out the following docs:
-
-- [agentgateway.dev/docs](https://agentgateway.dev/docs/standalone/latest): For deployments without the full Kubernetes controller, driven by flat yaml config.
-- [agentgateway.dev/docs/kubernetes/latest](https://agentgateway.dev/docs/kubernetes/latest): For Kubernetes-based deployments using the built-in Kubernetes controller and Gateway API support.
-
-Agentgateway has a built-in UI for you to explore agentgateway connecting agent-to-agent or agent-to-tool:
+`t-aegis` includes a built-in web UI for exploring and managing agent-to-agent and agent-to-tool connections:
 
 <div align="center">
-  <img alt="agentgateway UI" src="img/UI-homepage.png">
+  <img alt="t-aegis UI" src="img/UI-homepage.png">
 </div>
 
-## Sponsors
+## Building from Source
 
-<table>
-  <tr>
-    <td align="center" width="33.3%">
-      <a href="https://blacksmith.sh/">
-        <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/agentgateway/agentgateway/main/img/blacksmith-light.svg">
-          <img src="https://raw.githubusercontent.com/agentgateway/agentgateway/main/img/blacksmith.svg" alt="Blacksmith" height="48">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+```bash
+# Rust data plane (t-aegis binary)
+cargo build -p agentgateway-app
 
-Thank you to our sponsors for helping to fund the development of agentgateway!
+# Web UI
+cd ui && npm install && npm run build
 
-## Contributing
+# Go Kubernetes controller
+go build ./controller/cmd/agentgateway
+```
 
-For instructions on how to contribute to the agentgateway project, see the [CONTRIBUTION.md](CONTRIBUTION.md) file.
+## Contributing & Issues
 
-## Community Meetings
-To join a community meeting, add the [agentgateway calendar](https://calendar.google.com/calendar/u/0?cid=Y18zZTAzNGE0OTFiMGUyYzU2OWI1Y2ZlOWNmOWM4NjYyZTljNTNjYzVlOTdmMjdkY2I5ZTZmNmM5ZDZhYzRkM2ZmQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20) to your Google account. Then, you can find event details on the calendar.
-
-Recordings of the community meetings will be published on our [google drive](https://drive.google.com/drive/folders/138716fESpxLkbd_KkGrUHa6TD7OA2tHs?usp=sharing).
-
-## Roadmap
-
-`agentgateway` is currently in active development. If you'd like a feature that's missing, open an issue in our [GitHub repo](https://github.com/agentgateway/agentgateway/issues).
-
-## Contributors
-
-Thanks to all contributors who are helping to make agentgateway better.
-
-<a href="https://github.com/agentgateway/agentgateway/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=agentgateway/agentgateway" />
-</a>
+Open an issue or pull request in [rickmwas/t-aegis](https://github.com/rickmwas/t-aegis/issues).
 
 ---
 
-<div align="center">
-    <img src="img/lf-stacked-color.png" width="300" alt="Linux Foundation logo"/>
-    <p>Agentgateway is a <a href="https://www.linuxfoundation.org/">Linux Foundation</a> project.</p>
-</div>
+<sub>Based on <a href="https://github.com/agentgateway/agentgateway">agentgateway</a>, licensed under the <a href="LICENSE">Apache License 2.0</a>.</sub>
