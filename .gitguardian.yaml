@@ -1,0 +1,10 @@
+version: 2
+
+secret:
+  ignored_paths:
+    - "**/testdata/**"
+    - "**/*_test.go"
+    - "**/*_tests.rs"
+    - "**/tests/**"
+    - "controller/hack/testbox/**"
+    - "examples/**"
