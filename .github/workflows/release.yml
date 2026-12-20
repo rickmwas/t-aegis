@@ -247,12 +247,12 @@ jobs:
     - name: Build controller binary
       run: |
         CGO_ENABLED=0 GOARCH=${{ matrix.goarch }} GOOS=linux go build -trimpath -tags=disable_pgv,agent \
-          -ldflags="-X github.com/agentgateway/agentgateway/controller/pkg/version.Version=${{ env.VERSION }} -s -w" \
-          -o _output/pkg/agentgateway/agentgateway-linux-${{ matrix.goarch }} \
-          ./cmd/agentgateway
+          -ldflags="-X github.com/rickmwas/t-aegis/controller/pkg/version.Version=${{ env.VERSION }} -s -w" \
+          -o _output/pkg/t-aegis-controller/t-aegis-controller-linux-${{ matrix.goarch }} \
+          ./cmd/t-aegis-controller
 
     - name: Copy Dockerfile
-      run: cp cmd/agentgateway/Dockerfile.controller _output/pkg/agentgateway/
+      run: cp cmd/t-aegis-controller/Dockerfile.controller _output/pkg/t-aegis-controller/
 
     - name: Docker meta
       id: meta
@@ -267,8 +267,8 @@ jobs:
       id: build
       uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
       with:
-        context: controller/_output/pkg/agentgateway
-        file: controller/_output/pkg/agentgateway/Dockerfile.controller
+        context: controller/_output/pkg/t-aegis-controller
+        file: controller/_output/pkg/t-aegis-controller/Dockerfile.controller
         build-args: |
           GOARCH=${{ matrix.goarch }}
         platforms: ${{ matrix.platform }}

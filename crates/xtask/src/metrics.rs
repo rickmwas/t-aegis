@@ -75,7 +75,7 @@ pub fn generate_metrics() -> Result<()> {
 
 	let mut groups: [Vec<MetricDescription>; 6] = Default::default();
 	for metric in registry.metrics {
-		let name = metric.name.strip_prefix("agentgateway_").unwrap();
+		let name = metric.name.strip_prefix("taegis_").unwrap();
 		let group = if name.starts_with("xds_") {
 			0
 		} else if name.starts_with("request_")
