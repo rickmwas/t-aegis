@@ -6,8 +6,8 @@ import (
 	"istio.io/istio/pilot/pkg/util/protoconv"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
 )
 
 var logger = logging.New("agentgateway")

@@ -3,7 +3,7 @@ package controller
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/controller/log"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/controller/log"
 )
 
 func Command() *cobra.Command {

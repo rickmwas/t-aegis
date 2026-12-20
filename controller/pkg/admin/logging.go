@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
 )
 
 // The logging handler allows dynamically changing the log level at runtime.

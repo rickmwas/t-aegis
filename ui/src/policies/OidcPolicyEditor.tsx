@@ -307,7 +307,7 @@ export function OidcPolicyEditor(props: {
 									<Input
 										value={clientId}
 										onChange={event => setClientId(event.target.value)}
-										placeholder="agentgateway-browser"
+										placeholder="t-aegis-browser"
 									/>
 								</Field>
 								<FieldGroup label="Client authentication">
@@ -338,7 +338,7 @@ export function OidcPolicyEditor(props: {
 												data-1p-ignore="true"
 												data-lpignore="true"
 												data-form-type="other"
-												name="agw-oidc-client-secret"
+												name="taegis-oidc-client-secret"
 												spellCheck={false}
 												value={clientSecret}
 												onChange={event => setClientSecret(event.target.value)}

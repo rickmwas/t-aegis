@@ -10,8 +10,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
 )
 
 // CreateAgwMethodMatch creates an agw MethodMatch from a HTTPRouteMatch.

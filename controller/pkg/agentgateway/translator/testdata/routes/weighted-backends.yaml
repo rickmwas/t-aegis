@@ -1,4 +1,4 @@
-# Weighted AgentgatewayBackend backendRefs for canary-style traffic splitting.
+# Weighted TaegisBackend backendRefs for canary-style traffic splitting.
 # This is the pattern Argo Rollouts Gateway API plugin would manipulate:
 # it adjusts the weight values on each backendRef to shift traffic between
 # stable and canary backends during a progressive rollout.
@@ -15,16 +15,16 @@ spec:
   rules:
     - backendRefs:
         - name: stable-backend
-          kind: AgentgatewayBackend
-          group: agentgateway.dev
+          kind: TaegisBackend
+          group: t-aegis.terraseptsolutions.com
           weight: 90
         - name: canary-backend
-          kind: AgentgatewayBackend
-          group: agentgateway.dev
+          kind: TaegisBackend
+          group: t-aegis.terraseptsolutions.com
           weight: 10
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: stable-backend
   namespace: default
@@ -33,8 +33,8 @@ spec:
     host: stable.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: canary-backend
   namespace: default
@@ -85,7 +85,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-pre-routing
   namespace: default
@@ -43,7 +43,7 @@ output:
     policy:
       key: traffic/default/jwt-pre-routing:jwt:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: jwt-pre-routing
         namespace: default
       target:
@@ -76,8 +76,8 @@ output:
             issuer: https://example.com
         phase: GATEWAY
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: jwt-pre-routing
     namespace: default
@@ -100,4 +100,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

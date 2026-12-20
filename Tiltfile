@@ -51,7 +51,7 @@ run_controller_make('gie-crds')
 print('Installing AgentGateway CRDs...')
 helm_resource(
   'agentgateway-crds',
-  'controller/install/helm/agentgateway-crds',
+  'controller/install/helm/t-aegis-crds',
   namespace=install_namespace,
   flags=['--set=version=' + version],
 )
@@ -62,32 +62,32 @@ helm_resource(
 
 local_resource(
   'go-compile-controller',
-  'make -C ./controller VERSION=' + version + ' GCFLAGS=all="-N -l" agentgateway-controller && mv ./controller/_output/pkg/agentgateway/agentgateway-linux-$(go env GOARCH) ./tools/tilt/agentgateway-controller',
+  'make -C ./controller VERSION=' + version + ' GCFLAGS=all="-N -l" t-aegis-controller && mv ./controller/_output/pkg/agentgateway/agentgateway-linux-$(go env GOARCH) ./tools/tilt/t-aegis-controller',
   deps=['./controller/'],
   ignore=['./controller/_output/'],
 )
 
 # Build control plane Docker image
 docker_build_with_restart(
-    image_registry + '/agentgateway-controller',
+    image_registry + '/t-aegis-controller',
     context='./tools/tilt/',
-    entrypoint='/usr/local/bin/agentgateway-controller',
+    entrypoint='/usr/local/bin/t-aegis-controller',
     # Run as non-root while ensuring Tilt can do in-place updates of the Go binary
     dockerfile_contents="""
 FROM ubuntu:24.04
 RUN useradd -r -U -u 65532 -s /usr/sbin/nologin agentgateway
 RUN chown agentgateway:agentgateway /usr/local/bin
-COPY --chown=agentgateway:agentgateway agentgateway-controller /usr/local/bin/agentgateway-controller
+COPY --chown=agentgateway:agentgateway t-aegis-controller /usr/local/bin/t-aegis-controller
 USER 65532
-ENTRYPOINT /usr/local/bin/agentgateway-controller
+ENTRYPOINT /usr/local/bin/t-aegis-controller
     """,
     # Live update: sync Go binaries
     live_update=[
         # Sync Go code changes
-        sync('./tools/tilt/agentgateway-controller', '/usr/local/bin/agentgateway-controller'), 
+        sync('./tools/tilt/t-aegis-controller', '/usr/local/bin/t-aegis-controller'), 
     ],
     only=[
-        './agentgateway-controller',
+        './t-aegis-controller',
     ],
 )
 
@@ -98,14 +98,14 @@ ENTRYPOINT /usr/local/bin/agentgateway-controller
 
 # Deploy AgentGateway via Helm
 k8s_yaml(helm(
-    'controller/install/helm/agentgateway',
+    'controller/install/helm/t-aegis',
     name='agentgateway',
     namespace=install_namespace,
     set=[
         'image.registry=' + image_registry,
         'image.tag=' + version,
         'image.pullPolicy=IfNotPresent',
-        'controller.image.repository=agentgateway-controller',
+        'controller.image.repository=t-aegis-controller',
         'controller.image.tag=' + version,
         'controller.replicaCount=1',
         'controller.logLevel=debug',
@@ -127,8 +127,8 @@ k8s_resource('agentgateway',
 local_resource(
   'rust-compile-dataplane',
   cross_env + 'cross build --target ' + rust_target +
-    ' && if [ -f "./tools/tilt/agentgateway" ]; then rm "./tools/tilt/agentgateway"; fi' +
-    ' && mv ./target/' + rust_target + '/debug/agentgateway ./tools/tilt/agentgateway',
+    ' && if [ -f "./tools/tilt/t-aegis" ]; then rm "./tools/tilt/t-aegis"; fi' +
+    ' && mv ./target/' + rust_target + '/debug/t-aegis ./tools/tilt/t-aegis',
   deps=['./crates',
         './Cargo.toml',
         './Cargo.lock',
@@ -146,7 +146,7 @@ COPY agentgateway /usr/local/bin/
 ENTRYPOINT ["/scripts/start.sh", "/usr/local/bin/agentgateway"]
     """,
     live_update=[
-        sync('./tools/tilt/agentgateway', '/usr/local/bin/agentgateway'),
+        sync('./tools/tilt/t-aegis', '/usr/local/bin/agentgateway'),
         run('/scripts/restart.sh'),
     ],
     only=[

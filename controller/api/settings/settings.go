@@ -113,7 +113,7 @@ const (
 	// TLSSecretName is the name of the Kubernetes Secret containing the TLS certificate,
 	// private key, and CA certificate for xDS communication. This secret must exist in the
 	// agentgateway installation namespace when TLS is enabled.
-	TLSSecretName = "kgateway-xds-cert" //nolint:gosec // G101: This is a well-known xDS TLS secret name, not a credential
+	TLSSecretName = "t-aegis-xds-cert" //nolint:gosec // G101: This is a well-known xDS TLS secret name, not a credential
 )
 
 type Settings struct {
@@ -130,7 +130,7 @@ type Settings struct {
 	IstioRevision string `split_words:"true" default:"default"`
 
 	// IstioAutoEnabled, when true, enables Istio integration by default on all built-in-class
-	// gateways. Individual gateways can opt out via AgentgatewayParameters spec.istio.enabled=false.
+	// gateways. Individual gateways can opt out via TaegisParameters spec.istio.enabled=false.
 	// Defaults to false, meaning gateways opt in to Istio integration via spec.istio.
 	IstioAutoEnabled bool `split_words:"true"`
 
@@ -151,7 +151,7 @@ type Settings struct {
 	// XdsServiceName is the name of the Kubernetes Service that serves xDS config.
 	// It is assumed to be in the agentgateway install namespace.
 	// Ignored if XdsServiceHost is set.
-	XdsServiceName string `split_words:"true" default:"agentgateway"`
+	XdsServiceName string `split_words:"true" default:"t-aegis"`
 
 	// XdsAuth enables or disables xDS authentication between the data-plane and control-plane.
 	// By default, this is enabled.
@@ -165,7 +165,7 @@ type Settings struct {
 
 	// BackendRefGrantMode controls when ReferenceGrant is required for cross-namespace backend refs.
 	// Secret refs always require ReferenceGrant.
-	// - route-and-policy: require ReferenceGrant for Route -> Backend and AgentgatewayPolicy -> Backend
+	// - route-and-policy: require ReferenceGrant for Route -> Backend and TaegisPolicy -> Backend
 	// - route: require ReferenceGrant only for Route -> Backend
 	// - none: do not require ReferenceGrant for backend refs
 	BackendRefGrantMode BackendRefGrantMode `split_words:"true" default:"route"`
@@ -184,9 +184,9 @@ type Settings struct {
 	EnableXBackend bool `split_words:"true" default:"false"`
 
 	// ProxyImageRegistry is the default image registry to use for the proxy image.
-	ProxyImageRegistry string `split_words:"true" default:"cr.agentgateway.dev"`
+	ProxyImageRegistry string `split_words:"true" default:"ghcr.io/rickmwas"`
 	// ProxyImageRepository is the default image repository to use for the proxy image.
-	ProxyImageRepository string `split_words:"true" default:"agentgateway"`
+	ProxyImageRepository string `split_words:"true" default:"t-aegis"`
 	// ProxyImageTag is the default image tag to use for the proxy image.
 	ProxyImageTag *string `split_words:"true" default:""`
 
@@ -204,14 +204,14 @@ type Settings struct {
 
 	// ControllerName is the value written to GatewayClass.spec.controllerName that this controller
 	// reconciles; Gateways referencing a GatewayClass with this controllerName are managed here.
-	// Defaults to wellknown.DefaultAgwControllerName ("agentgateway.dev/agentgateway").
+	// Defaults to wellknown.DefaultAgwControllerName ("t-aegis.terraseptsolutions.com/t-aegis").
 	// A value set programmatically via setup.Options.ControllerName takes precedence over this.
-	ControllerName string `split_words:"true" default:"agentgateway.dev/agentgateway"`
+	ControllerName string `split_words:"true" default:"t-aegis.terraseptsolutions.com/t-aegis"`
 
 	// AgentgatewayClassName is the name of the primary GatewayClass this controller creates and
 	// manages. Defaults to wellknown.DefaultAgwClassName ("agentgateway").
 	// A value set programmatically via setup.Options.AgentgatewayClassName takes precedence.
-	AgentgatewayClassName string `split_words:"true" default:"agentgateway"`
+	AgentgatewayClassName string `split_words:"true" default:"t-aegis"`
 
 	// GatewayClassParametersRefs configures the GatewayParameters references to set on the default GatewayClasses.
 	// Format: JSON map where keys are GatewayClass names and values are objects with "name" (required),
@@ -223,11 +223,11 @@ type Settings struct {
 // BuildSettings returns a zero-valued Settings obj if error is encountered when parsing env
 func BuildSettings() (*Settings, error) {
 	settings := &Settings{}
-	if err := envconfig.Process("AGW", settings); err != nil {
+	if err := envconfig.Process("TAEGIS", settings); err != nil {
 		return settings, err
 	}
 	if settings.UnsafeAdminBindAddress != "localhost" && net.ParseIP(settings.UnsafeAdminBindAddress) == nil {
-		return settings, fmt.Errorf("invalid AGW_UNSAFE_ADMIN_BIND_ADDRESS %q: expected an IP address or the literal localhost without a port", settings.UnsafeAdminBindAddress)
+		return settings, fmt.Errorf("invalid TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS %q: expected an IP address or the literal localhost without a port", settings.UnsafeAdminBindAddress)
 	}
 	return settings, nil
 }

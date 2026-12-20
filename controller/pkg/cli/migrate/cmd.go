@@ -12,8 +12,8 @@ import (
 	"github.com/spf13/pflag"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/kubeutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/printer"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/kubeutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/printer"
 )
 
 // Migration is selectable via --apply <id>; migrations self-register into registry via init().

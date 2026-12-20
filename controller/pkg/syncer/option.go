@@ -4,12 +4,12 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	agwir "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/translator"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
+	agwir "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/translator"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
 )
 
 type agentgatewaySyncerConfig struct {

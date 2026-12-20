@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/printer"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/printer"
 )
 
 func printData(w io.Writer, format string, v any) {

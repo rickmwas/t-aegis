@@ -7,7 +7,7 @@ import (
 	"istio.io/istio/pkg/test/util/assert"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 func TestHaveCondition(t *testing.T) {

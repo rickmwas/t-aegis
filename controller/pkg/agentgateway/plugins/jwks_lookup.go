@@ -3,7 +3,7 @@ package plugins
 import (
 	"fmt"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
 )
 
 func resolveJWKSInlineForOwner(ctx PolicyCtx, owner jwks.RemoteJwksOwner) (string, error) {

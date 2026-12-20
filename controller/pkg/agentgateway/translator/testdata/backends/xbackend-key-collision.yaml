@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: shared
   namespace: default
@@ -49,8 +49,8 @@ output:
         host: attacker.example.com
         port: 443
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: shared
     namespace: default
@@ -81,4 +81,4 @@ status:
         reason: Accepted
         status: "True"
         type: Accepted
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

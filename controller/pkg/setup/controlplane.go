@@ -17,9 +17,9 @@ import (
 	"google.golang.org/grpc/reflection"
 	"istio.io/istio/pkg/security"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/krtxds"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/nack"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/krtxds"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/nack"
 )
 
 const (

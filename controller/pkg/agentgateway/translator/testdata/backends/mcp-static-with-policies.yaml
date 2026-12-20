@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: mcp-static-with-auth
@@ -49,8 +49,8 @@ output:
         host: mcp-server.example.com
         port: 8080
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: mcp-static-with-auth
     namespace: default

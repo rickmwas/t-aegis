@@ -27,8 +27,8 @@ stringData:
     mvho95/6+KBFnO4P6nIufWypMhozVRCY16BhyM+9fM4nfPJxfWqlwE0M
     -----END PRIVATE KEY-----
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backendauth-valid-jwt-sign
   namespace: agentgateway-base

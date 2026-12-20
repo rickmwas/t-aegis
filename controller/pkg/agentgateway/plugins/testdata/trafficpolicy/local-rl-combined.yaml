@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: combined-local-rate-limit
   namespace: default
@@ -27,7 +27,7 @@ output:
     policy:
       key: traffic/default/combined-local-rate-limit:rl-local:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: combined-local-rate-limit
         namespace: default
       target:
@@ -48,8 +48,8 @@ output:
             type: TOKEN
           tokensPerFill: "10"
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: combined-local-rate-limit
     namespace: default
@@ -72,4 +72,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -13,7 +13,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/fsutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/fsutils"
 )
 
 // Split where the '---' appears at the very beginning of a line. This will avoid

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-invalid-webhooks
   namespace: default
@@ -83,7 +83,7 @@ output:
                   x-session-id: not( valid cel
       key: backend/default/prompt-guard-invalid-webhooks:ai:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: prompt-guard-invalid-webhooks
         namespace: default
       target:
@@ -91,8 +91,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: prompt-guard-invalid-webhooks
     namespace: default
@@ -118,4 +118,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

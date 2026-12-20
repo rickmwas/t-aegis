@@ -1,0 +1,10 @@
+---
+apiVersion: v2
+name: t-aegis-standalone
+description: A Helm chart for standalone T-Aegis
+icon: https://raw.githubusercontent.com/T-Aegis/website/refs/heads/main/static/favicon.svg
+type: application
+version: "0.0.1"
+appVersion: "0.0.0-dev"
+sources:
+  - https://github.com/T-Aegis/T-Aegis

@@ -53,7 +53,7 @@ export function featureGatewayListeners(
 	return featureListenerRefs(settings, targets).map(ref => targets[ref]?.listener);
 }
 
-export const keyHintMetadata = 'agentgateway.dev/keyHint';
+export const keyHintMetadata = 't-aegis.terraseptsolutions.com/keyHint';
 
 export function maskKey(key: string) {
 	if (key.length <= 10) return key;

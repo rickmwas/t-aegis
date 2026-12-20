@@ -5,36 +5,36 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 func TestOwnersFromPolicyUseCanonicalSpecScopedPaths(t *testing.T) {
-	policy := &agentgateway.AgentgatewayPolicy{}
+	policy := &taegis.TaegisPolicy{}
 	policy.Namespace = "default"
 	policy.Name = "example"
-	policy.Spec.TargetRefs = make([]agentgateway.LocalPolicyTargetReferenceWithSectionName, 4)
-	policy.Spec.Traffic = &agentgateway.Traffic{
-		JWTAuthentication: &agentgateway.JWTAuthentication{
-			Providers: []agentgateway.JWTProvider{
+	policy.Spec.TargetRefs = make([]taegis.LocalPolicyTargetReferenceWithSectionName, 4)
+	policy.Spec.Traffic = &taegis.Traffic{
+		JWTAuthentication: &taegis.JWTAuthentication{
+			Providers: []taegis.JWTProvider{
 				{},
 				{
-					JWKS: agentgateway.JWKS{Remote: &agentgateway.RemoteJWKS{}},
+					JWKS: taegis.JWKS{Remote: &taegis.RemoteJWKS{}},
 				},
 			},
 		},
 	}
-	policy.Spec.Backend = &agentgateway.BackendFull{
-		MCP: &agentgateway.BackendMCP{
-			Authentication: &agentgateway.MCPAuthentication{
-				JWKS: agentgateway.RemoteJWKS{},
+	policy.Spec.Backend = &taegis.BackendFull{
+		MCP: &taegis.BackendMCP{
+			Authentication: &taegis.MCPAuthentication{
+				JWKS: taegis.RemoteJWKS{},
 			},
 		},
 	}
 
 	owners := OwnersFromPolicy(policy)
 	assert.Len(t, owners, 2)
-	assert.Equal(t, "AgentgatewayPolicy/default/example#spec.traffic.jwtAuthentication.providers[1].jwks.remote", owners[0].ID.String())
-	assert.Equal(t, "AgentgatewayPolicy/default/example#spec.backend.mcp.authentication.jwks", owners[1].ID.String())
+	assert.Equal(t, "TaegisPolicy/default/example#spec.traffic.jwtAuthentication.providers[1].jwks.remote", owners[0].ID.String())
+	assert.Equal(t, "TaegisPolicy/default/example#spec.backend.mcp.authentication.jwks", owners[1].ID.String())
 	owner, ok := PolicyJWTProviderLookupOwner(policy.Namespace, policy.Name, 1, policy.Spec.Traffic.JWTAuthentication.Providers[1])
 	assert.True(t, ok)
 	assert.Equal(t, owner, owners[0])
@@ -42,13 +42,13 @@ func TestOwnersFromPolicyUseCanonicalSpecScopedPaths(t *testing.T) {
 }
 
 func TestOwnersFromPolicyRequireAtLeastOneTarget(t *testing.T) {
-	policy := &agentgateway.AgentgatewayPolicy{}
+	policy := &taegis.TaegisPolicy{}
 	policy.Namespace = "default"
 	policy.Name = "example"
-	policy.Spec.Traffic = &agentgateway.Traffic{
-		JWTAuthentication: &agentgateway.JWTAuthentication{
-			Providers: []agentgateway.JWTProvider{{
-				JWKS: agentgateway.JWKS{Remote: &agentgateway.RemoteJWKS{}},
+	policy.Spec.Traffic = &taegis.Traffic{
+		JWTAuthentication: &taegis.JWTAuthentication{
+			Providers: []taegis.JWTProvider{{
+				JWKS: taegis.JWKS{Remote: &taegis.RemoteJWKS{}},
 			}},
 		},
 	}
@@ -57,19 +57,19 @@ func TestOwnersFromPolicyRequireAtLeastOneTarget(t *testing.T) {
 }
 
 func TestOwnersFromPolicyWithTargetSelectors(t *testing.T) {
-	policy := &agentgateway.AgentgatewayPolicy{}
+	policy := &taegis.TaegisPolicy{}
 	policy.Namespace = "default"
 	policy.Name = "example"
-	policy.Spec.TargetSelectors = make([]agentgateway.LocalPolicyTargetSelectorWithSectionName, 1)
-	policy.Spec.Traffic = &agentgateway.Traffic{
-		JWTAuthentication: &agentgateway.JWTAuthentication{
-			Providers: []agentgateway.JWTProvider{{
-				JWKS: agentgateway.JWKS{Remote: &agentgateway.RemoteJWKS{}},
+	policy.Spec.TargetSelectors = make([]taegis.LocalPolicyTargetSelectorWithSectionName, 1)
+	policy.Spec.Traffic = &taegis.Traffic{
+		JWTAuthentication: &taegis.JWTAuthentication{
+			Providers: []taegis.JWTProvider{{
+				JWKS: taegis.JWKS{Remote: &taegis.RemoteJWKS{}},
 			}},
 		},
 	}
 
 	owners := OwnersFromPolicy(policy)
 	assert.Len(t, owners, 1)
-	assert.Equal(t, "AgentgatewayPolicy/default/example#spec.traffic.jwtAuthentication.providers[0].jwks.remote", owners[0].ID.String())
+	assert.Equal(t, "TaegisPolicy/default/example#spec.traffic.jwtAuthentication.providers[0].jwks.remote", owners[0].ID.String())
 }

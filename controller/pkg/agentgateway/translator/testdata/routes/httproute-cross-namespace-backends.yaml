@@ -23,8 +23,8 @@ spec:
           port: 8080
         - name: cross-ns-backend-with-grant
           namespace: cross-ns-with-grant
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
         - name: cross-ns-pool-with-grant
           namespace: cross-ns-with-grant
           group: inference.networking.k8s.io
@@ -45,8 +45,8 @@ spec:
           port: 8080
         - name: cross-ns-backend-without-grant
           namespace: cross-ns-without-grant
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
         - name: cross-ns-pool-without-grant
           namespace: cross-ns-without-grant
           group: inference.networking.k8s.io
@@ -61,8 +61,8 @@ spec:
   ports:
     - port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: cross-ns-backend-with-grant
   namespace: cross-ns-with-grant
@@ -104,8 +104,8 @@ spec:
     - group: ""
       kind: Service
       name: cross-ns-service-with-grant
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: cross-ns-backend-with-grant
     - group: inference.networking.k8s.io
       kind: InferencePool
@@ -120,8 +120,8 @@ spec:
   ports:
     - port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: cross-ns-backend-without-grant
   namespace: cross-ns-without-grant
@@ -245,7 +245,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: InferencePool has been accepted by controller agentgateway.dev/agentgateway
+        message: InferencePool has been accepted by controller t-aegis.terraseptsolutions.com/t-aegis
         reason: Accepted
         status: "True"
         type: Accepted
@@ -254,7 +254,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -286,7 +286,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -312,7 +312,7 @@ status:
         reason: RefNotPermitted
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

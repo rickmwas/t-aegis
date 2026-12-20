@@ -5,14 +5,14 @@ import (
 
 	"istio.io/istio/pkg/test/util/assert"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
-func backendTLSPolicy(tls *agentgateway.BackendTLS) *agentgateway.AgentgatewayPolicy {
-	return &agentgateway.AgentgatewayPolicy{
+func backendTLSPolicy(tls *taegis.BackendTLS) *taegis.TaegisPolicy {
+	return &taegis.TaegisPolicy{
 		Namespace: "default", Name: "backend-tls",
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			Backend: &agentgateway.BackendFull{
+		Spec: taegis.TaegisPolicySpec{
+			Backend: &taegis.BackendFull{
 				TLS: tls,
 			},
 		},
@@ -21,10 +21,10 @@ func backendTLSPolicy(tls *agentgateway.BackendTLS) *agentgateway.AgentgatewayPo
 
 func TestTranslateBackendTLSMtlsCertificateFile(t *testing.T) {
 	ctx := PolicyCtx{}
-	policy := backendTLSPolicy(&agentgateway.BackendTLS{
-		MtlsCertificateRef: []agentgateway.BackendTLSCertificateRef{{
+	policy := backendTLSPolicy(&taegis.BackendTLS{
+		MtlsCertificateRef: []taegis.BackendTLSCertificateRef{{
 			Kind: "File",
-			File: &agentgateway.BackendTLSFile{
+			File: &taegis.BackendTLSFile{
 				Cert: "/etc/agentgateway/certs/tls.crt",
 				Key:  "/etc/agentgateway/certs/tls.key",
 				Root: "/etc/agentgateway/certs/ca.crt",
@@ -46,10 +46,10 @@ func TestTranslateBackendTLSMtlsCertificateFile(t *testing.T) {
 
 func TestTranslateBackendTLSMtlsCertificateFileWithoutRoot(t *testing.T) {
 	ctx := PolicyCtx{}
-	policy := backendTLSPolicy(&agentgateway.BackendTLS{
-		MtlsCertificateRef: []agentgateway.BackendTLSCertificateRef{{
+	policy := backendTLSPolicy(&taegis.BackendTLS{
+		MtlsCertificateRef: []taegis.BackendTLSCertificateRef{{
 			Kind: "File",
-			File: &agentgateway.BackendTLSFile{
+			File: &taegis.BackendTLSFile{
 				Cert: "/etc/agentgateway/certs/tls.crt",
 				Key:  "/etc/agentgateway/certs/tls.key",
 			},

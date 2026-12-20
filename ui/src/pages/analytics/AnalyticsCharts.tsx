@@ -257,9 +257,9 @@ export function isAnalyticsDimension(value: string): value is AnalyticsDimension
 export function analyticsGroupBy(dimension: AnalyticsDimension) {
 	if (dimension === 'model') return { field: 'requestModel' as const };
 	if (dimension === 'provider') return { field: 'provider' as const };
-	if (dimension === 'group') return { field: 'attributes' as const, key: 'agentgateway.group' };
+	if (dimension === 'group') return { field: 'attributes' as const, key: 'taegis.group' };
 	if (dimension === 'userAgent') return { field: 'attributes' as const, key: 'user_agent.name' };
-	return { field: 'attributes' as const, key: 'agentgateway.user' };
+	return { field: 'attributes' as const, key: 'taegis.user' };
 }
 
 export function analyticsLogFilters(filters: Record<AnalyticsDimension, string[]>): LogFilters {
@@ -267,8 +267,8 @@ export function analyticsLogFilters(filters: Record<AnalyticsDimension, string[]
 	if (filters.model.length) next.requestModel = filters.model;
 	if (filters.provider.length) next.provider = filters.provider;
 	const attributes: Record<string, string[]> = {};
-	if (filters.user.length) attributes['agentgateway.user'] = filters.user;
-	if (filters.group.length) attributes['agentgateway.group'] = filters.group;
+	if (filters.user.length) attributes['taegis.user'] = filters.user;
+	if (filters.group.length) attributes['taegis.group'] = filters.group;
 	if (filters.userAgent.length) attributes['user_agent.name'] = filters.userAgent;
 	if (Object.keys(attributes).length) next.attributes = attributes;
 	return next;
@@ -321,12 +321,12 @@ export function analyticsFilterOptionsFromResponse(
 			: [],
 		user: dimensions.includes('user')
 			? sortedUnique(
-					options['agentgateway.user'] ?? options.user ?? options['attributes.user'] ?? []
+					options['taegis.user'] ?? options.user ?? options['attributes.user'] ?? []
 				)
 			: [],
 		group: dimensions.includes('group')
 			? sortedUnique(
-					options['agentgateway.group'] ?? options.group ?? options['attributes.group'] ?? []
+					options['taegis.group'] ?? options.group ?? options['attributes.group'] ?? []
 				)
 			: [],
 		userAgent: dimensions.includes('userAgent')
@@ -587,18 +587,18 @@ function analyticsGroupValue(group: Record<string, unknown>, dimension: Analytic
 	}
 	if (dimension === 'group') {
 		return stringFromUnknown(
-			group['agentgateway.group'] ??
+			group['taegis.group'] ??
 				group.group ??
-				nestedAttribute(group, 'agentgateway.group') ??
+				nestedAttribute(group, 'taegis.group') ??
 				nestedAttribute(group, 'group')
 		);
 	}
 	return stringFromUnknown(
-		group['agentgateway.user'] ??
+		group['taegis.user'] ??
 			group.user ??
 			group['attributes.user'] ??
 			group['attributes:user'] ??
-			nestedAttribute(group, 'agentgateway.user') ??
+			nestedAttribute(group, 'taegis.user') ??
 			nestedAttribute(group, 'user')
 	);
 }

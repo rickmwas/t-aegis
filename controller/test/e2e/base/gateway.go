@@ -23,12 +23,12 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils/portforward"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	"github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils/portforward"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 func SetupBaseConfig(ctx context.Context, t *testing.T, installation *e2e.TestInstallation, manifests ...string) {

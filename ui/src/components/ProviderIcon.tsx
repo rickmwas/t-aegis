@@ -1,4 +1,4 @@
-import agwIcon from '@/assets/agw-icon.svg';
+import taegisIcon from '@/assets/taegis-icon.svg';
 import anthropicIcon from '@/assets/providers/anthropic.svg';
 import azureIcon from '@/assets/providers/azure.svg';
 import basetenIcon from '@/assets/providers/baseten.svg';
@@ -58,7 +58,7 @@ const providerIcons: Record<string, string> = {
 	perplexity: perplexityIcon,
 	nebius: nebiusIcon,
 	coreweave: coreweaveIcon,
-	custom: agwIcon
+	custom: taegisIcon
 };
 
 const darkProviderIcons: Record<string, string> = {

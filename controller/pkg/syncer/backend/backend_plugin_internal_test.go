@@ -1,9 +1,9 @@
-package agentgatewaybackend
+package taegisbackend
 
 import (
 	"testing"
 
-	"github.com/agentgateway/agentgateway/api"
+	"github.com/rickmwas/t-aegis/api"
 )
 
 func TestParseAzureEndpoint(t *testing.T) {

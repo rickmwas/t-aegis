@@ -15,7 +15,7 @@ import (
 
 	_ "embed"
 
-	"github.com/agentgateway/agentgateway/controller/test/testutils/testjwt"
+	"github.com/rickmwas/t-aegis/controller/test/testutils/testjwt"
 )
 
 //go:embed dummy-idp.cert
@@ -464,7 +464,7 @@ func handleDiscovery(w http.ResponseWriter, r *http.Request) {
 	baseURL := fmt.Sprintf("%s://%s", scheme, host)
 
 	discovery := map[string]any{
-		"issuer":                                "https://agentgateway.dev",
+		"issuer":                                "https://t-aegis.terraseptsolutions.com",
 		"authorization_endpoint":                fmt.Sprintf("%s/authorize", baseURL),
 		"token_endpoint":                        fmt.Sprintf("%s/token", baseURL),
 		"jwks_uri":                              fmt.Sprintf("%s/.well-known/jwks.json", baseURL),
@@ -499,8 +499,8 @@ func handleOPTIONS(w http.ResponseWriter, r *http.Request) {
 var (
 	// jwks and jwts were generated using hack/utils/jwt/jwt-generator.go
 	// jwts are valid until Aug 2035
-	//   "iss": "https://agentgateway.dev",
-	//   "sub": "ignore@agentgateway.dev",
+	//   "iss": "https://t-aegis.terraseptsolutions.com",
+	//   "sub": "ignore@t-aegis.terraseptsolutions.com",
 	orgOneJwks = testjwt.OrgOneJWKS
 	orgOneJwt  = []byte(testjwt.OrgOneJWT)
 	orgTwoJwks = testjwt.OrgTwoJWKS

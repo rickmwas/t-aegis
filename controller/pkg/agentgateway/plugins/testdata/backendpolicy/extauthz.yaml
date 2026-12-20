@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: extauth
   namespace: default
@@ -54,7 +54,7 @@ output:
               namespace: default
       key: backend/default/extauth:extauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: extauth
         namespace: default
       target:
@@ -63,8 +63,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: extauth
     namespace: default
@@ -87,4 +87,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

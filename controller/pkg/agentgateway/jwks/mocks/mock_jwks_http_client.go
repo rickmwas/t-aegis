@@ -8,7 +8,7 @@ import (
 	context "context"
 	reflect "reflect"
 
-	remotehttp "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	remotehttp "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 	gomock "github.com/golang/mock/gomock"
 )
 

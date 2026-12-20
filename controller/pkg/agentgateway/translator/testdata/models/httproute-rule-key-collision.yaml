@@ -32,8 +32,8 @@ spec:
         type: PathPrefix
         value: /public
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
   - name: "0"
     matches:
@@ -41,12 +41,12 @@ spec:
         type: PathPrefix
         value: /private
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: private-model
   namespace: default
@@ -58,8 +58,8 @@ spec:
     sectionName: "0"
   provider: OpenAI
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: private-auth
   namespace: default
@@ -163,7 +163,7 @@ output:
     policy:
       key: traffic/default/private-auth:basicauth:default/tenants/0
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: private-auth
         namespace: default
       target:
@@ -218,8 +218,8 @@ output:
       - urlRewrite:
           prefix: ""
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: private-model
     namespace: default
@@ -228,7 +228,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -237,7 +237,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: HTTPRoute
@@ -309,7 +309,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

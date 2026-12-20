@@ -14,8 +14,8 @@ spec:
       - group: gateway.networking.k8s.io
         kind: HTTPRoute
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: model
   namespace: default
@@ -51,8 +51,8 @@ output:
         listenerName: http
       protocol: HTTP
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: model
     namespace: default
@@ -61,7 +61,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: 'kind AgentgatewayModel is not allowed by Gateway default/http-only
+        message: 'kind TaegisModel is not allowed by Gateway default/http-only
           listener "http" (allowed kinds: HTTPRoute)'
         reason: NotAllowedByListeners
         status: "False"
@@ -71,7 +71,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

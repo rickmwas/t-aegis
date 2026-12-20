@@ -28,16 +28,16 @@ import (
 	utilretry "k8s.io/client-go/util/retry"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/collections"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/collections"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var logger = logging.New("gateway-controller")
@@ -52,7 +52,7 @@ type gatewayReconciler struct {
 
 	gwClient         kclient.Client[*gwv1.Gateway]
 	gwClassClient    kclient.Client[*gwv1.GatewayClass]
-	agwParamClient   kclient.Client[*agentgateway.AgentgatewayParameters]
+	agwParamClient   kclient.Client[*taegis.TaegisParameters]
 	nsClient         kclient.Client[*corev1.Namespace]
 	svcClient        kclient.Client[*corev1.Service]
 	deploymentClient kclient.Client[*appsv1.Deployment]
@@ -96,7 +96,7 @@ func NewGatewayReconciler(
 
 	// Reuse the parameter clients from the deployer to avoid duplicate watches
 	// These clients are only created when the respective controllers are enabled
-	r.agwParamClient = gwParams.GetAgentgatewayParametersClient()
+	r.agwParamClient = gwParams.GetTaegisParametersClient()
 
 	r.queue = controllers.NewQueue("GatewayController", controllers.WithReconciler(r.Reconcile), controllers.WithMaxAttempts(math.MaxInt), controllers.WithRateLimiter(rateLimiter))
 
@@ -159,21 +159,21 @@ func NewGatewayReconciler(
 		p := fetchGatewaysByGatewayClass(o)
 		return []types.NamespacedName{p}
 	})
-	// AgentgatewayParameters event handler (same logic as GatewayParameters)
-	// agwParamEventHandler is a handler that reconciles Gateways based on AgentgatewayParameters changes
+	// TaegisParameters event handler (same logic as GatewayParameters)
+	// agwParamEventHandler is a handler that reconciles Gateways based on TaegisParameters changes
 	agwParamEventHandler := controllers.ObjectHandler(func(o controllers.Object) {
 		agwpName := o.GetName()
 		agwpNamespace := o.GetNamespace()
 
-		// 1. Look up Gateways directly using this AgentgatewayParameters object (via spec.infrastructure.parametersRef)
+		// 1. Look up Gateways directly using this TaegisParameters object (via spec.infrastructure.parametersRef)
 		gateways := gatewaysByParamsRef.Lookup(types.NamespacedName{Namespace: agwpNamespace, Name: agwpName})
 		for _, gw := range gateways {
-			logger.Debug("reconciling Gateway due to AgentgatewayParameters change",
+			logger.Debug("reconciling Gateway due to TaegisParameters change",
 				"ref", kubeutils.NamespacedNameFrom(gw), "agwparam", types.NamespacedName{Namespace: agwpNamespace, Name: agwpName})
 			r.queue.AddObject(gw)
 		}
 
-		// 2. Look up GatewayClasses using this AgentgatewayParameters object (via spec.parametersRef)
+		// 2. Look up GatewayClasses using this TaegisParameters object (via spec.parametersRef)
 		gwClasses := r.gwClassClient.List(metav1.NamespaceAll, labels.Everything())
 		// For each GatewayClass that references this parameter, find all Gateways using that class
 		for _, gc := range gwClasses {
@@ -184,10 +184,10 @@ func NewGatewayReconciler(
 			if gc.Spec.ParametersRef != nil &&
 				gc.Spec.ParametersRef.Name == agwpName &&
 				gc.Spec.ParametersRef.Namespace != nil && string(*gc.Spec.ParametersRef.Namespace) == agwpNamespace {
-				// This GatewayClass references our AgentgatewayParameters, find all Gateways using this class
+				// This GatewayClass references our TaegisParameters, find all Gateways using this class
 				gateways := gatewaysByClass.Lookup(types.NamespacedName{Name: gc.Name})
 				for _, gw := range gateways {
-					logger.Debug("reconciling Gateway due to AgentgatewayParameters change via GatewayClass",
+					logger.Debug("reconciling Gateway due to TaegisParameters change via GatewayClass",
 						"ref", kubeutils.NamespacedNameFrom(gw), "agwparam", types.NamespacedName{Namespace: agwpNamespace, Name: agwpName},
 						"gwclass", gc.Name)
 					r.queue.AddObject(gw)

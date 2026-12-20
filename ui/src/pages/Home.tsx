@@ -174,7 +174,7 @@ export function HomePage() {
 				className="startup-modal"
 				width={560}
 				closable={false}
-				title={<h2>Welcome to Agentgateway</h2>}
+				title={<h2>Welcome to T-Aegis</h2>}
 				onCancel={() => {
 					if (!createModels.isPending) setStartupFlow(false);
 				}}

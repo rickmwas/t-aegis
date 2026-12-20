@@ -1,26 +1,21 @@
-# Agentgateway Community Code of Conduct
+# T-Aegis Community Code of Conduct
 
-All members of the agentgateway community must abide by the [Linux Foundation projects Code of Conduct](https://lfprojects.org/policies/code-of-conduct/).
-Only by respecting one another can we build a strong and collaborative community.
+All participants in the T-Aegis project and community are expected to treat one another with professionalism, respect, and good faith.
+
+## Standards
+
+- Focus technical discussions on engineering evidence, trade-offs, and user impact.
+- Welcome newcomers, independent developers, students, researchers, and contributors respectfully.
+- Harassment, personal attacks, discrimination, or bad-faith disruption will not be tolerated.
 
 ## Generative AI Policy
 
-While agentgateway is a project designed to enable AI use cases, first and foremost it is a project by humans, for humans.
-Usage of AI during contributions must abide by the [Linux Foundation Generative AI policy](https://www.linuxfoundation.org/legal/generative-ai).
+T-Aegis is built to govern AI systems, and contributions must meet high human engineering standards:
 
-In addition, please:
+- Do not submit unverified "vibe-coded" pull requests, automated spam issues, or AI-generated comments.
+- Only submit code that you have personally read, tested, understand end-to-end, and can justify during review.
+- Clearly disclose non-trivial AI assistance in pull request descriptions.
 
-* Refrain from generating issues, comments, or PR descriptions with AI.
-* Do not use agents to broadly scan the issue tracker and submit unsolicited fixes. Contributions should come from a specific problem you understand, an issue you are actively working with maintainers on, or a change you are prepared to own through review.
-* Refrain from "vibe coding". AI should be used to assist and accelerate code that you (the human!) would write on your own. You should only submit code that you fully understand and take ownership of, and that you would be able to explain and justify to a reviewer.
-* Make sure that you have tested the changes and verify the code works as expected! If you have used AI to help write tests, make sure the tests are useful and are testing the feature correctly.
-* When using (non-trivial) AI assistance, please indicate this.
+## Enforcement
 
-These policies help ensure that the code base is kept at a high level of quality.
-Additionally, it ensures maintainers do not waste time reviewing low-quality AI-generated code.
-
-Issues or PRs that appear to violate these guidelines may be closed without review.
-
-## Other rules
-
-* Do not use contributions for subtle self-promotion, such as adding examples that unnecessarily feature your own tools or projects.
+Project maintainers (Erick Mwangi / TerraSept Solutions) may warn, close contributions from, or remove participants who violate these standards.

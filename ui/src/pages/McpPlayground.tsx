@@ -160,7 +160,7 @@ export function McpPlaygroundPage() {
 						protocolVersion: '2025-03-26',
 						capabilities: {},
 						clientInfo: {
-							name: 'agentgateway-ui',
+							name: 't-aegis-ui',
 							version: '0.1.0'
 						}
 					}
@@ -398,7 +398,7 @@ export function McpPlaygroundPage() {
 											data-1p-ignore="true"
 											data-lpignore="true"
 											data-form-type="other"
-											name="agw-mcp-playground-bearer-token"
+											name="taegis-mcp-playground-bearer-token"
 											spellCheck={false}
 											disabled={loading !== null}
 											onChange={event => {

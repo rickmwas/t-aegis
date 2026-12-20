@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign
   namespace: default
@@ -33,8 +33,8 @@ type: Opaque
 data:
   signingKey: cGVtLXZhbHVl
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-secret-not-found
   namespace: default
@@ -51,8 +51,8 @@ spec:
         claims:
           iss: acct.user
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-sub-second-ttl
   namespace: default
@@ -83,7 +83,7 @@ output:
             translationError: failed to resolve jwtSign signing secret default/jwt-sign-secret-missing
       key: backend/default/jwt-sign-secret-not-found:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: jwt-sign-secret-not-found
         namespace: default
       target:
@@ -105,7 +105,7 @@ output:
             ttl: 1.500s
       key: backend/default/jwt-sign-sub-second-ttl:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: jwt-sign-sub-second-ttl
         namespace: default
       target:
@@ -134,7 +134,7 @@ output:
             ttl: 300s
       key: backend/default/jwt-sign:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: jwt-sign
         namespace: default
       target:
@@ -143,8 +143,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: jwt-sign
     namespace: default
@@ -167,9 +167,9 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: jwt-sign-secret-not-found
     namespace: default
@@ -192,9 +192,9 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: jwt-sign-sub-second-ttl
     namespace: default
@@ -217,4 +217,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

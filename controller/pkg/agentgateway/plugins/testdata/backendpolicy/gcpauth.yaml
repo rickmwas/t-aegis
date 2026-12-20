@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: id
   namespace: default
@@ -14,8 +14,8 @@ spec:
         type: IdToken
         audience: hello.world.example.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: access-token-secret
   namespace: default
@@ -39,8 +39,8 @@ type: Opaque
 data:
   credentials.json: eyJ0eXBlIjoic2VydmljZV9hY2NvdW50IiwicHJvamVjdF9pZCI6InByb2plY3QiLCJwcml2YXRlX2tleV9pZCI6ImtleS1pZCIsInByaXZhdGVfa2V5IjoiLS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tXG5GQUtFXG4tLS0tLUVORCBQUklWQVRFIEtFWS0tLS0tXG4iLCJjbGllbnRfZW1haWwiOiJhZ2VudGdhdGV3YXlAcHJvamVjdC5pYW0uZ3NlcnZpY2VhY2NvdW50LmNvbSJ9
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: access-token-secret-invalid
   namespace: default
@@ -78,7 +78,7 @@ output:
             credential: ""
       key: backend/default/access-token-secret-invalid:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: access-token-secret-invalid
         namespace: default
       target:
@@ -99,7 +99,7 @@ output:
               PRIVATE KEY-----\nFAKE\n-----END PRIVATE KEY-----\n","client_email":"agentgateway@project.iam.gserviceaccount.com"}'
       key: backend/default/access-token-secret:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: access-token-secret
         namespace: default
       target:
@@ -119,7 +119,7 @@ output:
               audience: hello.world.example.com
       key: backend/default/id:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: id
         namespace: default
       target:
@@ -128,8 +128,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: access-token-secret
     namespace: default
@@ -152,9 +152,9 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: access-token-secret-invalid
     namespace: default
@@ -177,9 +177,9 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: id
     namespace: default
@@ -202,4 +202,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

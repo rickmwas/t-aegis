@@ -26,10 +26,10 @@ $BUILD_ARCH = if ($env:PROCESSOR_ARCHITECTURE -eq "AMD64") { "amd64fre" } else {
 
 # Output version information used by common/scripts/gobuild.sh
 $BUILD_VERSION = if ($env:VERSION) { $env:VERSION } else { $BUILD_GIT_REVISION }
-Write-Output "agentgateway.dev.buildVersion=$BUILD_VERSION"
-Write-Output "agentgateway.dev.buildGitRevision=$BUILD_GIT_REVISION"
-Write-Output "agentgateway.dev.buildStatus=$tree_status"
-Write-Output "agentgateway.dev.buildTag=$GIT_DESCRIBE_TAG"
-Write-Output "agentgateway.dev.buildHub=$HUB"
-Write-Output "agentgateway.dev.buildOS=$BUILD_OS"
-Write-Output "agentgateway.dev.buildArch=$BUILD_ARCH"
+Write-Output "t-aegis.terraseptsolutions.com.buildVersion=$BUILD_VERSION"
+Write-Output "t-aegis.terraseptsolutions.com.buildGitRevision=$BUILD_GIT_REVISION"
+Write-Output "t-aegis.terraseptsolutions.com.buildStatus=$tree_status"
+Write-Output "t-aegis.terraseptsolutions.com.buildTag=$GIT_DESCRIBE_TAG"
+Write-Output "t-aegis.terraseptsolutions.com.buildHub=$HUB"
+Write-Output "t-aegis.terraseptsolutions.com.buildOS=$BUILD_OS"
+Write-Output "t-aegis.terraseptsolutions.com.buildArch=$BUILD_ARCH"

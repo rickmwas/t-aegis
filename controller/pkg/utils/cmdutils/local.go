@@ -8,7 +8,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/threadsafe"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/threadsafe"
 )
 
 var (

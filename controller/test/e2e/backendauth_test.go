@@ -12,11 +12,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
-	"github.com/agentgateway/agentgateway/controller/test/gomega/transforms"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/transforms"
 )
 
 func TestBackendAuth(tt *testing.T) {
@@ -76,9 +76,9 @@ func testInvalidJwtSign(t base.Test) {
 	assertions.EventuallyAgwPolicyStatus(t, "backendauth-invalid-jwt-sign", base.Namespace, func(status gwv1.PolicyStatus) error {
 		for _, ancestor := range status.Ancestors {
 			for _, condition := range ancestor.Conditions {
-				if condition.Type == agentgateway.PolicyConditionAccepted &&
+				if condition.Type == taegis.PolicyConditionAccepted &&
 					condition.Status == metav1.ConditionTrue &&
-					condition.Reason == agentgateway.PolicyReasonPartiallyValid &&
+					condition.Reason == taegis.PolicyReasonPartiallyValid &&
 					strings.Contains(condition.Message, missingKeyRef) {
 					return nil
 				}

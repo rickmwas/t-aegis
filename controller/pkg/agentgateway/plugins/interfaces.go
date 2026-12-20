@@ -15,11 +15,11 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 
-	"github.com/agentgateway/agentgateway/api"
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/api"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
 )
 
 type ReferenceGrantChecker interface {
@@ -58,20 +58,20 @@ type PolicyPlugin struct {
 	GetStatus func(controllers.Object) any
 }
 
-// ModelSource registers another model API, converted to AgentgatewayModels, so that
+// ModelSource registers another model API, converted to TaegisModels, so that
 // listeners, HTTPRoute model routers and virtual model targets see its models.
 // Converted models keep their original metadata and set their own GVK. The source
 // translates its models itself; see syncer.WithModelCollections.
 type ModelSource struct {
 	GVK    schema.GroupVersionKind
-	Models krt.Collection[*agentgateway.AgentgatewayModel]
+	Models krt.Collection[*taegis.TaegisModel]
 
 	// Policies optionally translates additional inline provider policies for a
 	// concrete model, including when it is embedded in a failover backend.
 	// The model owns references resolved through ctx.
-	Policies func(ctx PolicyCtx, model *agentgateway.AgentgatewayModel) ([]*api.BackendPolicySpec, error)
+	Policies func(ctx PolicyCtx, model *taegis.TaegisModel) ([]*api.BackendPolicySpec, error)
 	// BackendReferences optionally reports backends referenced by those policies.
-	BackendReferences func(ctx krt.HandlerContext, model *agentgateway.AgentgatewayModel, add func(gwv1.BackendObjectReference))
+	BackendReferences func(ctx krt.HandlerContext, model *taegis.TaegisModel, add func(gwv1.BackendObjectReference))
 }
 
 // AgwPolicy wraps an Agw policy for collection handling
@@ -130,7 +130,7 @@ type ParentInfo struct {
 	Protocol       gwv1.ProtocolType
 	TLSPassthrough bool
 	// Internal marks this listener's bind as internal (routing-only): no OS listener
-	// socket, no Service port, no container port. Sourced from the agentgateway.dev/internal-ports
+	// socket, no Service port, no container port. Sourced from the taegis.dev/internal-ports
 	// annotation on the listener's parent Gateway or ListenerSet.
 	Internal bool
 }

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: mcp-service-selector
@@ -21,12 +21,12 @@ metadata:
   labels:
     app: mcp-server
   annotations:
-    agentgateway.dev/mcp-http-path: /custom-path
+    t-aegis.terraseptsolutions.com/mcp-http-path: /custom-path
 spec:
   ports:
   - name: mcp
     port: 8080
-    appProtocol: agentgateway.dev/mcp-sse
+    appProtocol: t-aegis.terraseptsolutions.com/mcp-sse
 ---
 # Output
 output:
@@ -56,8 +56,8 @@ output:
   ports:
   - servicePort: 8080
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: mcp-service-selector
     namespace: default

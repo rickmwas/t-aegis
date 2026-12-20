@@ -19,7 +19,7 @@ spec:
       tls:
         mode: Terminate
         options:
-          agentgateway.dev/tls-certificate-source: DYNAMIC_CA
+          t-aegis.terraseptsolutions.com/tls-certificate-source: DYNAMIC_CA
         certificateRefs:
           - name: tls
             kind: Secret

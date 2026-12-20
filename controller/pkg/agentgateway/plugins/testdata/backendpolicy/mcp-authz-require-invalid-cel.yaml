@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: mcp-authz-require-invalid-cel
   namespace: default
@@ -30,7 +30,7 @@ output:
           - foolen_{{mcp.tool.name}}
       key: default/mcp-authz-require-invalid-cel:mcp-authorization:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: mcp-authz-require-invalid-cel
         namespace: default
       target:
@@ -39,8 +39,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: mcp-authz-require-invalid-cel
     namespace: default
@@ -64,4 +64,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

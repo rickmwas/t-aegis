@@ -23,28 +23,28 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/cache"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/pkg/admin"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/policyselection"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/translator"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/controller"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk"
-	pluginsdkcol "github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/collections"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	_ "github.com/agentgateway/agentgateway/controller/pkg/schemes"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/krtxds"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/namespaces"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/pkg/admin"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/policyselection"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/translator"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/controller"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk"
+	pluginsdkcol "github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/collections"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	_ "github.com/rickmwas/t-aegis/controller/pkg/schemes"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/krtxds"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/namespaces"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type Server interface {
@@ -217,7 +217,7 @@ func (s *setup) Start(ctx context.Context) error {
 		return err
 	}
 
-	policySelector := policyselection.NewSelector(agwCollections.AgentgatewayPolicies, agwCollections.BackendTLSPolicies)
+	policySelector := policyselection.NewSelector(agwCollections.TaegisPolicies, agwCollections.BackendTLSPolicies)
 	resolver := remotehttp.NewResolver(remotehttp.Inputs{
 		ConfigMaps:          agwCollections.ConfigMaps,
 		ClusterTrustBundles: agwCollections.ClusterTrustBundles,
@@ -239,7 +239,7 @@ func (s *setup) Start(ctx context.Context) error {
 	))
 	jwksResolver := jwks.NewResolver(resolver, refGrants, agwCollections.Settings.BackendRefGrantMode)
 	jwksCollections := jwks.NewCollections(jwks.CollectionInputs{
-		AgentgatewayPolicies: agwCollections.AgentgatewayPolicies,
+		TaegisPolicies: agwCollections.TaegisPolicies,
 		Backends:             agwCollections.Backends,
 		Persisted:            persistedJWKS,
 		Resolver:             jwksResolver,

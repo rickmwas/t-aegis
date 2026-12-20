@@ -13,10 +13,10 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type alwaysSynced struct{}
@@ -99,20 +99,20 @@ func TestLookupTracksTLSAndPersistedKeysetChanges(t *testing.T) {
 	opts := testKrtOptions(t)
 	policy := testRemotePolicy("owner", "/jwks", 5*time.Minute)
 	policy.Spec.Traffic.JWTAuthentication.Providers[0].JWKS.Remote.BackendRef = &gwv1.BackendObjectReference{
-		Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-		Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+		Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+		Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 		Name:  "issuer",
 	}
-	backend := &agentgateway.AgentgatewayBackend{
+	backend := &taegis.TaegisBackend{
 		Name: "issuer", Namespace: "default",
-		Spec: agentgateway.AgentgatewayBackendSpec{
-			Static:   &agentgateway.StaticBackend{Host: "issuer.example", Port: 443},
-			Policies: &agentgateway.BackendFull{TLS: &agentgateway.BackendTLS{Sni: new("old.example")}},
+		Spec: taegis.TaegisBackendSpec{
+			Static:   &taegis.StaticBackend{Host: "issuer.example", Port: 443},
+			Policies: &taegis.BackendFull{TLS: &taegis.BackendTLS{Sni: new("old.example")}},
 		},
 	}
-	backends := krt.NewMutableCollection(alwaysSynced{}, []*agentgateway.AgentgatewayBackend{backend}, opts.ToOptions("backends")...)
+	backends := krt.NewMutableCollection(alwaysSynced{}, []*taegis.TaegisBackend{backend}, opts.ToOptions("backends")...)
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{policy}, opts).AsCollection(),
+		TaegisPolicies: dynamicRemotePolicies(t, []*taegis.TaegisPolicy{policy}, opts).AsCollection(),
 		Backends:             backends.AsCollection(),
 		Resolver:             NewResolver(remotehttp.NewResolver(remotehttp.Inputs{Backends: backends.AsCollection()}), nil, apisettings.BackendRefGrantModeNone),
 		KrtOpts:              opts,
@@ -156,7 +156,7 @@ func TestLookupTracksTLSAndPersistedKeysetChanges(t *testing.T) {
 	backends.Reset(nil)
 	require.Eventually(t, func() bool {
 		value := inline.Get()
-		return value != nil && *value == "backend default/issuer not found, referenced by AgentgatewayPolicy default/owner"
+		return value != nil && *value == "backend default/issuer not found, referenced by TaegisPolicy default/owner"
 	}, testEventuallyTimeout, testEventuallyPoll)
 	awaitSharedJwksRequests(t, collections.SharedRequests, 0)
 	backends.UpdateObject(backend)

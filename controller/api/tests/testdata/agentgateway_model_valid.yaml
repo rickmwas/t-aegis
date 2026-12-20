@@ -1,10 +1,10 @@
-# AgentgatewayModel resources attach directly to a Gateway listener. The listener
-# must include agentgateway.dev/AgentgatewayModel in allowedRoutes.kinds.
+# TaegisModel resources attach directly to a Gateway listener. The listener
+# must include t-aegis.terraseptsolutions.com/TaegisModel in allowedRoutes.kinds.
 #
 # A model is either concrete (provider) or virtual (virtualModel), never both.
 
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: copilot-default
 spec:
@@ -13,8 +13,8 @@ spec:
     sectionName: llm
   provider: Copilot
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: copilot-endpoint
 spec:
@@ -26,8 +26,8 @@ spec:
     model: gpt-test
   baseURL: https://api.githubcopilot.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: bedrock
 spec:
@@ -37,8 +37,8 @@ spec:
   provider: Bedrock
   bedrock: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: openai-default
 spec:
@@ -80,8 +80,8 @@ spec:
           - blocked
           action: Reject
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: suffix-wildcard
 spec:
@@ -92,8 +92,8 @@ spec:
     model: '*-latest'
   provider: OpenAI
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: openai-models
 spec:
@@ -109,8 +109,8 @@ spec:
     - field: model
       expression: 'llmRequest.model.stripPrefix("openai/")'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: anthropic-models
 spec:
@@ -126,8 +126,8 @@ spec:
     - field: model
       expression: 'llmRequest.model.stripPrefix("anthropic/")'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: llama-inference-pool
 spec:
@@ -150,8 +150,8 @@ spec:
     - type: Completions
     - type: Embeddings
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: fast
 spec:
@@ -170,8 +170,8 @@ spec:
         model: openai/gpt-5-mini
         weight: 40
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: resilient
 spec:
@@ -194,8 +194,8 @@ spec:
         model: anthropic/claude-sonnet-4-5
         priority: 1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: smart
 spec:
@@ -217,8 +217,8 @@ spec:
           name: anthropic-models
         model: anthropic/claude-haiku-4-5
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: bedrock-model-default-guardrail
 spec:

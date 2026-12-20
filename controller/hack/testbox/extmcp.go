@@ -10,7 +10,7 @@ import (
 
 	"google.golang.org/grpc"
 
-	"github.com/agentgateway/agentgateway/api"
+	"github.com/rickmwas/t-aegis/api"
 )
 
 // Policy: any request whose tool name (params.name for tools/call) contains

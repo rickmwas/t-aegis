@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: basic-auth-pre-routing
   namespace: default
@@ -25,7 +25,7 @@ output:
     policy:
       key: traffic/default/basic-auth-pre-routing:basicauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: basic-auth-pre-routing
         namespace: default
       target:
@@ -38,8 +38,8 @@ output:
           realm: My Realm
         phase: GATEWAY
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: basic-auth-pre-routing
     namespace: default
@@ -62,4 +62,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

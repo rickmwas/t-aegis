@@ -62,11 +62,11 @@ spec:
   rules:
   - backendRefs:
     - name: google
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: google
   namespace: agentgateway-base
@@ -82,8 +82,8 @@ metadata:
   namespace: agentgateway-base
 spec:
   targetRefs:
-  - group: agentgateway.dev
-    kind: AgentgatewayBackend
+  - group: t-aegis.terraseptsolutions.com
+    kind: TaegisBackend
     name: google
   validation:
     hostname: "google.com"

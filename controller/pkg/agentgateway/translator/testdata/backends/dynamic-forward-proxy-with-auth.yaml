@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: dynamic-backend-with-auth
@@ -26,8 +26,8 @@ output:
         name: dynamic-backend-with-auth
         namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: dynamic-backend-with-auth
     namespace: default

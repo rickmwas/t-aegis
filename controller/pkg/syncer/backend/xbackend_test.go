@@ -1,4 +1,4 @@
-package agentgatewaybackend
+package taegisbackend
 
 import (
 	"strings"
@@ -10,8 +10,8 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
 )
 
 func TestBuildXBackendHTTP2WithServerTLS(t *testing.T) {
@@ -138,7 +138,7 @@ func TestBuildXBackendCrossNamespaceClientCertificateRequiresGrant(t *testing.T)
 func TestBuildXBackendStatusIsPerGateway(t *testing.T) {
 	backend := externalXBackend("api")
 	backend.Generation = 3
-	status := buildXBackendStatus(backend, "agentgateway.dev/agentgateway", []types.NamespacedName{
+	status := buildXBackendStatus(backend, "t-aegis.terraseptsolutions.com/t-aegis", []types.NamespacedName{
 		{Namespace: "default", Name: "gateway"},
 	}, nil)
 	if len(status.Ancestors) != 1 {

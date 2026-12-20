@@ -8,7 +8,7 @@ import (
 	"istio.io/istio/pkg/test"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/cluster"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/cluster"
 )
 
 type Test interface {
@@ -20,6 +20,6 @@ type Test interface {
 // AGWTest exposes Agentgateway resource GVKs to test helpers.
 type AGWTest interface {
 	Test
-	AgentgatewayBackendGVK() schema.GroupVersionKind
-	AgentgatewayPolicyGVK() schema.GroupVersionKind
+	TaegisBackendGVK() schema.GroupVersionKind
+	TaegisPolicyGVK() schema.GroupVersionKind
 }

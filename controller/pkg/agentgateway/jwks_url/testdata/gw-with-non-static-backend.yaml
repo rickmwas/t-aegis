@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: gw-policy
   namespace: default
@@ -12,17 +12,17 @@ spec:
     jwtAuthentication:
       mode: Strict
       providers:
-      - issuer: https://agentgateway.dev
+      - issuer: https://t-aegis.terraseptsolutions.com
         jwks:
           remote:
             jwksPath: org-one/keys
             backendRef:
-              group: agentgateway.dev
-              kind: AgentgatewayBackend
+              group: t-aegis.terraseptsolutions.com
+              kind: TaegisBackend
               name: fail
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: fail
   namespace: default

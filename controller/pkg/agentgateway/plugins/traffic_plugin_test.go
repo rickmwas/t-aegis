@@ -6,9 +6,9 @@ import (
 
 	"istio.io/istio/pkg/slices"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
 )
 
 func TestTrafficPolicies(t *testing.T) {
@@ -26,7 +26,7 @@ func TestFrontendPolicies(t *testing.T) {
 func policyTest(t *testing.T, folder string) {
 	t.Helper()
 	testutils.RunForDirectory(t, folder, func(t *testing.T, ctx plugins.PolicyCtx) (any, []ir.AgwResource) {
-		sq, ri := testutils.Syncer(t, ctx, "AgentgatewayPolicy")
+		sq, ri := testutils.Syncer(t, ctx, "TaegisPolicy")
 		r := ri.Outputs.Resources.List()
 		r = slices.FilterInPlace(r, func(resource ir.AgwResource) bool {
 			x := ir.GetAgwResourceName(resource.Resource)

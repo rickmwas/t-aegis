@@ -1137,14 +1137,14 @@
       "type": "object",
       "properties": {
         "user": {
-          "description": "CEL expression used to populate the `agentgateway.user` request log attribute.",
+          "description": "CEL expression used to populate the `taegis.user` request log attribute.",
           "type": [
             "string",
             "null"
           ]
         },
         "group": {
-          "description": "CEL expression used to populate the `agentgateway.group` request log attribute.",
+          "description": "CEL expression used to populate the `taegis.group` request log attribute.",
           "type": [
             "string",
             "null"
@@ -1174,7 +1174,7 @@
           "const": "duplicate"
         },
         {
-          "description": "agentgateway attributes under `agw.`, and OpenTelemetry semantic convention names where\none exists, such as `rpc.status_code`. Request spans omit `agw.trace.id`, `agw.span.id`,\n`agw.duration` and `agw.error`, which the span itself carries. `agw.duration` is in seconds.\nAlso applies to child spans, such as outbound calls.",
+          "description": "agentgateway attributes under `taegis.`, and OpenTelemetry semantic convention names where\none exists, such as `rpc.status_code`. Request spans omit `taegis.trace.id`, `taegis.span.id`,\n`taegis.duration` and `taegis.error`, which the span itself carries. `taegis.duration` is in seconds.\nAlso applies to child spans, such as outbound calls.",
           "type": "string",
           "const": "latest"
         }
@@ -1203,7 +1203,7 @@
       "type": "object",
       "properties": {
         "key": {
-          "description": "The AES-256-GCM key used to protect session tokens, for example generated via\n`openssl rand -hex 32`. Set to `disabled` to leave sessions unencrypted.\nDefaults to the contents of `/var/run/secrets/agentgateway/session-key/key` if that file\nexists; otherwise a key is generated when the config file or database is writable.",
+          "description": "The AES-256-GCM key used to protect session tokens, for example generated via\n`openssl rand -hex 32`. Set to `disabled` to leave sessions unencrypted.\nDefaults to the contents of `/var/run/secrets/t-aegis/session-key/key` if that file\nexists; otherwise a key is generated when the config file or database is writable.",
           "$ref": "#/$defs/FileOrInline"
         }
       },
@@ -1235,7 +1235,7 @@
       "type": "object",
       "properties": {
         "cookieSecret": {
-          "description": "The AES-256-GCM key used to protect browser OIDC session cookies, for example generated via\n`openssl rand -hex 32`. Required when an `oidc` policy is configured.\nDefaults to the contents of `/var/run/secrets/agentgateway/oidc-cookie-key/key` if that\nfile exists.",
+          "description": "The AES-256-GCM key used to protect browser OIDC session cookies, for example generated via\n`openssl rand -hex 32`. Required when an `oidc` policy is configured.\nDefaults to the contents of `/var/run/secrets/t-aegis/oidc-cookie-key/key` if that\nfile exists.",
           "$ref": "#/$defs/FileOrInline"
         }
       },
@@ -10178,7 +10178,7 @@
           ]
         },
         "dnsRebindingProtection": {
-          "description": "Opt-in MCP DNS rebinding protection (Host/Origin must be localhost).\nOff by default; see https://github.com/agentgateway/agentgateway/issues/1855.",
+          "description": "Opt-in MCP DNS rebinding protection (Host/Origin must be localhost).\nOff by default; see https://github.com/rickmwas/t-aegis/issues/1855.",
           "type": "boolean"
         },
         "server": {
@@ -10557,7 +10557,7 @@
       "type": "object",
       "properties": {
         "name": {
-          "description": "Overrides `serverInfo.name`. Must be set together with `version` — setting only one\nwould otherwise mix an overridden name with agentgateway's own version, or vice versa.\nDefaults to `agentgateway` when unset.",
+          "description": "Overrides `serverInfo.name`. Must be set together with `version` — setting only one\nwould otherwise mix an overridden name with agentgateway's own version, or vice versa.\nDefaults to `t-aegis` when unset.",
           "type": [
             "string",
             "null"
@@ -15271,7 +15271,7 @@
           ]
         },
         "dnsRebindingProtection": {
-          "description": "Opt-in MCP DNS rebinding protection (Host/Origin must be localhost).\nOff by default; see https://github.com/agentgateway/agentgateway/issues/1855.",
+          "description": "Opt-in MCP DNS rebinding protection (Host/Origin must be localhost).\nOff by default; see https://github.com/rickmwas/t-aegis/issues/1855.",
           "type": "boolean"
         },
         "server": {
@@ -15555,7 +15555,7 @@
     },
     "llm.apiKey": {
       "$ref": "#/$defs/LocalAPIKey",
-      "description": "An item of `llm.policies.apiKey.keys[]`. Metadata prefixed with `agentgateway.dev/` is managed by agentgateway. ID: Generated, and stored in `metadata` under `agentgateway.dev/id`."
+      "description": "An item of `llm.policies.apiKey.keys[]`. Metadata prefixed with `t-aegis.terraseptsolutions.com/` is managed by T-Aegis. ID: Generated, and stored in `metadata` under `t-aegis.terraseptsolutions.com/id`."
     },
     "llm.policy": {
       "anyOf": [
@@ -15878,7 +15878,7 @@
           ]
         },
         "dnsRebindingProtection": {
-          "description": "Opt-in MCP DNS rebinding protection (Host/Origin must be localhost).\nOff by default; see https://github.com/agentgateway/agentgateway/issues/1855.",
+          "description": "Opt-in MCP DNS rebinding protection (Host/Origin must be localhost).\nOff by default; see https://github.com/rickmwas/t-aegis/issues/1855.",
           "type": "boolean"
         },
         "server": {
@@ -16061,7 +16061,7 @@
     },
     "identity.apiKey": {
       "$ref": "#/$defs/LocalAPIKey",
-      "description": "An item of the top-level `apiKeys[]`, accepted by every `apiKey` policy. Metadata prefixed with `agentgateway.dev/` is managed by agentgateway. ID: Generated, and stored in `metadata` under `agentgateway.dev/id`."
+      "description": "An item of the top-level `apiKeys[]`, accepted by every `apiKey` policy. Metadata prefixed with `t-aegis.terraseptsolutions.com/` is managed by T-Aegis. ID: Generated, and stored in `metadata` under `t-aegis.terraseptsolutions.com/id`."
     },
     "traffic.route": {
       "type": "object",

@@ -75,7 +75,7 @@ export function GcpFields(props: {
 				value={props.value.credential}
 				onChange={credential => patch({ credential })}
 				placeholder={'{\n  "type": "service_account",\n  ...\n}'}
-				filePlaceholder="/etc/agentgateway/gcp-credentials.json"
+				filePlaceholder="/etc/t-aegis/gcp-credentials.json"
 				multiline
 			/>
 		</>

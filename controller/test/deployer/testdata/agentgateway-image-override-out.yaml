@@ -173,10 +173,10 @@ spec:
         - mountPath: /var/run/secrets/xds-tokens
           name: xds-token
           readOnly: true
-        - mountPath: /var/run/secrets/agentgateway/session-key
+        - mountPath: /var/run/secrets/t-aegis/session-key
           name: session-key
           readOnly: true
-        - mountPath: /var/run/secrets/agentgateway/oidc-cookie-key
+        - mountPath: /var/run/secrets/t-aegis/oidc-cookie-key
           name: oidc-cookie-key
           readOnly: true
       securityContext:
@@ -195,7 +195,7 @@ spec:
         projected:
           sources:
           - serviceAccountToken:
-              audience: agentgateway
+              audience: t-aegis
               expirationSeconds: 43200
               path: xds-token
       - emptyDir: {}

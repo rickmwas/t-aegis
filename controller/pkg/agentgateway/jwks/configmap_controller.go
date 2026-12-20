@@ -17,9 +17,9 @@ import (
 	"k8s.io/client-go/tools/cache"
 	"k8s.io/client-go/util/workqueue"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
 )
 
 // ConfigMapController synchronizes persisted JWKS keysets to ConfigMaps.

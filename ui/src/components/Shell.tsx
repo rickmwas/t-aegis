@@ -32,8 +32,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { apiBase } from '@/api/base';
 import type { RuntimeUser } from '@/api/runtimeApi';
-import logoDark from '@/assets/agw-dark.svg';
-import logoLight from '@/assets/agw-light.svg';
+import logoDark from '@/assets/taegis-dark.svg';
+import logoLight from '@/assets/taegis-light.svg';
 import { buildVersionLabel } from '@/buildVersion';
 import { preloadEditors } from '@/components/lazyEditor';
 import { StatusBanner, Tooltip, useDismissiblePopover } from '@/components/Primitives';
@@ -51,17 +51,17 @@ type NavItemConfig = {
 const projectLinks = [
 	{
 		label: 'GitHub',
-		href: 'https://github.com/agentgateway/agentgateway',
+		href: 'https://github.com/rickmwas/t-aegis',
 		icon: GitFork
 	},
 	{
 		label: 'Documentation',
-		href: 'https://agentgateway.dev/docs/standalone/latest/',
+		href: 'https://t-aegis.terraseptsolutions.com/docs',
 		icon: Globe
 	},
 	{
 		label: 'Feedback',
-		href: 'https://github.com/agentgateway/agentgateway/issues/new?title=UI%20feedback%3A%20&body=Thanks%20for%20trying%20the%20agentgateway%20UI.%0A%0AWhat%20happened%3F%0A%0AWhat%20did%20you%20expect%20instead%3F%0A%0AAny%20screenshots%2C%20logs%2C%20or%20config%20that%20would%20help%3F',
+		href: 'https://github.com/rickmwas/t-aegis/issues/new?title=UI%20feedback%3A%20&body=Thanks%20for%20using%20the%20T-Aegis%20UI.%0A%0AWhat%20happened%3F%0A%0AWhat%20did%20you%20expect%20instead%3F%0A%0AAny%20screenshots%2C%20logs%2C%20or%20config%20that%20would%20help%3F',
 		icon: MessageSquarePlus
 	}
 ] as const;
@@ -110,9 +110,9 @@ export function Shell() {
 	return (
 		<Layout className="app-shell">
 			<aside className="sidebar">
-				<Link to="/" className="brand" aria-label="agentgateway home">
-					<img className="brand-logo brand-logo-light" src={logoLight} alt="agentgateway" />
-					<img className="brand-logo brand-logo-dark" src={logoDark} alt="agentgateway" />
+				<Link to="/" className="brand" aria-label="T-Aegis home">
+					<img className="brand-logo brand-logo-light" src={logoLight} alt="T-Aegis" />
+					<img className="brand-logo brand-logo-dark" src={logoDark} alt="T-Aegis" />
 					{runtime.data?.build.version && (
 						<small title={runtime.data.build.gitRevision}>
 							{buildVersionLabel(runtime.data.build.version)}

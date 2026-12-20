@@ -1,4 +1,4 @@
-package agentgatewaybackend
+package taegisbackend
 
 import (
 	"fmt"
@@ -13,20 +13,20 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation"
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 
-	"github.com/agentgateway/agentgateway/api"
-	apiannotations "github.com/agentgateway/agentgateway/controller/api/annotations"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	apiannotations "github.com/rickmwas/t-aegis/controller/api/annotations"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (
 	// mcpProtocol specifies that streamable HTTP protocol is to be used for the MCP target
-	mcpProtocol = "agentgateway.dev/mcp"
+	mcpProtocol = "taegis.dev/mcp"
 
 	// mcpProtocolSSE specifies that Server-Sent Events (SSE) protocol is to be used for the MCP target
-	mcpProtocolSSE = "agentgateway.dev/mcp-sse"
+	mcpProtocolSSE = "taegis.dev/mcp-sse"
 
 	// mcpProtocolLegacy is the legacy protocol name for streamable HTTP, kept for backwards compatibility
 	mcpProtocolLegacy = "kgateway.dev/mcp"
@@ -38,7 +38,7 @@ const (
 func TranslateMCPSelectorTargets(
 	ctx plugins.PolicyCtx,
 	namespace string,
-	selector *agentgateway.McpSelector,
+	selector *taegis.McpSelector,
 ) ([]mcpServiceTarget, error) {
 	// Krt only allows 1 filter per type, so we build a composite filter here
 	generic := func(svc any) bool {
@@ -99,7 +99,7 @@ func TranslateMCPSelectorTargets(
 		matchingServices = slices.Filter(matchingServices, func(service *corev1.Service) bool {
 			return service.Namespace == namespace || ctx.Grants.BackendAllowed(
 				ctx.Krt,
-				wellknown.AgentgatewayBackendGVK,
+				wellknown.TaegisBackendGVK,
 				gwv1b1.ObjectName(service.Name),
 				gwv1b1.Namespace(service.Namespace),
 				namespace,

@@ -3,7 +3,7 @@ package v1
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/overrideembedded/upstream"
+	"github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/overrideembedded/upstream"
 )
 
 // +kubebuilder:object:root=true

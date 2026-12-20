@@ -6,10 +6,10 @@ import (
 
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/controller"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/controller"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestNewControllerBuilderErrorsWhenJWKSLookupIsNil(t *testing.T) {
@@ -36,11 +36,11 @@ func TestPluginsRegistersJWKSAwareBuiltins(t *testing.T) {
 	if got := len(controller.Plugins(collections, resolver, jwksLookup, credentialResolver)); got != 5 {
 		t.Fatalf("expected 5 built-in plugins, got %d", got)
 	}
-	if _, ok := plug.ContributesPolicies[wellknown.AgentgatewayPolicyGVK.GroupKind()]; !ok {
-		t.Fatalf("expected %v policy contribution", wellknown.AgentgatewayPolicyGVK.GroupKind())
+	if _, ok := plug.ContributesPolicies[wellknown.TaegisPolicyGVK.GroupKind()]; !ok {
+		t.Fatalf("expected %v policy contribution", wellknown.TaegisPolicyGVK.GroupKind())
 	}
-	if _, ok := plug.ContributesBackends[wellknown.AgentgatewayBackendGVK.GroupKind()]; !ok {
-		t.Fatalf("expected %v backend contribution", wellknown.AgentgatewayBackendGVK.GroupKind())
+	if _, ok := plug.ContributesBackends[wellknown.TaegisBackendGVK.GroupKind()]; !ok {
+		t.Fatalf("expected %v backend contribution", wellknown.TaegisBackendGVK.GroupKind())
 	}
 }
 
@@ -56,10 +56,10 @@ func TestPluginsPreserveExtraContributionWhenMerged(t *testing.T) {
 		},
 	})...)
 
-	if _, ok := plug.ContributesPolicies[wellknown.AgentgatewayPolicyGVK.GroupKind()]; !ok {
+	if _, ok := plug.ContributesPolicies[wellknown.TaegisPolicyGVK.GroupKind()]; !ok {
 		t.Fatalf("expected built-in policy contribution to be preserved")
 	}
-	if _, ok := plug.ContributesBackends[wellknown.AgentgatewayBackendGVK.GroupKind()]; !ok {
+	if _, ok := plug.ContributesBackends[wellknown.TaegisBackendGVK.GroupKind()]; !ok {
 		t.Fatalf("expected built-in backend contribution to be preserved")
 	}
 	if _, ok := plug.ContributesPolicies[extraGK]; !ok {

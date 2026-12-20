@@ -46,8 +46,8 @@ spec:
           kind: InferencePool
           name: gateway-pool
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: pool-rl-policy
   namespace: default
@@ -114,7 +114,7 @@ output:
     policy:
       key: traffic/default/pool-rl-policy:rl-local:default/gateway-pool.default.inference.cluster.local
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: pool-rl-policy
         namespace: default
       target:
@@ -131,8 +131,8 @@ output:
             tokensPerFill: "100"
           tokensPerFill: "100"
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: pool-rl-policy
     namespace: default
@@ -155,4 +155,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

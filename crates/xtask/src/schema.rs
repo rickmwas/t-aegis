@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 use std::io::Write;
 
-use agentgateway::cel;
-use agentgateway::config_store::ConfigResourceKind;
+use taegis::cel;
+use taegis::config_store::ConfigResourceKind;
 use anyhow::{Context, Result, bail};
 use schemars::JsonSchema;
 use serde_json::{Value, json};
@@ -29,7 +29,7 @@ pub fn generate_schema() -> Result<()> {
 
 	let xtask_path = std::env::var("CARGO_MANIFEST_DIR")?;
 	let (config_json, resources_md) =
-		add_resources(&make::<agentgateway::types::local::LocalConfig>(false)?)?;
+		add_resources(&make::<taegis::types::local::LocalConfig>(false)?)?;
 	let schemas = vec![
 		SchemaDoc {
 			name: "Configuration File",
@@ -52,7 +52,7 @@ pub fn generate_schema() -> Result<()> {
 			name: "Admin Configuration Dump",
 			mdfile: None,
 			file: "admin.json",
-			schema_json: make_with_contract::<agentgateway::store::StoresDump>(
+			schema_json: make_with_contract::<taegis::store::StoresDump>(
 				false,
 				schemars::generate::Contract::Serialize,
 			)?,
@@ -160,13 +160,13 @@ fn add_resources(config_json: &str) -> Result<(String, String)> {
 			),
 			ConfigResourceKind::LlmApiKey => (
 				r("LocalAPIKey"),
-				"An item of `llm.policies.apiKey.keys[]`. Metadata prefixed with `agentgateway.dev/` is managed by agentgateway".to_string(),
-				"Generated, and stored in `metadata` under `agentgateway.dev/id`",
+				"An item of `llm.policies.apiKey.keys[]`. Metadata prefixed with `t-aegis.terraseptsolutions.com/` is managed by T-Aegis".to_string(),
+				"Generated, and stored in `metadata` under `t-aegis.terraseptsolutions.com/id`",
 			),
 			ConfigResourceKind::IdentityApiKey => (
 				r("LocalAPIKey"),
-				"An item of the top-level `apiKeys[]`, accepted by every `apiKey` policy. Metadata prefixed with `agentgateway.dev/` is managed by agentgateway".to_string(),
-				"Generated, and stored in `metadata` under `agentgateway.dev/id`",
+				"An item of the top-level `apiKeys[]`, accepted by every `apiKey` policy. Metadata prefixed with `t-aegis.terraseptsolutions.com/` is managed by T-Aegis".to_string(),
+				"Generated, and stored in `metadata` under `t-aegis.terraseptsolutions.com/id`",
 			),
 			ConfigResourceKind::LlmPolicy => (
 				policy_values(defs, "LocalLLMPolicy")?,

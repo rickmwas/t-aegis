@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend
 spec:
@@ -35,8 +35,8 @@ spec:
           value: /
     backendRefs:
       - name: mcp-backend
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -84,8 +84,8 @@ spec:
       - name: auth0-mock
         port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: mcp-policy
 spec:
@@ -110,8 +110,8 @@ spec:
         - authorization
       allowCredentials: true
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: auth0-mcp-authn-policy
 spec:
@@ -122,7 +122,7 @@ spec:
   traffic:
     jwtAuthentication:
       providers:
-        - issuer: https://agentgateway.dev
+        - issuer: https://t-aegis.terraseptsolutions.com
           jwks:
             remote:
               jwksPath: .well-known/jwks.json
@@ -142,8 +142,8 @@ spec:
           resourceDocumentation: http://mcp-website-fetcher.default.svc.cluster.local/docs
           resourcePolicyUri: http://mcp-website-fetcher.default.svc.cluster.local/policies
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: idp-policy
 spec:

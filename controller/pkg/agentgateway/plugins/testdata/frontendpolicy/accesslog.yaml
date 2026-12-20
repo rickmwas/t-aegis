@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: accesslog-policy
   namespace: default
@@ -36,7 +36,7 @@ output:
           filter: response.code >= 400
       key: frontend/default/accesslog-policy:frontend-logging:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: accesslog-policy
         namespace: default
       target:
@@ -44,8 +44,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: accesslog-policy
     namespace: default
@@ -68,4 +68,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

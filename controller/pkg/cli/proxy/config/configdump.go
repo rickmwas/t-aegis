@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/kubeutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/kubeutil"
 )
 
 func extractConfigDump(kubeClient kubeutil.CLIClient, podName, podNamespace string, port int) ([]byte, error) {

@@ -25,13 +25,13 @@ spec:
       namespaces:
         from: Same
       kinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
       - group: gateway.networking.k8s.io
         kind: HTTPRoute
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: model-routing-observe
   namespace: default
@@ -49,8 +49,8 @@ spec:
         - name: x-agw-response-model
           value: 'default(llm.responseModel, "not-set")'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: public-direct
   namespace: default
@@ -67,8 +67,8 @@ spec:
     - field: model
       expression: '"agw-public-direct"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: internal-fast
   namespace: default
@@ -86,8 +86,8 @@ spec:
     - field: model
       expression: '"agw-internal-fast"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: internal-premium
   namespace: default
@@ -105,8 +105,8 @@ spec:
     - field: model
       expression: '"agw-internal-premium"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: internal-wildcard
   namespace: default
@@ -126,8 +126,8 @@ spec:
     - field: model
       expression: 'llmRequest.model.stripPrefix("internal/")'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: primary-down
   namespace: default
@@ -148,8 +148,8 @@ spec:
     - field: model
       expression: '"agw-primary-down"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: weighted-fast
   namespace: default
@@ -166,8 +166,8 @@ spec:
           name: internal-fast
         weight: 1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: smart
   namespace: default
@@ -186,8 +186,8 @@ spec:
       - modelRef:
           name: internal-fast
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: wildcard-virtual
   namespace: default
@@ -205,8 +205,8 @@ spec:
         model: internal/agw-wildcard-selected
         weight: 1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: resilient
   namespace: default
@@ -226,8 +226,8 @@ spec:
           name: internal-fast
         priority: 1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: protected-primary-down
   namespace: default
@@ -252,8 +252,8 @@ spec:
     - field: model
       expression: '"agw-protected-primary-down"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: protected-fallback
   namespace: default
@@ -275,8 +275,8 @@ spec:
     - field: model
       expression: '"agw-protected-fallback"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: protected-resilient
   namespace: default
@@ -296,8 +296,8 @@ spec:
           name: protected-fallback
         priority: 1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: invalid-target
   namespace: default
@@ -332,12 +332,12 @@ spec:
         type: PathPrefix
         value: /scoped
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: scoped-model
   namespace: default
@@ -354,8 +354,8 @@ spec:
     - field: model
       expression: '"agw-scoped-model"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: scoped-models-auth
   namespace: default
@@ -389,8 +389,8 @@ spec:
         type: PathPrefix
         value: /tenant-a
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -409,12 +409,12 @@ spec:
         type: PathPrefix
         value: /tenant-b
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: tenant-a-model
   namespace: default
@@ -431,8 +431,8 @@ spec:
     - field: model
       expression: '"agw-tenant-a-model"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: tenant-b-model
   namespace: default
@@ -449,8 +449,8 @@ spec:
     - field: model
       expression: '"agw-tenant-b-model"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tenant-a-models-auth
   namespace: default
@@ -466,8 +466,8 @@ spec:
       users:
       - "tenant-a:$apr1$SrcRE04W$bio6ASdFjG8ANvVHWgfr80"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tenant-b-models-auth
   namespace: default

@@ -20,10 +20,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 func TestLocality(tt *testing.T) {

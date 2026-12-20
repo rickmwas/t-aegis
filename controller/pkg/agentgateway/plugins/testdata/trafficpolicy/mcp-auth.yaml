@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: be
   namespace: default
@@ -13,16 +13,16 @@ spec:
           protocol: StreamableHTTP
           path: override-sse
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: keycloak-mcp-authn-policy
   namespace: default
 spec:
   targetRefs:
     - name: be
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
   backend:
     mcp:
       authentication:
@@ -78,7 +78,7 @@ output:
               scopesSupported: '["tools/call/fetch"]'
       key: default/keycloak-mcp-authn-policy:mcp-authentication:default/be
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: keycloak-mcp-authn-policy
         namespace: default
       target:
@@ -86,8 +86,8 @@ output:
           name: be
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: keycloak-mcp-authn-policy
     namespace: default
@@ -110,4 +110,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

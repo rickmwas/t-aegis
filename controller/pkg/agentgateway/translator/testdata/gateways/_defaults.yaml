@@ -3,4 +3,4 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis

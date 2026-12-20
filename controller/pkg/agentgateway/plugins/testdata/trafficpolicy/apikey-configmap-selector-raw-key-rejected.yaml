@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: apikey-configmap-selector-raw-key-rejected
   namespace: default
@@ -38,7 +38,7 @@ output:
     policy:
       key: traffic/default/apikey-configmap-selector-raw-key-rejected:apikeyauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: apikey-configmap-selector-raw-key-rejected
         namespace: default
       target:
@@ -48,8 +48,8 @@ output:
       traffic:
         apiKeyAuth: {}
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: apikey-configmap-selector-raw-key-rejected
     namespace: default
@@ -74,4 +74,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

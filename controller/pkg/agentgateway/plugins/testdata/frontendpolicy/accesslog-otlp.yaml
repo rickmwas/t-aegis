@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: accesslog-otlp-policy
   namespace: default
@@ -72,7 +72,7 @@ output:
                 namespace: default
       key: frontend/default/accesslog-otlp-policy:frontend-logging:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: accesslog-otlp-policy
         namespace: default
       target:
@@ -80,8 +80,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: accesslog-otlp-policy
     namespace: default
@@ -104,4 +104,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

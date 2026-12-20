@@ -8,12 +8,12 @@ spec:
     - name: test
   rules:
     - backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: ai-be
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: ai-be
   namespace: default
@@ -25,16 +25,16 @@ spec:
             openai:
               model: gpt-4o
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: default
 spec:
   targetRefs:
-    - kind: AgentgatewayBackend
+    - kind: TaegisBackend
       name: ai-be
-      group: agentgateway.dev
+      group: t-aegis.terraseptsolutions.com
       sectionName: primary
   backend:
     http:
@@ -53,7 +53,7 @@ output:
           version: HTTP2
       key: default/agw:backend-http:default/ai-be/primary
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -62,8 +62,8 @@ output:
           namespace: default
           section: primary
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw
     namespace: default
@@ -86,4 +86,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

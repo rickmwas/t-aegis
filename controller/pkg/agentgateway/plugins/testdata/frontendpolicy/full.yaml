@@ -10,8 +10,8 @@ spec:
       protocol: HTTP
       port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: default
@@ -81,7 +81,7 @@ output:
           maxBufferSize: 1000
       key: frontend/default/agw:frontend-http:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -104,7 +104,7 @@ output:
           filter: response.code != 200
       key: frontend/default/agw:frontend-logging:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -124,7 +124,7 @@ output:
               name: org
       key: frontend/default/agw:frontend-metrics:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -144,7 +144,7 @@ output:
             time: 60s
       key: frontend/default/agw:frontend-tcp:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -164,7 +164,7 @@ output:
           handshakeTimeout: 10s
       key: frontend/default/agw:frontend-tls:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -192,7 +192,7 @@ output:
             value: agent-gateway
       key: frontend/default/agw:frontend-tracing:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -200,8 +200,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw
     namespace: default
@@ -225,4 +225,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

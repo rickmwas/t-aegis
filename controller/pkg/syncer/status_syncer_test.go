@@ -12,12 +12,12 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	syncstatus "github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	syncstatus "github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
 )
 
 func TestMergePolicyAncestorStatuses_SortsOurEntriesOnly(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	other := "kgateway.dev/kgateway"
 
 	existing := []gwv1.PolicyAncestorStatus{
@@ -46,7 +46,7 @@ func TestMergePolicyAncestorStatuses_SortsOurEntriesOnly(t *testing.T) {
 }
 
 func TestMergePolicyAncestorStatuses_ReplacesOurEntriesInPlace(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	other := "kgateway.dev/kgateway"
 	ancestor := func(controller, name, message string) gwv1.PolicyAncestorStatus {
 		return gwv1.PolicyAncestorStatus{
@@ -79,8 +79,8 @@ func TestMergePolicyAncestorStatuses_ReplacesOurEntriesInPlace(t *testing.T) {
 
 // Two controllers sharing a policy must settle on one order, otherwise each write triggers the other.
 func TestMergePolicyAncestorStatuses_TwoControllersConverge(t *testing.T) {
-	a := "agentgateway.dev/a"
-	b := "agentgateway.dev/b"
+	a := "t-aegis.terraseptsolutions.com/a"
+	b := "t-aegis.terraseptsolutions.com/b"
 	entry := func(controller string) gwv1.PolicyAncestorStatus {
 		return gwv1.PolicyAncestorStatus{
 			ControllerName: gwv1.GatewayController(controller),
@@ -99,7 +99,7 @@ func TestMergePolicyAncestorStatuses_TwoControllersConverge(t *testing.T) {
 }
 
 func TestMergeRouteParentStatuses_ReplacesOurEntriesInPlace(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	other := "kgateway.dev/kgateway"
 	parent := func(controller, name string) gwv1.RouteParentStatus {
 		return gwv1.RouteParentStatus{
@@ -116,7 +116,7 @@ func TestMergeRouteParentStatuses_ReplacesOurEntriesInPlace(t *testing.T) {
 }
 
 func TestMergeRouteParentStatuses_SortsOurEntriesOnly(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	other := "kgateway.dev/kgateway"
 
 	existing := []gwv1.RouteParentStatus{
@@ -145,7 +145,7 @@ func TestMergeRouteParentStatuses_SortsOurEntriesOnly(t *testing.T) {
 }
 
 func TestMergeInferencePoolParentStatuses_ClearsOurEntries(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	existing := []inf.ParentStatus{
 		{ControllerName: "", ParentRef: inf.ParentReference{Name: "istio"}},
 		{ControllerName: inf.ControllerName(our), ParentRef: inf.ParentReference{Name: "stale"}},
@@ -156,7 +156,7 @@ func TestMergeInferencePoolParentStatuses_ClearsOurEntries(t *testing.T) {
 }
 
 func TestStatusSyncerApplyStatus_MergesInferencePoolParents(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	other := "kgateway.dev/kgateway"
 	current := &inf.InferencePool{
 		Name:            "pool",
@@ -232,7 +232,7 @@ func (c *inferencePoolStatusClient) UpdateStatusNoResponse(pool *inf.InferencePo
 }
 
 func TestMergeXBackendAncestorStatuses_SortsOurEntriesOnly(t *testing.T) {
-	our := "agentgateway.dev/agentgateway"
+	our := "t-aegis.terraseptsolutions.com/t-aegis"
 	other := "other.example/controller"
 	existing := []gwxv1a1.BackendAncestorStatus{
 		{ControllerName: gwv1.GatewayController(other), AncestorRef: gwv1.ParentReference{Name: "b"}},

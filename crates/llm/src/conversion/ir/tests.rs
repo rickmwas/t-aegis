@@ -117,7 +117,7 @@ fn records_malformed_gemini_signature() {
 			"content": [{
 				"type": "thinking",
 				"thinking": "",
-				"signature": "agentgateway.gemini.thought-signature.v1:{",
+				"signature": "taegis.gemini.thought-signature.v1:{",
 			}],
 		}],
 	}))

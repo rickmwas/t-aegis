@@ -13,7 +13,7 @@ else
   BUILD_GIT_REVISION=unknown
 fi
 
-echo "agentgateway.dev.buildVersion=${VERSION:-$BUILD_GIT_REVISION}"
-echo "agentgateway.dev.buildGitRevision=${GIT_REVISION:-$BUILD_GIT_REVISION}"
-echo "agentgateway.dev.buildOS=$(uname -s)"
-echo "agentgateway.dev.buildArch=$(uname -m)"
+echo "t-aegis.terraseptsolutions.com.buildVersion=${VERSION:-$BUILD_GIT_REVISION}"
+echo "t-aegis.terraseptsolutions.com.buildGitRevision=${GIT_REVISION:-$BUILD_GIT_REVISION}"
+echo "t-aegis.terraseptsolutions.com.buildOS=$(uname -s)"
+echo "t-aegis.terraseptsolutions.com.buildArch=$(uname -m)"

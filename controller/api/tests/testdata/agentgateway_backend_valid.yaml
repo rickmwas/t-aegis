@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-default
 spec:
@@ -7,8 +7,8 @@ spec:
     provider:
       copilot: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-model
 spec:
@@ -17,8 +17,8 @@ spec:
       copilot:
         model: gpt-test
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-group
 spec:
@@ -31,8 +31,8 @@ spec:
         copilot:
           model: gpt-test
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: ai-simple
 spec:
@@ -40,8 +40,8 @@ spec:
     provider:
       openai: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: ai-full
 spec:
@@ -92,12 +92,12 @@ spec:
               - webhook:
                   backendRef:
                     name: hello
-                    kind: AgentgatewayBackend
-                    group: agentgateway.dev
+                    kind: TaegisBackend
+                    group: t-aegis.terraseptsolutions.com
                   failureMode: FailOpen
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-full
 spec:
@@ -130,8 +130,8 @@ spec:
           matchLabels:
             kubernetes.io/metadata.name: mcp-servers
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: static-full
 spec:
@@ -146,8 +146,8 @@ spec:
     host: example.com
     port: 443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: ai-providers
 spec:
@@ -177,8 +177,8 @@ spec:
         port: 8443
         path: /custom
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-require
 spec:
@@ -196,8 +196,8 @@ spec:
           matchExpressions:
           - 'mcp.tool.name == "hello"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend-ref
 spec:
@@ -209,8 +209,8 @@ spec:
           name: mcp-service
         port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-service-backendref
 spec:
@@ -223,8 +223,8 @@ spec:
         formats:
         - type: Completions
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-inferencepool-backendref
 spec:
@@ -238,8 +238,8 @@ spec:
         formats:
         - type: Completions
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-direct-host-port
 spec:
@@ -253,8 +253,8 @@ spec:
       host: llm.example.com
       port: 443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock-backend-runtimepreferred-guardrail
 spec:
@@ -266,8 +266,8 @@ spec:
           identifier: test-guardrail
           version: "1"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock-backend-mantlepreferred
 spec:
@@ -276,8 +276,8 @@ spec:
       bedrock:
         endpointPreference: MantlePreferred
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock-backend-mantleonly
 spec:
@@ -286,8 +286,8 @@ spec:
       bedrock:
         endpointPreference: MantleOnly
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock-group-runtimeonly-guardrail
 spec:
@@ -301,8 +301,8 @@ spec:
             identifier: test-guardrail
             version: "1"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-single-selector-target-condition
 spec:
@@ -315,8 +315,8 @@ spec:
             app: mcp
       condition: 'jwt.sub == "admin"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-multi-static-target-condition
 spec:

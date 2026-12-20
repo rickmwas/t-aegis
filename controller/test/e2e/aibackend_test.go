@@ -8,13 +8,13 @@ import (
 
 	"github.com/onsi/gomega"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 const (
-	// Ref: https://github.com/agentgateway/agentgateway/blob/0eff44a748b80030141ebe1d3626c780d05b0265/crates/agentgateway/src/llm/policy.rs#L502
+	// Ref: https://github.com/rickmwas/t-aegis/blob/0eff44a748b80030141ebe1d3626c780d05b0265/crates/agentgateway/src/llm/policy.rs#L502
 	agwDefaultPromptGuardResponse = "The request was rejected due to inappropriate content"
 
 	guardrailsWebhookBlockResponse = "request blocked"
@@ -83,7 +83,7 @@ func testAIBackendWebhook(t base.Test) {
 		curl.WithHeaders(map[string]string{
 			"Content-Type": "application/json",
 			"x-direction":  "request", // matches request webhook route
-			// below headers are required due to https://github.com/agentgateway/agentgateway/issues/509
+			// below headers are required due to https://github.com/rickmwas/t-aegis/issues/509
 			"x-api-key":         "fake",
 			"anthropic-version": "fake",
 		}),
@@ -100,7 +100,7 @@ func testAIBackendWebhook(t base.Test) {
 		curl.WithHeaders(map[string]string{
 			"Content-Type": "application/json",
 			"x-direction":  "response", // matches response webhook route
-			// below headers are required due to https://github.com/agentgateway/agentgateway/issues/509
+			// below headers are required due to https://github.com/rickmwas/t-aegis/issues/509
 			"x-api-key":         "fake",
 			"anthropic-version": "fake",
 		}),

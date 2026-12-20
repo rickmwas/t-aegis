@@ -6,36 +6,36 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 func TestOwnersFromPolicyOIDC(t *testing.T) {
-	endpoint := agentgateway.LongString("https://idp.example.com/authorize")
-	jwksURL := agentgateway.LongString("https://idp.example.com/jwks")
+	endpoint := taegis.LongString("https://idp.example.com/authorize")
+	jwksURL := taegis.LongString("https://idp.example.com/jwks")
 	cases := []struct {
 		name     string
-		provider agentgateway.OIDCProvider
+		provider taegis.OIDCProvider
 		want     []RemoteJwksOwner
 	}{
 		{
 			name:     "issuer only uses discovery",
-			provider: agentgateway.OIDCProvider{Issuer: "https://idp.example.com/"},
+			provider: taegis.OIDCProvider{Issuer: "https://idp.example.com/"},
 			want:     []RemoteJwksOwner{PolicyOIDCDiscoveryLookupOwner("default", "example", "https://idp.example.com/")},
 		},
 		{
 			name: "explicit remote jwks",
-			provider: agentgateway.OIDCProvider{
+			provider: taegis.OIDCProvider{
 				Issuer:                "https://idp.example.com",
 				AuthorizationEndpoint: &endpoint,
 				TokenEndpoint:         &endpoint,
-				JWKS:                  &agentgateway.JWKS{Remote: &agentgateway.RemoteJWKS{URL: &jwksURL}},
+				JWKS:                  &taegis.JWKS{Remote: &taegis.RemoteJWKS{URL: &jwksURL}},
 			},
-			want: []RemoteJwksOwner{PolicyOIDCLookupOwner("default", "example", agentgateway.RemoteJWKS{URL: &jwksURL})},
+			want: []RemoteJwksOwner{PolicyOIDCLookupOwner("default", "example", taegis.RemoteJWKS{URL: &jwksURL})},
 		},
 		{
 			name: "partially explicit provider fetches nothing",
-			provider: agentgateway.OIDCProvider{
+			provider: taegis.OIDCProvider{
 				Issuer:                "https://idp.example.com",
 				AuthorizationEndpoint: &endpoint,
 			},
@@ -43,11 +43,11 @@ func TestOwnersFromPolicyOIDC(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			policy := &agentgateway.AgentgatewayPolicy{}
+			policy := &taegis.TaegisPolicy{}
 			policy.Namespace = "default"
 			policy.Name = "example"
-			policy.Spec.TargetRefs = make([]agentgateway.LocalPolicyTargetReferenceWithSectionName, 1)
-			policy.Spec.Traffic = &agentgateway.Traffic{OIDC: &agentgateway.OIDC{Provider: tc.provider}}
+			policy.Spec.TargetRefs = make([]taegis.LocalPolicyTargetReferenceWithSectionName, 1)
+			policy.Spec.Traffic = &taegis.Traffic{OIDC: &taegis.OIDC{Provider: tc.provider}}
 
 			assert.Equal(t, tc.want, OwnersFromPolicy(policy))
 		})

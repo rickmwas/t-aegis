@@ -2,8 +2,8 @@ import { Button } from 'antd';
 import { useEffect } from 'react';
 
 import { apiBase } from '@/api/base';
-import logoDark from '@/assets/agw-dark.svg';
-import logoLight from '@/assets/agw-light.svg';
+import logoDark from '@/assets/taegis-dark.svg';
+import logoLight from '@/assets/taegis-light.svg';
 import { withBasePath } from '@/uiBase';
 
 export function LoginPage() {
@@ -14,7 +14,7 @@ export function LoginPage() {
 	const query = new URLSearchParams({ returnTo });
 
 	useEffect(() => {
-		document.title = 'Sign in · Agentgateway';
+		document.title = 'Sign in · T-Aegis';
 		document.documentElement.dataset.theme =
 			localStorage.getItem('theme') ??
 			(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -24,8 +24,8 @@ export function LoginPage() {
 		<main className="login-page">
 			<section className="login-card" aria-labelledby="login-heading">
 				<div className="login-brand">
-					<img className="brand-logo brand-logo-light" src={logoLight} alt="agentgateway" />
-					<img className="brand-logo brand-logo-dark" src={logoDark} alt="agentgateway" />
+					<img className="brand-logo brand-logo-light" src={logoLight} alt="T-Aegis" />
+					<img className="brand-logo brand-logo-dark" src={logoDark} alt="T-Aegis" />
 				</div>
 				<h1 id="login-heading">Sign in</h1>
 				<p>Sign in with your organization’s identity provider to continue.</p>

@@ -13,9 +13,9 @@ import (
 	"github.com/google/uuid"
 	"istio.io/istio/pkg/test/util/assert"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 func TestA2A(tt *testing.T) {

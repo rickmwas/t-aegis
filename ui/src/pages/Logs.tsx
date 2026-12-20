@@ -562,7 +562,7 @@ function LogsSettingsDrawer(props: {
 				<div className="policy-form-section-body">
 					<FieldGroup
 						label="User attribute"
-						tooltip="CEL expression used to populate the agentgateway.user request log attribute."
+						tooltip="CEL expression used to populate the taegis.user request log attribute."
 					>
 						<MiniMonacoEditor
 							className="micro"
@@ -574,7 +574,7 @@ function LogsSettingsDrawer(props: {
 					</FieldGroup>
 					<FieldGroup
 						label="Group attribute"
-						tooltip="CEL expression used to populate the agentgateway.group request log attribute."
+						tooltip="CEL expression used to populate the taegis.group request log attribute."
 					>
 						<MiniMonacoEditor
 							className="micro"
@@ -982,7 +982,7 @@ function downloadAnalyticsCsv(buckets: AnalyticsTimeBucket[], groupBy: Analytics
 	const url = URL.createObjectURL(blob);
 	const anchor = document.createElement('a');
 	anchor.href = url;
-	anchor.download = `agentgateway-analytics-${new Date().toISOString().slice(0, 10)}.csv`;
+	anchor.download = `t-aegis-analytics-${new Date().toISOString().slice(0, 10)}.csv`;
 	anchor.click();
 	URL.revokeObjectURL(url);
 }
@@ -990,9 +990,9 @@ function downloadAnalyticsCsv(buckets: AnalyticsTimeBucket[], groupBy: Analytics
 function analyticsCsvGroupValue(group: Record<string, unknown>, dimension: AnalyticsDimension) {
 	if (dimension === 'model') return group.requestModel ?? group.model ?? '';
 	if (dimension === 'provider') return group.provider ?? group.providerName ?? '';
-	if (dimension === 'group') return group['agentgateway.group'] ?? group.group ?? '';
+	if (dimension === 'group') return group['taegis.group'] ?? group.group ?? '';
 	if (dimension === 'userAgent') return group['user_agent.name'] ?? group.userAgent ?? '';
-	return group['agentgateway.user'] ?? group.user ?? '';
+	return group['taegis.user'] ?? group.user ?? '';
 }
 
 function csvCell(value: unknown) {
@@ -1053,8 +1053,8 @@ function logIdentity(entry: LogEntry) {
 			: {};
 	const record = entry as unknown as Record<string, unknown>;
 	return {
-		user: stringValue(record.user ?? attributes['agentgateway.user'] ?? attributes.user),
-		group: stringValue(record.group ?? attributes['agentgateway.group'] ?? attributes.group)
+		user: stringValue(record.user ?? attributes['taegis.user'] ?? attributes.user),
+		group: stringValue(record.group ?? attributes['taegis.group'] ?? attributes.group)
 	};
 }
 
@@ -2855,7 +2855,7 @@ function downloadJson(value: unknown) {
 	const url = URL.createObjectURL(blob);
 	const anchor = document.createElement('a');
 	anchor.href = url;
-	anchor.download = 'agentgateway-log.json';
+	anchor.download = 't-aegis-log.json';
 	anchor.click();
 	URL.revokeObjectURL(url);
 }

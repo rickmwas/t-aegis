@@ -52,7 +52,7 @@ func keysCommand(c *client) *cobra.Command {
 				hint := "****"
 				if key.Key != "" {
 					hint = key.Key[:min(7, len(key.Key))] + "..." + key.Key[max(0, len(key.Key)-4):]
-				} else if h, ok := key.Metadata["agentgateway.dev/keyHint"].(string); ok && h != "" {
+				} else if h, ok := key.Metadata["t-aegis.terraseptsolutions.com/keyHint"].(string); ok && h != "" {
 					hint = h
 				}
 				models := "*"
@@ -68,7 +68,7 @@ func keysCommand(c *client) *cobra.Command {
 					budgets = strings.Join(parts, ",")
 				}
 				created := "-"
-				if ts, ok := key.Metadata["agentgateway.dev/createdAt"].(float64); ok {
+				if ts, ok := key.Metadata["t-aegis.terraseptsolutions.com/createdAt"].(float64); ok {
 					created = time.Unix(int64(ts), 0).Local().Format("2006-01-02 15:04")
 				}
 				fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", resourceName(r), hint, models, budgets, created, r.ID)

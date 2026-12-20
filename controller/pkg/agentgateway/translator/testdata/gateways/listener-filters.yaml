@@ -47,8 +47,8 @@ spec:
             externalAuth:
               protocol: HTTP
               backendRef:
-                group: agentgateway.dev
-                kind: AgentgatewayBackend
+                group: t-aegis.terraseptsolutions.com
+                kind: TaegisBackend
                 name: auth-backend
 ---
 apiVersion: v1
@@ -61,8 +61,8 @@ spec:
     - name: grpc
       port: 9000
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: auth-backend
   namespace: default

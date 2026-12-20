@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: default
@@ -28,7 +28,7 @@ output:
               workloadIdentityCredential: {}
       key: backend/default/agw:backend-auth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -37,8 +37,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw
     namespace: default
@@ -61,4 +61,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

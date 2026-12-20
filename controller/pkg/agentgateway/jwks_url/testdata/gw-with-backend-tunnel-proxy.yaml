@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: gw-policy
   namespace: default
@@ -18,14 +18,14 @@ spec:
           remote:
             jwksPath: realms/my-org/protocol/openid-connect/certs
             backendRef:
-              group: agentgateway.dev
-              kind: AgentgatewayBackend
+              group: t-aegis.terraseptsolutions.com
+              kind: TaegisBackend
               name: idp-jwks
               port: 443
 ---
 # Main backend pointing to actual JWKS endpoint with tunnel policy
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: idp-jwks
   namespace: default
@@ -39,14 +39,14 @@ spec:
     # Tunnel policy to route through corporate proxy
     tunnel:
       backendRef:
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
         name: corporate-proxy
         port: 8080
 ---
 # Proxy backend (corporate HTTP proxy)
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: corporate-proxy
   namespace: default

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tls-policy
   namespace: default
@@ -24,7 +24,7 @@ output:
           handshakeTimeout: 15s
       key: frontend/default/tls-policy:frontend-tls:default/fake-gw
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: tls-policy
         namespace: default
       target:
@@ -32,8 +32,8 @@ output:
           name: fake-gw
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: tls-policy
     namespace: default
@@ -41,7 +41,7 @@ status:
   status:
     ancestors:
     - ancestorRef:
-        group: agentgateway.dev
+        group: t-aegis.terraseptsolutions.com
         name: StatusSummary
       conditions:
       - lastTransitionTime: fake
@@ -54,4 +54,4 @@ status:
         reason: Pending
         status: "False"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -23,7 +23,7 @@ const (
 	// nolint: gosec // Test code only
 	oidcClientSecret = "oidc-e2e-secret"
 	oidcKeyID        = "oidc-e2e"
-	oidcSubject      = "user@agentgateway.dev"
+	oidcSubject      = "user@t-aegis.terraseptsolutions.com"
 
 	// A second client that authenticates with a private_key_jwt client assertion (RFC 7523).
 	// The matching private key is in test/e2e/testdata/oidc/private-key-jwt.yaml.

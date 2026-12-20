@@ -11,7 +11,7 @@ import (
 	"istio.io/istio/pkg/test"
 	"istio.io/istio/pkg/test/util/assert"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/fsutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/fsutils"
 )
 
 var validator = lazy.New(func() (*crd.Validator, error) {
@@ -42,13 +42,13 @@ func NewAgentgatewayValidatorSkipMissing(t test.Failer) *crd.Validator {
 func newAgentgatewayValidator(skipMissing bool, skipCrdValidation bool) (*crd.Validator, error) {
 	root := fsutils.GetModuleRoot()
 	dirs := []string{}
-	agentgatewayDir, err := os.ReadDir(filepath.Join(root, "controller/install/helm/agentgateway-crds/files/crds/"))
+	agentgatewayDir, err := os.ReadDir(filepath.Join(root, "controller/install/helm/t-aegis-crds/files/crds/"))
 	if err != nil {
 		return nil, err
 	}
 	for _, d := range agentgatewayDir {
 		if strings.HasSuffix(d.Name(), ".yaml") {
-			dirs = append(dirs, filepath.Join(root, "controller/install/helm/agentgateway-crds/files/crds", d.Name()))
+			dirs = append(dirs, filepath.Join(root, "controller/install/helm/t-aegis-crds/files/crds", d.Name()))
 		}
 	}
 	opts := []crd.ValidatorOption{}

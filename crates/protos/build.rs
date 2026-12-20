@@ -36,11 +36,11 @@ fn main() -> Result<(), anyhow::Error> {
 			".envoy.service.ext_proc.v3.HttpBody.body",
 			".envoy.service.ext_proc.v3.BodyMutation.body",
 			".envoy.service.ext_proc.v3.StreamedBodyResponse.body",
-			".agentgateway.dev.ext_mcp.McpRequest.mcp_request",
-			".agentgateway.dev.ext_mcp.McpResponse.mcp_response",
-			".agentgateway.dev.ext_mcp.McpRequestResult.mutated",
-			".agentgateway.dev.ext_mcp.McpResponseResult.mutated",
-			".agentgateway.dev.ext_mcp.AuthorizationError.mcp_error",
+			".taegis.ext_mcp.McpRequest.mcp_request",
+			".taegis.ext_mcp.McpResponse.mcp_response",
+			".taegis.ext_mcp.McpRequestResult.mutated",
+			".taegis.ext_mcp.McpResponseResult.mutated",
+			".taegis.ext_mcp.AuthorizationError.mcp_error",
 		]);
 		c.extern_path(".google.protobuf.Value", "::prost_wkt_types::Value");
 		c.extern_path(".google.protobuf.Struct", "::prost_wkt_types::Struct");

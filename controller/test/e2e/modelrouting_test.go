@@ -12,10 +12,10 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 const (
@@ -25,7 +25,7 @@ const (
 
 var modelRoutingSetupManifest = manifest("modelrouting", "setup.yaml")
 
-func TestAgentgatewayModelRouting(tt *testing.T) {
+func TestTaegisModelRouting(tt *testing.T) {
 	t := New(tt, base.WithMinGwApiVersion(base.GwApiRequireRouteNames))
 	t.Parallel()
 	t.Apply(modelRoutingSetupManifest)
@@ -34,28 +34,28 @@ func TestAgentgatewayModelRouting(tt *testing.T) {
 	gw := modelRoutingGateway(t)
 
 	t.Run("Status", func(t base.Test) {
-		testAgentgatewayModelStatus(t)
+		testTaegisModelStatus(t)
 	})
 	t.Run("Visibility", func(t base.Test) {
-		testAgentgatewayModelVisibility(t, gw)
+		testTaegisModelVisibility(t, gw)
 	})
 	t.Run("GatewayBoundModelsUseDefaultRoute", func(t base.Test) {
 		testGatewayBoundModelsUseDefaultRoute(t, gw)
 	})
 	t.Run("WeightedVirtualModel", func(t base.Test) {
-		testAgentgatewayModelWeightedRouting(t, gw)
+		testTaegisModelWeightedRouting(t, gw)
 	})
 	t.Run("ConditionalVirtualModel", func(t base.Test) {
-		testAgentgatewayModelConditionalRouting(t, gw)
+		testTaegisModelConditionalRouting(t, gw)
 	})
 	t.Run("WildcardTargetTransformations", func(t base.Test) {
-		testAgentgatewayModelWildcardTargetTransformations(t, gw)
+		testTaegisModelWildcardTargetTransformations(t, gw)
 	})
 	t.Run("FailoverVirtualModel", func(t base.Test) {
-		testAgentgatewayModelFailoverRouting(t, gw)
+		testTaegisModelFailoverRouting(t, gw)
 	})
 	t.Run("FailoverVirtualModelAuthorization", func(t base.Test) {
-		testAgentgatewayModelFailoverAuthorization(t, gw)
+		testTaegisModelFailoverAuthorization(t, gw)
 	})
 	t.Run("PathScopedModelRoute", func(t base.Test) {
 		testPathScopedModelRoute(t, gw)
@@ -65,14 +65,14 @@ func TestAgentgatewayModelRouting(tt *testing.T) {
 	})
 }
 
-func testAgentgatewayModelStatus(t base.Test) {
-	assertions.EventuallyAgentgatewayModelCondition(t, "public-direct", modelRoutingNamespace, gwv1.RouteConditionAccepted, metav1.ConditionTrue)
-	assertions.EventuallyAgentgatewayModelCondition(t, "public-direct", modelRoutingNamespace, gwv1.RouteConditionResolvedRefs, metav1.ConditionTrue)
-	assertions.EventuallyAgentgatewayModelCondition(t, "invalid-target", modelRoutingNamespace, gwv1.RouteConditionAccepted, metav1.ConditionTrue)
-	assertions.EventuallyAgentgatewayModelCondition(t, "invalid-target", modelRoutingNamespace, gwv1.RouteConditionResolvedRefs, metav1.ConditionFalse)
+func testTaegisModelStatus(t base.Test) {
+	assertions.EventuallyTaegisModelCondition(t, "public-direct", modelRoutingNamespace, gwv1.RouteConditionAccepted, metav1.ConditionTrue)
+	assertions.EventuallyTaegisModelCondition(t, "public-direct", modelRoutingNamespace, gwv1.RouteConditionResolvedRefs, metav1.ConditionTrue)
+	assertions.EventuallyTaegisModelCondition(t, "invalid-target", modelRoutingNamespace, gwv1.RouteConditionAccepted, metav1.ConditionTrue)
+	assertions.EventuallyTaegisModelCondition(t, "invalid-target", modelRoutingNamespace, gwv1.RouteConditionResolvedRefs, metav1.ConditionFalse)
 }
 
-func testAgentgatewayModelVisibility(t base.Test, gw base.Gateway) {
+func testTaegisModelVisibility(t base.Test, gw base.Gateway) {
 	gw.Send(
 		t,
 		&testmatchers.HttpResponse{
@@ -137,7 +137,7 @@ func testGatewayBoundModelsUseDefaultRoute(t base.Test, gw base.Gateway) {
 	)
 }
 
-func testAgentgatewayModelWeightedRouting(t base.Test, gw base.Gateway) {
+func testTaegisModelWeightedRouting(t base.Test, gw base.Gateway) {
 	gw.Send(
 		t,
 		modelRoutingExpectModel("agw-internal-fast"),
@@ -145,7 +145,7 @@ func testAgentgatewayModelWeightedRouting(t base.Test, gw base.Gateway) {
 	)
 }
 
-func testAgentgatewayModelConditionalRouting(t base.Test, gw base.Gateway) {
+func testTaegisModelConditionalRouting(t base.Test, gw base.Gateway) {
 	gw.Send(
 		t,
 		modelRoutingExpectModel("agw-internal-premium"),
@@ -161,7 +161,7 @@ func testAgentgatewayModelConditionalRouting(t base.Test, gw base.Gateway) {
 	)
 }
 
-func testAgentgatewayModelWildcardTargetTransformations(t base.Test, gw base.Gateway) {
+func testTaegisModelWildcardTargetTransformations(t base.Test, gw base.Gateway) {
 	gw.Send(
 		t,
 		modelRoutingExpectModel("agw-wildcard-selected"),
@@ -169,7 +169,7 @@ func testAgentgatewayModelWildcardTargetTransformations(t base.Test, gw base.Gat
 	)
 }
 
-func testAgentgatewayModelFailoverRouting(t base.Test, gw base.Gateway) {
+func testTaegisModelFailoverRouting(t base.Test, gw base.Gateway) {
 	gw.Send(
 		t,
 		modelRoutingExpectModel("agw-internal-fast"),
@@ -177,7 +177,7 @@ func testAgentgatewayModelFailoverRouting(t base.Test, gw base.Gateway) {
 	)
 }
 
-func testAgentgatewayModelFailoverAuthorization(t base.Test, gw base.Gateway) {
+func testTaegisModelFailoverAuthorization(t base.Test, gw base.Gateway) {
 	gw.Send(
 		t,
 		base.ExpectForbidden(gomega.ContainSubstring("authorization failed")),

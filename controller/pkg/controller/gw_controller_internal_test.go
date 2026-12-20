@@ -24,21 +24,21 @@ import (
 	"k8s.io/client-go/tools/cache"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient/fake"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/collections"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/schemes"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient/fake"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/collections"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/schemes"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestGatewayReconciler_InvalidWorkloadOverlaySetsInvalidParameters(t *testing.T) {
 	const namespace = "default"
 	paramsNamespace := gwv1.Namespace(namespace)
-	overlay := &agentgateway.KubernetesResourceOverlay{
+	overlay := &taegis.KubernetesResourceOverlay{
 		Spec: &apiextensionsv1.JSON{Raw: []byte(`{"replicas": 2}`)},
 	}
 	gw := &gwv1.Gateway{
@@ -49,8 +49,8 @@ func TestGatewayReconciler_InvalidWorkloadOverlaySetsInvalidParameters(t *testin
 			GatewayClassName: gwv1.ObjectName(wellknown.DefaultAgwClassName),
 			Infrastructure: &gwv1.GatewayInfrastructure{
 				ParametersRef: &gwv1.LocalParametersReference{
-					Group: agentgateway.GroupName,
-					Kind:  gwv1.Kind(wellknown.AgentgatewayParametersGVK.Kind),
+					Group: taegis.GroupName,
+					Kind:  gwv1.Kind(wellknown.TaegisParametersGVK.Kind),
 					Name:  "gateway-params",
 				},
 			},
@@ -61,27 +61,27 @@ func TestGatewayReconciler_InvalidWorkloadOverlaySetsInvalidParameters(t *testin
 		Spec: gwv1.GatewayClassSpec{
 			ControllerName: gwv1.GatewayController(wellknown.DefaultAgwControllerName),
 			ParametersRef: &gwv1.ParametersReference{
-				Group:     agentgateway.GroupName,
-				Kind:      gwv1.Kind(wellknown.AgentgatewayParametersGVK.Kind),
+				Group:     taegis.GroupName,
+				Kind:      gwv1.Kind(wellknown.TaegisParametersGVK.Kind),
 				Name:      "class-params",
 				Namespace: &paramsNamespace,
 			},
 		},
 	}
-	classParams := &agentgateway.AgentgatewayParameters{
+	classParams := &taegis.TaegisParameters{
 		Name: "class-params", Namespace: namespace,
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
 				Deployment: overlay,
 			},
 		},
 	}
-	gatewayParams := &agentgateway.AgentgatewayParameters{
+	gatewayParams := &taegis.TaegisParameters{
 		Name: "gateway-params", Namespace: namespace,
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
-				Workload: &agentgateway.AgentgatewayParametersWorkload{
-					Kind: agentgateway.AgentgatewayParametersWorkloadDaemonSet,
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
+				Workload: &taegis.TaegisParametersWorkload{
+					Kind: taegis.TaegisParametersWorkloadDaemonSet,
 				},
 			},
 		},
@@ -177,8 +177,8 @@ func testGatewayDeploymentFailure(t *testing.T, postProcessErr, wantErr error, w
 			return true, nil, errors.New("api server unavailable")
 		})
 	inputs := &deployer.Inputs{
-		ImageDefaults: &agentgateway.Image{
-			Registry:   new("cr.agentgateway.dev"),
+		ImageDefaults: &taegis.Image{
+			Registry:   new("cr.taegis.dev"),
 			Repository: new("agentgateway"),
 			Tag:        new("latest"),
 		},

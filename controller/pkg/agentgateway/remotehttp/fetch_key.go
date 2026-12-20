@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"strings"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 type FetchKey string
@@ -48,11 +48,11 @@ func (r FetchTarget) Key() FetchKey {
 	return FetchKey(hex.EncodeToString(sum[:]))
 }
 
-func transportVerificationFingerprint(url string, mode agentgateway.InsecureTLSMode) string {
+func transportVerificationFingerprint(url string, mode taegis.InsecureTLSMode) string {
 	switch mode {
-	case agentgateway.InsecureTLSModeAll:
+	case taegis.InsecureTLSModeAll:
 		return "insecure"
-	case agentgateway.InsecureTLSModeHostname:
+	case taegis.InsecureTLSModeHostname:
 		return "hostname"
 	default:
 		if strings.HasPrefix(url, "http://") {

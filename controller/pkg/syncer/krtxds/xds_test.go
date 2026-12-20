@@ -20,11 +20,11 @@ import (
 	"istio.io/istio/pkg/workloadapi"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/api"
-	agwir "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/krtxds"
+	"github.com/rickmwas/t-aegis/api"
+	agwir "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/krtxds"
 )
 
 type Fake struct {

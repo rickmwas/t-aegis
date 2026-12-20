@@ -16,11 +16,11 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type ResolvedPolicySelectorTarget struct {
@@ -39,7 +39,7 @@ type ReferenceTypes struct {
 	// when they need ReferenceGrant permission checks to recognize those targets.
 	KnownToReferences       sets.Set[schema.GroupKind]
 	PolicyTargets           func(krtctx krt.HandlerContext, namespace string, name gwv1.ObjectName, gk schema.GroupKind, sectionName *gwv1.SectionName, port *gwv1.PortNumber) ([]*api.PolicyTarget, error)
-	PolicyTargetsBySelector func(krtctx krt.HandlerContext, policyNamespace string, selector agentgateway.LocalPolicyTargetSelectorWithSectionName) []ResolvedPolicySelectorTarget
+	PolicyTargetsBySelector func(krtctx krt.HandlerContext, policyNamespace string, selector taegis.LocalPolicyTargetSelectorWithSectionName) []ResolvedPolicySelectorTarget
 	PolicyBackend           func(krtctx krt.HandlerContext, defaultNamespace string, gk schema.GroupKind, name gwv1.ObjectName, namespace *gwv1.Namespace, port *gwv1.PortNumber) (*api.BackendReference, error)
 	RouteBackend            func(krtctx krt.HandlerContext, defaultNamespace string, gk schema.GroupKind, name gwv1.ObjectName, namespace *gwv1.Namespace, port *gwv1.PortNumber) (*api.BackendReference, error)
 	// Parent kinds must be unique across groups; built-in parent kind names are reserved.
@@ -75,13 +75,13 @@ func (e *BackendReferenceError) Error() string {
 
 func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 	knownFromReferences := sets.New(
-		wellknown.AgentgatewayPolicyGVK.GroupKind(),
-		// An AgentgatewayBackend is a grant source for its own backendRefs,
+		wellknown.TaegisPolicyGVK.GroupKind(),
+		// An TaegisBackend is a grant source for its own backendRefs,
 		// e.g. spec.policies.mcp.authentication.jwks.remote.
-		wellknown.AgentgatewayBackendGVK.GroupKind(),
-		// An AgentgatewayModel is a grant source for its own backendRefs,
+		wellknown.TaegisBackendGVK.GroupKind(),
+		// An TaegisModel is a grant source for its own backendRefs,
 		// e.g. spec.virtualModel.callout and spec.policies.promptGuard webhooks.
-		wellknown.AgentgatewayModelGVK.GroupKind(),
+		wellknown.TaegisModelGVK.GroupKind(),
 		wellknown.GatewayGVK.GroupKind(),
 		wellknown.HTTPRouteGVK.GroupKind(),
 		wellknown.GRPCRouteGVK.GroupKind(),
@@ -94,7 +94,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 		wellknown.ServiceGVK.GroupKind(),
 		wellknown.SecretGVK.GroupKind(),
 		wellknown.ConfigMapGVK.GroupKind(),
-		wellknown.AgentgatewayBackendGVK.GroupKind(),
+		wellknown.TaegisBackendGVK.GroupKind(),
 		wellknown.HTTPRouteGVK.GroupKind(),
 		wellknown.InferencePoolGVK.GroupKind(),
 	)
@@ -105,7 +105,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 	return ReferenceTypes{
 		KnownFromReferences: knownFromReferences,
 		KnownToReferences:   knownToReferences,
-		// AgentgatewayPolicy targets
+		// TaegisPolicy targets
 		PolicyTargets: func(krtctx krt.HandlerContext, namespace string, name gwv1.ObjectName, gk schema.GroupKind, sectionName *gwv1.SectionName, port *gwv1.PortNumber) ([]*api.PolicyTarget, error) {
 			switch gk {
 			case wellknown.GatewayGVK.GroupKind():
@@ -120,7 +120,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 				return []*api.PolicyTarget{{
 					Kind: utils.RouteTarget(namespace, string(name), wellknown.GRPCRouteGVK.Kind, sectionName),
 				}}, checkSectionedTarget(krtctx, agw.GRPCRoutes, gk.Kind, namespace, string(name), sectionName, validateGRPCRouteRule)
-			case wellknown.AgentgatewayBackendGVK.GroupKind():
+			case wellknown.TaegisBackendGVK.GroupKind():
 				return []*api.PolicyTarget{{
 					Kind: utils.BackendTarget(namespace, string(name), sectionName),
 				}}, checkSectionedTarget(krtctx, agw.Backends, gk.Kind, namespace, string(name), sectionName, validateBackendSection)
@@ -147,7 +147,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 			}
 			return nil, fmt.Errorf("unsupported target kind %s", gk.Kind)
 		},
-		PolicyTargetsBySelector: func(krtctx krt.HandlerContext, policyNamespace string, selector agentgateway.LocalPolicyTargetSelectorWithSectionName) []ResolvedPolicySelectorTarget {
+		PolicyTargetsBySelector: func(krtctx krt.HandlerContext, policyNamespace string, selector taegis.LocalPolicyTargetSelectorWithSectionName) []ResolvedPolicySelectorTarget {
 			targetGK := schema.GroupKind{Group: string(selector.Group), Kind: string(selector.Kind)}
 			var targets []ResolvedPolicySelectorTarget
 			sectionName := selector.SectionName
@@ -181,7 +181,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 					}}
 					targets = append(targets, ResolvedPolicySelectorTarget{Name: gwv1.ObjectName(ls.Name), Namespace: ls.Namespace, PolicyTargets: policyTargets, TargetErr: validateListenerSetListener(ls, sectionName)})
 				}
-			case wellknown.AgentgatewayBackendGVK.GroupKind():
+			case wellknown.TaegisBackendGVK.GroupKind():
 				for _, backend := range krt.Fetch(krtctx, agw.Backends, krt.FilterLabel(selector.MatchLabels), krt.FilterIndex(agw.BackendsByNamespace, policyNamespace)) {
 					policyTargets := []*api.PolicyTarget{{
 						Kind: utils.BackendTarget(backend.Namespace, backend.Name, sectionName),
@@ -223,7 +223,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 			})
 			return targets
 		},
-		// AgentgatewayPolicy targets to backends (for things like ext_authz, etc)
+		// TaegisPolicy targets to backends (for things like ext_authz, etc)
 		PolicyBackend: func(krtctx krt.HandlerContext, defaultNamespace string, gk schema.GroupKind, name gwv1.ObjectName, namespace *gwv1.Namespace, port *gwv1.PortNumber) (*api.BackendReference, error) {
 			ns := string(ptr.OrDefault(namespace, gwv1.Namespace(defaultNamespace)))
 			switch gk {
@@ -258,7 +258,7 @@ func DefaultReferenceTypes(agw *AgwCollections) ReferenceTypes {
 				}, nil
 			case wellknown.XBackendGVK.GroupKind():
 				return resolveXBackend(krtctx, agw, ns, name, port)
-			case wellknown.AgentgatewayBackendGVK.GroupKind():
+			case wellknown.TaegisBackendGVK.GroupKind():
 				key := ns + "/" + string(name)
 				if !ResourceExists(krtctx, agw.Backends, key) {
 					return nil, &BackendReferenceError{
@@ -351,7 +351,7 @@ func DefaultRouteBackend(krtctx krt.HandlerContext, agw *AgwCollections, default
 				Message: fmt.Sprintf("backend(%s) not found", kubeutils.GetServiceHostname(string(name), ns)),
 			}
 		}
-	case wellknown.AgentgatewayBackendGVK.GroupKind():
+	case wellknown.TaegisBackendGVK.GroupKind():
 		key := ns + "/" + string(name)
 		ref.Kind = &api.BackendReference_Backend{Backend: key}
 		// Populate resp now, so even if the service doesn't exist we can return a better error (Service not found vs invalid)
@@ -545,7 +545,7 @@ func (p ReferenceIndex) PolicyTarget(krtctx krt.HandlerContext, namespace string
 	return p.explicitReferences.PolicyTargets(krtctx, namespace, name, gk, sectionName, port)
 }
 
-func (p ReferenceIndex) PolicyTargetsBySelector(krtctx krt.HandlerContext, policyNamespace string, selector agentgateway.LocalPolicyTargetSelectorWithSectionName) []ResolvedPolicySelectorTarget {
+func (p ReferenceIndex) PolicyTargetsBySelector(krtctx krt.HandlerContext, policyNamespace string, selector taegis.LocalPolicyTargetSelectorWithSectionName) []ResolvedPolicySelectorTarget {
 	return p.explicitReferences.PolicyTargetsBySelector(krtctx, policyNamespace, selector)
 }
 
@@ -672,7 +672,7 @@ func validateGRPCRouteRule(route *gwv1.GRPCRoute, sectionName *gwv1.SectionName)
 }
 
 // validateBackendSection checks for sub-backends (e.g. an MCP target or an LLM provider)
-func validateBackendSection(be *agentgateway.AgentgatewayBackend, sectionName *gwv1.SectionName) error {
+func validateBackendSection(be *taegis.TaegisBackend, sectionName *gwv1.SectionName) error {
 	if sectionName == nil {
 		return nil
 	}
@@ -695,7 +695,7 @@ func validateBackendSection(be *agentgateway.AgentgatewayBackend, sectionName *g
 			}
 		}
 	}
-	return sectionNotFound(*sectionName, wellknown.AgentgatewayBackendGVK.Kind, be)
+	return sectionNotFound(*sectionName, wellknown.TaegisBackendGVK.Kind, be)
 }
 
 // validateServicePort checks for a port number as the sectionName.

@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient/fake"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient/fake"
 )
 
 func TestMain(m *testing.M) {

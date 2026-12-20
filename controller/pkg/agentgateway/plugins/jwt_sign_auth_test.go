@@ -9,26 +9,26 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 type jwtSignErrorCredentialResolver struct{}
 
 func (jwtSignErrorCredentialResolver) ResolveCredentialRef(
 	krt.HandlerContext,
-	agentgateway.LocalSecretObjectRef,
+	taegis.LocalSecretObjectRef,
 	string,
 ) (map[string][]byte, error) {
 	return nil, errors.New("resolver-secret-data-marker")
 }
 
-func jwtSignTestPolicy(auth *agentgateway.JwtSignAuth) *agentgateway.AgentgatewayPolicy {
-	return &agentgateway.AgentgatewayPolicy{
+func jwtSignTestPolicy(auth *taegis.JwtSignAuth) *taegis.TaegisPolicy {
+	return &taegis.TaegisPolicy{
 		Namespace: "default",
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			Backend: &agentgateway.BackendFull{
-				Auth: &agentgateway.BackendAuth{JwtSign: auth},
+		Spec: taegis.TaegisPolicySpec{
+			Backend: &taegis.BackendFull{
+				Auth: &taegis.BackendAuth{JwtSign: auth},
 			},
 		},
 	}
@@ -64,9 +64,9 @@ func TestJwtSignPreservesUnsupportedSigningAlgForDataPlaneRejection(t *testing.T
 	ctx := oauthTestPolicyCtx(t, jwtSignSecret(map[string][]byte{
 		"signingKey": []byte("pem-value"),
 	}))
-	badAlg := agentgateway.JwtSigningAlg("HS256")
-	policy := jwtSignTestPolicy(&agentgateway.JwtSignAuth{
-		SigningKeyRef: agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"},
+	badAlg := taegis.JwtSigningAlg("HS256")
+	policy := jwtSignTestPolicy(&taegis.JwtSignAuth{
+		SigningKeyRef: taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"},
 		Alg:           &badAlg,
 		Claims:        map[string]apiextensionsv1.JSON{"iss": {Raw: []byte(`"acct.user"`)}},
 	})
@@ -89,8 +89,8 @@ func TestJwtSignPreservesUnsupportedSigningAlgForDataPlaneRejection(t *testing.T
 func TestJwtSignRejectsReservedClaims(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 	for _, reserved := range []string{"iat", "exp", "nbf"} {
-		policy := jwtSignTestPolicy(&agentgateway.JwtSignAuth{
-			SigningKeyRef: agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"},
+		policy := jwtSignTestPolicy(&taegis.JwtSignAuth{
+			SigningKeyRef: taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"},
 			Claims: map[string]apiextensionsv1.JSON{
 				"iss":    {Raw: []byte(`"acct.user"`)},
 				reserved: {Raw: []byte(`123`)},
@@ -112,8 +112,8 @@ func TestJwtSignAllowsNoStaticClaims(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t, jwtSignSecret(map[string][]byte{
 		"signingKey": []byte("pem-value"),
 	}))
-	policy := jwtSignTestPolicy(&agentgateway.JwtSignAuth{
-		SigningKeyRef: agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"},
+	policy := jwtSignTestPolicy(&taegis.JwtSignAuth{
+		SigningKeyRef: taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"},
 	})
 
 	p, err := translateBackendAuth(ctx, policy, "default/jwt-sign")
@@ -128,8 +128,8 @@ func TestJwtSignAllowsNoStaticClaims(t *testing.T) {
 func TestJwtSignTranslationErrorSanitizesResolverError(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 	ctx.CredentialResolver = jwtSignErrorCredentialResolver{}
-	policy := jwtSignTestPolicy(&agentgateway.JwtSignAuth{
-		SigningKeyRef: agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"},
+	policy := jwtSignTestPolicy(&taegis.JwtSignAuth{
+		SigningKeyRef: taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"},
 		Claims:        map[string]apiextensionsv1.JSON{"iss": {Raw: []byte(`"acct.user"`)}},
 	})
 
@@ -156,8 +156,8 @@ func TestJwtSignInvalidClaimDoesNotLeakValue(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t, jwtSignSecret(map[string][]byte{
 		"signingKey": []byte("pem-value"),
 	}))
-	policy := jwtSignTestPolicy(&agentgateway.JwtSignAuth{
-		SigningKeyRef: agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"},
+	policy := jwtSignTestPolicy(&taegis.JwtSignAuth{
+		SigningKeyRef: taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"},
 		Claims: map[string]apiextensionsv1.JSON{
 			"password": {Raw: []byte(claimValueMarker)},
 		},
@@ -193,10 +193,10 @@ func TestJwtSignClaimExpressionsTranslated(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t, jwtSignSecret(map[string][]byte{
 		"signingKey": []byte("pem-value"),
 	}))
-	policy := jwtSignTestPolicy(&agentgateway.JwtSignAuth{
-		SigningKeyRef: agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"},
+	policy := jwtSignTestPolicy(&taegis.JwtSignAuth{
+		SigningKeyRef: taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"},
 		Claims:        map[string]apiextensionsv1.JSON{"iss": {Raw: []byte(`"gw"`)}},
-		ClaimExpressions: map[string]agentgateway.CELExpression{
+		ClaimExpressions: map[string]taegis.CELExpression{
 			"sub":  `request.headers["user"]`,
 			"path": `request.path`,
 		},
@@ -223,49 +223,49 @@ func TestJwtSignClaimExpressionsTranslated(t *testing.T) {
 func TestJwtSignClaimExpressionValidation(t *testing.T) {
 	cases := []struct {
 		name string
-		auth *agentgateway.JwtSignAuth
+		auth *taegis.JwtSignAuth
 		want string
 	}{
 		{
 			name: "reserved claim expression",
-			auth: &agentgateway.JwtSignAuth{
-				ClaimExpressions: map[string]agentgateway.CELExpression{"exp": `1`},
+			auth: &taegis.JwtSignAuth{
+				ClaimExpressions: map[string]taegis.CELExpression{"exp": `1`},
 			},
 			want: "reserved",
 		},
 		{
 			name: "empty claim expression name",
-			auth: &agentgateway.JwtSignAuth{
-				ClaimExpressions: map[string]agentgateway.CELExpression{"": `request.path`},
+			auth: &taegis.JwtSignAuth{
+				ClaimExpressions: map[string]taegis.CELExpression{"": `request.path`},
 			},
 			want: "must not be empty",
 		},
 		{
 			name: "claim in both claims and claimExpressions",
-			auth: &agentgateway.JwtSignAuth{
+			auth: &taegis.JwtSignAuth{
 				Claims:           map[string]apiextensionsv1.JSON{"sub": {Raw: []byte(`"x"`)}},
-				ClaimExpressions: map[string]agentgateway.CELExpression{"sub": `request.path`},
+				ClaimExpressions: map[string]taegis.CELExpression{"sub": `request.path`},
 			},
 			want: "both",
 		},
 		{
 			name: "required claim not configured",
-			auth: &agentgateway.JwtSignAuth{
+			auth: &taegis.JwtSignAuth{
 				RequiredClaims: []string{"sub"},
 			},
 			want: "required",
 		},
 		{
 			name: "required reserved claim",
-			auth: &agentgateway.JwtSignAuth{
+			auth: &taegis.JwtSignAuth{
 				RequiredClaims: []string{"nbf"},
 			},
 			want: "reserved",
 		},
 		{
 			name: "invalid CEL",
-			auth: &agentgateway.JwtSignAuth{
-				ClaimExpressions: map[string]agentgateway.CELExpression{"sub": `this is not cel`},
+			auth: &taegis.JwtSignAuth{
+				ClaimExpressions: map[string]taegis.CELExpression{"sub": `this is not cel`},
 			},
 			want: "CEL",
 		},
@@ -275,7 +275,7 @@ func TestJwtSignClaimExpressionValidation(t *testing.T) {
 			ctx := oauthTestPolicyCtx(t, jwtSignSecret(map[string][]byte{
 				"signingKey": []byte("pem-value"),
 			}))
-			tc.auth.SigningKeyRef = agentgateway.LocalSecretObjectRef{Name: "jwt-sign-secret"}
+			tc.auth.SigningKeyRef = taegis.LocalSecretObjectRef{Name: "jwt-sign-secret"}
 			_, err := translateBackendAuth(ctx, jwtSignTestPolicy(tc.auth), "default/jwt-sign")
 			if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("error = %v, want containing %q", err, tc.want)

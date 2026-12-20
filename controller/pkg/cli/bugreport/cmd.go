@@ -26,10 +26,10 @@ import (
 	"k8s.io/client-go/tools/pager"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/kubeutil"
-	pkgversion "github.com/agentgateway/agentgateway/controller/pkg/version"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/kubeutil"
+	pkgversion "github.com/rickmwas/t-aegis/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (

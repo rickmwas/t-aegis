@@ -84,8 +84,8 @@ spec:
         name: queryX
         value: valX
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: svc1
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -113,6 +113,6 @@ spec:
         name: queryX
         value: valX
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: svc2

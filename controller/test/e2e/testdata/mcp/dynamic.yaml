@@ -1,6 +1,6 @@
 # Admin MCP Backend
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: admin-mcp-backend
 spec:
@@ -13,8 +13,8 @@ spec:
         protocol: StreamableHTTP
 ---
 # User MCP Backend  
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: user-mcp-backend
 spec:
@@ -43,10 +43,10 @@ spec:
           value: admin
       backendRefs:
       - name: admin-mcp-backend
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
     # User route - matches all other requests (default)
     - backendRefs:
       - name: user-mcp-backend
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend

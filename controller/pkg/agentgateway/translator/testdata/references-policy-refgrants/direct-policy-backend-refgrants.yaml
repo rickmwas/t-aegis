@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: allowed-backend
   namespace: backend-ns
@@ -8,8 +8,8 @@ spec:
     host: allowed.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: denied-backend
   namespace: backend-ns
@@ -25,16 +25,16 @@ metadata:
   namespace: backend-ns
 spec:
   from:
-    - group: agentgateway.dev
-      kind: AgentgatewayPolicy
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisPolicy
       namespace: default
   to:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: allowed-backend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: allowed-policy
   namespace: default
@@ -49,11 +49,11 @@ spec:
       backendRef:
         name: allowed-backend
         namespace: backend-ns
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: denied-policy
   namespace: default
@@ -68,8 +68,8 @@ spec:
       backendRef:
         name: denied-backend
         namespace: backend-ns
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 
 ---
 # Output
@@ -93,7 +93,7 @@ output:
     policy:
       key: traffic/default/allowed-policy:extauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: allowed-policy
         namespace: default
       target:
@@ -113,7 +113,7 @@ output:
     policy:
       key: traffic/default/denied-policy:extauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: denied-policy
         namespace: default
       target:
@@ -125,8 +125,8 @@ output:
         extAuthz:
           grpc: {}
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: allowed-backend
     namespace: backend-ns
@@ -138,8 +138,8 @@ status:
       reason: Accepted
       status: "True"
       type: Accepted
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: denied-backend
     namespace: backend-ns
@@ -151,8 +151,8 @@ status:
       reason: Accepted
       status: "True"
       type: Accepted
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: allowed-policy
     namespace: default
@@ -175,9 +175,9 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: denied-policy
     namespace: default
@@ -192,7 +192,7 @@ status:
       conditions:
       - lastTransitionTime: fake
         message: 'failed to build extAuth: backendRef backend-ns/denied-backend not
-          accessible to an AgentgatewayPolicy in namespace "default" (missing a ReferenceGrant?)'
+          accessible to an TaegisPolicy in namespace "default" (missing a ReferenceGrant?)'
         reason: PartiallyValid
         status: "True"
         type: Accepted
@@ -201,4 +201,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

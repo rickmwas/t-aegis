@@ -6,12 +6,12 @@ import (
 	"golang.org/x/time/rate"
 	"k8s.io/client-go/util/workqueue"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk"
 )
 
 // rateLimiter uses token bucket for overall rate limiting and exponential backoff for per-item rate limiting
@@ -28,7 +28,7 @@ type GatewayConfig struct {
 	// managed by this controller must have this name as their ControllerName.
 	AgwControllerName string
 	// ImageDefaults sets the defaults for the image
-	ImageDefaults *agentgateway.Image
+	ImageDefaults *taegis.Image
 	// ControlPlane sets the default control plane information the deployer will use.
 	ControlPlane deployer.ControlPlaneInfo
 	// AgwCollections used to fetch ir.Gateways for the deployer to generate the ports for the proxy service

@@ -33,17 +33,17 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (
@@ -107,24 +107,24 @@ func ConvertStatusCollection[T controllers.Object, S any](
 	}, toOptions(originalName+"/mapped")...)
 }
 
-// NewAgentPlugin creates a new AgentgatewayPolicy plugin
+// NewAgentPlugin creates a new TaegisPolicy plugin
 func NewAgentPlugin(agw *AgwCollections, resolver remotehttp.Resolver, jwksLookup jwks.Lookup, credentialResolver kubeutils.CredentialResolver) AgwPlugin {
 	return AgwPlugin{
 		ContributesPolicies: map[schema.GroupKind]PolicyPlugin{
-			wellknown.AgentgatewayPolicyGVK.GroupKind(): {
+			wellknown.TaegisPolicyGVK.GroupKind(): {
 				Build: func(input PolicyPluginInput) (krt.StatusCollection[controllers.Object, any], krt.Collection[AgwPolicy]) {
-					policyStatusCol, policyCol := krt.NewStatusManyCollection(agw.AgentgatewayPolicies, func(krtctx krt.HandlerContext, policyCR *agentgateway.AgentgatewayPolicy) (
+					policyStatusCol, policyCol := krt.NewStatusManyCollection(agw.TaegisPolicies, func(krtctx krt.HandlerContext, policyCR *taegis.TaegisPolicy) (
 						*gwv1.PolicyStatus,
 						[]AgwPolicy,
 					) {
-						return TranslateAgentgatewayPolicy(krtctx, policyCR, agw, input.References, input.Grants, resolver, jwksLookup, credentialResolver)
+						return TranslateTaegisPolicy(krtctx, policyCR, agw, input.References, input.Grants, resolver, jwksLookup, credentialResolver)
 					}, agw.KrtOpts.ToOptions("policies/Agentgateway")...)
 					return ConvertStatusCollection(policyStatusCol, agw.KrtOpts.ToOptions, "policies/Agentgateway"), policyCol
 				},
 				BuildReferences: func(input PolicyPluginInput) krt.Collection[*PolicyAttachment] {
-					return krt.NewManyCollection(agw.AgentgatewayPolicies, func(ctx krt.HandlerContext, policy *agentgateway.AgentgatewayPolicy) []*PolicyAttachment {
+					return krt.NewManyCollection(agw.TaegisPolicies, func(ctx krt.HandlerContext, policy *taegis.TaegisPolicy) []*PolicyAttachment {
 						return BackendReferencesFromPolicy(ctx, policy, input.References, agw, input.Grants)
-					}, agw.KrtOpts.ToOptions("references/AgentgatewayPolicyAttachments")...)
+					}, agw.KrtOpts.ToOptions("references/TaegisPolicyAttachments")...)
 				},
 			},
 		},
@@ -157,13 +157,13 @@ type PolicyCtx struct {
 // policy.
 func (ctx PolicyCtx) PolicySourceGVK() schema.GroupVersionKind {
 	if ctx.SourceGVK == (schema.GroupVersionKind{}) {
-		return wellknown.AgentgatewayPolicyGVK
+		return wellknown.TaegisPolicyGVK
 	}
 	return ctx.SourceGVK
 }
 
 // ResolveCredentialRef applies the context's credential resolver.
-func (ctx PolicyCtx) ResolveCredentialRef(ref agentgateway.LocalSecretObjectRef, namespace string) (map[string][]byte, error) {
+func (ctx PolicyCtx) ResolveCredentialRef(ref taegis.LocalSecretObjectRef, namespace string) (map[string][]byte, error) {
 	if ctx.CredentialResolver == nil {
 		return nil, errors.New("secret credential resolver is not configured")
 	}
@@ -172,7 +172,7 @@ func (ctx PolicyCtx) ResolveCredentialRef(ref agentgateway.LocalSecretObjectRef,
 
 // ResolveCredentialKeyRef resolves a credential ref and returns the key to read,
 // using defaultKey when the ref does not override it.
-func (ctx PolicyCtx) ResolveCredentialKeyRef(ref agentgateway.LocalSecretKeyRef, namespace, defaultKey string) (map[string][]byte, string, error) {
+func (ctx PolicyCtx) ResolveCredentialKeyRef(ref taegis.LocalSecretKeyRef, namespace, defaultKey string) (map[string][]byte, string, error) {
 	key := defaultKey
 	if ref.Key != nil && *ref.Key != "" {
 		key = *ref.Key
@@ -188,10 +188,10 @@ type ResolvedTarget struct {
 	AttachmentError    string
 }
 
-// TranslateAgentgatewayPolicy generates policies for a single traffic policy
-func TranslateAgentgatewayPolicy(
+// TranslateTaegisPolicy generates policies for a single traffic policy
+func TranslateTaegisPolicy(
 	ctx krt.HandlerContext,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 	agw *AgwCollections,
 	references ReferenceIndex,
 	grants ReferenceGrantChecker,
@@ -207,7 +207,7 @@ func TranslateAgentgatewayPolicy(
 		Collections:        agw,
 		References:         references,
 		Grants:             grants,
-		SourceGVK:          wellknown.AgentgatewayPolicyGVK,
+		SourceGVK:          wellknown.TaegisPolicyGVK,
 		Resolver:           resolver,
 		JWKSLookup:         jwksLookup,
 		CredentialResolver: credentialResolver,
@@ -319,7 +319,7 @@ func TranslateAgentgatewayPolicy(
 	if len(attachmentErrors) > 0 {
 		logger.Warn("failed to resolve one or more ancestor refs", "errors", attachmentErrors)
 		ancestors = append(ancestors, SetAncestorStatus(gwv1.ParentReference{
-			Group: new(gwv1.Group(wellknown.AgentgatewayPolicyGVK.Group)),
+			Group: new(gwv1.Group(wellknown.TaegisPolicyGVK.Group)),
 			Name:  "StatusSummary",
 		}, existingStatus, policy.Generation, attachmentErrorConditionMap(baseConds, attachmentErrors), controller))
 	}
@@ -341,41 +341,41 @@ func PolicyConditionMap(err error, hasTranslatedPolicies bool) map[string]*Condi
 	if err != nil {
 		// If we produced some policies alongside errors, treat as partial validity
 		if hasTranslatedPolicies {
-			conds[agentgateway.PolicyConditionAccepted] = &Condition{
+			conds[taegis.PolicyConditionAccepted] = &Condition{
 				Status:  metav1.ConditionTrue,
-				Reason:  agentgateway.PolicyReasonPartiallyValid,
+				Reason:  taegis.PolicyReasonPartiallyValid,
 				Message: err.Error(),
 			}
 			// The translated part is attached and enforced.
-			conds[agentgateway.PolicyConditionAttached] = &Condition{
+			conds[taegis.PolicyConditionAttached] = &Condition{
 				Status:  metav1.ConditionTrue,
-				Reason:  agentgateway.PolicyReasonAttached,
+				Reason:  taegis.PolicyReasonAttached,
 				Message: reporter.PolicyAttachedMsg,
 			}
 		} else {
 			// No policies produced and error present -> invalid
-			conds[agentgateway.PolicyConditionAccepted] = &Condition{
+			conds[taegis.PolicyConditionAccepted] = &Condition{
 				Status:  metav1.ConditionFalse,
-				Reason:  agentgateway.PolicyReasonInvalid,
+				Reason:  taegis.PolicyReasonInvalid,
 				Message: err.Error(),
 			}
-			conds[agentgateway.PolicyConditionAttached] = &Condition{
+			conds[taegis.PolicyConditionAttached] = &Condition{
 				Status:  metav1.ConditionFalse,
-				Reason:  agentgateway.PolicyReasonPending,
+				Reason:  taegis.PolicyReasonPending,
 				Message: "Policy is not attached due to invalid status",
 			}
 		}
 	} else {
 		// Check for partial validity
 		// Build success conditions per ancestor
-		conds[agentgateway.PolicyConditionAccepted] = &Condition{
+		conds[taegis.PolicyConditionAccepted] = &Condition{
 			Status:  metav1.ConditionTrue,
-			Reason:  agentgateway.PolicyReasonValid,
+			Reason:  taegis.PolicyReasonValid,
 			Message: reporter.PolicyAcceptedMsg,
 		}
-		conds[agentgateway.PolicyConditionAttached] = &Condition{
+		conds[taegis.PolicyConditionAttached] = &Condition{
 			Status:  metav1.ConditionTrue,
-			Reason:  agentgateway.PolicyReasonAttached,
+			Reason:  taegis.PolicyReasonAttached,
 			Message: reporter.PolicyAttachedMsg,
 		}
 	}
@@ -384,9 +384,9 @@ func PolicyConditionMap(err error, hasTranslatedPolicies bool) map[string]*Condi
 
 func attachmentErrorConditionMap(baseConds map[string]*Condition, attachmentErrors []string) map[string]*Condition {
 	conds := maps.Clone(baseConds)
-	conds[agentgateway.PolicyConditionAttached] = &Condition{
+	conds[taegis.PolicyConditionAttached] = &Condition{
 		Status:  metav1.ConditionFalse,
-		Reason:  agentgateway.PolicyReasonPending,
+		Reason:  taegis.PolicyReasonPending,
 		Message: strings.Join(attachmentErrors, "\n"),
 	}
 	return conds
@@ -442,7 +442,7 @@ func unmanagedGatewayTarget(ctx krt.HandlerContext, agw *AgwCollections, gateway
 // TranslatePolicyToAgw converts a TrafficPolicy to agentgateway Policy resources
 func TranslatePolicyToAgw(
 	ctx PolicyCtx,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 ) ([]*api.Policy, error) {
 	agwPolicies := make([]*api.Policy, 0)
 	var errs []error
@@ -497,7 +497,7 @@ func logPolicyError(name string, err error) {
 
 func translateTrafficPolicyToAgw(
 	ctx PolicyCtx,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 ) ([]*api.Policy, error) {
 	traffic := policy.Spec.Traffic
 	if traffic == nil {
@@ -658,14 +658,14 @@ func translateTrafficPolicyToAgw(
 	return agwPolicies, errors.Join(errs...)
 }
 
-func bufferBodyFailureMode(mode agentgateway.FailureMode) api.TrafficPolicySpec_Buffer_FailureMode {
-	if mode == agentgateway.FailOpen {
+func bufferBodyFailureMode(mode taegis.FailureMode) api.TrafficPolicySpec_Buffer_FailureMode {
+	if mode == taegis.FailOpen {
 		return api.TrafficPolicySpec_Buffer_FAIL_OPEN
 	}
 	return api.TrafficPolicySpec_Buffer_FAIL_CLOSED
 }
 
-func translateBufferBody(b *agentgateway.BufferBody) *api.TrafficPolicySpec_Buffer_BufferBody {
+func translateBufferBody(b *taegis.BufferBody) *api.TrafficPolicySpec_Buffer_BufferBody {
 	bBody := &api.TrafficPolicySpec_Buffer_BufferBody{}
 	if b != nil {
 		if v := b.MaxBytes; v != nil {
@@ -678,7 +678,7 @@ func translateBufferBody(b *agentgateway.BufferBody) *api.TrafficPolicySpec_Buff
 	return nil
 }
 
-func processBufferPolicy(buffer *agentgateway.Buffer, basePolicyName string, policyName types.NamespacedName) (*api.Policy, error) {
+func processBufferPolicy(buffer *taegis.Buffer, basePolicyName string, policyName types.NamespacedName) (*api.Policy, error) {
 	var errs []error
 	translatedBuffer := &api.TrafficPolicySpec_Buffer{}
 	translatedBuffer.Request = translateBufferBody(buffer.Request)
@@ -686,7 +686,7 @@ func processBufferPolicy(buffer *agentgateway.Buffer, basePolicyName string, pol
 
 	bufferPolicy := &api.Policy{
 		Key:  basePolicyName + bufferSuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policyName),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policyName),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_Buffer_{
@@ -703,20 +703,20 @@ func processBufferPolicy(buffer *agentgateway.Buffer, basePolicyName string, pol
 	return bufferPolicy, errors.Join(errs...)
 }
 
-func translateCompressionAlgorithms(algorithms []agentgateway.CompressionAlgorithm) ([]api.TrafficPolicySpec_Compression_Algorithm, error) {
+func translateCompressionAlgorithms(algorithms []taegis.CompressionAlgorithm) ([]api.TrafficPolicySpec_Compression_Algorithm, error) {
 	if len(algorithms) == 0 {
 		return []api.TrafficPolicySpec_Compression_Algorithm{api.TrafficPolicySpec_Compression_GZIP}, nil
 	}
 	out := make([]api.TrafficPolicySpec_Compression_Algorithm, 0, len(algorithms))
 	for _, a := range algorithms {
 		switch a {
-		case agentgateway.CompressionAlgorithmGzip:
+		case taegis.CompressionAlgorithmGzip:
 			out = append(out, api.TrafficPolicySpec_Compression_GZIP)
-		case agentgateway.CompressionAlgorithmBrotli:
+		case taegis.CompressionAlgorithmBrotli:
 			out = append(out, api.TrafficPolicySpec_Compression_BROTLI)
-		case agentgateway.CompressionAlgorithmDeflate:
+		case taegis.CompressionAlgorithmDeflate:
 			out = append(out, api.TrafficPolicySpec_Compression_DEFLATE)
-		case agentgateway.CompressionAlgorithmZstd:
+		case taegis.CompressionAlgorithmZstd:
 			out = append(out, api.TrafficPolicySpec_Compression_ZSTD)
 		default:
 			return nil, fmt.Errorf("unknown compression algorithm %q", a)
@@ -725,7 +725,7 @@ func translateCompressionAlgorithms(algorithms []agentgateway.CompressionAlgorit
 	return out, nil
 }
 
-func processCompressionPolicy(compression *agentgateway.Compression, basePolicyName string, policyName types.NamespacedName) (*api.Policy, error) {
+func processCompressionPolicy(compression *taegis.Compression, basePolicyName string, policyName types.NamespacedName) (*api.Policy, error) {
 	translated := &api.TrafficPolicySpec_Compression{}
 	if r := compression.Response; r != nil {
 		translated.Response = &api.TrafficPolicySpec_Compression_Response{}
@@ -749,7 +749,7 @@ func processCompressionPolicy(compression *agentgateway.Compression, basePolicyN
 	}
 	return &api.Policy{
 		Key:  basePolicyName + compressionSuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policyName),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policyName),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_Compression_{
@@ -760,22 +760,22 @@ func processCompressionPolicy(compression *agentgateway.Compression, basePolicyN
 	}, nil
 }
 
-func translatePolicyInheritance(strategy *agentgateway.PolicyStrategy) api.Policy_Inheritance {
+func translatePolicyInheritance(strategy *taegis.PolicyStrategy) api.Policy_Inheritance {
 	if strategy == nil || strategy.Inheritance == nil {
 		return api.Policy_DEFAULT
 	}
-	if *strategy.Inheritance == agentgateway.PolicyInheritanceOverride {
+	if *strategy.Inheritance == taegis.PolicyInheritanceOverride {
 		return api.Policy_OVERRIDE
 	}
 	return api.Policy_DEFAULT
 }
 
-func processRetriesPolicy(retry *agentgateway.Retry, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
+func processRetriesPolicy(retry *taegis.Retry, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
 	translatedRetry, err := translateRetry(retry)
 
 	retryPolicy := &api.Policy{
 		Key:  basePolicyName + retryPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_Retry{Retry: translatedRetry},
@@ -790,7 +790,7 @@ func processRetriesPolicy(retry *agentgateway.Retry, basePolicyName string, poli
 	return retryPolicy, err
 }
 
-func translateRetry(retry *agentgateway.Retry) (*api.Retry, error) {
+func translateRetry(retry *taegis.Retry) (*api.Retry, error) {
 	translatedRetry := &api.Retry{}
 	var errs []error
 
@@ -833,7 +833,7 @@ func translateRetry(retry *agentgateway.Retry) (*api.Retry, error) {
 	return translatedRetry, errors.Join(errs...)
 }
 
-func processDirectResponseTraffic(_ PolicyCtx, directResponse *agentgateway.DirectResponse, _ types.NamespacedName) (*api.Policy_Traffic, error) {
+func processDirectResponseTraffic(_ PolicyCtx, directResponse *taegis.DirectResponse, _ types.NamespacedName) (*api.Policy_Traffic, error) {
 	if directResponse.StatusCode == nil {
 		return nil, fmt.Errorf("failed to build directResponse: status is required")
 	}
@@ -876,7 +876,7 @@ func processDirectResponseTraffic(_ PolicyCtx, directResponse *agentgateway.Dire
 // applyOIDCDiscovery fills in the provider endpoints, JWKS, and default client authentication
 // method from the provider's persisted discovery document. On error p is left unchanged, so the
 // proxy rejects requests for the policy.
-func applyOIDCDiscovery(ctx PolicyCtx, p *api.TrafficPolicySpec_Oidc, oidc *agentgateway.OIDC, policy types.NamespacedName) error {
+func applyOIDCDiscovery(ctx PolicyCtx, p *api.TrafficPolicySpec_Oidc, oidc *taegis.OIDC, policy types.NamespacedName) error {
 	if ctx.JWKSLookup == nil {
 		return errors.New("jwks lookup is not configured")
 	}
@@ -937,17 +937,17 @@ func validateInlineJWKS(inline string) []error {
 	return errs
 }
 
-func processJWTAuthenticationPolicy(ctx PolicyCtx, jwt *agentgateway.JWTAuthentication, policyPhase *agentgateway.PolicyPhase, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
+func processJWTAuthenticationPolicy(ctx PolicyCtx, jwt *taegis.JWTAuthentication, policyPhase *taegis.PolicyPhase, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
 	p := &api.TrafficPolicySpec_JWT{}
 	p.AuthorizationLocation = translateAuthorizationExtractionLocation(jwt.Location)
 	p.PreserveToken = jwt.PreserveToken
 
 	switch jwt.Mode {
-	case agentgateway.JWTAuthenticationModeOptional:
+	case taegis.JWTAuthenticationModeOptional:
 		p.Mode = api.TrafficPolicySpec_JWT_OPTIONAL
-	case agentgateway.JWTAuthenticationModeStrict, "":
+	case taegis.JWTAuthenticationModeStrict, "":
 		p.Mode = api.TrafficPolicySpec_JWT_STRICT
-	case agentgateway.JWTAuthenticationModePermissive:
+	case taegis.JWTAuthenticationModePermissive:
 		p.Mode = api.TrafficPolicySpec_JWT_PERMISSIVE
 	}
 
@@ -998,7 +998,7 @@ func processJWTAuthenticationPolicy(ctx PolicyCtx, jwt *agentgateway.JWTAuthenti
 
 	jwtPolicy := &api.Policy{
 		Key:  basePolicyName + jwtPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Phase: phase(policyPhase),
@@ -1016,8 +1016,8 @@ func processJWTAuthenticationPolicy(ctx PolicyCtx, jwt *agentgateway.JWTAuthenti
 
 func processOIDCPolicy(
 	ctx PolicyCtx,
-	oidc *agentgateway.OIDC,
-	policyPhase *agentgateway.PolicyPhase,
+	oidc *taegis.OIDC,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
@@ -1077,7 +1077,7 @@ func processOIDCPolicy(
 			PrivateKeyJwt: privateKeyJWT,
 		}
 	case client.SecretRef != nil:
-		if m := client.Method; m != nil && *m == agentgateway.OIDCClientAuthMethodClientSecretPost {
+		if m := client.Method; m != nil && *m == taegis.OIDCClientAuthMethodClientSecretPost {
 			p.TokenEndpointAuth = api.TrafficPolicySpec_Oidc_CLIENT_SECRET_POST
 		}
 		data, key, err := ctx.ResolveCredentialKeyRef(*client.SecretRef, policy.Namespace, "clientSecret")
@@ -1102,16 +1102,16 @@ func processOIDCPolicy(
 	}
 	if c := oidc.Credentials; c != nil {
 		switch *c {
-		case agentgateway.OIDCCredentialsSessionOrBearer:
+		case taegis.OIDCCredentialsSessionOrBearer:
 			p.Credentials = api.TrafficPolicySpec_Oidc_SESSION_OR_BEARER
-		case agentgateway.OIDCCredentialsPermissive:
+		case taegis.OIDCCredentialsPermissive:
 			p.Credentials = api.TrafficPolicySpec_Oidc_PERMISSIVE
 		}
 	}
 
 	return &api.Policy{
 		Key:  basePolicyName + oidcPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Phase: phase(policyPhase),
@@ -1121,7 +1121,7 @@ func processOIDCPolicy(
 	}, errors.Join(errs...)
 }
 
-func translateJWTValidationOptions(opts *agentgateway.JWTValidationOptions) *api.JWTValidationOptions {
+func translateJWTValidationOptions(opts *taegis.JWTValidationOptions) *api.JWTValidationOptions {
 	if opts == nil {
 		return nil
 	}
@@ -1134,8 +1134,8 @@ func translateJWTValidationOptions(opts *agentgateway.JWTValidationOptions) *api
 
 func processBasicAuthenticationPolicy(
 	ctx PolicyCtx,
-	ba *agentgateway.BasicAuthentication,
-	policyPhase *agentgateway.PolicyPhase,
+	ba *taegis.BasicAuthentication,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
@@ -1144,9 +1144,9 @@ func processBasicAuthenticationPolicy(
 	p.AuthorizationLocation = translateAuthorizationExtractionLocation(ba.Location)
 
 	switch ba.Mode {
-	case agentgateway.BasicAuthenticationModeOptional:
+	case taegis.BasicAuthenticationModeOptional:
 		p.Mode = api.TrafficPolicySpec_BasicAuthentication_OPTIONAL
-	case agentgateway.BasicAuthenticationModeStrict, "":
+	case taegis.BasicAuthenticationModeStrict, "":
 		p.Mode = api.TrafficPolicySpec_BasicAuthentication_STRICT
 	}
 
@@ -1175,7 +1175,7 @@ func processBasicAuthenticationPolicy(
 	}
 	basicAuthPolicy := &api.Policy{
 		Key:  basePolicyName + basicAuthPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Phase: phase(policyPhase),
@@ -1214,8 +1214,8 @@ func validateAPIKeyHash(keyHash string) error {
 
 func processAPIKeyAuthenticationPolicy(
 	ctx PolicyCtx,
-	ak *agentgateway.APIKeyAuthentication,
-	policyPhase *agentgateway.PolicyPhase,
+	ak *taegis.APIKeyAuthentication,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
@@ -1223,11 +1223,11 @@ func processAPIKeyAuthenticationPolicy(
 	p.AuthorizationLocation = translateAuthorizationExtractionLocation(ak.Location)
 
 	switch ak.Mode {
-	case agentgateway.APIKeyAuthenticationModeOptional:
+	case taegis.APIKeyAuthenticationModeOptional:
 		p.Mode = api.TrafficPolicySpec_APIKey_OPTIONAL
-	case agentgateway.APIKeyAuthenticationModeStrict, "":
+	case taegis.APIKeyAuthenticationModeStrict, "":
 		p.Mode = api.TrafficPolicySpec_APIKey_STRICT
-	case agentgateway.APIKeyAuthenticationModePermissive:
+	case taegis.APIKeyAuthenticationModePermissive:
 		p.Mode = api.TrafficPolicySpec_APIKey_PERMISSIVE
 	}
 
@@ -1328,7 +1328,7 @@ func processAPIKeyAuthenticationPolicy(
 	})
 	apiKeyPolicy := &api.Policy{
 		Key:  basePolicyName + apiKeyPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Phase: phase(policyPhase),
@@ -1344,7 +1344,7 @@ func processAPIKeyAuthenticationPolicy(
 	return apiKeyPolicy, errors.Join(errs...)
 }
 
-func processTimeoutPolicy(timeout *agentgateway.Timeouts, basePolicyName string, policy types.NamespacedName) *api.Policy {
+func processTimeoutPolicy(timeout *taegis.Timeouts, basePolicyName string, policy types.NamespacedName) *api.Policy {
 	if timeout.Request == nil && timeout.ResponseIdle == nil {
 		return nil
 	}
@@ -1352,7 +1352,7 @@ func processTimeoutPolicy(timeout *agentgateway.Timeouts, basePolicyName string,
 	responseIdle := durationToProto(timeout.ResponseIdle)
 	timeoutPolicy := &api.Policy{
 		Key:  basePolicyName + timeoutPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_Timeout{Timeout: &api.Timeout{
@@ -1370,12 +1370,12 @@ func processTimeoutPolicy(timeout *agentgateway.Timeouts, basePolicyName string,
 	return timeoutPolicy
 }
 
-func processDelayPolicy(delay *agentgateway.Delay, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
+func processDelayPolicy(delay *taegis.Delay, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
 	if delay.Duration == "" {
 		return nil, fmt.Errorf("failed to build delay: duration is required")
 	}
 	var errs []error
-	duration := castDurationOrCEL(delay.Duration, func(expr agentgateway.CELExpression) {
+	duration := castDurationOrCEL(delay.Duration, func(expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("delay duration is not a valid duration or CEL expression: %s", expr))
 	})
 	if err := errors.Join(errs...); err != nil {
@@ -1383,7 +1383,7 @@ func processDelayPolicy(delay *agentgateway.Delay, basePolicyName string, policy
 	}
 	return &api.Policy{
 		Key:  basePolicyName + delayPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_Delay{Delay: &api.Delay{
@@ -1396,7 +1396,7 @@ func processDelayPolicy(delay *agentgateway.Delay, basePolicyName string, policy
 
 // castDurationOrCEL accepts an ergonomic duration string (e.g. "5m") by wrapping it as a CEL
 // duration(...) call, otherwise treats the value as a CEL expression.
-func castDurationOrCEL(item agentgateway.CELExpression, invalid func(agentgateway.CELExpression)) string {
+func castDurationOrCEL(item taegis.CELExpression, invalid func(taegis.CELExpression)) string {
 	raw := string(item)
 	if _, err := time.ParseDuration(raw); err == nil {
 		return "duration(" + strconv.Quote(raw) + ")"
@@ -1404,18 +1404,18 @@ func castDurationOrCEL(item agentgateway.CELExpression, invalid func(agentgatewa
 	return castCEL(item, invalid)
 }
 
-func processHostnameRewritePolicy(hnrw *agentgateway.HostnameRewrite, basePolicyName string, policy types.NamespacedName) *api.Policy {
+func processHostnameRewritePolicy(hnrw *taegis.HostnameRewrite, basePolicyName string, policy types.NamespacedName) *api.Policy {
 	r := &api.TrafficPolicySpec_HostRewrite{}
 	switch hnrw.Mode {
-	case agentgateway.HostnameRewriteModeAuto:
+	case taegis.HostnameRewriteModeAuto:
 		r.Mode = api.TrafficPolicySpec_HostRewrite_AUTO
-	case agentgateway.HostnameRewriteModeNone:
+	case taegis.HostnameRewriteModeNone:
 		r.Mode = api.TrafficPolicySpec_HostRewrite_NONE
 	}
 
 	p := &api.Policy{
 		Key:  basePolicyName + hostnameRewritePolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_HostRewrite_{HostRewrite: r},
@@ -1430,14 +1430,14 @@ func processHostnameRewritePolicy(hnrw *agentgateway.HostnameRewrite, basePolicy
 	return p
 }
 
-func processHeaderModifierPolicy(headerModifier *agentgateway.HeaderModifiers, basePolicyName string, policy types.NamespacedName) []*api.Policy {
+func processHeaderModifierPolicy(headerModifier *taegis.HeaderModifiers, basePolicyName string, policy types.NamespacedName) []*api.Policy {
 	var policies []*api.Policy
 
 	var headerModifierPolicyRequest, headerModifierPolicyResponse *api.Policy
 	if headerModifier.Request != nil {
 		headerModifierPolicyRequest = &api.Policy{
 			Key:  basePolicyName + headerModifierPolicySuffix,
-			Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+			Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 			Kind: &api.Policy_Traffic{
 				Traffic: &api.TrafficPolicySpec{
 					Kind: &api.TrafficPolicySpec_RequestHeaderModifier{RequestHeaderModifier: &api.HeaderModifier{
@@ -1457,7 +1457,7 @@ func processHeaderModifierPolicy(headerModifier *agentgateway.HeaderModifiers, b
 	if headerModifier.Response != nil {
 		headerModifierPolicyResponse = &api.Policy{
 			Key:  basePolicyName + respHeaderModifierPolicySuffix,
-			Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+			Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 			Kind: &api.Policy_Traffic{
 				Traffic: &api.TrafficPolicySpec{
 					Kind: &api.TrafficPolicySpec_ResponseHeaderModifier{ResponseHeaderModifier: &api.HeaderModifier{
@@ -1477,11 +1477,11 @@ func processHeaderModifierPolicy(headerModifier *agentgateway.HeaderModifiers, b
 	return policies
 }
 
-func processCorsPolicy(c *agentgateway.CORS, policyPhase *agentgateway.PolicyPhase, basePolicyName string, policy types.NamespacedName) *api.Policy {
+func processCorsPolicy(c *taegis.CORS, policyPhase *taegis.PolicyPhase, basePolicyName string, policy types.NamespacedName) *api.Policy {
 	cors := ptr.OrEmpty(c.HTTPCORSFilter)
 	corsPolicy := &api.Policy{
 		Key:  basePolicyName + corsPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Phase: phase(policyPhase),
@@ -1507,11 +1507,11 @@ func processCorsPolicy(c *agentgateway.CORS, policyPhase *agentgateway.PolicyPha
 }
 
 func processConditional[T any](
-	condPol agentgateway.ConditionalPolicy[T],
+	condPol taegis.ConditionalPolicy[T],
 	f func(ctx PolicyCtx, pol *T, polName types.NamespacedName) (*api.Policy_Traffic, error),
 	suffix string,
 	ctx PolicyCtx,
-	policyPhase *agentgateway.PolicyPhase,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
@@ -1524,7 +1524,7 @@ func processConditional[T any](
 		base.Traffic.Phase = phase(policyPhase)
 		extauthPolicy := &api.Policy{
 			Key:  basePolicyName + suffix,
-			Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+			Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 			Kind: base,
 		}
 
@@ -1535,7 +1535,7 @@ func processConditional[T any](
 
 		return extauthPolicy, err
 	}
-	var entries []agentgateway.ConditionalPolicyEntry[T]
+	var entries []taegis.ConditionalPolicyEntry[T]
 	for cond := range conditional {
 		entries = append(entries, cond)
 	}
@@ -1543,11 +1543,11 @@ func processConditional[T any](
 }
 
 func processConditionalEntries[T any](
-	entries []agentgateway.ConditionalPolicyEntry[T],
+	entries []taegis.ConditionalPolicyEntry[T],
 	f func(ctx PolicyCtx, pol *T, polName types.NamespacedName) (*api.Policy_Traffic, error),
 	suffix string,
 	ctx PolicyCtx,
-	policyPhase *agentgateway.PolicyPhase,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
@@ -1575,7 +1575,7 @@ func processConditionalEntries[T any](
 	}
 	pol := &api.Policy{
 		Key:  basePolicyName + suffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Conditional{Conditional: conditionals},
 	}
 
@@ -1590,7 +1590,7 @@ func processConditionalEntries[T any](
 // processExtAuthPolicy processes ExtAuth configuration and creates corresponding agentgateway policies
 func processExtAuthPolicy(
 	ctx PolicyCtx,
-	extAuth *agentgateway.ExtAuth,
+	extAuth *taegis.ExtAuth,
 	policy types.NamespacedName,
 ) (*api.Policy_Traffic, error) {
 	spec, err := buildExtAuthSpec(ctx, extAuth, policy)
@@ -1605,7 +1605,7 @@ func processExtAuthPolicy(
 
 func buildExtAuthSpec(
 	ctx PolicyCtx,
-	extAuth *agentgateway.ExtAuth,
+	extAuth *taegis.ExtAuth,
 	policy types.NamespacedName,
 ) (*api.TrafficPolicySpec_ExternalAuth, error) {
 	var errs []error
@@ -1627,7 +1627,7 @@ func buildExtAuthSpec(
 		FailureMode:    extAuthFailureMode(extAuth.FailureMode),
 	}
 	if g := extAuth.GRPC; g != nil {
-		metadata := castCELMap(g.RequestMetadata, func(key string, expr agentgateway.CELExpression) {
+		metadata := castCELMap(g.RequestMetadata, func(key string, expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth grpc requestMetadata %q is not a valid CEL expression: %s", key, expr))
 		})
 		p := &api.TrafficPolicySpec_ExternalAuth_GRPCProtocol{
@@ -1643,23 +1643,23 @@ func buildExtAuthSpec(
 			if h.Path != nil {
 				errs = append(errs, fmt.Errorf("extAuth http.path may not be set when url includes a path"))
 			} else {
-				expression := agentgateway.CELExpression(strconv.Quote(urlPath))
+				expression := taegis.CELExpression(strconv.Quote(urlPath))
 				pathExpression = &expression
 			}
 		}
-		path := castCELPtr(pathExpression, func(expr agentgateway.CELExpression) {
+		path := castCELPtr(pathExpression, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth http path is not a valid CEL expression: %s", expr))
 		})
-		redirect := castCELPtr(h.Redirect, func(expr agentgateway.CELExpression) {
+		redirect := castCELPtr(h.Redirect, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth http redirect is not a valid CEL expression: %s", expr))
 		})
-		body := castCELPtr(h.Body, func(expr agentgateway.CELExpression) {
+		body := castCELPtr(h.Body, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth http body is not a valid CEL expression: %s", expr))
 		})
-		addRequestHeaders := castCELMap(h.AddRequestHeaders, func(key string, expr agentgateway.CELExpression) {
+		addRequestHeaders := castCELMap(h.AddRequestHeaders, func(key string, expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth http addRequestHeaders %q is not a valid CEL expression: %s", key, expr))
 		})
-		metadata := castCELMap(h.ResponseMetadata, func(key string, expr agentgateway.CELExpression) {
+		metadata := castCELMap(h.ResponseMetadata, func(key string, expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth http responseMetadata %q is not a valid CEL expression: %s", key, expr))
 		})
 		p := &api.TrafficPolicySpec_ExternalAuth_HTTPProtocol{
@@ -1689,10 +1689,10 @@ func buildExtAuthSpec(
 		}
 	}
 	if cache := extAuth.Cache; cache != nil {
-		key := castCELSlice(cache.Key, func(expr agentgateway.CELExpression) {
+		key := castCELSlice(cache.Key, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth cache key is not a valid CEL expression: %s", expr))
 		})
-		ttl := castDurationOrCEL(cache.TTL, func(expr agentgateway.CELExpression) {
+		ttl := castDurationOrCEL(cache.TTL, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("extAuth cache ttl is not a valid CEL expression: %s", expr))
 		})
 		spec.Cache = &api.TrafficPolicySpec_ExternalAuth_Cache{
@@ -1706,7 +1706,7 @@ func buildExtAuthSpec(
 }
 
 // TranslateModelCallout translates the callout routing of a virtual model, excluding the fallback model.
-func TranslateModelCallout(ctx PolicyCtx, namespace string, callout *agentgateway.CalloutModelRouting) (*api.ModelRoute_VirtualModel_Callout, error) {
+func TranslateModelCallout(ctx PolicyCtx, namespace string, callout *taegis.CalloutModelRouting) (*api.ModelRoute_VirtualModel_Callout, error) {
 	var errs []error
 	be, inlinePolicies, parsedURL, err := buildPolicyBackendEndpoint(ctx, callout.PolicyBackendEndpoint, namespace)
 	if err != nil {
@@ -1715,13 +1715,13 @@ func TranslateModelCallout(ctx PolicyCtx, namespace string, callout *agentgatewa
 	spec := &api.ModelRoute_VirtualModel_Callout{
 		Target:         be,
 		InlinePolicies: inlinePolicies,
-		Headers: castCELMap(callout.Headers, func(key string, expr agentgateway.CELExpression) {
+		Headers: castCELMap(callout.Headers, func(key string, expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("callout headers %q is not a valid CEL expression: %s", key, expr))
 		}),
-		Body: castCELPtr(callout.Body, func(expr agentgateway.CELExpression) {
+		Body: castCELPtr(callout.Body, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("callout body is not a valid CEL expression: %s", expr))
 		}),
-		Transformation: castCELMap(callout.Transformation, func(key string, expr agentgateway.CELExpression) {
+		Transformation: castCELMap(callout.Transformation, func(key string, expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("callout transformation %q is not a valid CEL expression: %s", key, expr))
 		}),
 	}
@@ -1730,10 +1730,10 @@ func TranslateModelCallout(ctx PolicyCtx, namespace string, callout *agentgatewa
 	}
 	if cache := callout.Cache; cache != nil {
 		spec.Cache = &api.TrafficPolicySpec_ExternalAuth_Cache{
-			Key: castCELSlice(cache.Key, func(expr agentgateway.CELExpression) {
+			Key: castCELSlice(cache.Key, func(expr taegis.CELExpression) {
 				errs = append(errs, fmt.Errorf("callout cache key is not a valid CEL expression: %s", expr))
 			}),
-			Ttl: castDurationOrCEL(cache.TTL, func(expr agentgateway.CELExpression) {
+			Ttl: castDurationOrCEL(cache.TTL, func(expr taegis.CELExpression) {
 				errs = append(errs, fmt.Errorf("callout cache ttl is not a valid CEL expression: %s", expr))
 			}),
 			MaxEntries: ptr.OrDefault(cache.MaxEntries, 0),
@@ -1745,7 +1745,7 @@ func TranslateModelCallout(ctx PolicyCtx, namespace string, callout *agentgatewa
 // processExtProcPolicy processes ExtProc configuration and creates corresponding agentgateway policies
 func processExtProcTraffic(
 	ctx PolicyCtx,
-	extProc *agentgateway.ExtProc,
+	extProc *taegis.ExtProc,
 	policy types.NamespacedName,
 ) (*api.Policy_Traffic, error) {
 	var errs []error
@@ -1790,16 +1790,16 @@ func processExtProcTraffic(
 		}
 	}
 
-	spec.RequestAttributes = castCELMap(extProc.RequestAttributes, func(key string, expr agentgateway.CELExpression) {
+	spec.RequestAttributes = castCELMap(extProc.RequestAttributes, func(key string, expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("extProc requestAttributes %q is not a valid CEL expression: %s", key, expr))
 	})
-	spec.ResponseAttributes = castCELMap(extProc.ResponseAttributes, func(key string, expr agentgateway.CELExpression) {
+	spec.ResponseAttributes = castCELMap(extProc.ResponseAttributes, func(key string, expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("extProc responseAttributes %q is not a valid CEL expression: %s", key, expr))
 	})
 	if len(extProc.MetadataContext) > 0 {
 		spec.MetadataContext = make(map[string]*api.TrafficPolicySpec_ExtProc_NamespacedMetadataContext, len(extProc.MetadataContext))
 		for ns, ctx := range extProc.MetadataContext {
-			context := castCELMap(ctx, func(key string, expr agentgateway.CELExpression) {
+			context := castCELMap(ctx, func(key string, expr taegis.CELExpression) {
 				errs = append(errs, fmt.Errorf("extProc metadataContext %q/%q is not a valid CEL expression: %s", ns, key, expr))
 			})
 			spec.MetadataContext[ns] = &api.TrafficPolicySpec_ExtProc_NamespacedMetadataContext{Context: context}
@@ -1815,48 +1815,48 @@ func processExtProcTraffic(
 	}, errors.Join(errs...)
 }
 
-func toBodySendMode(mode agentgateway.BodySendMode) api.TrafficPolicySpec_ExtProc_BodySendMode {
+func toBodySendMode(mode taegis.BodySendMode) api.TrafficPolicySpec_ExtProc_BodySendMode {
 	switch mode {
-	case agentgateway.BodySendModeBuffered:
+	case taegis.BodySendModeBuffered:
 		return api.TrafficPolicySpec_ExtProc_BUFFERED
-	case agentgateway.BodySendModeBufferedPartial:
+	case taegis.BodySendModeBufferedPartial:
 		return api.TrafficPolicySpec_ExtProc_BUFFERED_PARTIAL
-	case agentgateway.BodySendModeFullDuplexStreamed:
+	case taegis.BodySendModeFullDuplexStreamed:
 		return api.TrafficPolicySpec_ExtProc_FULL_DUPLEX_STREAMED
 	default:
 		return api.TrafficPolicySpec_ExtProc_NONE
 	}
 }
 
-func toHeaderSendMode(mode agentgateway.HeaderSendMode) api.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode {
+func toHeaderSendMode(mode taegis.HeaderSendMode) api.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode {
 	switch mode {
-	case agentgateway.HeaderSendModeSkip:
+	case taegis.HeaderSendModeSkip:
 		return api.TrafficPolicySpec_ExtProc_SKIP
-	case agentgateway.HeaderSendModeSend:
+	case taegis.HeaderSendModeSend:
 		return api.TrafficPolicySpec_ExtProc_SEND
 	default:
 		return api.TrafficPolicySpec_ExtProc_SEND
 	}
 }
 
-func toTrailerSendMode(mode agentgateway.TrailerSendMode) api.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode {
+func toTrailerSendMode(mode taegis.TrailerSendMode) api.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode {
 	switch mode {
-	case agentgateway.TrailerSendModeSend:
+	case taegis.TrailerSendModeSend:
 		return api.TrafficPolicySpec_ExtProc_SEND
-	case agentgateway.TrailerSendModeSkip:
+	case taegis.TrailerSendModeSkip:
 		return api.TrafficPolicySpec_ExtProc_SKIP
 	default:
 		return api.TrafficPolicySpec_ExtProc_SEND
 	}
 }
 
-func phase(policyPhase *agentgateway.PolicyPhase) api.TrafficPolicySpec_PolicyPhase {
+func phase(policyPhase *taegis.PolicyPhase) api.TrafficPolicySpec_PolicyPhase {
 	var phase api.TrafficPolicySpec_PolicyPhase
 	if policyPhase != nil {
 		switch *policyPhase {
-		case agentgateway.PolicyPhasePreRouting:
+		case taegis.PolicyPhasePreRouting:
 			phase = api.TrafficPolicySpec_GATEWAY
-		case agentgateway.PolicyPhasePostRouting:
+		case taegis.PolicyPhasePostRouting:
 			phase = api.TrafficPolicySpec_ROUTE
 		}
 	}
@@ -1869,7 +1869,7 @@ func cast[T ~string](items []T) []string {
 	})
 }
 
-func castCELSlice(items []agentgateway.CELExpression, invalid func(agentgateway.CELExpression)) []string {
+func castCELSlice(items []taegis.CELExpression, invalid func(taegis.CELExpression)) []string {
 	if items == nil {
 		return nil
 	}
@@ -1883,7 +1883,7 @@ func castCELSlice(items []agentgateway.CELExpression, invalid func(agentgateway.
 	return res
 }
 
-func castCELMap(items map[string]agentgateway.CELExpression, invalid func(string, agentgateway.CELExpression)) map[string]string {
+func castCELMap(items map[string]taegis.CELExpression, invalid func(string, taegis.CELExpression)) map[string]string {
 	if items == nil {
 		return nil
 	}
@@ -1897,7 +1897,7 @@ func castCELMap(items map[string]agentgateway.CELExpression, invalid func(string
 	return res
 }
 
-func castCELPtr(item *agentgateway.CELExpression, invalid func(agentgateway.CELExpression)) *string {
+func castCELPtr(item *taegis.CELExpression, invalid func(taegis.CELExpression)) *string {
 	if item == nil {
 		return nil
 	}
@@ -1908,14 +1908,14 @@ func castCELPtr(item *agentgateway.CELExpression, invalid func(agentgateway.CELE
 	return res
 }
 
-func castCEL(item agentgateway.CELExpression, invalid func(agentgateway.CELExpression)) string {
+func castCEL(item taegis.CELExpression, invalid func(taegis.CELExpression)) string {
 	if !isCEL(item) {
 		invalid(item)
 	}
 	return string(item)
 }
 
-func durationToProto(value *agentgateway.Duration) *durationpb.Duration {
+func durationToProto(value *taegis.Duration) *durationpb.Duration {
 	if value == nil {
 		return nil
 	}
@@ -1924,15 +1924,15 @@ func durationToProto(value *agentgateway.Duration) *durationpb.Duration {
 
 // processAuthorizationPolicy processes Authorization configuration and creates corresponding Agw policies
 func processAuthorizationPolicy(
-	auth *agentgateway.Authorization,
-	policyPhase *agentgateway.PolicyPhase,
+	auth *taegis.Authorization,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
 	rbac, err := TranslateAuthorization(auth)
 	pol := &api.Policy{
 		Key:  basePolicyName + rbacPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Phase: phase(policyPhase),
@@ -1950,15 +1950,15 @@ func processAuthorizationPolicy(
 
 // TranslateAuthorization converts an Agentgateway authorization policy into
 // the data-plane RBAC representation.
-func TranslateAuthorization(auth *agentgateway.Authorization) (*api.TrafficPolicySpec_RBAC, error) {
+func TranslateAuthorization(auth *taegis.Authorization) (*api.TrafficPolicySpec_RBAC, error) {
 	var errs []error
 	var allowPolicies, denyPolicies, requirePolicies []string
-	policies := castCELSlice(auth.Policy.MatchExpressions, func(expr agentgateway.CELExpression) {
+	policies := castCELSlice(auth.Policy.MatchExpressions, func(expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("authorization matchExpression is not a valid CEL expression: %s", expr))
 	})
-	if auth.Action == agentgateway.AuthorizationPolicyActionDeny {
+	if auth.Action == taegis.AuthorizationPolicyActionDeny {
 		denyPolicies = append(denyPolicies, policies...)
-	} else if auth.Action == agentgateway.AuthorizationPolicyActionRequire {
+	} else if auth.Action == taegis.AuthorizationPolicyActionRequire {
 		requirePolicies = append(requirePolicies, policies...)
 	} else {
 		allowPolicies = append(allowPolicies, policies...)
@@ -1986,8 +1986,8 @@ func getTrafficPolicyName(trafficPolicyNs, trafficPolicyName string) string {
 // processRateLimitPolicy processes RateLimit configuration and creates corresponding agentgateway policies
 func processRateLimitPolicy(
 	ctx PolicyCtx,
-	rl *agentgateway.RateLimitsOrConditional,
-	policyPhase *agentgateway.PolicyPhase,
+	rl *taegis.RateLimitsOrConditional,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) ([]*api.Policy, error) {
@@ -1996,24 +1996,24 @@ func processRateLimitPolicy(
 		return processConcreteRateLimitPolicy(ctx, concrete, policyPhase, basePolicyName, policy)
 	}
 
-	var localEntries []agentgateway.ConditionalPolicyEntry[[]agentgateway.LocalRateLimit]
-	var globalEntries []agentgateway.ConditionalPolicyEntry[agentgateway.GlobalRateLimit]
-	var concurrencyEntries []agentgateway.ConditionalPolicyEntry[[]agentgateway.ConcurrencyLimit]
+	var localEntries []taegis.ConditionalPolicyEntry[[]taegis.LocalRateLimit]
+	var globalEntries []taegis.ConditionalPolicyEntry[taegis.GlobalRateLimit]
+	var concurrencyEntries []taegis.ConditionalPolicyEntry[[]taegis.ConcurrencyLimit]
 	for cond := range conditional {
 		if cond.Policy.Local != nil {
-			localEntries = append(localEntries, agentgateway.ConditionalPolicyEntry[[]agentgateway.LocalRateLimit]{
+			localEntries = append(localEntries, taegis.ConditionalPolicyEntry[[]taegis.LocalRateLimit]{
 				Condition: cond.Condition,
 				Policy:    cond.Policy.Local,
 			})
 		}
 		if cond.Policy.Concurrency != nil {
-			concurrencyEntries = append(concurrencyEntries, agentgateway.ConditionalPolicyEntry[[]agentgateway.ConcurrencyLimit]{
+			concurrencyEntries = append(concurrencyEntries, taegis.ConditionalPolicyEntry[[]taegis.ConcurrencyLimit]{
 				Condition: cond.Condition,
 				Policy:    cond.Policy.Concurrency,
 			})
 		}
 		if cond.Policy.Global != nil {
-			globalEntries = append(globalEntries, agentgateway.ConditionalPolicyEntry[agentgateway.GlobalRateLimit]{
+			globalEntries = append(globalEntries, taegis.ConditionalPolicyEntry[taegis.GlobalRateLimit]{
 				Condition: cond.Condition,
 				Policy:    *cond.Policy.Global,
 			})
@@ -2053,7 +2053,7 @@ func processRateLimitPolicy(
 	return agwPolicies, errors.Join(errs...)
 }
 
-func processConcreteRateLimitPolicy(ctx PolicyCtx, rl *agentgateway.RateLimits, policyPhase *agentgateway.PolicyPhase, basePolicyName string, policy types.NamespacedName) ([]*api.Policy, error) {
+func processConcreteRateLimitPolicy(ctx PolicyCtx, rl *taegis.RateLimits, policyPhase *taegis.PolicyPhase, basePolicyName string, policy types.NamespacedName) ([]*api.Policy, error) {
 	var agwPolicies []*api.Policy
 	var errs []error
 
@@ -2088,7 +2088,7 @@ func processConcreteRateLimitPolicy(ctx PolicyCtx, rl *agentgateway.RateLimits, 
 			tp.Traffic.Phase = phase(policyPhase)
 			agwPolicies = append(agwPolicies, &api.Policy{
 				Key:  basePolicyName + concurrencyLimitPolicySuffix,
-				Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+				Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 				Kind: tp,
 			})
 		}
@@ -2098,14 +2098,14 @@ func processConcreteRateLimitPolicy(ctx PolicyCtx, rl *agentgateway.RateLimits, 
 }
 
 // processConcurrencyLimitTraffic translates in-flight request limits.
-func processConcurrencyLimitTraffic(_ PolicyCtx, limits *[]agentgateway.ConcurrencyLimit, _ types.NamespacedName) (*api.Policy_Traffic, error) {
+func processConcurrencyLimitTraffic(_ PolicyCtx, limits *[]taegis.ConcurrencyLimit, _ types.NamespacedName) (*api.Policy_Traffic, error) {
 	var errs []error
 	rules := make([]*api.TrafficPolicySpec_ConcurrencyLimit_Rule, 0, len(*limits))
 	for _, limit := range *limits {
 		rule := &api.TrafficPolicySpec_ConcurrencyLimit_Rule{
 			Limit: uint32(limit.Limit), //nolint:gosec // G115: Limit is validated by kubebuilder to be >= 1
 		}
-		rule.Key = castCELPtr(limit.Key, func(expr agentgateway.CELExpression) {
+		rule.Key = castCELPtr(limit.Key, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("concurrency limit key is not a valid CEL expression: %s", expr))
 		})
 		rules = append(rules, rule)
@@ -2118,13 +2118,13 @@ func processConcurrencyLimitTraffic(_ PolicyCtx, limits *[]agentgateway.Concurre
 }
 
 // processLocalRateLimitPolicy processes local rate limiting configuration
-func processLocalRateLimitTraffic(_ PolicyCtx, limits *[]agentgateway.LocalRateLimit, _ types.NamespacedName) (*api.Policy_Traffic, error) {
+func processLocalRateLimitTraffic(_ PolicyCtx, limits *[]taegis.LocalRateLimit, _ types.NamespacedName) (*api.Policy_Traffic, error) {
 	var errs []error
 	rules := make([]*api.TrafficPolicySpec_LocalRateLimit_Rule, 0, len(*limits))
 	for _, limit := range *limits {
 		rule := &api.TrafficPolicySpec_LocalRateLimit_Rule{
 			Type: api.TrafficPolicySpec_LocalRateLimit_REQUEST,
-			Key: castCELPtr(limit.Key, func(expr agentgateway.CELExpression) {
+			Key: castCELPtr(limit.Key, func(expr taegis.CELExpression) {
 				errs = append(errs, fmt.Errorf("local rate limit key is not a valid CEL expression: %s", expr))
 			}),
 		}
@@ -2139,11 +2139,11 @@ func processLocalRateLimitTraffic(_ PolicyCtx, limits *[]agentgateway.LocalRateL
 		rule.MaxTokens = capacity + uint64(ptr.OrEmpty(limit.Burst)) //nolint:gosec // G115: Burst is non-negative, safe for uint64
 		rule.TokensPerFill = capacity
 		switch limit.Unit {
-		case agentgateway.LocalRateLimitUnitSeconds:
+		case taegis.LocalRateLimitUnitSeconds:
 			rule.FillInterval = durationpb.New(time.Second)
-		case agentgateway.LocalRateLimitUnitMinutes:
+		case taegis.LocalRateLimitUnitMinutes:
 			rule.FillInterval = durationpb.New(time.Minute)
-		case agentgateway.LocalRateLimitUnitHours:
+		case taegis.LocalRateLimitUnitHours:
 			rule.FillInterval = durationpb.New(time.Hour)
 		}
 		rules = append(rules, rule)
@@ -2163,17 +2163,17 @@ func processLocalRateLimitTraffic(_ PolicyCtx, limits *[]agentgateway.LocalRateL
 	}}, errors.Join(errs...)
 }
 
-func processLocalRateLimitPolicy(limits []agentgateway.LocalRateLimit, policyPhase *agentgateway.PolicyPhase, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
+func processLocalRateLimitPolicy(limits []taegis.LocalRateLimit, policyPhase *taegis.PolicyPhase, basePolicyName string, policy types.NamespacedName) (*api.Policy, error) {
 	tp, err := processLocalRateLimitTraffic(PolicyCtx{}, &limits, policy)
 	tp.Traffic.Phase = phase(policyPhase)
 	return &api.Policy{
 		Key:  basePolicyName + localRateLimitPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: tp,
 	}, err
 }
 
-func processGlobalRateLimitTraffic(ctx PolicyCtx, grl *agentgateway.GlobalRateLimit, policy types.NamespacedName) (*api.Policy_Traffic, error) {
+func processGlobalRateLimitTraffic(ctx PolicyCtx, grl *taegis.GlobalRateLimit, policy types.NamespacedName) (*api.Policy_Traffic, error) {
 	var errs []error
 	be, inlinePolicies, _, err := buildPolicyBackendEndpoint(ctx, grl.PolicyBackendEndpoint, policy.Namespace)
 	if err != nil {
@@ -2205,8 +2205,8 @@ func processGlobalRateLimitTraffic(ctx PolicyCtx, grl *agentgateway.GlobalRateLi
 
 func processGlobalRateLimitPolicy(
 	ctx PolicyCtx,
-	grl agentgateway.GlobalRateLimit,
-	policyPhase *agentgateway.PolicyPhase,
+	grl taegis.GlobalRateLimit,
+	policyPhase *taegis.PolicyPhase,
 	basePolicyName string,
 	policy types.NamespacedName,
 ) (*api.Policy, error) {
@@ -2216,14 +2216,14 @@ func processGlobalRateLimitPolicy(
 	// Build the RemoteRateLimit policy that agentgateway expects
 	p := &api.Policy{
 		Key:  basePolicyName + globalRateLimitPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: tp,
 	}
 
 	return p, err
 }
 
-func processRateLimitDescriptor(descriptor agentgateway.RateLimitDescriptor) (*api.TrafficPolicySpec_RemoteRateLimit_Descriptor, error) {
+func processRateLimitDescriptor(descriptor taegis.RateLimitDescriptor) (*api.TrafficPolicySpec_RemoteRateLimit_Descriptor, error) {
 	entries := make([]*api.TrafficPolicySpec_RemoteRateLimit_Entry, 0, len(descriptor.Entries))
 	var errs []error
 
@@ -2238,7 +2238,7 @@ func processRateLimitDescriptor(descriptor agentgateway.RateLimitDescriptor) (*a
 	}
 
 	rlType := api.TrafficPolicySpec_RemoteRateLimit_REQUESTS
-	if descriptor.Unit != nil && *descriptor.Unit == agentgateway.RateLimitUnitTokens {
+	if descriptor.Unit != nil && *descriptor.Unit == taegis.RateLimitUnitTokens {
 		rlType = api.TrafficPolicySpec_RemoteRateLimit_TOKENS
 	}
 	var cost *string
@@ -2264,22 +2264,22 @@ func processRateLimitDescriptor(descriptor agentgateway.RateLimitDescriptor) (*a
 	}, errors.Join(errs...)
 }
 
-func extAuthFailureMode(mode agentgateway.FailureMode) api.TrafficPolicySpec_ExternalAuth_FailureMode {
-	if mode == agentgateway.FailOpen {
+func extAuthFailureMode(mode taegis.FailureMode) api.TrafficPolicySpec_ExternalAuth_FailureMode {
+	if mode == taegis.FailOpen {
 		return api.TrafficPolicySpec_ExternalAuth_ALLOW
 	}
 	return api.TrafficPolicySpec_ExternalAuth_DENY
 }
 
-func remoteRateLimitFailureMode(mode agentgateway.FailureMode) api.TrafficPolicySpec_RemoteRateLimit_FailureMode {
-	if mode == agentgateway.FailOpen {
+func remoteRateLimitFailureMode(mode taegis.FailureMode) api.TrafficPolicySpec_RemoteRateLimit_FailureMode {
+	if mode == taegis.FailOpen {
 		return api.TrafficPolicySpec_RemoteRateLimit_FAIL_OPEN
 	}
 	return api.TrafficPolicySpec_RemoteRateLimit_FAIL_CLOSED
 }
 
-func extProcFailureMode(mode agentgateway.FailureMode) api.TrafficPolicySpec_ExtProc_FailureMode {
-	if mode == agentgateway.FailOpen {
+func extProcFailureMode(mode taegis.FailureMode) api.TrafficPolicySpec_ExtProc_FailureMode {
+	if mode == taegis.FailOpen {
 		return api.TrafficPolicySpec_ExtProc_FAIL_OPEN
 	}
 	return api.TrafficPolicySpec_ExtProc_FAIL_CLOSED
@@ -2331,7 +2331,7 @@ func CheckBackendRefGrant(ctx PolicyCtx, ref gwv1.BackendObjectReference, defaul
 	return nil
 }
 
-func buildPolicyBackendEndpoint(ctx PolicyCtx, endpoint agentgateway.PolicyBackendEndpoint, defaultNS string) (*api.BackendReference, []*api.BackendPolicySpec, *url.URL, error) {
+func buildPolicyBackendEndpoint(ctx PolicyCtx, endpoint taegis.PolicyBackendEndpoint, defaultNS string) (*api.BackendReference, []*api.BackendPolicySpec, *url.URL, error) {
 	if endpoint.BackendRef != nil {
 		ref, err := BuildBackendRef(ctx, *endpoint.BackendRef, defaultNS)
 		return ref, nil, nil, err
@@ -2387,10 +2387,10 @@ func toJSONValue(j apiextensionsv1.JSON) (string, error) {
 	return string(marshaled), nil
 }
 
-func processCSRFPolicy(csrf *agentgateway.CSRF, basePolicyName string, policy types.NamespacedName) *api.Policy {
+func processCSRFPolicy(csrf *taegis.CSRF, basePolicyName string, policy types.NamespacedName) *api.Policy {
 	csrfPolicy := &api.Policy{
 		Key:  basePolicyName + csrfPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Traffic{
 			Traffic: &api.TrafficPolicySpec{
 				Kind: &api.TrafficPolicySpec_Csrf{
@@ -2408,7 +2408,7 @@ func processCSRFPolicy(csrf *agentgateway.CSRF, basePolicyName string, policy ty
 // processTransformationPolicy processes transformation configuration and creates corresponding Agw policies
 func processTransformationTraffic(
 	_ PolicyCtx,
-	transformation *agentgateway.Transformation,
+	transformation *taegis.Transformation,
 	_ types.NamespacedName,
 ) (*api.Policy_Traffic, error) {
 	var errs []error
@@ -2437,7 +2437,7 @@ func processTransformationTraffic(
 }
 
 // convertTransformSpec converts transformation specs to agentgateway format
-func convertTransformSpec(spec *agentgateway.Transform) (*api.TrafficPolicySpec_TransformationPolicy_Transform, error) {
+func convertTransformSpec(spec *taegis.Transform) (*api.TrafficPolicySpec_TransformationPolicy_Transform, error) {
 	if spec == nil {
 		return nil, nil
 	}
@@ -2510,7 +2510,7 @@ func convertTransformSpec(spec *agentgateway.Transform) (*api.TrafficPolicySpec_
 }
 
 // Checks if the expression is a valid CEL expression
-func isCEL(expr agentgateway.CELExpression) bool {
+func isCEL(expr taegis.CELExpression) bool {
 	key := xxhash.Sum64String(string(expr))
 	if valid, found := celValidationCache.Get(key); found {
 		return valid
@@ -2521,7 +2521,7 @@ func isCEL(expr agentgateway.CELExpression) bool {
 	return valid
 }
 
-func IsValidCELExpression(expr agentgateway.CELExpression) bool {
+func IsValidCELExpression(expr taegis.CELExpression) bool {
 	return isCEL(expr)
 }
 
@@ -2604,12 +2604,12 @@ func DefaultString[T ~string](s *T, def string) string {
 // to prevent phantom chains and section-scoped over-attachment.
 func BackendReferencesFromPolicy(
 	ctx krt.HandlerContext,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 	references ReferenceIndex,
 	agw *AgwCollections,
 	grants ReferenceGrantChecker,
 ) []*PolicyAttachment {
-	return BackendReferencesFromPolicyForSource(ctx, policy, references, agw, grants, wellknown.AgentgatewayPolicyGVK)
+	return BackendReferencesFromPolicyForSource(ctx, policy, references, agw, grants, wellknown.TaegisPolicyGVK)
 }
 
 // BackendReferencesFromPolicyForSource emits policy backend attachments using
@@ -2617,14 +2617,14 @@ func BackendReferencesFromPolicy(
 // metadata.
 func BackendReferencesFromPolicyForSource(
 	ctx krt.HandlerContext,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 	references ReferenceIndex,
 	agw *AgwCollections,
 	grants ReferenceGrantChecker,
 	sourceGVK schema.GroupVersionKind,
 ) []*PolicyAttachment {
 	if sourceGVK == (schema.GroupVersionKind{}) {
-		sourceGVK = wellknown.AgentgatewayPolicyGVK
+		sourceGVK = wellknown.TaegisPolicyGVK
 	}
 	s := policy.Spec
 	self := utils.TypedNamespacedName{
@@ -2687,7 +2687,7 @@ func BackendReferencesFromPolicyForSource(
 
 // PolicyOrConditionalSeq iterates over all concrete policy objects whether conditional or explicit.
 func PolicyOrConditionalSeq[T any, P interface {
-	agentgateway.ConditionalPolicy[T]
+	taegis.ConditionalPolicy[T]
 	comparable
 }](p P) iter.Seq[T] {
 	var zero P
@@ -2708,7 +2708,7 @@ func PolicyOrConditionalSeq[T any, P interface {
 	}
 }
 
-func referencedBackendsFromPolicy(ctx krt.HandlerContext, policy *agentgateway.AgentgatewayPolicy, agw *AgwCollections, grants ReferenceGrantChecker, sourceGVK schema.GroupVersionKind) []utils.TypedNamespacedName {
+func referencedBackendsFromPolicy(ctx krt.HandlerContext, policy *taegis.TaegisPolicy, agw *AgwCollections, grants ReferenceGrantChecker, sourceGVK schema.GroupVersionKind) []utils.TypedNamespacedName {
 	var backends []utils.TypedNamespacedName
 	for _, ref := range referencedBackendRefsFromPolicy(policy) {
 		kind := ptr.OrDefault(ref.Kind, wellknown.ServiceKind)
@@ -2725,7 +2725,7 @@ func referencedBackendsFromPolicy(ctx krt.HandlerContext, policy *agentgateway.A
 	return backends
 }
 
-func referencedBackendRefsFromPolicy(policy *agentgateway.AgentgatewayPolicy) []gwv1.BackendObjectReference {
+func referencedBackendRefsFromPolicy(policy *taegis.TaegisPolicy) []gwv1.BackendObjectReference {
 	var backends []gwv1.BackendObjectReference
 	app := func(ref gwv1.BackendObjectReference) {
 		backends = append(backends, ref)
@@ -2776,19 +2776,19 @@ func referencedBackendRefsFromPolicy(policy *agentgateway.AgentgatewayPolicy) []
 	return backends
 }
 
-func BackendReferencesFromBackendPolicy(s *agentgateway.BackendFull, app func(ref gwv1.BackendObjectReference)) {
+func BackendReferencesFromBackendPolicy(s *taegis.BackendFull, app func(ref gwv1.BackendObjectReference)) {
 	appP := func(ref *gwv1.BackendObjectReference) {
 		if ref != nil {
 			app(*ref)
 		}
 	}
-	appTunnel := func(backend *agentgateway.BackendSimple) {
+	appTunnel := func(backend *taegis.BackendSimple) {
 		if backend != nil && backend.Tunnel != nil {
 			appP(backend.Tunnel.BackendRef)
 		}
 	}
 	appAuxiliaryTunnel := func(backend interface {
-		BackendSimple() *agentgateway.BackendSimple
+		BackendSimple() *taegis.BackendSimple
 	}) {
 		appTunnel(backend.BackendSimple())
 	}

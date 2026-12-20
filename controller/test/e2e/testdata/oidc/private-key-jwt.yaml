@@ -30,8 +30,8 @@ stringData:
 ---
 # Endpoints and keys come from the discovery document of hack/testbox/dummy_oidc.go, which
 # advertises private_key_jwt. The client authenticates with a signed client assertion.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-private-key-jwt
   namespace: agentgateway-base

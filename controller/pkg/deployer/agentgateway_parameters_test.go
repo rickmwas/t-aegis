@@ -24,14 +24,14 @@ import (
 	"k8s.io/utils/ptr"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/annotations"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient/fake"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/collections"
-	"github.com/agentgateway/agentgateway/controller/pkg/schemes"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/annotations"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient/fake"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/collections"
+	"github.com/rickmwas/t-aegis/controller/pkg/schemes"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func newSyncedSecretClient(t *testing.T, objects ...common.KubeObject) kclient.Client[*corev1.Secret] {
@@ -95,11 +95,11 @@ func TestGetPortsValuesTCPAndUDPOnSamePort(t *testing.T) {
 	assert.Equal(t, map[string]string{"listener-53": "53/TCP", "udp-53": "53/UDP"}, got)
 }
 
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_Image(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
-				Image: &agentgateway.Image{
+func TestTaegisParametersApplier_ApplyToHelmValues_Image(t *testing.T) {
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
+				Image: &taegis.Image{
 					Registry:   new("custom.registry.io"),
 					Repository: new("custom/agentgateway"),
 					Tag:        new("v1.0.0"),
@@ -108,7 +108,7 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_Image(t *testing.T) {
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}
@@ -121,10 +121,10 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_Image(t *testing.T) {
 	assert.Equal(t, "v1.0.0", *vals.Agentgateway.Image.Tag)
 }
 
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_Resources(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
+func TestTaegisParametersApplier_ApplyToHelmValues_Resources(t *testing.T) {
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
 				Resources: &corev1.ResourceRequirements{
 					Limits: corev1.ResourceList{
 						corev1.ResourceMemory: resource.MustParse("512Mi"),
@@ -139,7 +139,7 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_Resources(t *testing.T)
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}
@@ -151,10 +151,10 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_Resources(t *testing.T)
 	assert.Equal(t, "500m", vals.Agentgateway.Resources.Limits.Cpu().String())
 }
 
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_Env(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
+func TestTaegisParametersApplier_ApplyToHelmValues_Env(t *testing.T) {
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
 				Env: []corev1.EnvVar{
 					{Name: "CUSTOM_VAR", Value: "custom_value"},
 					{Name: "ANOTHER_VAR", Value: "another_value"},
@@ -163,7 +163,7 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_Env(t *testing.T) {
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}
@@ -175,10 +175,10 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_Env(t *testing.T) {
 	assert.Equal(t, "ANOTHER_VAR", vals.Agentgateway.Env[1].Name)
 }
 
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_PreservesSessionKeyEnvVar(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
+func TestTaegisParametersApplier_ApplyToHelmValues_PreservesSessionKeyEnvVar(t *testing.T) {
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
 				Env: []corev1.EnvVar{
 					{Name: "SESSION_KEY", Value: "inline-key"},
 					{Name: "CUSTOM_VAR", Value: "custom_value"},
@@ -187,7 +187,7 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_PreservesSessionKeyEnvV
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}
@@ -216,66 +216,66 @@ func TestResolvedParameters_ResolveWorkloadKind(t *testing.T) {
 	tests := []struct {
 		desc     string
 		resolved *resolvedParameters
-		want     agentgateway.AgentgatewayParametersWorkloadKind
+		want     taegis.TaegisParametersWorkloadKind
 	}{
 		{
 			desc:     "default Deployment",
 			resolved: &resolvedParameters{},
-			want:     agentgateway.AgentgatewayParametersWorkloadDeployment,
+			want:     taegis.TaegisParametersWorkloadDeployment,
 		},
 		{
 			desc: "GatewayClass DaemonSet",
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
-			want: agentgateway.AgentgatewayParametersWorkloadDaemonSet,
+			want: taegis.TaegisParametersWorkloadDaemonSet,
 		},
 		{
 			desc: "Gateway DaemonSet",
 			resolved: &resolvedParameters{
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
-			want: agentgateway.AgentgatewayParametersWorkloadDaemonSet,
+			want: taegis.TaegisParametersWorkloadDaemonSet,
 		},
 		{
 			desc: "Gateway overrides Deployment to DaemonSet",
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
-			want: agentgateway.AgentgatewayParametersWorkloadDaemonSet,
+			want: taegis.TaegisParametersWorkloadDaemonSet,
 		},
 		{
 			desc: "Gateway overrides DaemonSet to Deployment",
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
-			want: agentgateway.AgentgatewayParametersWorkloadDeployment,
+			want: taegis.TaegisParametersWorkloadDeployment,
 		},
 	}
 
@@ -289,7 +289,7 @@ func TestResolvedParameters_ResolveWorkloadKind(t *testing.T) {
 }
 
 func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
-	overlay := &agentgateway.KubernetesResourceOverlay{}
+	overlay := &taegis.KubernetesResourceOverlay{}
 	tests := []struct {
 		desc            string
 		resolved        *resolvedParameters
@@ -301,7 +301,7 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
 					"",
-					agentgateway.AgentgatewayParametersOverlays{
+					taegis.TaegisParametersOverlays{
 						Deployment:          overlay,
 						Service:             overlay,
 						PodDisruptionBudget: overlay,
@@ -309,8 +309,8 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{
 						HorizontalPodAutoscaler: overlay,
 						ServiceAccount:          overlay,
 					},
@@ -322,8 +322,8 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{
 						DaemonSet: overlay,
 						Service:   overlay,
 					},
@@ -331,7 +331,7 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
 					"",
-					agentgateway.AgentgatewayParametersOverlays{
+					taegis.TaegisParametersOverlays{
 						DaemonSet:           overlay,
 						PodDisruptionBudget: overlay,
 					},
@@ -343,13 +343,13 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{DaemonSet: overlay},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{DaemonSet: overlay},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
 			wantErrContains: []string{"GatewayClass", "class-agwp", "daemonSet", "Deployment"},
@@ -359,13 +359,13 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{DaemonSet: overlay},
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{DaemonSet: overlay},
 				),
 			},
 			wantErrContains: []string{"Gateway", "gateway-agwp", "daemonSet", "Deployment"},
@@ -375,13 +375,13 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{Deployment: overlay},
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{Deployment: overlay},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
 			wantErrContains: []string{"GatewayClass", "class-agwp", "deployment", "DaemonSet"},
@@ -391,13 +391,13 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{Deployment: overlay},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{Deployment: overlay},
 				),
 			},
 			wantErrContains: []string{"Gateway", "gateway-agwp", "deployment", "DaemonSet"},
@@ -407,15 +407,15 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 			resolved: &resolvedParameters{
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDeployment,
-					agentgateway.AgentgatewayParametersOverlays{
+					taegis.TaegisParametersWorkloadDeployment,
+					taegis.TaegisParametersOverlays{
 						HorizontalPodAutoscaler: overlay,
 					},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{},
 				),
 			},
 			wantErrContains: []string{
@@ -431,12 +431,12 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 				gatewayClassAGWP: agentgatewayParametersWithWorkloadKind(
 					"class-agwp",
 					"",
-					agentgateway.AgentgatewayParametersOverlays{},
+					taegis.TaegisParametersOverlays{},
 				),
 				gatewayAGWP: agentgatewayParametersWithWorkloadKind(
 					"gateway-agwp",
-					agentgateway.AgentgatewayParametersWorkloadDaemonSet,
-					agentgateway.AgentgatewayParametersOverlays{
+					taegis.TaegisParametersWorkloadDaemonSet,
+					taegis.TaegisParametersOverlays{
 						HorizontalPodAutoscaler: overlay,
 					},
 				),
@@ -468,33 +468,33 @@ func TestResolvedParameters_ValidateWorkloadOverlays(t *testing.T) {
 
 func agentgatewayParametersWithWorkloadKind(
 	name string,
-	kind agentgateway.AgentgatewayParametersWorkloadKind,
-	overlays agentgateway.AgentgatewayParametersOverlays,
-) *agentgateway.AgentgatewayParameters {
-	params := &agentgateway.AgentgatewayParameters{
+	kind taegis.TaegisParametersWorkloadKind,
+	overlays taegis.TaegisParametersOverlays,
+) *taegis.TaegisParameters {
+	params := &taegis.TaegisParameters{
 		Name:      name,
 		Namespace: "default",
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: overlays,
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: overlays,
 		},
 	}
 	if kind != "" {
-		params.Spec.Workload = &agentgateway.AgentgatewayParametersWorkload{Kind: kind}
+		params.Spec.Workload = &taegis.TaegisParametersWorkload{Kind: kind}
 	}
 
 	return params
 }
 
-func TestAgentgatewayParametersApplier_ApplyOverlaysToObjects(t *testing.T) {
+func TestTaegisParametersApplier_ApplyOverlaysToObjects(t *testing.T) {
 	specPatch := []byte(`{
 		"replicas": 3
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Deployment: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Deployment: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{
 							"overlay-label": "overlay-value",
 						},
@@ -505,7 +505,7 @@ func TestAgentgatewayParametersApplier_ApplyOverlaysToObjects(t *testing.T) {
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 
 	deployment := &appsv1.Deployment{
 		APIVersion: "apps/v1",
@@ -525,8 +525,8 @@ func TestAgentgatewayParametersApplier_ApplyOverlaysToObjects(t *testing.T) {
 	assert.Equal(t, "overlay-value", result.Labels["overlay-label"])
 }
 
-func TestAgentgatewayParametersApplier_ApplyOverlaysToObjects_NilParams(t *testing.T) {
-	applier := NewAgentgatewayParametersApplier(nil)
+func TestTaegisParametersApplier_ApplyOverlaysToObjects_NilParams(t *testing.T) {
+	applier := NewTaegisParametersApplier(nil)
 
 	deployment := &appsv1.Deployment{
 		APIVersion: "apps/v1",
@@ -568,8 +568,8 @@ func TestGetObjsToDeploy_MergesSupportResourceOverlays(t *testing.T) {
 			GatewayClassName: gwv1.ObjectName(wellknown.DefaultAgwClassName),
 			Infrastructure: &gwv1.GatewayInfrastructure{
 				ParametersRef: &gwv1.LocalParametersReference{
-					Group: agentgateway.GroupName,
-					Kind:  gwv1.Kind(wellknown.AgentgatewayParametersGVK.Kind),
+					Group: taegis.GroupName,
+					Kind:  gwv1.Kind(wellknown.TaegisParametersGVK.Kind),
 					Name:  gwParamsName,
 				},
 			},
@@ -586,25 +586,25 @@ func TestGetObjsToDeploy_MergesSupportResourceOverlays(t *testing.T) {
 		Spec: gwv1.GatewayClassSpec{
 			ControllerName: gwv1.GatewayController(wellknown.DefaultAgwControllerName),
 			ParametersRef: &gwv1.ParametersReference{
-				Group:     agentgateway.GroupName,
-				Kind:      gwv1.Kind(wellknown.AgentgatewayParametersGVK.Kind),
+				Group:     taegis.GroupName,
+				Kind:      gwv1.Kind(wellknown.TaegisParametersGVK.Kind),
 				Name:      classParamsName,
 				Namespace: &paramsNamespace,
 			},
 		},
 	}
-	classParams := &agentgateway.AgentgatewayParameters{
+	classParams := &taegis.TaegisParameters{
 		Name: classParamsName, Namespace: namespace,
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				PodDisruptionBudget: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				PodDisruptionBudget: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"shared": "class"},
 					},
 					Spec: &apiextensionsv1.JSON{Raw: classMinAvailable},
 				},
-				HorizontalPodAutoscaler: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+				HorizontalPodAutoscaler: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"shared": "class"},
 					},
 					Spec: &apiextensionsv1.JSON{Raw: classHPA},
@@ -612,18 +612,18 @@ func TestGetObjsToDeploy_MergesSupportResourceOverlays(t *testing.T) {
 			},
 		},
 	}
-	gwParams := &agentgateway.AgentgatewayParameters{
+	gwParams := &taegis.TaegisParameters{
 		Name: gwParamsName, Namespace: namespace,
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				PodDisruptionBudget: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				PodDisruptionBudget: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"shared": "gateway"},
 					},
 					Spec: &apiextensionsv1.JSON{Raw: gatewayMinAvailable},
 				},
-				HorizontalPodAutoscaler: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+				HorizontalPodAutoscaler: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"shared": "gateway"},
 					},
 					Spec: &apiextensionsv1.JSON{Raw: gatewayHPA},
@@ -634,8 +634,8 @@ func TestGetObjsToDeploy_MergesSupportResourceOverlays(t *testing.T) {
 
 	fakeClient := fake.NewClient(t, gw, gwc, classParams, gwParams)
 	inputs := &Inputs{
-		ImageDefaults: &agentgateway.Image{
-			Registry:   new("cr.agentgateway.dev"),
+		ImageDefaults: &taegis.Image{
+			Registry:   new("cr.taegis.dev"),
 			Repository: new("agentgateway"),
 			Tag:        new("latest"),
 		},
@@ -688,7 +688,7 @@ func TestGetObjsToDeploy_MergesSupportResourceOverlays(t *testing.T) {
 	assert.Equal(t, "Deployment", hpa.Spec.ScaleTargetRef.Kind)
 }
 
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_RawConfig(t *testing.T) {
+func TestTaegisParametersApplier_ApplyToHelmValues_RawConfig(t *testing.T) {
 	rawConfigJSON := []byte(`{
 		"tracing": {
 			"otlpEndpoint": "http://jaeger:4317"
@@ -698,15 +698,15 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_RawConfig(t *testing.T)
 		}
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
 				RawConfig: &apiextensionsv1.JSON{Raw: rawConfigJSON},
 			},
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}
@@ -715,16 +715,16 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_RawConfig(t *testing.T)
 	assert.Equal(t, vals.Agentgateway.RawConfig.Raw, rawConfigJSON)
 }
 
-// TestAgentgatewayParametersApplier_ApplyToHelmValues_NoAliasing verifies that
+// TestTaegisParametersApplier_ApplyToHelmValues_NoAliasing verifies that
 // applying GatewayClass AGWP followed by Gateway AGWP does not mutate the
 // cached GatewayClass object. This reproduces a bug where the first Apply
 // returned a pointer alias to configs.Resources, and the second Apply mutated
 // that alias via maps.Copy when merging requests/limits.
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_NoAliasing(t *testing.T) {
+func TestTaegisParametersApplier_ApplyToHelmValues_NoAliasing(t *testing.T) {
 	// Simulate the cached GatewayClass AGWP with resource limits.
-	gatewayClassAGWP := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
+	gatewayClassAGWP := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
 				Resources: &corev1.ResourceRequirements{
 					Limits: corev1.ResourceList{
 						corev1.ResourceCPU:    resource.MustParse("500m"),
@@ -736,9 +736,9 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_NoAliasing(t *testing.T
 	}
 
 	// Simulate the cached Gateway AGWP with resource requests.
-	gatewayAGWP := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
+	gatewayAGWP := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
 				Resources: &corev1.ResourceRequirements{
 					Requests: corev1.ResourceList{
 						corev1.ResourceCPU:    resource.MustParse("250m"),
@@ -756,8 +756,8 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_NoAliasing(t *testing.T
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}
-	NewAgentgatewayParametersApplier(gatewayClassAGWP).ApplyToHelmValues(vals)
-	NewAgentgatewayParametersApplier(gatewayAGWP).ApplyToHelmValues(vals)
+	NewTaegisParametersApplier(gatewayClassAGWP).ApplyToHelmValues(vals)
+	NewTaegisParametersApplier(gatewayAGWP).ApplyToHelmValues(vals)
 
 	// The merged result should have both the GWC limits and the GW requests.
 	require.NotNil(t, vals.Agentgateway.Resources)
@@ -775,7 +775,7 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_NoAliasing(t *testing.T
 		"cached GatewayClass Requests must remain nil")
 }
 
-func TestAgentgatewayParametersApplier_ApplyToHelmValues_RawConfigWithLogging(t *testing.T) {
+func TestTaegisParametersApplier_ApplyToHelmValues_RawConfigWithLogging(t *testing.T) {
 	// rawConfig has logging.format, but typed Logging.Format should take precedence
 	// (merging happens in helm template, but here we test both are passed through)
 	rawConfigJSON := []byte(`{
@@ -787,18 +787,18 @@ func TestAgentgatewayParametersApplier_ApplyToHelmValues_RawConfigWithLogging(t 
 		}
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersConfigs: agentgateway.AgentgatewayParametersConfigs{
-				Logging: &agentgateway.AgentgatewayParametersLogging{
-					Format: agentgateway.AgentgatewayParametersLoggingText,
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersConfigs: taegis.TaegisParametersConfigs{
+				Logging: &taegis.TaegisParametersLogging{
+					Format: taegis.TaegisParametersLoggingText,
 				},
 				RawConfig: &apiextensionsv1.JSON{Raw: rawConfigJSON},
 			},
 		},
 	}
 
-	applier := NewAgentgatewayParametersApplier(params)
+	applier := NewTaegisParametersApplier(params)
 	vals := &HelmConfig{
 		Agentgateway: &AgentgatewayHelmGateway{},
 	}

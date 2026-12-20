@@ -13,7 +13,7 @@ package deployer
 // the API server.
 //
 // This means tests here accurately reflect what happens when users apply
-// AgentgatewayParameters with `kubectl apply --server-side`, helm 4 in default
+// TaegisParameters with `kubectl apply --server-side`, helm 4 in default
 // `--server-side` mode, Argo CD with ServerSideApply set to true, etc. If a
 // user uses regular `kubectl apply` with null values in overlay fields, the
 // nulls will be stripped and the strategic merge patch won't see them. That's
@@ -27,13 +27,13 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient/fake"
-	pkgdeployer "github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/schemes"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/fsutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/version"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient/fake"
+	pkgdeployer "github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/schemes"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/fsutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func mockVersion(t *testing.T) {
@@ -76,8 +76,8 @@ wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBtestcertdata
 
 	tests := []HelmTestCase{
 		{
-			Name:      "agentgateway",
-			InputFile: "agentgateway",
+			Name:      "t-aegis",
+			InputFile: "t-aegis",
 			Validate: func(t *testing.T, outputYaml string) {
 				t.Helper()
 				assert.Contains(t, outputYaml, "kind: Deployment",
@@ -107,7 +107,7 @@ wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBtestcertdata
 			Validate:  EmptySecurityContextValidator(),
 		},
 		{
-			Name:      "agentgateway-infrastructure with AgentgatewayParameters",
+			Name:      "agentgateway-infrastructure with TaegisParameters",
 			InputFile: "agentgateway-infrastructure",
 		},
 		{
@@ -292,12 +292,12 @@ wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBtestcertdata
 			},
 		},
 		{
-			// Test merging GWC and GW AgentgatewayParameters.
+			// Test merging GWC and GW TaegisParameters.
 			Name:      "agentgateway both GWC and GW have parametersRef",
 			InputFile: "agentgateway-both-gwc-and-gw-have-params",
 		},
 		{
-			// Test deep merging of AgentgatewayParameters between GWC and GW.
+			// Test deep merging of TaegisParameters between GWC and GW.
 			// When GWC sets some fields and GW sets other fields within the same
 			// struct, the merging should preserve both.
 			Name:      "agentgateway deep merging - istio and resources fields",
@@ -564,7 +564,7 @@ wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBtestcertdata
 			},
 		},
 		{
-			// Custom configmap name via AgentgatewayParameters deployment overlay:
+			// Custom configmap name via TaegisParameters deployment overlay:
 			Name:      "agentgateway with custom configmap name via overlay",
 			InputFile: "agentgateway-custom-configmap",
 		},

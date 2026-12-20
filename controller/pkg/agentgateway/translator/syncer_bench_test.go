@@ -26,11 +26,11 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	agwv1alpha1 "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/krtxds"
+	agwv1alpha1 "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/krtxds"
 )
 
 // BenchmarkSyncer benchmarks the full syncer stack against scenarios built from
@@ -100,7 +100,7 @@ func gatewayConfigs() ([]string, []benchConfig) {
 	}
 	return gateways, []benchConfig{
 		{Template: "node"},
-		{Template: "gatewayclass", Vars: map[string]any{"className": "agentgateway", "controller": "agentgateway.dev/agentgateway"}},
+		{Template: "gatewayclass", Vars: map[string]any{"className": "agentgateway", "controller": "taegis.dev/agentgateway"}},
 		{Template: "gatewayclass", Name: "other-gatewayclass", Vars: map[string]any{"className": "other", "controller": "example.com/other"}},
 		{Template: "gateway", Name: "agentgateway", Namespace: "gateways", Vars: map[string]any{"className": "agentgateway"}},
 		{Template: "tls-secret", Name: "agentgateway", Namespace: "gateways"},
@@ -378,10 +378,10 @@ var mutableInputs = []mutableInput{
 	input(func(c *plugins.AgwCollections) *krt.Collection[*gwv1.ListenerSet] { return &c.ListenerSets }),
 	input(func(c *plugins.AgwCollections) *krt.Collection[*gwv1.HTTPRoute] { return &c.HTTPRoutes }),
 	input(func(c *plugins.AgwCollections) *krt.Collection[*gwv1.GRPCRoute] { return &c.GRPCRoutes }),
-	input(func(c *plugins.AgwCollections) *krt.Collection[*agwv1alpha1.AgentgatewayPolicy] {
-		return &c.AgentgatewayPolicies
+	input(func(c *plugins.AgwCollections) *krt.Collection[*agwv1alpha1.TaegisPolicy] {
+		return &c.TaegisPolicies
 	}),
-	input(func(c *plugins.AgwCollections) *krt.Collection[*agwv1alpha1.AgentgatewayBackend] { return &c.Backends }),
+	input(func(c *plugins.AgwCollections) *krt.Collection[*agwv1alpha1.TaegisBackend] { return &c.Backends }),
 }
 
 type mutableInput struct {

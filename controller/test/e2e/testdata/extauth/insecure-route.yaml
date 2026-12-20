@@ -16,7 +16,7 @@ spec:
 ---
 # TODO: add support for disable
 #apiVersion: gateway.kgateway.dev/v1alpha1
-#kind: AgentgatewayPolicy
+#kind: TaegisPolicy
 #metadata:
 #  name: insecure-route-policy
 #spec:

@@ -32,8 +32,8 @@ spec:
         value: /anything/team1/foo
     backendRefs:
       - name: route-backend
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
   - matches:
     - path:
         type: PathPrefix
@@ -57,11 +57,11 @@ spec:
         value: /anything/team1/grandchild/foo
     backendRefs:
       - name: grandchild
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: grandchild
   namespace: grandchild
@@ -70,8 +70,8 @@ spec:
     host: grandchild.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: route-backend
   namespace: team1
@@ -83,11 +83,11 @@ spec:
     tunnel:
       backendRef:
         name: backend-policy
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: backend-policy
   namespace: team1
@@ -96,8 +96,8 @@ spec:
     host: backend-policy.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: policy
   namespace: team1
@@ -106,8 +106,8 @@ spec:
     host: policy.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: team1
@@ -121,8 +121,8 @@ spec:
       grpc: {}
       backendRef:
         name: policy
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: ReferenceGrant
@@ -215,7 +215,7 @@ output:
     policy:
       key: traffic/team1/agw:extauth:team1/child-team1-foo
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: team1
       target:
@@ -320,7 +320,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

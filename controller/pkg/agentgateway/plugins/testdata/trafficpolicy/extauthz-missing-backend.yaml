@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: grpc
   namespace: default
@@ -30,7 +30,7 @@ output:
     policy:
       key: traffic/default/grpc:extauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: grpc
         namespace: default
       target:
@@ -48,8 +48,8 @@ output:
             allowPartialMessage: true
             maxRequestBytes: 1024
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: grpc
     namespace: default
@@ -72,4 +72,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

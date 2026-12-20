@@ -927,7 +927,7 @@ function UiRecovery({ fileOwned }: { fileOwned: boolean }) {
 	return (
 		<>
 			<p>
-				If sign-in does not work, run this on the machine running agentgateway to stop the UI
+				If sign-in does not work, run this on the machine running t-aegis to stop the UI
 				requiring sign-in (15000 is the default admin port):
 			</p>
 			<div className="auth-recovery">

@@ -11,13 +11,13 @@ spec:
     protocol: HTTP
     allowedRoutes:
       kinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
       namespaces:
         from: Same
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: wildcard-model
   namespace: default
@@ -30,8 +30,8 @@ spec:
   visibility: Internal
   provider: OpenAI
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: missing-model-target
   namespace: default
@@ -50,8 +50,8 @@ spec:
         model: gpt-working
         weight: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: wildcard-model-target-without-model
   namespace: default
@@ -65,8 +65,8 @@ spec:
       - modelRef:
           name: wildcard-model
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: conditional-missing-model-target
   namespace: default
@@ -84,8 +84,8 @@ spec:
           name: wildcard-model
         model: gpt-working
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: conditional-invalid-when
   namespace: default
@@ -104,8 +104,8 @@ spec:
           name: wildcard-model
         model: gpt-working
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: callout-cross-namespace-without-grant
   namespace: default
@@ -255,8 +255,8 @@ output:
       match:
         model: gpt-*
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: callout-cross-namespace-without-grant
     namespace: default
@@ -265,25 +265,25 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
       - lastTransitionTime: fake
         message: 'failed to build callout: backendRef other/router not accessible
-          to an AgentgatewayModel in namespace "default" (missing a ReferenceGrant?)'
+          to an TaegisModel in namespace "default" (missing a ReferenceGrant?)'
         reason: Invalid
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: virtual-model-errors
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: conditional-invalid-when
     namespace: default
@@ -292,7 +292,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -302,15 +302,15 @@ status:
         reason: Invalid
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: virtual-model-errors
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: conditional-missing-model-target
     namespace: default
@@ -319,7 +319,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -328,15 +328,15 @@ status:
         reason: Invalid
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: virtual-model-errors
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: missing-model-target
     namespace: default
@@ -345,7 +345,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -354,15 +354,15 @@ status:
         reason: Invalid
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: virtual-model-errors
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: wildcard-model
     namespace: default
@@ -371,7 +371,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -380,15 +380,15 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: virtual-model-errors
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: wildcard-model-target-without-model
     namespace: default
@@ -397,7 +397,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -407,7 +407,7 @@ status:
         reason: Invalid
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -458,5 +458,5 @@ status:
         type: ResolvedRefs
       name: llm
       supportedKinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel

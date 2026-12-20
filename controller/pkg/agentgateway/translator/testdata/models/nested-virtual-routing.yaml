@@ -14,8 +14,8 @@ spec:
     protocol: HTTP
     allowedRoutes:
       kinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
       namespaces:
         from: Same
 ---
@@ -32,8 +32,8 @@ spec:
     protocol: HTTP
     allowedRoutes:
       kinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
       namespaces:
         from: Same
 ---
@@ -46,8 +46,8 @@ spec:
   ports:
   - port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: guardrail-webhook-policy
   namespace: default
@@ -60,8 +60,8 @@ spec:
     http:
       requestTimeout: 5s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: guarded
   namespace: default
@@ -88,8 +88,8 @@ spec:
             name: guardrail-webhook
             port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: ha
   namespace: default
@@ -106,8 +106,8 @@ spec:
           name: guarded
         priority: 0
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: pool
   namespace: default
@@ -123,8 +123,8 @@ spec:
       - modelRef:
           name: ha
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: entry
   namespace: default
@@ -215,7 +215,7 @@ output:
           requestTimeout: 5s
       key: default/guardrail-webhook-policy:backend-http:default/guardrail-webhook.default.svc.cluster.local
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: guardrail-webhook-policy
         namespace: default
       target:
@@ -320,7 +320,7 @@ output:
           requestTimeout: 5s
       key: default/guardrail-webhook-policy:backend-http:default/guardrail-webhook.default.svc.cluster.local
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: guardrail-webhook-policy
         namespace: default
       target:
@@ -328,8 +328,8 @@ output:
           hostname: guardrail-webhook.default.svc.cluster.local
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: entry
     namespace: default
@@ -338,7 +338,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -347,15 +347,15 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: public-gateway
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: guarded
     namespace: default
@@ -364,7 +364,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -373,15 +373,15 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: internal-gateway
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: ha
     namespace: default
@@ -390,7 +390,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -399,15 +399,15 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: public-gateway
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: pool
     namespace: default
@@ -416,7 +416,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -425,7 +425,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -476,8 +476,8 @@ status:
         type: ResolvedRefs
       name: llm
       supportedKinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
 - apiVersion: gateway.networking.k8s.io/v1
   kind: Gateway
   metadata:
@@ -522,5 +522,5 @@ status:
         type: ResolvedRefs
       name: llm
       supportedKinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel

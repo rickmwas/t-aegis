@@ -25,12 +25,12 @@ export function McpClientSetupPage() {
 	const derivedUrl = mcpGatewayUrl(runtime.data?.config?.endpoints.mcp, selectedEndpoint?.path);
 	const [serverUrl, setServerUrl] = useState(derivedUrl);
 	const [serverUrlTouched, setServerUrlTouched] = useState(false);
-	const [serverName, setServerName] = useState('agentgateway');
+	const [serverName, setServerName] = useState('t-aegis');
 	const [bearerToken, setBearerToken] = useState('');
 	const [selectedIntegration, setSelectedIntegration] = useState('claude-code');
 
 	const effectiveUrl = serverUrlTouched ? serverUrl : derivedUrl;
-	const effectiveName = serverName.trim() || 'agentgateway';
+	const effectiveName = serverName.trim() || 't-aegis';
 	const hasTargets = endpoints.some(endpoint => endpoint.targets.length > 0);
 	const recipes = mcpClientRecipes({
 		url: effectiveUrl.trim(),
@@ -94,7 +94,7 @@ export function McpClientSetupPage() {
 						<Input
 							value={serverName}
 							onChange={event => setServerName(event.target.value)}
-							placeholder="agentgateway"
+							placeholder="t-aegis"
 						/>
 					</Field>
 					<Field
@@ -158,10 +158,10 @@ function mcpClientRecipes(args: {
 		: '';
 	const codexCommand = `codex mcp add ${shellName} --url ${shellUrl}`;
 	const codexCli = args.bearerToken
-		? `export AGENTGATEWAY_MCP_TOKEN=${shellQuote(args.bearerToken)}\n${codexCommand} --bearer-token-env-var AGENTGATEWAY_MCP_TOKEN`
+		? `export TAEGIS_MCP_TOKEN=${shellQuote(args.bearerToken)}\n${codexCommand} --bearer-token-env-var TAEGIS_MCP_TOKEN`
 		: codexCommand;
 	const codexTomlAuth = args.bearerToken
-		? '\n# bearer_token_env_var = "AGENTGATEWAY_MCP_TOKEN"'
+		? '\n# bearer_token_env_var = "TAEGIS_MCP_TOKEN"'
 		: '';
 	const gooseYamlHeaders = authHeader
 		? `\n    headers:\n      Authorization: ${JSON.stringify(authHeader)}`
@@ -174,7 +174,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'claude-code',
 			title: 'Claude Code',
-			description: 'Register agentgateway as a remote HTTP MCP server in Claude Code.',
+			description: 'Register t-aegis as a remote HTTP MCP server in Claude Code.',
 			icon: 'claude',
 			language: 'bash',
 			code: `claude mcp add --transport http ${shellName} ${shellUrl}${shellHeader}`
@@ -182,7 +182,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'claude-desktop',
 			title: 'Claude Desktop',
-			description: 'Connect Claude Desktop to agentgateway as a custom MCP connector.',
+			description: 'Connect Claude Desktop to t-aegis as a custom MCP connector.',
 			icon: 'claude',
 			steps: [
 				<Fragment key="open-connectors">
@@ -201,7 +201,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'codex',
 			title: 'Codex CLI',
-			description: 'Add agentgateway as a remote MCP server in Codex CLI.',
+			description: 'Add t-aegis as a remote MCP server in Codex CLI.',
 			icon: 'codex',
 			steps: [
 				<Fragment key="cli">
@@ -219,7 +219,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'cursor',
 			title: 'Cursor',
-			description: 'Connect Cursor to agentgateway via .cursor/mcp.json.',
+			description: 'Connect Cursor to t-aegis via .cursor/mcp.json.',
 			icon: 'cursor',
 			steps: [
 				<Fragment key="add-config">
@@ -248,7 +248,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'vscode',
 			title: 'VS Code',
-			description: 'Connect VS Code Copilot agent mode to agentgateway via .vscode/mcp.json.',
+			description: 'Connect VS Code Copilot agent mode to t-aegis via .vscode/mcp.json.',
 			icon: 'copilot',
 			steps: [
 				<Fragment key="add-config">
@@ -277,7 +277,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'windsurf',
 			title: 'Windsurf',
-			description: 'Connect Windsurf to agentgateway via mcp_config.json.',
+			description: 'Connect Windsurf to t-aegis via mcp_config.json.',
 			icon: 'windsurf',
 			steps: [
 				<Fragment key="add-config">
@@ -304,7 +304,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'opencode',
 			title: 'OpenCode',
-			description: 'Connect OpenCode to agentgateway as a remote MCP server.',
+			description: 'Connect OpenCode to t-aegis as a remote MCP server.',
 			icon: 'opencode',
 			steps: [
 				<Fragment key="add-config">
@@ -334,7 +334,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'goose',
 			title: 'Goose',
-			description: 'Connect Goose to agentgateway as a streamable HTTP extension.',
+			description: 'Connect Goose to t-aegis as a streamable HTTP extension.',
 			icon: 'goose',
 			steps: [
 				<Fragment key="add-config">
@@ -356,7 +356,7 @@ function mcpClientRecipes(args: {
 		{
 			id: 'continue',
 			title: 'Continue',
-			description: 'Connect Continue to agentgateway via .continue/mcpServers.',
+			description: 'Connect Continue to t-aegis via .continue/mcpServers.',
 			icon: 'continue',
 			steps: [
 				<Fragment key="add-config">
@@ -377,7 +377,7 @@ mcpServers:
 		{
 			id: 'mcp-inspector',
 			title: 'MCP Inspector',
-			description: 'Inspect tools, resources, and prompts on agentgateway with MCP Inspector.',
+			description: 'Inspect tools, resources, and prompts on t-aegis with MCP Inspector.',
 			icon: 'mcp',
 			language: 'bash',
 			code: `npx @modelcontextprotocol/inspector ${continuation}

@@ -8,9 +8,9 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	"istio.io/istio/pkg/util/sets"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
 )
 
 var logger = logging.New("jwks_store")

@@ -12,8 +12,8 @@ import (
 	"k8s.io/client-go/tools/record"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var log = logging.New("nack/publisher")

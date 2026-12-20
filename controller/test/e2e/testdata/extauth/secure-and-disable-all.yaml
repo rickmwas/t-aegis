@@ -15,7 +15,7 @@ spec:
 ---
 # TODO: add support for disable
 #apiVersion: gateway.kgateway.dev/v1alpha1
-#kind: AgentgatewayPolicy
+#kind: TaegisPolicy
 #metadata:
 #  name: insecure-route-policy2
 #spec:
@@ -28,8 +28,8 @@ spec:
 #      disable: {}
 ---
 ## On a route that is not part of the gw gateway opt in
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: secure-route-policy2
 spec:

@@ -5,8 +5,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	pkgversion "github.com/agentgateway/agentgateway/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	pkgversion "github.com/rickmwas/t-aegis/controller/pkg/version"
 )
 
 func Command() flag.Command {

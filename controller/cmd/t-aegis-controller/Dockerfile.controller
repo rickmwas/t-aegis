@@ -1,0 +1,9 @@
+FROM cgr.dev/chainguard/static
+
+ARG GOARCH=amd64
+
+COPY t-aegis-controller-linux-$GOARCH /usr/local/bin/t-aegis-controller
+
+USER 10101
+
+ENTRYPOINT ["/usr/local/bin/t-aegis-controller"]

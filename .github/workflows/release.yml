@@ -39,8 +39,8 @@ env:
   CARGO_TERM_COLOR: always
   CI: true
   CARGO_BUILD_WARNINGS: deny
-  REGISTRY_IMAGE: ghcr.io/${{ github.repository_owner }}/agentgateway
-  CONTROLLER_REGISTRY_IMAGE: ghcr.io/${{ github.repository_owner }}/controller
+  REGISTRY_IMAGE: ghcr.io/${{ github.repository_owner }}/t-aegis
+  CONTROLLER_REGISTRY_IMAGE: ghcr.io/${{ github.repository_owner }}/t-aegis-controller
   VEX_FILE: .github/vex/openvex.json
   # Note: /charts is added to this
   CHART_REGISTRY_IMAGE_BASE: ghcr.io/${{ github.repository_owner }}
@@ -80,9 +80,9 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
-            os: blacksmith-8vcpu-ubuntu-2404
+            os: ubuntu-24.04
           - platform: linux/arm64
-            os: blacksmith-8vcpu-ubuntu-2404-arm
+            os: ubuntu-24.04-arm
     env:
       VERSION: ${{ needs.setup.outputs.version }}
     steps:
@@ -210,10 +210,10 @@ jobs:
       matrix:
         include:
           - platform: linux/amd64
-            os: blacksmith-8vcpu-ubuntu-2404
+            os: ubuntu-24.04
             goarch: amd64
           - platform: linux/arm64
-            os: blacksmith-8vcpu-ubuntu-2404-arm
+            os: ubuntu-24.04-arm
             goarch: arm64
     defaults:
       run:
@@ -252,7 +252,7 @@ jobs:
           ./cmd/agentgateway
 
     - name: Copy Dockerfile
-      run: cp cmd/agentgateway/Dockerfile.agentgateway _output/pkg/agentgateway/
+      run: cp cmd/agentgateway/Dockerfile.controller _output/pkg/agentgateway/
 
     - name: Docker meta
       id: meta
@@ -268,7 +268,7 @@ jobs:
       uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
       with:
         context: controller/_output/pkg/agentgateway
-        file: controller/_output/pkg/agentgateway/Dockerfile.agentgateway
+        file: controller/_output/pkg/agentgateway/Dockerfile.controller
         build-args: |
           GOARCH=${{ matrix.goarch }}
         platforms: ${{ matrix.platform }}
@@ -404,15 +404,15 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: blacksmith-8vcpu-ubuntu-2404
+          - os: ubuntu-24.04
             target: x86_64-unknown-linux-musl
             name: linux
-          - os: blacksmith-8vcpu-ubuntu-2404-arm
+          - os: ubuntu-24.04-arm
             target: aarch64-unknown-linux-musl
             # arm64 musl fails with jemalloc: https://github.com/tikv/jemallocator/issues/146
-            extra_cargo_args: "--no-default-features --features agentgateway-app/mimalloc,agentgateway-app/crypto-aws-lc"
+            extra_cargo_args: "--no-default-features --features taegis-app/mimalloc,taegis-app/crypto-aws-lc"
             name: linux-arm
-          - os: macos-26
+          - os: macos-15
             target: aarch64-apple-darwin
             name: mac
           - os: windows-2025
@@ -448,10 +448,10 @@ jobs:
       with:
         name: release-binary-${{ matrix.name }}
         path: |
-          target/${{ matrix.target }}/release/agentgateway
-          target/${{ matrix.target }}/release/agentgateway.exe
+          target/${{ matrix.target }}/release/t-aegis
+          target/${{ matrix.target }}/release/t-aegis.exe
 
-  build-agctl:
+  build-taegisctl:
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_call' || ! github.event.inputs.skip_gh_release }}
     needs:
       - setup
@@ -473,19 +473,19 @@ jobs:
       with:
         go-version-file: go.mod
         cache: false
-    - name: Build agctl
-      run: make agctl-release
+    - name: Build taegisctl
+      run: make taegisctl-release
     - name: Generate checksums
-      working-directory: controller/_output/pkg/agctl
+      working-directory: controller/_output/pkg/taegisctl
       run: |
-        for bin in agctl-*; do
+        for bin in taegisctl-*; do
           sha256sum "${bin}" > "${bin}.sha256"
         done
     - name: Upload Artifact
       uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
       with:
-        name: release-binary-agctl
-        path: controller/_output/pkg/agctl/agctl-*
+        name: release-binary-taegisctl
+        path: controller/_output/pkg/taegisctl/taegisctl-*
         if-no-files-found: error
 
   release:
@@ -496,8 +496,8 @@ jobs:
     - push-controller-image
     - push-helm-charts
     - build
-    - build-agctl
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    - build-taegisctl
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     env:
@@ -512,53 +512,53 @@ jobs:
       run: |
         ls -R
         mkdir outputs
-        mv release-binary-mac/agentgateway outputs/agentgateway-darwin-arm64
-        sha256sum outputs/agentgateway-darwin-arm64 > outputs/agentgateway-darwin-arm64.sha256
-        mv release-binary-linux/agentgateway outputs/agentgateway-linux-amd64
-        sha256sum outputs/agentgateway-linux-amd64 > outputs/agentgateway-linux-amd64.sha256
-        mv release-binary-linux-arm/agentgateway outputs/agentgateway-linux-arm64
-        sha256sum outputs/agentgateway-linux-arm64 > outputs/agentgateway-linux-arm64.sha256
-        mv release-binary-windows/agentgateway.exe outputs/agentgateway-windows-amd64.exe
-        sha256sum outputs/agentgateway-windows-amd64.exe > outputs/agentgateway-windows-amd64.exe.sha256
+        mv release-binary-mac/t-aegis outputs/t-aegis-darwin-arm64
+        sha256sum outputs/t-aegis-darwin-arm64 > outputs/t-aegis-darwin-arm64.sha256
+        mv release-binary-linux/t-aegis outputs/t-aegis-linux-amd64
+        sha256sum outputs/t-aegis-linux-amd64 > outputs/t-aegis-linux-amd64.sha256
+        mv release-binary-linux-arm/t-aegis outputs/t-aegis-linux-arm64
+        sha256sum outputs/t-aegis-linux-arm64 > outputs/t-aegis-linux-arm64.sha256
+        mv release-binary-windows/t-aegis.exe outputs/t-aegis-windows-amd64.exe
+        sha256sum outputs/t-aegis-windows-amd64.exe > outputs/t-aegis-windows-amd64.exe.sha256
         shopt -s nullglob
-        agctl_files=(release-binary-agctl/agctl-*)
+        taegisctl_files=(release-binary-taegisctl/taegisctl-*)
         shopt -u nullglob
-        if [ ${#agctl_files[@]} -eq 0 ]; then
-          echo "No agctl binaries found in release-binary-agctl/" >&2
+        if [ ${#taegisctl_files[@]} -eq 0 ]; then
+          echo "No taegisctl binaries found in release-binary-taegisctl/" >&2
           exit 1
         fi
-        mv "${agctl_files[@]}" outputs/
-        # Checksums are generated alongside the binaries in the build-agctl
+        mv "${taegisctl_files[@]}" outputs/
+        # Checksums are generated alongside the binaries in the build-taegisctl
         # job; verify them instead of recomputing.
-        (cd outputs && sha256sum -c agctl-*.sha256)
+        (cd outputs && sha256sum -c taegisctl-*.sha256)
     - name: Create GitHub Release
       uses: softprops/action-gh-release@153bb8e04406b158c6c84fc1615b65b24149a1fe # v2.6.1
       with:
         files: |
-          outputs/agentgateway-*
-          outputs/agctl-*
+          outputs/t-aegis-*
+          outputs/taegisctl-*
         tag_name: ${{ github.ref_name }}
         prerelease: ${{ contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
         generate_release_notes: true
         body: |
-          🎉 Welcome to the ${{ env.VERSION }} release of the agentgateway project!
+          🎉 Welcome to the ${{ env.VERSION }} release of T-Aegis!
 
           ## Artifacts
 
           **Docker images** are available:
-          * `cr.agentgateway.dev/agentgateway:v${{ env.VERSION }}`
-          * `cr.agentgateway.dev/controller:v${{ env.VERSION }}`
+          * `ghcr.io/rickmwas/t-aegis:v${{ env.VERSION }}`
+          * `ghcr.io/rickmwas/t-aegis-controller:v${{ env.VERSION }}`
 
           **Helm charts** are available:
-          * `cr.agentgateway.dev/charts/agentgateway:v${{ env.VERSION }}`
-          * `cr.agentgateway.dev/charts/agentgateway-crds:v${{ env.VERSION }}`
-          * `cr.agentgateway.dev/charts/agentgateway-standalone:v${{ env.VERSION }}`
+          * `ghcr.io/rickmwas/charts/t-aegis:v${{ env.VERSION }}`
+          * `ghcr.io/rickmwas/charts/t-aegis-crds:v${{ env.VERSION }}`
+          * `ghcr.io/rickmwas/charts/t-aegis-standalone:v${{ env.VERSION }}`
 
-          **Binaries** for `agentgateway` and the `agctl` CLI are available below.
+          **Binaries** for `t-aegis` and the `taegisctl` CLI are available below.
 
           ## Quick Start
 
-          Follow the [Kubernetes](https://agentgateway.dev/docs/kubernetes/latest/documentation/quickstart/) or [Standalone](https://agentgateway.dev/docs/standalone/latest/documentation/quickstart/) quick start guide to get started!
+          Follow the [Kubernetes](https://t-aegis.terraseptsolutions.com/docs/getting-started/kubernetes) or [Standalone](https://t-aegis.terraseptsolutions.com/docs/getting-started/standalone) quick start guide to get started!
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       if: startsWith(github.ref, 'refs/tags/')

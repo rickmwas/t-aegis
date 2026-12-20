@@ -22,16 +22,16 @@ import (
 	inf "sigs.k8s.io/gateway-api-inference-extension/api/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var logger = logging.New("deployer")
 
-// allowedRenderedGVKs are the kinds the proxy templates and the AgentgatewayParameters overlays produce.
+// allowedRenderedGVKs are the kinds the proxy templates and the TaegisParameters overlays produce.
 var allowedRenderedGVKs = sets.New(
 	wellknown.DeploymentGVK,
 	wellknown.DaemonSetGVK,

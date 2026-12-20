@@ -11,9 +11,9 @@ import (
 	"istio.io/istio/pkg/test/util/assert"
 	"k8s.io/apimachinery/pkg/types"
 
-	apitests "github.com/agentgateway/agentgateway/controller/api/tests"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
+	apitests "github.com/rickmwas/t-aegis/controller/api/tests"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
 )
 
 const (
@@ -21,8 +21,8 @@ const (
 	ancestorGatewayGroup     = "gateway.networking.k8s.io"
 	ancestorGatewayKind      = "Gateway"
 	ancestorListenerSetKind  = "ListenerSet"
-	ancestorBackendGroup     = "agentgateway.dev"
-	ancestorBackendKind      = "AgentgatewayBackend"
+	ancestorBackendGroup     = "t-aegis.terraseptsolutions.com"
+	ancestorBackendKind      = "TaegisBackend"
 	ancestorServiceKind      = "Service"
 )
 
@@ -61,7 +61,7 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
 `
 
 var gatewayYAMLTemplate = template.Must(template.New("gateway").Parse(`apiVersion: gateway.networking.k8s.io/v1
@@ -259,8 +259,8 @@ spec:
           {{- end }}
 `))
 
-var agentgatewayBackendYAMLTemplate = template.Must(template.New("agentgatewaybackend").Parse(`apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+var agentgatewayBackendYAMLTemplate = template.Must(template.New("taegisbackend").Parse(`apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: "{{ .Target.Name }}"
   namespace: "{{ .Target.Namespace }}"

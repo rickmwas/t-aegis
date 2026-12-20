@@ -6,9 +6,9 @@ import (
 
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (
@@ -25,7 +25,7 @@ const (
 
 func translateFrontendPolicyToAgw(
 	policyCtx PolicyCtx,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 ) ([]*api.Policy, error) {
 	frontend := policy.Spec.Frontend
 	if frontend == nil {
@@ -87,7 +87,7 @@ func translateFrontendPolicyToAgw(
 	return agwPolicies, errors.Join(errs...)
 }
 
-func translateFrontendTracing(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy, name string) (*api.Policy, error) {
+func translateFrontendTracing(ctx PolicyCtx, policy *taegis.TaegisPolicy, name string) (*api.Policy, error) {
 	tracing := policy.Spec.Frontend.Tracing
 	var errs []error
 	provider, inlinePolicies, parsedURL, err := buildPolicyBackendEndpoint(ctx, tracing.PolicyBackendEndpoint, policy.Namespace)
@@ -132,28 +132,28 @@ func translateFrontendTracing(ctx PolicyCtx, policy *agentgateway.AgentgatewayPo
 
 	var randomSampling *string
 	if tracing.RandomSampling != nil {
-		randomSampling = castCELPtr(tracing.RandomSampling, func(expr agentgateway.CELExpression) {
+		randomSampling = castCELPtr(tracing.RandomSampling, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("frontend tracing randomSampling is not a valid CEL expression: %s", expr))
 		})
 	}
 
 	var clientSampling *string
 	if tracing.ClientSampling != nil {
-		clientSampling = castCELPtr(tracing.ClientSampling, func(expr agentgateway.CELExpression) {
+		clientSampling = castCELPtr(tracing.ClientSampling, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("frontend tracing clientSampling is not a valid CEL expression: %s", expr))
 		})
 	}
 
 	var parentNotSampled *string
 	if tracing.ParentNotSampled != nil {
-		parentNotSampled = castCELPtr(tracing.ParentNotSampled, func(expr agentgateway.CELExpression) {
+		parentNotSampled = castCELPtr(tracing.ParentNotSampled, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("frontend tracing parentNotSampled is not a valid CEL expression: %s", expr))
 		})
 	}
 
 	var filter *string
 	if tracing.Filter != nil {
-		filter = castCELPtr(tracing.Filter, func(expr agentgateway.CELExpression) {
+		filter = castCELPtr(tracing.Filter, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("frontend tracing filter is not a valid CEL expression: %s", expr))
 		})
 	}
@@ -168,9 +168,9 @@ func translateFrontendTracing(ctx PolicyCtx, policy *agentgateway.AgentgatewayPo
 
 	var protocol api.FrontendPolicySpec_Tracing_Protocol
 	switch tracing.Protocol {
-	case agentgateway.OTLPProtocolGrpc:
+	case taegis.OTLPProtocolGrpc:
 		protocol = api.FrontendPolicySpec_Tracing_GRPC
-	case agentgateway.OTLPProtocolHttp:
+	case taegis.OTLPProtocolHttp:
 		protocol = api.FrontendPolicySpec_Tracing_HTTP
 	default:
 		// Default to GRPC.
@@ -182,7 +182,7 @@ func translateFrontendTracing(ctx PolicyCtx, policy *agentgateway.AgentgatewayPo
 
 	tracingPolicy := &api.Policy{
 		Key:  name + frontendTracingPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Tracing_{Tracing: &api.FrontendPolicySpec_Tracing{
@@ -210,18 +210,18 @@ func translateFrontendTracing(ctx PolicyCtx, policy *agentgateway.AgentgatewayPo
 	return tracingPolicy, errors.Join(errs...)
 }
 
-func translateFrontendAccessLog(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy, name string) (*api.Policy, error) {
+func translateFrontendAccessLog(ctx PolicyCtx, policy *taegis.TaegisPolicy, name string) (*api.Policy, error) {
 	logging := policy.Spec.Frontend.AccessLog
 	spec := &api.FrontendPolicySpec_Logging{}
 	var errs []error
 	if preset := logging.Preset; preset != nil {
 		switch *preset {
-		case agentgateway.AccessLogPresetOtel:
+		case taegis.AccessLogPresetOtel:
 			spec.Preset = api.FrontendPolicySpec_Logging_OTEL
 		}
 	}
 	if f := logging.Filter; f != nil {
-		spec.Filter = castCELPtr(f, func(expr agentgateway.CELExpression) {
+		spec.Filter = castCELPtr(f, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("frontend accessLog filter is not a valid CEL expression: %s", expr))
 		})
 	}
@@ -255,9 +255,9 @@ func translateFrontendAccessLog(ctx PolicyCtx, policy *agentgateway.Agentgateway
 
 		var protocol api.FrontendPolicySpec_Logging_OtlpAccessLog_Protocol
 		switch otlp.Protocol {
-		case agentgateway.OTLPProtocolGrpc:
+		case taegis.OTLPProtocolGrpc:
 			protocol = api.FrontendPolicySpec_Logging_OtlpAccessLog_GRPC
-		case agentgateway.OTLPProtocolHttp:
+		case taegis.OTLPProtocolHttp:
 			protocol = api.FrontendPolicySpec_Logging_OtlpAccessLog_HTTP
 		default:
 			protocol = api.FrontendPolicySpec_Logging_OtlpAccessLog_GRPC
@@ -276,7 +276,7 @@ func translateFrontendAccessLog(ctx PolicyCtx, policy *agentgateway.Agentgateway
 
 		var filter *string
 		if f := otlp.Filter; f != nil {
-			filter = castCELPtr(f, func(expr agentgateway.CELExpression) {
+			filter = castCELPtr(f, func(expr taegis.CELExpression) {
 				errs = append(errs, fmt.Errorf("frontend accessLog OTLP filter is not a valid CEL expression: %s", expr))
 			})
 		}
@@ -312,7 +312,7 @@ func translateFrontendAccessLog(ctx PolicyCtx, policy *agentgateway.Agentgateway
 
 	loggingPolicy := &api.Policy{
 		Key:  name + frontendLoggingPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Logging_{
@@ -329,7 +329,7 @@ func translateFrontendAccessLog(ctx PolicyCtx, policy *agentgateway.Agentgateway
 	return loggingPolicy, errors.Join(errs...)
 }
 
-func translateFrontendTCP(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateFrontendTCP(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	tcp := policy.Spec.Frontend.TCP
 	spec := &api.FrontendPolicySpec_TCP{}
 	if ka := tcp.KeepAlive; ka != nil {
@@ -347,7 +347,7 @@ func translateFrontendTCP(policy *agentgateway.AgentgatewayPolicy, name string) 
 
 	tcpPolicy := &api.Policy{
 		Key:  name + frontendTcpPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Tcp{
@@ -364,15 +364,15 @@ func translateFrontendTCP(policy *agentgateway.AgentgatewayPolicy, name string) 
 	return tcpPolicy
 }
 
-func translateFrontendProxyProtocol(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateFrontendProxyProtocol(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	proxy := policy.Spec.Frontend.ProxyProtocol
 	version := api.FrontendPolicySpec_ProxyProtocol_V2
 	switch proxy.Version {
-	case agentgateway.ProxyProtocolVersionV1:
+	case taegis.ProxyProtocolVersionV1:
 		version = api.FrontendPolicySpec_ProxyProtocol_V1
-	case agentgateway.ProxyProtocolVersionAll:
+	case taegis.ProxyProtocolVersionAll:
 		version = api.FrontendPolicySpec_ProxyProtocol_ALL
-	case agentgateway.ProxyProtocolVersionV2, "":
+	case taegis.ProxyProtocolVersionV2, "":
 		version = api.FrontendPolicySpec_ProxyProtocol_V2
 	default:
 		logger.Warn("unknown proxy protocol version", "version", proxy.Version)
@@ -380,9 +380,9 @@ func translateFrontendProxyProtocol(policy *agentgateway.AgentgatewayPolicy, nam
 
 	mode := api.FrontendPolicySpec_ProxyProtocol_STRICT
 	switch proxy.Mode {
-	case agentgateway.ProxyProtocolModeOptional:
+	case taegis.ProxyProtocolModeOptional:
 		mode = api.FrontendPolicySpec_ProxyProtocol_OPTIONAL
-	case agentgateway.ProxyProtocolModeStrict, "":
+	case taegis.ProxyProtocolModeStrict, "":
 		mode = api.FrontendPolicySpec_ProxyProtocol_STRICT
 	default:
 		logger.Warn("unknown proxy protocol mode", "mode", proxy.Mode)
@@ -390,7 +390,7 @@ func translateFrontendProxyProtocol(policy *agentgateway.AgentgatewayPolicy, nam
 
 	proxyPolicy := &api.Policy{
 		Key:  name + frontendProxyPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_ProxyProtocol_{
@@ -410,19 +410,19 @@ func translateFrontendProxyProtocol(policy *agentgateway.AgentgatewayPolicy, nam
 	return proxyPolicy
 }
 
-func translateFrontendConnect(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateFrontendConnect(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	mode := api.FrontendPolicySpec_Connect_DENY
 	switch policy.Spec.Frontend.Connect.Mode {
-	case agentgateway.FrontendConnectModeRoute:
+	case taegis.FrontendConnectModeRoute:
 		mode = api.FrontendPolicySpec_Connect_ROUTE
-	case agentgateway.FrontendConnectModeTunnel:
+	case taegis.FrontendConnectModeTunnel:
 		mode = api.FrontendPolicySpec_Connect_TUNNEL
-	case agentgateway.FrontendConnectModeDeny:
+	case taegis.FrontendConnectModeDeny:
 		mode = api.FrontendPolicySpec_Connect_DENY
 	}
 	connectPolicy := &api.Policy{
 		Key:  name + frontendConnectPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Connect_{
@@ -441,12 +441,12 @@ func translateFrontendConnect(policy *agentgateway.AgentgatewayPolicy, name stri
 	return connectPolicy
 }
 
-func translateFrontendNetworkAuthorization(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateFrontendNetworkAuthorization(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	auth := policy.Spec.Frontend.NetworkAuthorization
 	var allowPolicies, denyPolicies, requirePolicies []string
-	if auth.Action == agentgateway.AuthorizationPolicyActionDeny {
+	if auth.Action == taegis.AuthorizationPolicyActionDeny {
 		denyPolicies = append(denyPolicies, cast(auth.Policy.MatchExpressions)...)
-	} else if auth.Action == agentgateway.AuthorizationPolicyActionRequire {
+	} else if auth.Action == taegis.AuthorizationPolicyActionRequire {
 		requirePolicies = append(requirePolicies, cast(auth.Policy.MatchExpressions)...)
 	} else {
 		allowPolicies = append(allowPolicies, cast(auth.Policy.MatchExpressions)...)
@@ -454,7 +454,7 @@ func translateFrontendNetworkAuthorization(policy *agentgateway.AgentgatewayPoli
 
 	pol := &api.Policy{
 		Key:  name + frontendNetworkAuthzSuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_NetworkAuthorization_{
@@ -475,7 +475,7 @@ func translateFrontendNetworkAuthorization(policy *agentgateway.AgentgatewayPoli
 	return pol
 }
 
-func translateOtlpExport(e *agentgateway.OtlpExport) *api.FrontendPolicySpec_OtlpExport {
+func translateOtlpExport(e *taegis.OtlpExport) *api.FrontendPolicySpec_OtlpExport {
 	if e == nil {
 		return nil
 	}
@@ -505,7 +505,7 @@ func translateOtlpExport(e *agentgateway.OtlpExport) *api.FrontendPolicySpec_Otl
 	return out
 }
 
-func quantityUint64(ka *agentgateway.ByteSize) *uint64 {
+func quantityUint64(ka *taegis.ByteSize) *uint64 {
 	v := ka.ClampedValue()
 	if v == nil {
 		return nil
@@ -517,11 +517,11 @@ func castUint32[T ~int32](ka *T) *uint32 {
 	return new((uint32)(*ka))
 }
 
-func quantityUint32(ka *agentgateway.ByteSize) *uint32 {
+func quantityUint32(ka *taegis.ByteSize) *uint32 {
 	return ka.ClampedValue()
 }
 
-func translateFrontendTLS(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateFrontendTLS(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	tls := policy.Spec.Frontend.TLS
 	spec := &api.FrontendPolicySpec_TLS{
 		HandshakeTimeout: durationToProto(tls.HandshakeTimeout),
@@ -533,9 +533,9 @@ func translateFrontendTLS(policy *agentgateway.AgentgatewayPolicy, name string) 
 
 	if tls.MaxTLSVersion != nil {
 		switch *tls.MaxTLSVersion {
-		case agentgateway.TLSVersion1_2:
+		case taegis.TLSVersion1_2:
 			spec.MaxVersion = new(api.TLSConfig_TLS_V1_2)
-		case agentgateway.TLSVersion1_3:
+		case taegis.TLSVersion1_3:
 			spec.MaxVersion = new(api.TLSConfig_TLS_V1_3)
 		default:
 			logger.Warn("unknown tls version for max", "version", tls.MaxTLSVersion)
@@ -545,9 +545,9 @@ func translateFrontendTLS(policy *agentgateway.AgentgatewayPolicy, name string) 
 
 	if tls.MinTLSVersion != nil {
 		switch *tls.MinTLSVersion {
-		case agentgateway.TLSVersion1_2:
+		case taegis.TLSVersion1_2:
 			spec.MinVersion = new(api.TLSConfig_TLS_V1_2)
-		case agentgateway.TLSVersion1_3:
+		case taegis.TLSVersion1_3:
 			spec.MinVersion = new(api.TLSConfig_TLS_V1_3)
 		default:
 			logger.Warn("unknown tls version for min", "version", tls.MinTLSVersion)
@@ -558,23 +558,23 @@ func translateFrontendTLS(policy *agentgateway.AgentgatewayPolicy, name string) 
 	var agwCipherSuites []api.TLSConfig_CipherSuite
 	for _, cs := range tls.CipherSuites {
 		switch cs {
-		case agentgateway.CipherSuiteTLS13_AES_256_GCM_SHA384:
+		case taegis.CipherSuiteTLS13_AES_256_GCM_SHA384:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_AES_256_GCM_SHA384)
-		case agentgateway.CipherSuiteTLS13_AES_128_GCM_SHA256:
+		case taegis.CipherSuiteTLS13_AES_128_GCM_SHA256:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_AES_128_GCM_SHA256)
-		case agentgateway.CipherSuiteTLS13_CHACHA20_POLY1305_SHA256:
+		case taegis.CipherSuiteTLS13_CHACHA20_POLY1305_SHA256:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_CHACHA20_POLY1305_SHA256)
-		case agentgateway.CipherSuiteTLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384:
+		case taegis.CipherSuiteTLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384)
-		case agentgateway.CipherSuiteTLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256:
+		case taegis.CipherSuiteTLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256)
-		case agentgateway.CipherSuiteTLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256:
+		case taegis.CipherSuiteTLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256)
-		case agentgateway.CipherSuiteTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384:
+		case taegis.CipherSuiteTLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384)
-		case agentgateway.CipherSuiteTLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256:
+		case taegis.CipherSuiteTLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256)
-		case agentgateway.CipherSuiteTLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256:
+		case taegis.CipherSuiteTLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256:
 			agwCipherSuites = append(agwCipherSuites, api.TLSConfig_TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256)
 		default:
 			logger.Warn("unknown tls cipher suite", "cipher_suite", cs)
@@ -588,7 +588,7 @@ func translateFrontendTLS(policy *agentgateway.AgentgatewayPolicy, name string) 
 
 	tlsPolicy := &api.Policy{
 		Key:  name + frontendTlsPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Tls{
@@ -605,19 +605,19 @@ func translateFrontendTLS(policy *agentgateway.AgentgatewayPolicy, name string) 
 	return tlsPolicy
 }
 
-func convertTLSKeyExchangeGroups(groups []agentgateway.KeyExchangeGroup) []api.TLSConfig_KeyExchangeGroup {
+func convertTLSKeyExchangeGroups(groups []taegis.KeyExchangeGroup) []api.TLSConfig_KeyExchangeGroup {
 	var out []api.TLSConfig_KeyExchangeGroup
 	for _, group := range groups {
 		switch group {
-		case agentgateway.KeyExchangeGroupX25519:
+		case taegis.KeyExchangeGroupX25519:
 			out = append(out, api.TLSConfig_X25519)
-		case agentgateway.KeyExchangeGroupP256:
+		case taegis.KeyExchangeGroupP256:
 			out = append(out, api.TLSConfig_P256)
-		case agentgateway.KeyExchangeGroupP384:
+		case taegis.KeyExchangeGroupP384:
 			out = append(out, api.TLSConfig_P384)
-		case agentgateway.KeyExchangeGroupX25519MLKEM768:
+		case taegis.KeyExchangeGroupX25519MLKEM768:
 			out = append(out, api.TLSConfig_X25519_MLKEM768)
-		case agentgateway.KeyExchangeGroupMLKEM1024:
+		case taegis.KeyExchangeGroupMLKEM1024:
 			out = append(out, api.TLSConfig_MLKEM1024)
 		default:
 			logger.Warn("unknown tls key exchange group", "key_exchange_group", group)
@@ -627,7 +627,7 @@ func convertTLSKeyExchangeGroups(groups []agentgateway.KeyExchangeGroup) []api.T
 	return out
 }
 
-func translateFrontendHTTP(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateFrontendHTTP(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	http := policy.Spec.Frontend.HTTP
 	spec := &api.FrontendPolicySpec_HTTP{}
 	if v := http.MaxBufferSize; v != nil {
@@ -639,9 +639,9 @@ func translateFrontendHTTP(policy *agentgateway.AgentgatewayPolicy, name string)
 	spec.Http1IdleTimeout = durationToProto(http.HTTP1IdleTimeout)
 	if v := http.HTTP1HeaderCase; v != nil {
 		switch *v {
-		case agentgateway.HTTPHeaderCasePreserve:
+		case taegis.HTTPHeaderCasePreserve:
 			spec.Http1HeaderCase = api.FrontendPolicySpec_HTTP_PRESERVE
-		case agentgateway.HTTPHeaderCaseLowercase:
+		case taegis.HTTPHeaderCaseLowercase:
 			spec.Http1HeaderCase = api.FrontendPolicySpec_HTTP_LOWERCASE
 		}
 	}
@@ -665,15 +665,15 @@ func translateFrontendHTTP(policy *agentgateway.AgentgatewayPolicy, name string)
 	}
 	for _, normalize := range http.Normalize {
 		switch normalize {
-		case agentgateway.FrontendHTTPNormalizeMergeSlash:
+		case taegis.FrontendHTTPNormalizeMergeSlash:
 			spec.Normalize = append(spec.Normalize, api.FrontendPolicySpec_HTTP_MERGE_SLASH)
-		case agentgateway.FrontendHTTPNormalizeDotSegment:
+		case taegis.FrontendHTTPNormalizeDotSegment:
 			spec.Normalize = append(spec.Normalize, api.FrontendPolicySpec_HTTP_DOT_SEGMENT)
-		case agentgateway.FrontendHTTPNormalizeDecodeUnreserved:
+		case taegis.FrontendHTTPNormalizeDecodeUnreserved:
 			spec.Normalize = append(spec.Normalize, api.FrontendPolicySpec_HTTP_DECODE_UNRESERVED)
-		case agentgateway.FrontendHTTPNormalizeRejectEscapedSlash:
+		case taegis.FrontendHTTPNormalizeRejectEscapedSlash:
 			spec.Normalize = append(spec.Normalize, api.FrontendPolicySpec_HTTP_REJECT_ESCAPED_SLASH)
-		case agentgateway.FrontendHTTPNormalizeUnescapeSlash:
+		case taegis.FrontendHTTPNormalizeUnescapeSlash:
 			spec.Normalize = append(spec.Normalize, api.FrontendPolicySpec_HTTP_UNESCAPE_SLASH)
 		default:
 			logger.Warn("unknown http normalization rule", "normalize", normalize)
@@ -682,7 +682,7 @@ func translateFrontendHTTP(policy *agentgateway.AgentgatewayPolicy, name string)
 
 	httpPolicy := &api.Policy{
 		Key:  name + frontendHttpPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Http{
@@ -699,7 +699,7 @@ func translateFrontendHTTP(policy *agentgateway.AgentgatewayPolicy, name string)
 	return httpPolicy
 }
 
-func translateFrontendMetrics(policy *agentgateway.AgentgatewayPolicy, name string) (*api.Policy, error) {
+func translateFrontendMetrics(policy *taegis.TaegisPolicy, name string) (*api.Policy, error) {
 	metricsSpec := policy.Spec.Frontend.Metrics
 	spec := &api.FrontendPolicySpec_Metrics{}
 	var errs []error
@@ -720,7 +720,7 @@ func translateFrontendMetrics(policy *agentgateway.AgentgatewayPolicy, name stri
 
 	metricsPolicy := &api.Policy{
 		Key:  name + frontendMetricsPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Frontend{
 			Frontend: &api.FrontendPolicySpec{
 				Kind: &api.FrontendPolicySpec_Metrics_{

@@ -15,17 +15,17 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/policyselection"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/policyselection"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // ResolvedBackend is the normalized backend shape required by the remote HTTP
 // resolver. Additional backend kinds can resolve to this type to reuse the
 // built-in static endpoint, TLS, and tunnel handling.
 type ResolvedBackend struct {
-	Static   *agentgateway.StaticBackend
-	Policies *agentgateway.BackendFull
+	Static   *taegis.StaticBackend
+	Policies *taegis.BackendFull
 }
 
 // BackendResolver resolves a backend object into the normalized shape used by
@@ -38,7 +38,7 @@ type Inputs struct {
 	ClusterTrustBundles krt.Collection[*certificatesv1.ClusterTrustBundle]
 	Secrets             krt.Collection[*corev1.Secret]
 	Services            krt.Collection[*corev1.Service]
-	Backends            krt.Collection[*agentgateway.AgentgatewayBackend]
+	Backends            krt.Collection[*taegis.TaegisBackend]
 	PolicySelector      policyselection.Selector
 	BackendResolvers    map[schema.GroupKind]BackendResolver
 }
@@ -105,7 +105,7 @@ func ParseHTTPURL(raw string) (*url.URL, uint32, error) {
 func NewResolver(inputs Inputs) Resolver {
 	backendResolvers := map[schema.GroupKind]BackendResolver{}
 	if inputs.Backends != nil {
-		backendResolvers[wellknown.AgentgatewayBackendGVK.GroupKind()] = AgentgatewayBackendResolver(inputs.Backends)
+		backendResolvers[wellknown.TaegisBackendGVK.GroupKind()] = TaegisBackendResolver(inputs.Backends)
 	}
 	for gk, resolver := range inputs.BackendResolvers {
 		if resolver != nil {
@@ -122,9 +122,9 @@ func NewResolver(inputs Inputs) Resolver {
 	}
 }
 
-// AgentgatewayBackendResolver adapts AgentgatewayBackend collections to the
+// TaegisBackendResolver adapts TaegisBackend collections to the
 // generic remote HTTP backend resolver interface.
-func AgentgatewayBackendResolver(backends krt.Collection[*agentgateway.AgentgatewayBackend]) BackendResolver {
+func TaegisBackendResolver(backends krt.Collection[*taegis.TaegisBackend]) BackendResolver {
 	return func(krtctx krt.HandlerContext, nn types.NamespacedName) (*ResolvedBackend, bool, error) {
 		backend := ptr.Flatten(krt.FetchOne(krtctx, backends, krt.FilterObjectName(nn)))
 		if backend == nil {

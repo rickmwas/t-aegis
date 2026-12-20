@@ -22,8 +22,8 @@ data:
   tls.key: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCk1IY0NBUUVFSUxRblhESm5qZFRianhhV2NKQkJOK0FDVjh3UDRxR3RZdVA0VjdZSXdJdGRvQW9HQ0NxR1NNNDkKQXdFSG9VUURRZ0FFZjdGTnBuWUp4MmFIODNiYUNrSDV4TllKRXpobkd5SW1rOGUxajQyS3Fyckdjbm45cHRJcAp4L3E2MUF6eUhKRWhVL2I4ckJFUkZOQ2FYUDYwbjNsUEtBPT0KLS0tLS1FTkQgRUMgUFJJVkFURSBLRVktLS0tLQo=
 ---
 # ext-proc policy targets Gateway, with backendRef to processor Service
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ext-proc
   namespace: default
@@ -41,8 +41,8 @@ spec:
 ---
 # backend TLS policy targets the processor Service (not the Gateway)
 # This should still be associated with the gateway via the ext-proc policy's backendRef
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: processor-backend-tls
   namespace: default
@@ -72,7 +72,7 @@ output:
           key: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCk1IY0NBUUVFSUxRblhESm5qZFRianhhV2NKQkJOK0FDVjh3UDRxR3RZdVA0VjdZSXdJdGRvQW9HQ0NxR1NNNDkKQXdFSG9VUURRZ0FFZjdGTnBuWUp4MmFIODNiYUNrSDV4TllKRXpobkd5SW1rOGUxajQyS3Fyckdjbm45cHRJcAp4L3E2MUF6eUhKRWhVL2I4ckJFUkZOQ2FYUDYwbjNsUEtBPT0KLS0tLS1FTkQgRUMgUFJJVkFURSBLRVktLS0tLQo=
       key: default/processor-backend-tls:tls:default/processor.default.svc.cluster.local
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: processor-backend-tls
         namespace: default
       target:
@@ -86,7 +86,7 @@ output:
     policy:
       key: traffic/default/ext-proc:extproc:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: ext-proc
         namespace: default
       target:

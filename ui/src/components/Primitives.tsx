@@ -853,7 +853,7 @@ export function Drawer(props: {
 							<SchemaYamlEditor
 								className="policy-yaml-editor"
 								invalid={Boolean(rawError)}
-								path="agentgateway-drawer-raw.yaml"
+								path="t-aegis-drawer-raw.yaml"
 								schema={configSchemaNode(props.raw.schemaPath) ?? {}}
 								showLineNumbers={false}
 								value={rawText}

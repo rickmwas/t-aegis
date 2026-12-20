@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
 )
 
 func TestLocalRateLimit(tt *testing.T) {

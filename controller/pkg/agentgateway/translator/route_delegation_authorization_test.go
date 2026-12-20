@@ -8,9 +8,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestChildAllowsParent(t *testing.T) {

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: metrics-invalid-expression
   namespace: default
@@ -31,7 +31,7 @@ output:
               name: bad_field
       key: frontend/default/metrics-invalid-expression:frontend-metrics:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: metrics-invalid-expression
         namespace: default
       target:
@@ -39,8 +39,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: metrics-invalid-expression
     namespace: default
@@ -64,4 +64,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -20,7 +20,7 @@ const (
 	bearerTokenPrefix = "Bearer "
 )
 
-var xdsTokenAudiences = []string{"agentgateway"}
+var xdsTokenAudiences = []string{"t-aegis"}
 
 // KubeJWTAuthenticator authenticates K8s JWTs.
 type KubeJWTAuthenticator struct {

@@ -21,7 +21,7 @@ import (
 	"k8s.io/client-go/kubernetes"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 type resourceDumpSpec struct {
@@ -86,10 +86,10 @@ func recordKubeState(ctx context.Context, kubeClient client.Client, f *os.File, 
 		{Name: "configmaps", GVK: corev1.SchemeGroupVersion.WithKind("ConfigMap"), Namespaced: true},
 		{Name: "events", GVK: corev1.SchemeGroupVersion.WithKind("Event"), Namespaced: true},
 		// Agentgateway
-		{Name: "agentgatewaybackends.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "agentgateway.dev", Version: "v1alpha1", Kind: "AgentgatewayBackend"}, Namespaced: true},
-		{Name: "agentgatewaymodels.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "agentgateway.dev", Version: "v1alpha1", Kind: "AgentgatewayModel"}, Namespaced: true},
-		{Name: "agentgatewayparameters.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "agentgateway.dev", Version: "v1alpha1", Kind: "AgentgatewayParameters"}, Namespaced: true},
-		{Name: "agentgatewaypolicies.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "agentgateway.dev", Version: "v1alpha1", Kind: "AgentgatewayPolicy"}, Namespaced: true},
+		{Name: "taegisbackends.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "t-aegis.terraseptsolutions.com", Version: "v1alpha1", Kind: "TaegisBackend"}, Namespaced: true},
+		{Name: "taegismodels.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "t-aegis.terraseptsolutions.com", Version: "v1alpha1", Kind: "TaegisModel"}, Namespaced: true},
+		{Name: "taegisparameters.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "t-aegis.terraseptsolutions.com", Version: "v1alpha1", Kind: "TaegisParameters"}, Namespaced: true},
+		{Name: "taegispolicies.agentgateway.dev", GVK: schema.GroupVersionKind{Group: "t-aegis.terraseptsolutions.com", Version: "v1alpha1", Kind: "TaegisPolicy"}, Namespaced: true},
 		// Kube GW API resources
 		{Name: "backendtlspolicies.gateway.networking.k8s.io", GVK: schema.GroupVersionKind{Group: "gateway.networking.k8s.io", Version: "v1", Kind: "BackendTLSPolicy"}, Namespaced: true},
 		{Name: "gatewayclasses.gateway.networking.k8s.io", GVK: schema.GroupVersionKind{Group: "gateway.networking.k8s.io", Version: "v1", Kind: "GatewayClass"}},

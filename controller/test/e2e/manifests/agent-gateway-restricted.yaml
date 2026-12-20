@@ -1,6 +1,6 @@
 gatewayClassName: agentgateway-restricted
-controllerName: test.agentgateway.dev/restricted
+controllerName: test.t-aegis.terraseptsolutions.com/restricted
 
 discoveryNamespaceSelectors:
   - matchLabels:
-      e2e.agentgateway.dev/controller: restricted
+      e2e.t-aegis.terraseptsolutions.com/controller: restricted

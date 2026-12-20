@@ -29,7 +29,7 @@ metadata:
   name: delegate
   namespace: default
   annotations:
-    agentgateway.dev/internal-ports: "8082"
+    t-aegis.terraseptsolutions.com/internal-ports: "8082"
 spec:
   parentRef:
     name: example
@@ -396,7 +396,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: ListenerSet

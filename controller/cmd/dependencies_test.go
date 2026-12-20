@@ -14,7 +14,7 @@ import (
 	"istio.io/istio/pkg/test/util/assert"
 	"istio.io/istio/pkg/util/sets"
 
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 // TestDependencies controls which binaries can import which packages.

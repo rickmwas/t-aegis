@@ -19,12 +19,12 @@ import (
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/cacert"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/cacert"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (
@@ -44,11 +44,11 @@ const (
 	sessionAffinityPolicySuffix      = ":session-affinity"
 )
 
-func translateAwsSessionTags(tags []agentgateway.AwsSessionTag) []*api.AwsSessionTag {
+func translateAwsSessionTags(tags []taegis.AwsSessionTag) []*api.AwsSessionTag {
 	if len(tags) == 0 {
 		return nil
 	}
-	return slices.Map(tags, func(t agentgateway.AwsSessionTag) *api.AwsSessionTag {
+	return slices.Map(tags, func(t taegis.AwsSessionTag) *api.AwsSessionTag {
 		out := &api.AwsSessionTag{Key: t.Key}
 		if t.Value != nil {
 			out.Value = *t.Value
@@ -60,7 +60,7 @@ func translateAwsSessionTags(tags []agentgateway.AwsSessionTag) []*api.AwsSessio
 	})
 }
 
-func translateAuthorizationLocation(loc *agentgateway.AuthorizationLocation) *api.AuthorizationLocation {
+func translateAuthorizationLocation(loc *taegis.AuthorizationLocation) *api.AuthorizationLocation {
 	if loc == nil {
 		return nil
 	}
@@ -95,11 +95,11 @@ func translateAuthorizationLocation(loc *agentgateway.AuthorizationLocation) *ap
 	return nil
 }
 
-func translateAuthorizationExtractionLocation(loc *agentgateway.AuthorizationExtractionLocation) *api.AuthorizationLocation {
+func translateAuthorizationExtractionLocation(loc *taegis.AuthorizationExtractionLocation) *api.AuthorizationLocation {
 	if loc == nil {
 		return nil
 	}
-	if translated := translateAuthorizationLocation(&agentgateway.AuthorizationLocation{
+	if translated := translateAuthorizationLocation(&taegis.AuthorizationLocation{
 		AuthorizationLocationFields: loc.AuthorizationLocationFields,
 	}); translated != nil {
 		return translated
@@ -114,7 +114,7 @@ func translateAuthorizationExtractionLocation(loc *agentgateway.AuthorizationExt
 	return nil
 }
 
-func validateExtractionAuthorizationLocation(loc *agentgateway.AuthorizationExtractionLocation, context string) error {
+func validateExtractionAuthorizationLocation(loc *taegis.AuthorizationExtractionLocation, context string) error {
 	if loc == nil || loc.Expression == nil || isCEL(*loc.Expression) {
 		return nil
 	}
@@ -124,12 +124,12 @@ func validateExtractionAuthorizationLocation(loc *agentgateway.AuthorizationExtr
 func TranslateInlineBackendPolicy(
 	ctx PolicyCtx,
 	namespace string,
-	policy *agentgateway.BackendFull,
+	policy *taegis.BackendFull,
 ) ([]*api.BackendPolicySpec, error) {
-	dummy := &agentgateway.AgentgatewayPolicy{
+	dummy := &taegis.TaegisPolicy{
 		Name:      "inline_policy",
 		Namespace: namespace,
-		Spec:      agentgateway.AgentgatewayPolicySpec{Backend: policy},
+		Spec:      taegis.TaegisPolicySpec{Backend: policy},
 	}
 	res, err := translateBackendPolicyToAgw(ctx, dummy)
 	return slices.MapFilter(res, func(e *api.Policy) **api.BackendPolicySpec {
@@ -139,7 +139,7 @@ func TranslateInlineBackendPolicy(
 
 func translateBackendPolicyToAgw(
 	ctx PolicyCtx,
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 ) ([]*api.Policy, error) {
 	backend := policy.Spec.Backend
 	if backend == nil {
@@ -223,7 +223,7 @@ func translateBackendPolicyToAgw(
 	return agwPolicies, errors.Join(errs...)
 }
 
-func translateBackendAuthorization(policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendAuthorization(policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	backend := policy.Spec.Backend
 	if backend == nil || backend.Authorization == nil {
 		return nil, nil
@@ -232,7 +232,7 @@ func translateBackendAuthorization(policy *agentgateway.AgentgatewayPolicy) (*ap
 	authorization, err := TranslateAuthorization(backend.Authorization)
 	backendPolicy := &api.Policy{
 		Key:  getBackendPolicyName(policy.Namespace, policy.Name) + backendAuthorizationPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_Authorization{
@@ -249,11 +249,11 @@ func translateBackendAuthorization(policy *agentgateway.AgentgatewayPolicy) (*ap
 	return backendPolicy, err
 }
 
-func translateBackendExtAuth(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendExtAuth(ctx PolicyCtx, policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	spec, err := buildExtAuthSpec(ctx, policy.Spec.Backend.ExtAuth, config.NamespacedName(policy))
 	return &api.Policy{
 		Key:  getBackendPolicyName(policy.Namespace, policy.Name) + extauthPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, config.NamespacedName(policy)),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, config.NamespacedName(policy)),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_ExtAuthz{
@@ -264,7 +264,7 @@ func translateBackendExtAuth(ctx PolicyCtx, policy *agentgateway.AgentgatewayPol
 	}, err
 }
 
-func translateBackendMCPGuardrails(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendMCPGuardrails(ctx PolicyCtx, policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	var errs []error
 	em := policy.Spec.Backend.MCP.Guardrails
 
@@ -281,10 +281,10 @@ func translateBackendMCPGuardrails(ctx PolicyCtx, policy *agentgateway.Agentgate
 			if err != nil {
 				errs = append(errs, fmt.Errorf("failed to build mcpGuardrails: %v", err))
 			}
-			metadata := castCELMap(p.Remote.Metadata, func(key string, expr agentgateway.CELExpression) {
+			metadata := castCELMap(p.Remote.Metadata, func(key string, expr taegis.CELExpression) {
 				errs = append(errs, fmt.Errorf("mcpGuardrails metadata %q is not a valid CEL expression: %s", key, expr))
 			})
-			headerName := func(h agentgateway.HeaderName) string { return string(h) }
+			headerName := func(h taegis.HeaderName) string { return string(h) }
 			processors = append(processors, &api.BackendPolicySpec_McpGuardrails_Processor{
 				Kind: &api.BackendPolicySpec_McpGuardrails_Processor_Remote{
 					Remote: &api.BackendPolicySpec_McpGuardrails_Remote{
@@ -301,7 +301,7 @@ func translateBackendMCPGuardrails(ctx PolicyCtx, policy *agentgateway.Agentgate
 		case p.Expression != nil:
 			e := p.Expression
 			expr := &api.BackendPolicySpec_McpGuardrails_Expression{
-				Condition: castCELPtr(e.Condition, func(expr agentgateway.CELExpression) {
+				Condition: castCELPtr(e.Condition, func(expr taegis.CELExpression) {
 					errs = append(errs, fmt.Errorf("mcpGuardrails condition is not a valid CEL expression: %s", expr))
 				}),
 			}
@@ -310,7 +310,7 @@ func translateBackendMCPGuardrails(ctx PolicyCtx, policy *agentgateway.Agentgate
 				expr.Action = &api.BackendPolicySpec_McpGuardrails_Expression_Reject{Reject: *e.Reject}
 			case e.Transform != nil:
 				expr.Action = &api.BackendPolicySpec_McpGuardrails_Expression_Transform{
-					Transform: castCEL(*e.Transform, func(expr agentgateway.CELExpression) {
+					Transform: castCEL(*e.Transform, func(expr taegis.CELExpression) {
 						errs = append(errs, fmt.Errorf("mcpGuardrails transform is not a valid CEL expression: %s", expr))
 					}),
 				}
@@ -331,7 +331,7 @@ func translateBackendMCPGuardrails(ctx PolicyCtx, policy *agentgateway.Agentgate
 
 	return &api.Policy{
 		Key:  getBackendPolicyName(policy.Namespace, policy.Name) + mcpGuardrailsPolicySuffix,
-		Name: TypedResourceFromName(wellknown.AgentgatewayPolicyGVK.Kind, config.NamespacedName(policy)),
+		Name: TypedResourceFromName(wellknown.TaegisPolicyGVK.Kind, config.NamespacedName(policy)),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_McpGuardrails_{McpGuardrails: spec},
@@ -340,27 +340,27 @@ func translateBackendMCPGuardrails(ctx PolicyCtx, policy *agentgateway.Agentgate
 	}, errors.Join(errs...)
 }
 
-func mcpGuardrailsFailureMode(m agentgateway.FailureMode) api.BackendPolicySpec_McpGuardrails_FailureMode {
-	if m == agentgateway.FailOpen {
+func mcpGuardrailsFailureMode(m taegis.FailureMode) api.BackendPolicySpec_McpGuardrails_FailureMode {
+	if m == taegis.FailOpen {
 		return api.BackendPolicySpec_McpGuardrails_ALLOW
 	}
 	return api.BackendPolicySpec_McpGuardrails_DENY
 }
 
-func mcpMethodPhase(p agentgateway.MCPMethodPhase) api.BackendPolicySpec_McpGuardrails_Phase {
+func mcpMethodPhase(p taegis.MCPMethodPhase) api.BackendPolicySpec_McpGuardrails_Phase {
 	switch p {
-	case agentgateway.MCPMethodPhaseRequest:
+	case taegis.MCPMethodPhaseRequest:
 		return api.BackendPolicySpec_McpGuardrails_REQUEST
-	case agentgateway.MCPMethodPhaseResponse:
+	case taegis.MCPMethodPhaseResponse:
 		return api.BackendPolicySpec_McpGuardrails_RESPONSE
-	case agentgateway.MCPMethodPhaseFull:
+	case taegis.MCPMethodPhaseFull:
 		return api.BackendPolicySpec_McpGuardrails_FULL
 	default:
 		return api.BackendPolicySpec_McpGuardrails_OFF
 	}
 }
 
-func translateBackendHealthPolicy(policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendHealthPolicy(policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	var errs []error
 
 	healthPolicy := policy.Spec.Backend.Health
@@ -394,7 +394,7 @@ func translateBackendHealthPolicy(policy *agentgateway.AgentgatewayPolicy) (*api
 
 	var unhealthyCondition string
 	if healthPolicy.UnhealthyCondition != nil {
-		unhealthyCondition = *castCELPtr(healthPolicy.UnhealthyCondition, func(expr agentgateway.CELExpression) {
+		unhealthyCondition = *castCELPtr(healthPolicy.UnhealthyCondition, func(expr taegis.CELExpression) {
 			errs = append(errs, fmt.Errorf("backend health unhealthyCondition is not a valid CEL expression: %s", expr))
 		})
 	}
@@ -405,7 +405,7 @@ func translateBackendHealthPolicy(policy *agentgateway.AgentgatewayPolicy) (*api
 	}
 	evictPolicy := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + healthPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_Health_{
@@ -418,7 +418,7 @@ func translateBackendHealthPolicy(policy *agentgateway.AgentgatewayPolicy) (*api
 	return evictPolicy, errors.Join(errs...)
 }
 
-func translateBackendSessionAffinityPolicy(policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendSessionAffinityPolicy(policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	sessionAffinity := policy.Spec.Backend.SessionAffinity
 	var err error
 	if !isCEL(sessionAffinity.Source) {
@@ -427,7 +427,7 @@ func translateBackendSessionAffinityPolicy(policy *agentgateway.AgentgatewayPoli
 
 	return &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + sessionAffinityPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_SessionAffinity_{
@@ -440,7 +440,7 @@ func translateBackendSessionAffinityPolicy(policy *agentgateway.AgentgatewayPoli
 	}, err
 }
 
-func translateBackendTCP(policy *agentgateway.AgentgatewayPolicy, name string) *api.Policy {
+func translateBackendTCP(policy *taegis.TaegisPolicy, name string) *api.Policy {
 	tcp := policy.Spec.Backend.TCP
 	spec := &api.BackendPolicySpec_BackendTCP{
 		ConnectTimeout: durationToProto(tcp.ConnectTimeout),
@@ -457,7 +457,7 @@ func translateBackendTCP(policy *agentgateway.AgentgatewayPolicy, name string) *
 
 	tcpPolicy := &api.Policy{
 		Key:  name + backendTcpPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_BackendTcp{
@@ -475,7 +475,7 @@ func translateBackendTCP(policy *agentgateway.AgentgatewayPolicy, name string) *
 }
 
 func translateBackendTransformation(
-	policy *agentgateway.AgentgatewayPolicy,
+	policy *taegis.TaegisPolicy,
 ) (*api.Policy, error) {
 	var errs []error
 	transformation := policy.Spec.Backend.Transformation
@@ -491,7 +491,7 @@ func translateBackendTransformation(
 
 	tp := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + backendTransformationSuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_Transformation{
@@ -509,14 +509,14 @@ func translateBackendTransformation(
 	return tp, errors.Join(errs...)
 }
 
-func translateBackendTLS(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendTLS(ctx PolicyCtx, policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	var errs []error
 	tls := policy.Spec.Backend.TLS
 
 	p := &api.BackendPolicySpec_BackendTLS{}
 
 	// SPIFFE gets the client identity at connection time, so there's nothing to resolve from Secrets or ConfigMaps
-	if tls.CertificateSource != nil && *tls.CertificateSource == agentgateway.BackendTLSCertificateSourceSPIFFE {
+	if tls.CertificateSource != nil && *tls.CertificateSource == taegis.BackendTLSCertificateSourceSPIFFE {
 		p.CertificateSource = api.BackendPolicySpec_BackendTLS_SPIFFE
 	} else {
 		if len(tls.MtlsCertificateRef) > 0 {
@@ -534,7 +534,7 @@ func translateBackendTLS(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy)
 					Namespace: policy.Namespace,
 					Name:      string(mtls.Name),
 				}
-				data, err := ctx.ResolveCredentialRef(agentgateway.LocalSecretObjectRef{Name: mtls.Name, Group: mtls.Group, Kind: mtls.Kind}, policy.Namespace)
+				data, err := ctx.ResolveCredentialRef(taegis.LocalSecretObjectRef{Name: mtls.Name, Group: mtls.Group, Kind: mtls.Kind}, policy.Namespace)
 				if err != nil {
 					errs = append(errs, err)
 				} else {
@@ -582,9 +582,9 @@ func translateBackendTLS(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy)
 
 	if tls.InsecureSkipVerify != nil {
 		switch *tls.InsecureSkipVerify {
-		case agentgateway.InsecureTLSModeAll:
+		case taegis.InsecureTLSModeAll:
 			p.Verification = api.BackendPolicySpec_BackendTLS_INSECURE_ALL
-		case agentgateway.InsecureTLSModeHostname:
+		case taegis.InsecureTLSModeHostname:
 			p.Verification = api.BackendPolicySpec_BackendTLS_INSECURE_HOST
 		}
 	}
@@ -596,7 +596,7 @@ func translateBackendTLS(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy)
 
 	tlsPolicy := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + tlsPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_BackendTls{
@@ -613,22 +613,22 @@ func translateBackendTLS(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy)
 	return tlsPolicy, errors.Join(errs...)
 }
 
-func translateBackendHTTP(policy *agentgateway.AgentgatewayPolicy) *api.Policy {
+func translateBackendHTTP(policy *taegis.TaegisPolicy) *api.Policy {
 	http := policy.Spec.Backend.HTTP
 	p := &api.BackendPolicySpec_BackendHTTP{
 		RequestTimeout: durationToProto(http.RequestTimeout),
 	}
 	if v := http.Version; v != nil {
 		switch *v {
-		case agentgateway.HTTPVersion1:
+		case taegis.HTTPVersion1:
 			p.Version = api.BackendPolicySpec_BackendHTTP_HTTP1
-		case agentgateway.HTTPVersion2:
+		case taegis.HTTPVersion2:
 			p.Version = api.BackendPolicySpec_BackendHTTP_HTTP2
 		}
 	}
 	tp := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + backendHttpPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_BackendHttp{
@@ -644,10 +644,10 @@ func translateBackendHTTP(policy *agentgateway.AgentgatewayPolicy) *api.Policy {
 	return tp
 }
 
-func translateBackendTunnel(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendTunnel(ctx PolicyCtx, policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	tunnel := policy.Spec.Backend.Tunnel
 	mode := api.BackendPolicySpec_BackendTunnel_AUTO
-	if tunnel.Mode == agentgateway.BackendTunnelModeConnect {
+	if tunnel.Mode == taegis.BackendTunnelModeConnect {
 		mode = api.BackendPolicySpec_BackendTunnel_CONNECT
 	}
 
@@ -655,7 +655,7 @@ func translateBackendTunnel(ctx PolicyCtx, policy *agentgateway.AgentgatewayPoli
 
 	tunnelPolicy := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + backendTunnelPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_BackendTunnel_{
@@ -676,7 +676,7 @@ func translateBackendTunnel(ctx PolicyCtx, policy *agentgateway.AgentgatewayPoli
 	return tunnelPolicy, err
 }
 
-func translateBackendMCPAuthorization(policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendMCPAuthorization(policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	backend := policy.Spec.Backend
 	if backend == nil || backend.MCP == nil || backend.MCP.Authorization == nil {
 		return nil, nil
@@ -684,12 +684,12 @@ func translateBackendMCPAuthorization(policy *agentgateway.AgentgatewayPolicy) (
 	auth := backend.MCP.Authorization
 	var errs []error
 	var allowPolicies, denyPolicies, requirePolicies []string
-	policies := castCELSlice(auth.Policy.MatchExpressions, func(expr agentgateway.CELExpression) {
+	policies := castCELSlice(auth.Policy.MatchExpressions, func(expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("backend MCP authorization matchExpression is not a valid CEL expression: %s", expr))
 	})
-	if auth.Action == agentgateway.AuthorizationPolicyActionDeny {
+	if auth.Action == taegis.AuthorizationPolicyActionDeny {
 		denyPolicies = append(denyPolicies, policies...)
-	} else if auth.Action == agentgateway.AuthorizationPolicyActionRequire {
+	} else if auth.Action == taegis.AuthorizationPolicyActionRequire {
 		requirePolicies = append(requirePolicies, policies...)
 	} else {
 		allowPolicies = append(allowPolicies, policies...)
@@ -697,7 +697,7 @@ func translateBackendMCPAuthorization(policy *agentgateway.AgentgatewayPolicy) (
 
 	mcpPolicy := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + mcpAuthorizationPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_McpAuthorization_{
@@ -718,7 +718,7 @@ func translateBackendMCPAuthorization(policy *agentgateway.AgentgatewayPolicy) (
 	return mcpPolicy, errors.Join(errs...)
 }
 
-func translateBackendMCPAuthentication(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy) (*api.Policy, error) {
+func translateBackendMCPAuthentication(ctx PolicyCtx, policy *taegis.TaegisPolicy) (*api.Policy, error) {
 	authnPolicy := policy.Spec.Backend.MCP.Authentication
 
 	mcpAuthn, err := translateMCPAuthenticationSpec(ctx, types.NamespacedName{
@@ -727,7 +727,7 @@ func translateBackendMCPAuthentication(ctx PolicyCtx, policy *agentgateway.Agent
 	}, authnPolicy)
 	mcpAuthnPolicy := &api.Policy{
 		Key:  policy.Namespace + "/" + policy.Name + mcpAuthenticationPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_McpAuthentication_{
@@ -747,17 +747,17 @@ func translateBackendMCPAuthentication(ctx PolicyCtx, policy *agentgateway.Agent
 func translateMCPAuthenticationSpec(
 	ctx PolicyCtx,
 	policy types.NamespacedName,
-	authnPolicy *agentgateway.MCPAuthentication,
+	authnPolicy *taegis.MCPAuthentication,
 ) (*api.BackendPolicySpec_McpAuthentication, error) {
 	idp := translateMcpIDP(authnPolicy.McpIDP)
 
 	// default mode is Strict
 	mode := api.BackendPolicySpec_McpAuthentication_STRICT
-	if authnPolicy.Mode == agentgateway.JWTAuthenticationModeStrict {
+	if authnPolicy.Mode == taegis.JWTAuthenticationModeStrict {
 		mode = api.BackendPolicySpec_McpAuthentication_STRICT
-	} else if authnPolicy.Mode == agentgateway.JWTAuthenticationModePermissive {
+	} else if authnPolicy.Mode == taegis.JWTAuthenticationModePermissive {
 		mode = api.BackendPolicySpec_McpAuthentication_PERMISSIVE
-	} else if authnPolicy.Mode == agentgateway.JWTAuthenticationModeOptional {
+	} else if authnPolicy.Mode == taegis.JWTAuthenticationModeOptional {
 		mode = api.BackendPolicySpec_McpAuthentication_OPTIONAL
 	}
 
@@ -804,7 +804,7 @@ func translateMCPAuthenticationSpec(
 	return mcpAuthn, errors.Join(errs...)
 }
 
-func translateJWTMCPConfig(mcp *agentgateway.JWTMCPConfig) (*api.TrafficPolicySpec_JWT_MCP, error) {
+func translateJWTMCPConfig(mcp *taegis.JWTMCPConfig) (*api.TrafficPolicySpec_JWT_MCP, error) {
 	extraResourceMetadata, err := translateJSONValueMap("resourceMetadata field", mcp.ResourceMetadata)
 	if err != nil {
 		return nil, err
@@ -819,26 +819,26 @@ func translateJWTMCPConfig(mcp *agentgateway.JWTMCPConfig) (*api.TrafficPolicySp
 	}, nil
 }
 
-func translateMcpIDP(provider *agentgateway.McpIDP) api.BackendPolicySpec_McpAuthentication_McpIDP {
+func translateMcpIDP(provider *taegis.McpIDP) api.BackendPolicySpec_McpAuthentication_McpIDP {
 	if provider == nil {
 		return api.BackendPolicySpec_McpAuthentication_UNSPECIFIED
 	}
-	if *provider == agentgateway.Keycloak {
+	if *provider == taegis.Keycloak {
 		return api.BackendPolicySpec_McpAuthentication_KEYCLOAK
 	}
-	if *provider == agentgateway.Auth0 {
+	if *provider == taegis.Auth0 {
 		return api.BackendPolicySpec_McpAuthentication_AUTH0
 	}
-	if *provider == agentgateway.Okta {
+	if *provider == taegis.Okta {
 		return api.BackendPolicySpec_McpAuthentication_OKTA
 	}
-	if *provider == agentgateway.Descope {
+	if *provider == taegis.Descope {
 		return api.BackendPolicySpec_McpAuthentication_DESCOPE
 	}
-	if *provider == agentgateway.Authentik {
+	if *provider == taegis.Authentik {
 		return api.BackendPolicySpec_McpAuthentication_AUTHENTIK
 	}
-	if *provider == agentgateway.Entra {
+	if *provider == taegis.Entra {
 		return api.BackendPolicySpec_McpAuthentication_ENTRA
 	}
 	return api.BackendPolicySpec_McpAuthentication_UNSPECIFIED
@@ -867,7 +867,7 @@ func translateJSONValueMap(valueContext string, values map[string]apiextensionsv
 }
 
 // translateBackendAI processes AI configuration and creates corresponding Agw policies
-func translateBackendAI(ctx PolicyCtx, agwPolicy *agentgateway.AgentgatewayPolicy, name string) (*api.Policy, error) {
+func translateBackendAI(ctx PolicyCtx, agwPolicy *taegis.TaegisPolicy, name string) (*api.Policy, error) {
 	var errs []error
 	aiSpec := agwPolicy.Spec.Backend.AI
 
@@ -930,7 +930,7 @@ func translateBackendAI(ctx PolicyCtx, agwPolicy *agentgateway.AgentgatewayPolic
 		if translatedAIPolicy.PromptGuard == nil {
 			translatedAIPolicy.PromptGuard = &api.BackendPolicySpec_Ai_PromptGuard{}
 		}
-		if aiSpec.PromptGuard.Streaming == agentgateway.PromptGuardStreamingModeEnabled {
+		if aiSpec.PromptGuard.Streaming == taegis.PromptGuardStreamingModeEnabled {
 			translatedAIPolicy.PromptGuard.Streaming = api.BackendPolicySpec_Ai_PromptGuard_ENABLED
 		}
 		if aiSpec.PromptGuard.Request != nil {
@@ -978,7 +978,7 @@ func translateBackendAI(ctx PolicyCtx, agwPolicy *agentgateway.AgentgatewayPolic
 
 	aiPolicy := &api.Policy{
 		Key:  name + aiPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, agwPolicy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, agwPolicy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_Ai_{
@@ -995,7 +995,7 @@ func translateBackendAI(ctx PolicyCtx, agwPolicy *agentgateway.AgentgatewayPolic
 	return aiPolicy, errors.Join(errs...)
 }
 
-func translateBackendAuth(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy, name string) (*api.Policy, error) {
+func translateBackendAuth(ctx PolicyCtx, policy *taegis.TaegisPolicy, name string) (*api.Policy, error) {
 	var errs []error
 	auth := policy.Spec.Backend.Auth
 
@@ -1124,7 +1124,7 @@ func translateBackendAuth(ctx PolicyCtx, policy *agentgateway.AgentgatewayPolicy
 
 	authPolicy := &api.Policy{
 		Key:  name + backendauthPolicySuffix,
-		Name: TypedResourceName(wellknown.AgentgatewayPolicyGVK.Kind, policy),
+		Name: TypedResourceName(wellknown.TaegisPolicyGVK.Kind, policy),
 		Kind: &api.Policy_Backend{
 			Backend: &api.BackendPolicySpec{
 				Kind: &api.BackendPolicySpec_Auth{
@@ -1157,7 +1157,7 @@ var oauthReservedAdditionalParams = []string{
 	"client_assertion_type",
 }
 
-func buildOAuthTokenExchangePolicy(ctx PolicyCtx, auth *agentgateway.OAuthTokenExchange, namespace string) (*api.BackendAuthPolicy, error) {
+func buildOAuthTokenExchangePolicy(ctx PolicyCtx, auth *taegis.OAuthTokenExchange, namespace string) (*api.BackendAuthPolicy, error) {
 	oauth, err := BuildOAuthTokenExchange(ctx, auth, namespace, nil)
 	if err != nil {
 		oauth = &api.OAuthTokenExchange{TranslationError: new(err.Error())}
@@ -1169,7 +1169,7 @@ func buildOAuthTokenExchangePolicy(ctx PolicyCtx, auth *agentgateway.OAuthTokenE
 	}, err
 }
 
-func buildOAuthClientCredentialsPolicy(ctx PolicyCtx, auth *agentgateway.OAuthClientCredentials, namespace string) (*api.BackendAuthPolicy, error) {
+func buildOAuthClientCredentialsPolicy(ctx PolicyCtx, auth *taegis.OAuthClientCredentials, namespace string) (*api.BackendAuthPolicy, error) {
 	oauth, err := BuildOAuthClientCredentials(ctx, auth, namespace)
 	if err != nil {
 		oauth = &api.OAuthClientCredentials{TranslationError: new(err.Error())}
@@ -1182,7 +1182,7 @@ func buildOAuthClientCredentialsPolicy(ctx PolicyCtx, auth *agentgateway.OAuthCl
 }
 
 // BuildOAuthClientCredentials lowers an OAuth client credentials policy into its xDS representation.
-func BuildOAuthClientCredentials(ctx PolicyCtx, auth *agentgateway.OAuthClientCredentials, namespace string) (*api.OAuthClientCredentials, error) {
+func BuildOAuthClientCredentials(ctx PolicyCtx, auth *taegis.OAuthClientCredentials, namespace string) (*api.OAuthClientCredentials, error) {
 	if auth == nil {
 		return nil, errors.New("oauthClientCredentials must not be nil")
 	}
@@ -1199,7 +1199,7 @@ func BuildOAuthClientCredentials(ctx PolicyCtx, auth *agentgateway.OAuthClientCr
 		tokenEndpointPath = &path
 	}
 
-	additionalParams := castCELMap(auth.AdditionalParams, func(key string, expr agentgateway.CELExpression) {
+	additionalParams := castCELMap(auth.AdditionalParams, func(key string, expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("oauth additionalParams %q is not a valid CEL expression: %s", key, expr))
 	})
 	for key := range maps.SeqStable(auth.AdditionalParams) {
@@ -1232,7 +1232,7 @@ func BuildOAuthClientCredentials(ctx PolicyCtx, auth *agentgateway.OAuthClientCr
 	}, errors.Join(errs...)
 }
 
-func BuildCrossAppAccess(ctx PolicyCtx, auth *agentgateway.CrossAppAccessAuth, namespace string) (*api.CrossAppAccessAuth, error) {
+func BuildCrossAppAccess(ctx PolicyCtx, auth *taegis.CrossAppAccessAuth, namespace string) (*api.CrossAppAccessAuth, error) {
 	if auth == nil {
 		return nil, errors.New("crossAppAccess must not be nil")
 	}
@@ -1280,7 +1280,7 @@ func translateCrossAppAccessScopes(scopes *[]string) *api.CrossAppAccessAuth_Sco
 	return &api.CrossAppAccessAuth_ScopeOverride{Values: *scopes}
 }
 
-func translateCrossAppAccessSubjectToken(spec *agentgateway.CrossAppAccessSubjectToken) *api.CrossAppAccessAuth_SubjectToken {
+func translateCrossAppAccessSubjectToken(spec *taegis.CrossAppAccessSubjectToken) *api.CrossAppAccessAuth_SubjectToken {
 	if spec == nil {
 		return nil
 	}
@@ -1293,7 +1293,7 @@ func translateCrossAppAccessSubjectToken(spec *agentgateway.CrossAppAccessSubjec
 	return res
 }
 
-func buildCrossAppAccessPolicy(ctx PolicyCtx, auth *agentgateway.CrossAppAccessAuth, namespace string) (*api.BackendAuthPolicy, error) {
+func buildCrossAppAccessPolicy(ctx PolicyCtx, auth *taegis.CrossAppAccessAuth, namespace string) (*api.BackendAuthPolicy, error) {
 	crossAppAccess, err := BuildCrossAppAccess(ctx, auth, namespace)
 	if err != nil {
 		crossAppAccess = &api.CrossAppAccessAuth{TranslationError: new(err.Error())}
@@ -1305,7 +1305,7 @@ func buildCrossAppAccessPolicy(ctx PolicyCtx, auth *agentgateway.CrossAppAccessA
 	}, err
 }
 
-func buildCrossAppAccessEndpoint(ctx PolicyCtx, endpoint *agentgateway.CrossAppAccessEndpoint, namespace, field string) (*api.CrossAppAccessAuth_Endpoint, error) {
+func buildCrossAppAccessEndpoint(ctx PolicyCtx, endpoint *taegis.CrossAppAccessEndpoint, namespace, field string) (*api.CrossAppAccessAuth_Endpoint, error) {
 	var errs []error
 
 	tokenEndpoint, inlinePolicies, parsedURL, err := buildPolicyBackendEndpoint(ctx, endpoint.PolicyBackendEndpoint, namespace)
@@ -1335,7 +1335,7 @@ func buildCrossAppAccessEndpoint(ctx PolicyCtx, endpoint *agentgateway.CrossAppA
 }
 
 // BuildOAuthTokenExchange lowers an OAuth token exchange policy into its xDS representation.
-func BuildOAuthTokenExchange(ctx PolicyCtx, auth *agentgateway.OAuthTokenExchange, namespace string, tokenEndpoint *api.BackendReference) (*api.OAuthTokenExchange, error) {
+func BuildOAuthTokenExchange(ctx PolicyCtx, auth *taegis.OAuthTokenExchange, namespace string, tokenEndpoint *api.BackendReference) (*api.OAuthTokenExchange, error) {
 	if auth == nil {
 		return nil, errors.New("oauthTokenExchange must not be nil")
 	}
@@ -1357,7 +1357,7 @@ func BuildOAuthTokenExchange(ctx PolicyCtx, auth *agentgateway.OAuthTokenExchang
 		}
 	}
 
-	additionalParams := castCELMap(auth.AdditionalParams, func(key string, expr agentgateway.CELExpression) {
+	additionalParams := castCELMap(auth.AdditionalParams, func(key string, expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("oauth additionalParams %q is not a valid CEL expression: %s", key, expr))
 	})
 	for key := range maps.SeqStable(auth.AdditionalParams) {
@@ -1416,31 +1416,31 @@ func BuildOAuthTokenExchange(ctx PolicyCtx, auth *agentgateway.OAuthTokenExchang
 			errs = append(errs, errors.New("oauth requestedTokenType is only valid with TokenExchange grantType"))
 		}
 	}
-	if auth.RequestedTokenType != nil && *auth.RequestedTokenType == agentgateway.OAuthTokenTypeIDJAG {
+	if auth.RequestedTokenType != nil && *auth.RequestedTokenType == taegis.OAuthTokenTypeIDJAG {
 		errs = append(errs, errors.New("oauth requestedTokenType IdJag is only supported by crossAppAccess"))
 	}
-	if auth.ActorToken != nil && ptr.OrDefault(auth.ActorToken.MayAct, "") == agentgateway.OAuthMayActValidationModeRequired && ptr.OrDefault(auth.ActorToken.TokenType, "") != agentgateway.OAuthTokenTypeJWT {
+	if auth.ActorToken != nil && ptr.OrDefault(auth.ActorToken.MayAct, "") == taegis.OAuthMayActValidationModeRequired && ptr.OrDefault(auth.ActorToken.TokenType, "") != taegis.OAuthTokenTypeJWT {
 		errs = append(errs, errors.New("oauth actorToken mayAct Required requires tokenType Jwt"))
 	}
 
 	return oauth, errors.Join(errs...)
 }
 
-func translateOAuthGrantType(grantType *agentgateway.OAuthGrantType) api.OAuthTokenExchange_GrantType {
+func translateOAuthGrantType(grantType *taegis.OAuthGrantType) api.OAuthTokenExchange_GrantType {
 	if grantType == nil {
 		return api.OAuthTokenExchange_UNSPECIFIED
 	}
 	switch *grantType {
-	case agentgateway.OAuthGrantTypeJwtBearer:
+	case taegis.OAuthGrantTypeJwtBearer:
 		return api.OAuthTokenExchange_JWT_BEARER
-	case agentgateway.OAuthGrantTypeTokenExchange:
+	case taegis.OAuthGrantTypeTokenExchange:
 		return api.OAuthTokenExchange_TOKEN_EXCHANGE
 	default:
 		return api.OAuthTokenExchange_UNSPECIFIED
 	}
 }
 
-func translateOAuthTokenSpec(spec *agentgateway.OAuthTokenSpec) *api.OAuthTokenExchange_TokenSpec {
+func translateOAuthTokenSpec(spec *taegis.OAuthTokenSpec) *api.OAuthTokenExchange_TokenSpec {
 	if spec == nil {
 		return nil
 	}
@@ -1453,13 +1453,13 @@ func translateOAuthTokenSpec(spec *agentgateway.OAuthTokenSpec) *api.OAuthTokenE
 	return res
 }
 
-func translateOAuthActorToken(actor *agentgateway.OAuthActorToken) *api.OAuthTokenExchange_ActorToken {
+func translateOAuthActorToken(actor *taegis.OAuthActorToken) *api.OAuthTokenExchange_ActorToken {
 	if actor == nil {
 		return nil
 	}
 	res := &api.OAuthTokenExchange_ActorToken{
 		Source:        translateAuthorizationExtractionLocation(&actor.Source),
-		EnforceMayAct: ptr.OrDefault(actor.MayAct, "") == agentgateway.OAuthMayActValidationModeRequired,
+		EnforceMayAct: ptr.OrDefault(actor.MayAct, "") == taegis.OAuthMayActValidationModeRequired,
 	}
 	if actor.TokenType != nil {
 		res.TokenType = translateOAuthTokenType(*actor.TokenType)
@@ -1467,7 +1467,7 @@ func translateOAuthActorToken(actor *agentgateway.OAuthActorToken) *api.OAuthTok
 	return res
 }
 
-func buildOAuthClientAuth(ctx PolicyCtx, auth *agentgateway.OAuthClientAuth, namespace string) (*api.OAuthClientAuth, error) {
+func buildOAuthClientAuth(ctx PolicyCtx, auth *taegis.OAuthClientAuth, namespace string) (*api.OAuthClientAuth, error) {
 	if auth == nil {
 		return nil, nil
 	}
@@ -1486,7 +1486,7 @@ func buildOAuthClientAuth(ctx PolicyCtx, auth *agentgateway.OAuthClientAuth, nam
 	}
 
 	if auth.PrivateKeyJWT != nil {
-		if auth.Method == nil || *auth.Method != agentgateway.OAuthClientAuthMethodPrivateKeyJWT {
+		if auth.Method == nil || *auth.Method != taegis.OAuthClientAuthMethodPrivateKeyJWT {
 			errs = append(errs, errors.New("oauth clientAuth privateKeyJwt requires method PrivateKeyJwt"))
 		}
 		privateKeyJWT, err := buildOAuthPrivateKeyJWT(ctx, auth.PrivateKeyJWT, namespace, nil)
@@ -1494,7 +1494,7 @@ func buildOAuthClientAuth(ctx PolicyCtx, auth *agentgateway.OAuthClientAuth, nam
 		if err != nil {
 			errs = append(errs, err)
 		}
-	} else if auth.Method != nil && *auth.Method == agentgateway.OAuthClientAuthMethodPrivateKeyJWT {
+	} else if auth.Method != nil && *auth.Method == taegis.OAuthClientAuthMethodPrivateKeyJWT {
 		errs = append(errs, errors.New("oauth clientAuth method PrivateKeyJwt requires privateKeyJwt settings"))
 	}
 
@@ -1511,14 +1511,14 @@ func buildOAuthClientAuth(ctx PolicyCtx, auth *agentgateway.OAuthClientAuth, nam
 		} else {
 			res.ClientSecret = &value
 		}
-	} else if auth.PrivateKeyJWT == nil && (auth.Method == nil || *auth.Method != agentgateway.OAuthClientAuthMethodClientSecretPost) {
+	} else if auth.PrivateKeyJWT == nil && (auth.Method == nil || *auth.Method != taegis.OAuthClientAuthMethodClientSecretPost) {
 		errs = append(errs, errors.New("oauth clientAuth without secretRef requires method ClientSecretPost or PrivateKeyJwt"))
 	}
 
 	return res, errors.Join(errs...)
 }
 
-func buildOAuthPrivateKeyJWT(ctx PolicyCtx, auth *agentgateway.OAuthPrivateKeyJWT, namespace string, defaultAssertionAudience *string) (*api.OAuthClientAuth_PrivateKeyJwt, error) {
+func buildOAuthPrivateKeyJWT(ctx PolicyCtx, auth *taegis.OAuthPrivateKeyJWT, namespace string, defaultAssertionAudience *string) (*api.OAuthClientAuth_PrivateKeyJwt, error) {
 	if auth == nil {
 		return nil, nil
 	}
@@ -1565,19 +1565,19 @@ func buildOAuthPrivateKeyJWT(ctx PolicyCtx, auth *agentgateway.OAuthPrivateKeyJW
 	return res, errors.Join(errs...)
 }
 
-func translateOAuthTokenTypePtr(tokenType *agentgateway.OAuthTokenType) *string {
+func translateOAuthTokenTypePtr(tokenType *taegis.OAuthTokenType) *string {
 	if tokenType == nil {
 		return nil
 	}
 	return new(translateOAuthTokenType(*tokenType))
 }
 
-func validateOAuthTokenType(tokenType agentgateway.OAuthTokenType, field string) error {
+func validateOAuthTokenType(tokenType taegis.OAuthTokenType, field string) error {
 	switch tokenType {
-	case agentgateway.OAuthTokenTypeAccessToken,
-		agentgateway.OAuthTokenTypeJWT,
-		agentgateway.OAuthTokenTypeIDToken,
-		agentgateway.OAuthTokenTypeIDJAG:
+	case taegis.OAuthTokenTypeAccessToken,
+		taegis.OAuthTokenTypeJWT,
+		taegis.OAuthTokenTypeIDToken,
+		taegis.OAuthTokenTypeIDJAG:
 		return nil
 	}
 	parsed, err := url.Parse(string(tokenType))
@@ -1587,38 +1587,38 @@ func validateOAuthTokenType(tokenType agentgateway.OAuthTokenType, field string)
 	return nil
 }
 
-func translateOAuthTokenType(tokenType agentgateway.OAuthTokenType) string {
+func translateOAuthTokenType(tokenType taegis.OAuthTokenType) string {
 	switch tokenType {
-	case agentgateway.OAuthTokenTypeAccessToken:
+	case taegis.OAuthTokenTypeAccessToken:
 		return "urn:ietf:params:oauth:token-type:access_token"
-	case agentgateway.OAuthTokenTypeJWT:
+	case taegis.OAuthTokenTypeJWT:
 		return "urn:ietf:params:oauth:token-type:jwt"
-	case agentgateway.OAuthTokenTypeIDToken:
+	case taegis.OAuthTokenTypeIDToken:
 		return "urn:ietf:params:oauth:token-type:id_token"
-	case agentgateway.OAuthTokenTypeIDJAG:
+	case taegis.OAuthTokenTypeIDJAG:
 		return "urn:ietf:params:oauth:token-type:id-jag"
 	default:
 		return string(tokenType)
 	}
 }
 
-func translateOAuthClientAuthMethod(method *agentgateway.OAuthClientAuthMethod) api.OAuthClientAuth_Method {
+func translateOAuthClientAuthMethod(method *taegis.OAuthClientAuthMethod) api.OAuthClientAuth_Method {
 	if method == nil {
 		return api.OAuthClientAuth_UNSPECIFIED
 	}
 	switch *method {
-	case agentgateway.OAuthClientAuthMethodClientSecretPost:
+	case taegis.OAuthClientAuthMethodClientSecretPost:
 		return api.OAuthClientAuth_CLIENT_SECRET_POST
-	case agentgateway.OAuthClientAuthMethodClientSecretBasic:
+	case taegis.OAuthClientAuthMethodClientSecretBasic:
 		return api.OAuthClientAuth_CLIENT_SECRET_BASIC
-	case agentgateway.OAuthClientAuthMethodPrivateKeyJWT:
+	case taegis.OAuthClientAuthMethodPrivateKeyJWT:
 		return api.OAuthClientAuth_PRIVATE_KEY_JWT
 	default:
 		return api.OAuthClientAuth_UNSPECIFIED
 	}
 }
 
-func translateJWTSigningAlg(alg *agentgateway.JwtSigningAlg) api.JwtSigningAlg {
+func translateJWTSigningAlg(alg *taegis.JwtSigningAlg) api.JwtSigningAlg {
 	if alg == nil {
 		return api.JwtSigningAlg_JWT_SIGNING_ALG_UNSPECIFIED
 	}
@@ -1626,27 +1626,27 @@ func translateJWTSigningAlg(alg *agentgateway.JwtSigningAlg) api.JwtSigningAlg {
 	return translated
 }
 
-func translateJWTSigningAlgValue(alg agentgateway.JwtSigningAlg) (api.JwtSigningAlg, bool) {
+func translateJWTSigningAlgValue(alg taegis.JwtSigningAlg) (api.JwtSigningAlg, bool) {
 	value, ok := api.JwtSigningAlg_value[string(alg)]
 	translated := api.JwtSigningAlg(value)
 	return translated, ok && translated != api.JwtSigningAlg_JWT_SIGNING_ALG_UNSPECIFIED
 }
 
-func translateOAuthPrivateKeyJWTCertificateHeader(header *agentgateway.OAuthPrivateKeyJWTCertificateHeader) api.OAuthClientAuth_PrivateKeyJwt_CertificateHeader {
+func translateOAuthPrivateKeyJWTCertificateHeader(header *taegis.OAuthPrivateKeyJWTCertificateHeader) api.OAuthClientAuth_PrivateKeyJwt_CertificateHeader {
 	if header == nil {
 		return api.OAuthClientAuth_PrivateKeyJwt_CERTIFICATE_HEADER_UNSPECIFIED
 	}
 	switch *header {
-	case agentgateway.OAuthPrivateKeyJWTCertificateHeaderX5C:
+	case taegis.OAuthPrivateKeyJWTCertificateHeaderX5C:
 		return api.OAuthClientAuth_PrivateKeyJwt_X5C
-	case agentgateway.OAuthPrivateKeyJWTCertificateHeaderX5TS256:
+	case taegis.OAuthPrivateKeyJWTCertificateHeaderX5TS256:
 		return api.OAuthClientAuth_PrivateKeyJwt_X5T_S256
 	default:
 		return api.OAuthClientAuth_PrivateKeyJwt_CERTIFICATE_HEADER_UNSPECIFIED
 	}
 }
 
-func translateOAuthTokenCache(cache *agentgateway.OAuthTokenCache) *api.OAuthTokenExchange_TokenCache {
+func translateOAuthTokenCache(cache *taegis.OAuthTokenCache) *api.OAuthTokenExchange_TokenCache {
 	if cache == nil {
 		return nil
 	}
@@ -1670,7 +1670,7 @@ func isOAuthReservedAdditionalParam(key string) bool {
 }
 
 // translateBackendAuthCredentials resolves BackendAuth credential entries.
-func translateBackendAuthCredentials(ctx PolicyCtx, creds []agentgateway.BackendAuthCredential, namespace string) ([]*api.BackendAuthCredential, []error) {
+func translateBackendAuthCredentials(ctx PolicyCtx, creds []taegis.BackendAuthCredential, namespace string) ([]*api.BackendAuthCredential, []error) {
 	if len(creds) == 0 {
 		return nil, nil
 	}
@@ -1707,7 +1707,7 @@ func translateBackendAuthCredentials(ctx PolicyCtx, creds []agentgateway.Backend
 
 // credentialLocationName returns the name field of whichever location variant is set.
 // AuthorizationLocation is guaranteed by CEL to have exactly one of header/queryParameter/cookie set.
-func credentialLocationName(loc agentgateway.AuthorizationLocation) string {
+func credentialLocationName(loc taegis.AuthorizationLocation) string {
 	if loc.Header != nil {
 		return string(loc.Header.Name)
 	}
@@ -1721,35 +1721,35 @@ func credentialLocationName(loc agentgateway.AuthorizationLocation) string {
 }
 
 // translateRouteType converts RouteType to agentgateway proto RouteType
-func translateRouteType(rt agentgateway.RouteType) api.BackendPolicySpec_Ai_RouteType {
+func translateRouteType(rt taegis.RouteType) api.BackendPolicySpec_Ai_RouteType {
 	switch rt {
-	case agentgateway.RouteTypeCompletions:
+	case taegis.RouteTypeCompletions:
 		return api.BackendPolicySpec_Ai_COMPLETIONS
-	case agentgateway.RouteTypeMessages:
+	case taegis.RouteTypeMessages:
 		return api.BackendPolicySpec_Ai_MESSAGES
-	case agentgateway.RouteTypeModels:
+	case taegis.RouteTypeModels:
 		return api.BackendPolicySpec_Ai_MODELS
-	case agentgateway.RouteTypePassthrough:
+	case taegis.RouteTypePassthrough:
 		return api.BackendPolicySpec_Ai_PASSTHROUGH
-	case agentgateway.RouteTypeDetect:
+	case taegis.RouteTypeDetect:
 		return api.BackendPolicySpec_Ai_DETECT
-	case agentgateway.RouteTypeResponses:
+	case taegis.RouteTypeResponses:
 		return api.BackendPolicySpec_Ai_RESPONSES
-	case agentgateway.RouteTypeAnthropicTokenCount:
+	case taegis.RouteTypeAnthropicTokenCount:
 		return api.BackendPolicySpec_Ai_ANTHROPIC_TOKEN_COUNT
-	case agentgateway.RouteTypeEmbeddings:
+	case taegis.RouteTypeEmbeddings:
 		return api.BackendPolicySpec_Ai_EMBEDDINGS
-	case agentgateway.RouteTypeRealtime:
+	case taegis.RouteTypeRealtime:
 		return api.BackendPolicySpec_Ai_REALTIME
-	case agentgateway.RouteTypeRerank:
+	case taegis.RouteTypeRerank:
 		return api.BackendPolicySpec_Ai_RERANK
-	case agentgateway.RouteTypeGenerateContent:
+	case taegis.RouteTypeGenerateContent:
 		return api.BackendPolicySpec_Ai_GENERATE_CONTENT
-	case agentgateway.RouteTypeGeminiCountTokens:
+	case taegis.RouteTypeGeminiCountTokens:
 		return api.BackendPolicySpec_Ai_GEMINI_COUNT_TOKENS
-	case agentgateway.RouteTypeDecisions:
+	case taegis.RouteTypeDecisions:
 		return api.BackendPolicySpec_Ai_DECISIONS
-	case agentgateway.RouteTypeSystemOne:
+	case taegis.RouteTypeSystemOne:
 		return api.BackendPolicySpec_Ai_SYSTEM_ONE
 	default:
 		// Default to completions if unknown type
@@ -1757,7 +1757,7 @@ func translateRouteType(rt agentgateway.RouteType) api.BackendPolicySpec_Ai_Rout
 	}
 }
 
-func buildAwsAuthPolicy(ctx PolicyCtx, auth *agentgateway.AwsAuth, namespace string) (*api.BackendAuthPolicy, error) {
+func buildAwsAuthPolicy(ctx PolicyCtx, auth *taegis.AwsAuth, namespace string) (*api.BackendAuthPolicy, error) {
 	var errs []error
 
 	var accessKeyId, secretAccessKey string
@@ -1840,7 +1840,7 @@ func buildAwsAuthPolicy(ctx PolicyCtx, auth *agentgateway.AwsAuth, namespace str
 	}, errors.Join(errs...)
 }
 
-func buildAzureAuthPolicy(ctx PolicyCtx, auth *agentgateway.AzureAuth, namespace string) (*api.BackendAuthPolicy, error) {
+func buildAzureAuthPolicy(ctx PolicyCtx, auth *taegis.AzureAuth, namespace string) (*api.BackendAuthPolicy, error) {
 	if auth.SecretRef != nil {
 		return buildAzureClientSecret(ctx, auth, namespace)
 	}
@@ -1910,7 +1910,7 @@ func buildAzureAuthPolicy(ctx PolicyCtx, auth *agentgateway.AzureAuth, namespace
 	}, nil
 }
 
-func buildAzureClientSecret(ctx PolicyCtx, auth *agentgateway.AzureAuth, namespace string) (*api.BackendAuthPolicy, error) {
+func buildAzureClientSecret(ctx PolicyCtx, auth *taegis.AzureAuth, namespace string) (*api.BackendAuthPolicy, error) {
 	var errs []error
 	var clientID, tenantID, clientSecret string
 	data, err := ctx.ResolveCredentialRef(*auth.SecretRef, namespace)
@@ -1959,7 +1959,7 @@ func buildAzureClientSecret(ctx PolicyCtx, auth *agentgateway.AzureAuth, namespa
 	}, errors.Join(errs...)
 }
 
-func buildGcpAuthPolicy(ctx PolicyCtx, auth *agentgateway.GcpAuth, namespace string) (*api.BackendAuthPolicy, error) {
+func buildGcpAuthPolicy(ctx PolicyCtx, auth *taegis.GcpAuth, namespace string) (*api.BackendAuthPolicy, error) {
 	gcp, err := buildGcp(ctx, auth, namespace)
 	return &api.BackendAuthPolicy{
 		Kind: &api.BackendAuthPolicy_Gcp{
@@ -1968,7 +1968,7 @@ func buildGcpAuthPolicy(ctx PolicyCtx, auth *agentgateway.GcpAuth, namespace str
 	}, err
 }
 
-func buildGcp(ctx PolicyCtx, auth *agentgateway.GcpAuth, namespace string) (*api.Gcp, error) {
+func buildGcp(ctx PolicyCtx, auth *taegis.GcpAuth, namespace string) (*api.Gcp, error) {
 	var errs []error
 	var credential *string
 	if auth.SecretRef != nil {
@@ -1991,7 +1991,7 @@ func buildGcp(ctx PolicyCtx, auth *agentgateway.GcpAuth, namespace string) (*api
 	gcp := &api.Gcp{
 		Credential: credential,
 	}
-	if auth.Type == nil || *auth.Type == agentgateway.GcpAuthTypeAccessToken {
+	if auth.Type == nil || *auth.Type == taegis.GcpAuthTypeAccessToken {
 		gcp.TokenType = &api.Gcp_AccessToken_{
 			AccessToken: &api.Gcp_AccessToken{},
 		}
@@ -2027,7 +2027,7 @@ func validateGcpSecretCredential(raw string) error {
 	return nil
 }
 
-func buildJwtSignAuthPolicy(ctx PolicyCtx, auth *agentgateway.JwtSignAuth, namespace string) (*api.BackendAuthPolicy, error) {
+func buildJwtSignAuthPolicy(ctx PolicyCtx, auth *taegis.JwtSignAuth, namespace string) (*api.BackendAuthPolicy, error) {
 	alg := translateJwtSignSigningAlg(auth.Alg)
 	var errs []error
 	// CEL admission validation cannot inspect map[string]JSON fields, so
@@ -2038,7 +2038,7 @@ func buildJwtSignAuthPolicy(ctx PolicyCtx, auth *agentgateway.JwtSignAuth, names
 			return nil, fmt.Errorf("jwtSign claim %q is reserved for the signer and cannot be configured", reserved)
 		}
 	}
-	claimExpressions := castCELMap(auth.ClaimExpressions, func(key string, expr agentgateway.CELExpression) {
+	claimExpressions := castCELMap(auth.ClaimExpressions, func(key string, expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("jwtSign claimExpression %q is not a valid CEL expression: %s", key, expr))
 	})
 	for key := range maps.SeqStable(auth.ClaimExpressions) {
@@ -2108,7 +2108,7 @@ func buildJwtSignAuthPolicy(ctx PolicyCtx, auth *agentgateway.JwtSignAuth, names
 // translateJwtSignSigningAlg is infallible because the CRD validates the enum.
 // Preserve an unknown numeric value for programmatic callers that bypass
 // admission so the data plane rejects it instead of silently defaulting RS256.
-func translateJwtSignSigningAlg(alg *agentgateway.JwtSigningAlg) api.JwtSigningAlg {
+func translateJwtSignSigningAlg(alg *taegis.JwtSigningAlg) api.JwtSigningAlg {
 	if alg == nil {
 		return api.JwtSigningAlg_JWT_SIGNING_ALG_UNSPECIFIED
 	}

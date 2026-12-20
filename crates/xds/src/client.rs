@@ -409,7 +409,7 @@ impl Config {
 
 		Node {
 			id: format!(
-				"agentgateway~{ip}~{pod_name}.{ns}~{ns}.svc.cluster.local",
+				"taegis~{ip}~{pod_name}.{ns}~{ns}.svc.cluster.local",
 				ip = self.instance_ip,
 				pod_name = self.pod_name,
 				ns = self.pod_namespace

@@ -2,8 +2,8 @@
 
 use std::io::Cursor;
 
-use agentgateway::proxy::proxy_protocol::detect_proxy_protocol;
-use agentgateway::types::frontend::ProxyVersion;
+use taegis::proxy::proxy_protocol::detect_proxy_protocol;
+use taegis::types::frontend::ProxyVersion;
 use libfuzzer_sys::fuzz_target;
 use once_cell::sync::Lazy;
 use tokio::runtime::Runtime;

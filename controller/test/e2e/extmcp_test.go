@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 const extMcpGatewayHost = "extmcp.example.com"

@@ -21,11 +21,11 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/serializer/yaml"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	apitests "github.com/agentgateway/agentgateway/controller/api/tests"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/fsutils"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	apitests "github.com/rickmwas/t-aegis/controller/api/tests"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/fsutils"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 var decUnstructured = yaml.NewDecodingSerializer(unstructured.UnstructuredJSONScheme)

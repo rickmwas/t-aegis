@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: guardrails
   namespace: default
@@ -68,7 +68,7 @@ output:
                   namespace: default
       key: backend/default/guardrails:mcp-guardrails:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: guardrails
         namespace: default
       target:
@@ -76,8 +76,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: guardrails
     namespace: default
@@ -100,4 +100,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -1,13 +1,13 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: spiffe-without-federation-switch
 spec:
   spiffe:
     enabled: true
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: shutdown-min-gt-max
 spec:
@@ -15,8 +15,8 @@ spec:
     max: 0
     min: 0
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: daemonset-workload
 spec:

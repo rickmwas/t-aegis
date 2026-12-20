@@ -70,7 +70,7 @@ import {
 } from '@/useAuthentication';
 
 type KeyResource = ConfigResource<'identity.apiKey' | 'llm.apiKey'>;
-const managedMetadataPrefix = 'agentgateway.dev/';
+const managedMetadataPrefix = 't-aegis.terraseptsolutions.com/';
 
 const keyHashSupported = Boolean(globalThis.crypto?.subtle);
 
@@ -664,7 +664,7 @@ function KeyEditor(props: {
 			data-1p-ignore="true"
 			data-lpignore="true"
 			data-form-type="other"
-			name="agw-virtual-api-key"
+			name="taegis-virtual-api-key"
 			spellCheck={false}
 			onChange={event => setKey(event.target.value)}
 			placeholder="agw_sk_..."

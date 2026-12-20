@@ -6,7 +6,7 @@ import (
 	fmt "fmt"
 	http "net/http"
 
-	agentgatewayagentgateway "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned/typed/v1alpha1/agentgateway"
+	taegistaegis "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned/typed/v1alpha1/taegis"
 	discovery "k8s.io/client-go/discovery"
 	rest "k8s.io/client-go/rest"
 	flowcontrol "k8s.io/client-go/util/flowcontrol"
@@ -14,18 +14,18 @@ import (
 
 type Interface interface {
 	Discovery() discovery.DiscoveryInterfaces
-	AgentgatewayAgentgateway() agentgatewayagentgateway.AgentgatewayAgentgatewayInterface
+	TaegisTaegis() taegistaegis.TaegisTaegisInterface
 }
 
 // Clientset contains the clients for groups.
 type Clientset struct {
 	*discovery.DiscoveryClient
-	agentgatewayAgentgateway *agentgatewayagentgateway.AgentgatewayAgentgatewayClient
+	taegisTaegis *taegistaegis.TaegisTaegisClient
 }
 
-// AgentgatewayAgentgateway retrieves the AgentgatewayAgentgatewayClient
-func (c *Clientset) AgentgatewayAgentgateway() agentgatewayagentgateway.AgentgatewayAgentgatewayInterface {
-	return c.agentgatewayAgentgateway
+// TaegisTaegis retrieves the TaegisTaegisClient
+func (c *Clientset) TaegisTaegis() taegistaegis.TaegisTaegisInterface {
+	return c.taegisTaegis
 }
 
 // Discovery retrieves the DiscoveryClient
@@ -72,7 +72,7 @@ func NewForConfigAndClient(c *rest.Config, httpClient *http.Client) (*Clientset,
 
 	var cs Clientset
 	var err error
-	cs.agentgatewayAgentgateway, err = agentgatewayagentgateway.NewForConfigAndClient(&configShallowCopy, httpClient)
+	cs.taegisTaegis, err = taegistaegis.NewForConfigAndClient(&configShallowCopy, httpClient)
 	if err != nil {
 		return nil, err
 	}
@@ -97,7 +97,7 @@ func NewForConfigOrDie(c *rest.Config) *Clientset {
 // New creates a new Clientset for the given RESTClient.
 func New(c rest.Interface) *Clientset {
 	var cs Clientset
-	cs.agentgatewayAgentgateway = agentgatewayagentgateway.New(c)
+	cs.taegisTaegis = taegistaegis.New(c)
 
 	cs.DiscoveryClient = discovery.NewDiscoveryClient(c)
 	return &cs

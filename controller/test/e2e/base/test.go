@@ -17,11 +17,11 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/cluster"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/cluster"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 const (
@@ -77,15 +77,15 @@ func (s Test) E2EClusterContext() *cluster.Context {
 	return s.TestInstallation.ClusterContext
 }
 
-func (s Test) AgentgatewayBackendGVK() schema.GroupVersionKind {
+func (s Test) TaegisBackendGVK() schema.GroupVersionKind {
 	return agentgatewayBackendGVK
 }
 
-func (s Test) AgentgatewayParametersGVK() schema.GroupVersionKind {
+func (s Test) TaegisParametersGVK() schema.GroupVersionKind {
 	return agentgatewayParametersGVK
 }
 
-func (s Test) AgentgatewayPolicyGVK() schema.GroupVersionKind {
+func (s Test) TaegisPolicyGVK() schema.GroupVersionKind {
 	return agentgatewayPolicyGVK
 }
 

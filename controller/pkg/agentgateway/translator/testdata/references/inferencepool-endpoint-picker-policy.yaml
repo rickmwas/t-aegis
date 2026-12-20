@@ -44,8 +44,8 @@ spec:
     app: epp
 ---
 # The EPP Service is only reachable via InferencePool -> HTTPRoute -> Gateway
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: epp-timeout
   namespace: default
@@ -71,7 +71,7 @@ output:
           requestTimeout: 900s
       key: default/epp-timeout:backend-http:default/pool-epp.default.svc.cluster.local
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: epp-timeout
         namespace: default
       target:

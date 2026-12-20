@@ -9,15 +9,15 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (
-	legacyA2aProtocol = "kgateway.dev/a2a"
-	a2aProtocol       = "agentgateway.dev/a2a"
+	legacyA2aProtocol = "t-aegis.terraseptsolutions.com/legacy-a2a"
+	a2aProtocol       = "t-aegis.terraseptsolutions.com/a2a"
 )
 
 // NewA2APlugin creates a new A2A policy plugin
@@ -53,7 +53,7 @@ func translatePoliciesForService(krtctx krt.HandlerContext, svc *corev1.Service,
 	}
 
 	for _, port := range svc.Spec.Ports {
-		// support legacy kgateway.dev/a2a and agentgateway.dev/a2a
+		// support legacy t-aegis.terraseptsolutions.com/legacy-a2a and t-aegis.terraseptsolutions.com/a2a
 		if port.AppProtocol != nil && (*port.AppProtocol == a2aProtocol || *port.AppProtocol == legacyA2aProtocol) {
 			logger.Debug("found A2A service", "service", svc.Name, "namespace", svc.Namespace, "port", port.Port)
 			hostname := fmt.Sprintf("%s.%s.svc.%s", svc.Name, svc.Namespace, clusterDomain)

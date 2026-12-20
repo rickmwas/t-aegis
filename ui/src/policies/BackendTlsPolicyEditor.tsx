@@ -115,14 +115,14 @@ export function BackendTlsPolicyEditor(props: {
 											<Input
 												value={cert}
 												onChange={event => setCert(event.target.value)}
-												placeholder="/etc/agentgateway/client.pem"
+												placeholder="/etc/t-aegis/client.pem"
 											/>
 										</Field>
 										<Field label="Client key" path="key" tooltip={tip('key')} missing={!key.trim()}>
 											<Input
 												value={key}
 												onChange={event => setKey(event.target.value)}
-												placeholder="/etc/agentgateway/client-key.pem"
+												placeholder="/etc/t-aegis/client-key.pem"
 											/>
 										</Field>
 									</div>

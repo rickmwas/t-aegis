@@ -8,17 +8,17 @@ import (
 	"istio.io/istio/pkg/test"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/helmutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/helmutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var (
 	AgentgatewayControllerName           = wellknown.DefaultAgwControllerName
 	AgentgatewayClassName                = wellknown.DefaultAgwClassName
 	AgentgatewayControllerDeploymentName = helmutils.AgentgatewayChartName
-	agentgatewayBackendGVK               = wellknown.AgentgatewayBackendGVK
-	agentgatewayParametersGVK            = wellknown.AgentgatewayParametersGVK
-	agentgatewayPolicyGVK                = wellknown.AgentgatewayPolicyGVK
+	agentgatewayBackendGVK               = wellknown.TaegisBackendGVK
+	agentgatewayParametersGVK            = wellknown.TaegisParametersGVK
+	agentgatewayPolicyGVK                = wellknown.TaegisPolicyGVK
 )
 
 var configureTest = func(t *testing.T) {}

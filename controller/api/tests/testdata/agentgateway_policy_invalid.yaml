@@ -1,6 +1,6 @@
 _err: 'must be at least 1 second'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: invalid-internval
 spec:
@@ -10,8 +10,8 @@ spec:
         interval: 100ms
 ---
 _err: unknown fields
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-auxiliary-oauth-token-exchange
 spec:
@@ -29,8 +29,8 @@ spec:
               oauthTokenExchange: {}
 ---
 _err: exactly one
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-guardrails-multiple-auth
 spec:
@@ -53,8 +53,8 @@ spec:
                 name: bedrock-secret
 ---
 _err: exactly one
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-guardrails-empty-auth
 spec:
@@ -74,8 +74,8 @@ spec:
             auth: {}
 ---
 _err: location may only be set for key or secretRef auth
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-guardrails-aws-location
 spec:
@@ -99,8 +99,8 @@ spec:
                   name: X-Api-Key
 ---
 _err: googleModelArmor policies.auth supports only gcp
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: google-model-armor-aws-auth
 spec:
@@ -121,8 +121,8 @@ spec:
                 serviceName: bedrock
 ---
 _err: exactly one
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: google-model-armor-empty-auth
 spec:
@@ -141,8 +141,8 @@ spec:
             auth: {}
 ---
 _err: 'sni in body should be at least 1 char'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-sni-short
 spec:
@@ -151,8 +151,8 @@ spec:
       sni: ""
 ---
 _err: 'unknown fields'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-spiffe-removed-additional-domains
 spec:
@@ -163,8 +163,8 @@ spec:
         - partner.example
 ---
 _err: "randomSampling in body must be of type string"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tracing-invalid-expression
 spec:
@@ -177,8 +177,8 @@ spec:
       randomSampling: false
 ---
 _err: 'insecureSkipVerify All and caCertificateRefs may not be set together'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-invalid-combo-1
 spec:
@@ -189,8 +189,8 @@ spec:
       insecureSkipVerify: All
 ---
 _err: 'at most one of the fields in'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-invalid-combo-2
 spec:
@@ -201,8 +201,8 @@ spec:
       insecureSkipVerify: All
 ---
 _err: 'connectTimeout must be at least 100ms'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-timeout-short
 spec:
@@ -211,8 +211,8 @@ spec:
       connectTimeout: 50ms
 ---
 _err: "should match '^([0-9]{1,5}(h|m|s|ms)){1,4}$'"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-invalid-duration
 spec:
@@ -221,8 +221,8 @@ spec:
       connectTimeout: 5seconds
 ---
 _err: 'keepalive.retries'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-keepalive-retries-low
 spec:
@@ -232,8 +232,8 @@ spec:
         retries: 0
 ---
 _err: 'keepalive.retries'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-keepalive-retries-high
 spec:
@@ -243,8 +243,8 @@ spec:
         retries: 100
 ---
 _err: 'time must be at least 1 second'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-keepalive-time-short
 spec:
@@ -254,8 +254,8 @@ spec:
         time: 500ms
 ---
 _err: 'interval must be at least 1 second'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-keepalive-interval-short
 spec:
@@ -265,8 +265,8 @@ spec:
         interval: 100ms
 ---
 _err: 'at least one of the fields in [request response] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: empty-buffer
 spec:
@@ -278,8 +278,8 @@ spec:
     buffer: {}
 ---
 _err: 'at least one of the fields in [request responseIdle] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: empty-timeouts
 spec:
@@ -291,8 +291,8 @@ spec:
     timeouts: {}
 ---
 _err: 'failureMode: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: invalid-overflow-action-buffer
 spec:
@@ -306,8 +306,8 @@ spec:
         failureMode: "Resend"
 ---
 _err: 'http.maxBufferSize'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-buffer-small
 spec:
@@ -320,8 +320,8 @@ spec:
       maxBufferSize: 0
 ---
 _err: 'http.http1MaxHeaders'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-headers-small
 spec:
@@ -330,8 +330,8 @@ spec:
       http1MaxHeaders: 0
 ---
 _err: 'http.http1IdleTimeout'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-idle-short
 spec:
@@ -340,8 +340,8 @@ spec:
       http1IdleTimeout: 500ms
 ---
 _err: 'http.http1IdleTimeout'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-idle-invalid
 spec:
@@ -350,8 +350,8 @@ spec:
       http1IdleTimeout: 10minutes
 ---
 _err: 'normalize[0]'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-normalize-invalid
 spec:
@@ -361,8 +361,8 @@ spec:
       - DecodeReserved
 ---
 _err: 'normalize[1]: Duplicate value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-normalize-invalid
 spec:
@@ -373,8 +373,8 @@ spec:
       - MergeSlash
 ---
 _err: 'RejectEscapedSlash and UnescapeSlash are mutually exclusive'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-normalize-conflicting-slashes
 spec:
@@ -385,8 +385,8 @@ spec:
       - UnescapeSlash
 ---
 _err: 'http.http2WindowSize'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http2-window-small
 spec:
@@ -399,8 +399,8 @@ spec:
       http2WindowSize: 0
 ---
 _err: 'http.maxBufferSize'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-buffer-empty
 spec:
@@ -413,8 +413,8 @@ spec:
       maxBufferSize: ""
 ---
 _err: 'http.maxBufferSize'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-buffer-negative
 spec:
@@ -427,8 +427,8 @@ spec:
       maxBufferSize: -1
 ---
 _err: 'http.maxBufferSize'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http-buffer-too-large
 spec:
@@ -441,8 +441,8 @@ spec:
       maxBufferSize: 4294967296
 ---
 _err: 'keepalive.retries'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tcp-retries-low
 spec:
@@ -452,8 +452,8 @@ spec:
         retries: 0
 ---
 _err: 'exactly one of backendRef or url'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-no-backend
 spec:
@@ -463,8 +463,8 @@ spec:
         maxSize: 1024
 ---
 _err: 'forwardBody cannot be used with http.body'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-http-body-with-forward-body
 spec:
@@ -480,8 +480,8 @@ spec:
         body: '{"path": request.path}'
 ---
 _err: 'exactly one of the fields in [requests tokens] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-both
 spec:
@@ -493,8 +493,8 @@ spec:
           unit: Minutes
 ---
 _err: 'exactly one of the fields in [requests tokens] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-neither
 spec:
@@ -504,8 +504,8 @@ spec:
         - unit: Minutes
 ---
 _err: 'unit: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-invalid-unit
 spec:
@@ -516,8 +516,8 @@ spec:
           unit: Days
 ---
 _err: 'unit: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-global-invalid-unit
 spec:
@@ -534,8 +534,8 @@ spec:
             unit: Minutes
 ---
 _err: 'failureMode: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-invalid-failure-mode
 spec:
@@ -548,8 +548,8 @@ spec:
       grpc: {}
 ---
 _err: 'exactly one of the fields in [grpc http] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-missing-protocol
 spec:
@@ -565,8 +565,8 @@ spec:
         port: 8888
 ---
 _err: 'exactly one of the fields in [grpc http] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-multiple-protocols
 spec:
@@ -584,8 +584,8 @@ spec:
       http: {}
 ---
 _err: 'conditional entries without condition must be last'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-unconditional-not-last
 spec:
@@ -605,8 +605,8 @@ spec:
             grpc: {}
 ---
 _err: 'exactly one of the fields in [grpc http] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-conditional-missing-protocol
 spec:
@@ -625,8 +625,8 @@ spec:
               port: 8888
 ---
 _err: 'exactly one of the fields in [grpc http] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-conditional-multiple-protocols
 spec:
@@ -647,8 +647,8 @@ spec:
             http: {}
 ---
 _err: 'conditional entries without condition must be last'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-transformation-unconditional-not-last
 spec:
@@ -672,8 +672,8 @@ spec:
                   value: "'conditional'"
 ---
 _err: 'at least one of the fields in [request response] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-transformation-conditional-empty-policy
 spec:
@@ -688,8 +688,8 @@ spec:
           policy: {}
 ---
 _err: 'conditional entries without condition must be last'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extproc-unconditional-not-last
 spec:
@@ -711,8 +711,8 @@ spec:
               kind: Service
 ---
 _err: 'exactly one of backendRef or url is required'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extproc-conditional-missing-backend
 spec:
@@ -727,8 +727,8 @@ spec:
           policy: {}
 ---
 _err: 'conditional entries without condition must be last'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-unconditional-not-last
 spec:
@@ -750,8 +750,8 @@ spec:
                 unit: Minutes
 ---
 _err: 'should be greater than or equal to 1'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-concurrency-zero-limit
 spec:
@@ -765,8 +765,8 @@ spec:
         - limit: 0
 ---
 _err: 'at least one of the fields in [concurrency global local] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-conditional-empty-policy
 spec:
@@ -781,8 +781,8 @@ spec:
           policy: {}
 ---
 _err: 'conditional entries without condition must be last'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-directresponse-unconditional-not-last
 spec:
@@ -800,8 +800,8 @@ spec:
             status: 404
 ---
 _err: 'status is required'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-directresponse-conditional-missing-status
 spec:
@@ -816,8 +816,8 @@ spec:
           policy: {}
 ---
 _err: 'body and bodyExpression may not both be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-directresponse-body-and-expression
 spec:
@@ -832,8 +832,8 @@ spec:
       bodyExpression: "'denied'"
 ---
 _err: 'directResponse.headers[0].name in body should match'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-directresponse-pseudo-header
 spec:
@@ -849,8 +849,8 @@ spec:
           value: "'418'"
 ---
 _err: 'failureMode: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-global-invalid-failure-mode
 spec:
@@ -868,8 +868,8 @@ spec:
                 expression: 'request.headers["x-user"]'
 ---
 _err: 'phase: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-invalid-phase
 spec:
@@ -882,8 +882,8 @@ spec:
             value: '"test"'
 ---
 _err: 'jwtAuthentication.mcp requires mode Strict'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-jwt-mcp-nonstrict
 spec:
@@ -897,8 +897,8 @@ spec:
       mcp: {}
 ---
 _err: 'pseudo-headers must be one of'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: transform-bad-pseudo
 spec:
@@ -910,8 +910,8 @@ spec:
             value: '"test"'
 ---
 _err: 'protocol: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-tracing-invalid-protocol
 spec:
@@ -923,8 +923,8 @@ spec:
       protocol: TCP
 ---
 _err: 'path is only valid with protocol HTTP'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-tracing-path-with-grpc
 spec:
@@ -938,8 +938,8 @@ spec:
       path: /v1/traces
 ---
 _err: 'url path is only valid with protocol HTTP'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-tracing-url-path-with-grpc
 spec:
@@ -949,8 +949,8 @@ spec:
       protocol: GRPC
 ---
 _err: 'spec.traffic.hostRewrite.mode: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-hostrewrite-invalid
 spec:
@@ -959,8 +959,8 @@ spec:
       mode: Custom
 ---
 _err: 'strategy.inheritance may only be set on traffic policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: inheritance-with-frontend
 spec:
@@ -975,8 +975,8 @@ spec:
       keepalive: {}
 ---
 _err: 'strategy.inheritance may only be set on traffic policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: inheritance-with-backend
 spec:
@@ -990,8 +990,8 @@ spec:
     tls: {}
 ---
 _err: 'strategy.inheritance may only be set on traffic policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: inheritance-with-traffic-and-backend
 spec:
@@ -1008,8 +1008,8 @@ spec:
     tls: {}
 ---
 _err: ' exactly one of the fields in [targetRefs targetSelectors] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ref-and-selector
 spec:
@@ -1024,8 +1024,8 @@ spec:
         app: foo
 ---
 _err: 'Only one Kind of targetRef can be set on one policy'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: two-kinds
 spec:
@@ -1038,8 +1038,8 @@ spec:
       name: s2
 ---
 _err: 'At least one of traffic, frontend, or backend must be provided'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-hostrewrite-invalid
 spec:
@@ -1049,8 +1049,8 @@ spec:
       name: f1
 ---
 _err: 'backend.mcp may not be used with a Service target'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: mcp-backend
 spec:
@@ -1066,8 +1066,8 @@ spec:
           - 'true'
 ---
 _err: 'backend.ai may not be used with a Service target'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ai-backend
 spec:
@@ -1082,8 +1082,8 @@ spec:
           value: b
 ---
 _err: 'backend.mcp may not be used with a Service target'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-guardrails-on-service
 spec:
@@ -1103,8 +1103,8 @@ spec:
             tools/call: Full
 ---
 _err: 'exactly one of the fields in [backendRef url] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-guardrails-no-backend-ref
 spec:
@@ -1122,8 +1122,8 @@ spec:
             tools/call: Full
 ---
 _err: 'traffic.jwtAuthentication may not be used with backend.mcp.authentication in the same policy'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-and-mcp-authentication
 spec:
@@ -1144,8 +1144,8 @@ spec:
           jwksPath: /.well-known/jwks.json
 ---
 _err: "targetRefs may only"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bad-group
 spec:
@@ -1155,8 +1155,8 @@ spec:
       name: dummy
 ---
 _err: "the 'traffic.phase=PreRouting' field can only target a Gateway or ListenerSet"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-invalid-phase-policy
 spec:
@@ -1173,8 +1173,8 @@ spec:
             value: '"true"'
 ---
 _err: "phase PreRouting only supports extAuth, authorization, transformation, "
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-invalid-phase-policy-rule
 spec:
@@ -1190,8 +1190,8 @@ spec:
           unit: Minutes
 ---
 _err: "spec.frontend.proxyProtocol.version: Unsupported value"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-proxy-invalid-version
 spec:
@@ -1204,8 +1204,8 @@ spec:
       version: V3
 ---
 _err: 'custom credential refs must set both group and kind'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: credential-ref-kind-without-group
 spec:
@@ -1220,8 +1220,8 @@ spec:
         kind: FileCredential
 ---
 _err: 'spec.backend.auth.secretRef.name: Required value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: credential-ref-missing-name
 spec:
@@ -1236,8 +1236,8 @@ spec:
         kind: FileCredential
 ---
 _err: 'spec.backend.auth.secretRef.name: Invalid value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: credential-ref-empty-name
 spec:
@@ -1253,8 +1253,8 @@ spec:
         kind: FileCredential
 ---
 _err: 'custom credential refs must set both group and kind'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: credential-ref-core-configmap
 spec:
@@ -1269,8 +1269,8 @@ spec:
         kind: ConfigMap
 ---
 _err: 'custom credential refs must set both group and kind'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: credential-ref-group-without-kind
 spec:
@@ -1282,11 +1282,11 @@ spec:
     auth:
       secretRef:
         name: api-key-secret
-        group: agentgateway.dev
+        group: t-aegis.terraseptsolutions.com
 ---
 _err: 'custom credential refs must set both group and kind'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: credential-ref-group-empty-kind
 spec:
@@ -1298,12 +1298,12 @@ spec:
     auth:
       secretRef:
         name: api-key-secret
-        group: agentgateway.dev
+        group: t-aegis.terraseptsolutions.com
         kind: ""
 ---
 _err: 'Service sectionName must be a numeric port from 1 to 65535'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: service-named-port-invalid
 spec:
@@ -1316,8 +1316,8 @@ spec:
     tls: {}
 ---
 _err: 'Service sectionName must be a numeric port from 1 to 65535'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: service-selector-named-port-invalid
 spec:
@@ -1331,8 +1331,8 @@ spec:
     tls: {}
 ---
 _err: 'may only target a Gateway or port, not a listener'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tcp-listener-invalid
 spec:
@@ -1347,8 +1347,8 @@ spec:
         retries: 5
 ---
 _err: 'at most one of the fields in [sectionName port] may be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-section-and-port-invalid
 spec:
@@ -1363,8 +1363,8 @@ spec:
       filter: 'true'
 ---
 _err: 'port may only be set on frontend-only policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-port-invalid
 spec:
@@ -1378,8 +1378,8 @@ spec:
       request: 30s
 ---
 _err: 'port may only be set on frontend-only policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-traffic-port-invalid
 spec:
@@ -1397,8 +1397,8 @@ spec:
       request: 30s
 ---
 _err: 'port may only be set on frontend-only policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-backend-port-invalid
 spec:
@@ -1415,8 +1415,8 @@ spec:
     tls: {}
 ---
 _err: 'may only target a Gateway or port, not a listener'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tcp-listener-selector-invalid
 spec:
@@ -1431,8 +1431,8 @@ spec:
       handshakeTimeout: 15s
 ---
 _err: 'at most one of the fields in [sectionName port] may be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-section-and-port-selector-invalid
 spec:
@@ -1448,8 +1448,8 @@ spec:
       filter: 'true'
 ---
 _err: 'port may only be set on frontend-only policies'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-port-selector-invalid
 spec:
@@ -1464,8 +1464,8 @@ spec:
       request: 30s
 ---
 _err: 'ttl must be at least 1 second'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-ttl-too-short
 spec:
@@ -1483,8 +1483,8 @@ spec:
         ttl: 500ms
 ---
 _err: "should match '^([0-9]{1,5}(h|m|s|ms)){1,4}$'"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-ttl-bad-format
 spec:
@@ -1502,8 +1502,8 @@ spec:
         ttl: not-a-duration
 ---
 _err: 'location may only be set for key, secretRef, or passthrough auth'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-top-level-location-invalid
 spec:
@@ -1523,8 +1523,8 @@ spec:
           name: x-signed-jwt
 ---
 _err: 'alg: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-unsupported-alg
 spec:
@@ -1542,8 +1542,8 @@ spec:
           iss: acct.user
 ---
 _err: 'spec.backend.auth.jwtSign.signingKeyRef.name: Required value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-missing-signing-key-ref-name
 spec:
@@ -1559,8 +1559,8 @@ spec:
           iss: acct.user
 ---
 _err: 'url must not include a path for backend tunnel'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tunnel-url-with-path
 spec:
@@ -1573,8 +1573,8 @@ spec:
       url: https://proxy.example.com/path
 ---
 _err: 'exactly one of backendRef or url must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-extauth-missing-endpoint
 spec:
@@ -1587,8 +1587,8 @@ spec:
       grpc: {}
 ---
 _err: 'url path is only valid with http'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-url-with-path
 spec:
@@ -1598,8 +1598,8 @@ spec:
       grpc: {}
 ---
 _err: 'http.path may not be set when url includes a path'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-url-and-explicit-path
 spec:
@@ -1610,8 +1610,8 @@ spec:
         path: '"/explicit"'
 ---
 _err: 'url must not include a path'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extproc-url-with-path
 spec:
@@ -1620,8 +1620,8 @@ spec:
       url: https://processor.example.com/path
 ---
 _err: 'url must not include a path'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-global-rate-limit-url-with-path
 spec:
@@ -1636,8 +1636,8 @@ spec:
             expression: '"default"'
 ---
 _err: 'url must not include a path'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mcp-guardrails-url-with-path
 spec:
@@ -1651,8 +1651,8 @@ spec:
             tools/call: Full
 ---
 _err: 'exactly one of the fields in [backendRef url] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tracing-backend-ref-and-url
 spec:
@@ -1664,8 +1664,8 @@ spec:
       url: https://otel.example.com:4317
 ---
 _err: 'jwksPath is required when backendRef is set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: remote-jwks-backend-ref-without-path
 spec:
@@ -1680,8 +1680,8 @@ spec:
               port: 443
 ---
 _err: 'jwksPath may not be set when url is set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: remote-jwks-url-with-path-field
 spec:
@@ -1695,8 +1695,8 @@ spec:
             jwksPath: /.well-known/jwks.json
 ---
 _err: 'path may not be set when url is set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oauth-url-with-path-field
 spec:
@@ -1707,8 +1707,8 @@ spec:
         path: /token
 ---
 _err: 'additionalParams may not override a reserved OAuth parameter'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oauth-reserved-additional-param
 spec:
@@ -1720,8 +1720,8 @@ spec:
           Scope: '"read"'
 ---
 _err: 'url path is only valid with protocol HTTP'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: access-log-url-path-with-grpc
 spec:
@@ -1732,8 +1732,8 @@ spec:
         protocol: GRPC
 ---
 _err: 'retry.precondition and retry.condition are not supported for OTLP export'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: access-log-otlp-retry-condition
 spec:
@@ -1746,8 +1746,8 @@ spec:
           condition: response.code == 500
 ---
 _err: 'url in body should match'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: policy-url-without-host
 spec:
@@ -1757,8 +1757,8 @@ spec:
       protocol: HTTP
 ---
 _err: 'url in body should match'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: policy-url-with-userinfo
 spec:
@@ -1768,8 +1768,8 @@ spec:
       protocol: HTTP
 ---
 _err: 'kind: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-invalid-ca-kind
 spec:
@@ -1784,8 +1784,8 @@ spec:
           kind: Invalid
 ---
 _err: 'should be at least 1 chars long'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-empty-ca-key
 spec:
@@ -1800,8 +1800,8 @@ spec:
           key: ""
 ---
 _err: 'should match'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-invalid-ca-key
 spec:
@@ -1816,8 +1816,8 @@ spec:
           key: "not/a/key"
 ---
 _err: 'at most one of the fields in [clientId objectId resourceId] may be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-managed-identity-multiple-identifiers
 spec:
@@ -1833,8 +1833,8 @@ spec:
           objectId: object-id
 ---
 _err: 'preset: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: access-log-invalid-preset
 spec:
@@ -1847,8 +1847,8 @@ spec:
       preset: Legacy
 ---
 _err: 'requiredClaims[0]: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-required-claims-unsupported
 spec:
@@ -1865,8 +1865,8 @@ spec:
           validation: {requiredClaims: [jti]}
 ---
 _err: 'requiredClaims[0]: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-required-claims-typo
 spec:
@@ -1883,8 +1883,8 @@ spec:
           validation: {requiredClaims: [EXP]}
 ---
 _err: 'requiredClaims[0]: Unsupported value'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-required-claims-issuer
 spec:
@@ -1902,8 +1902,8 @@ spec:
 
 ---
 _err: 'path is only valid with protocol HTTP'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tracing-path-with-default-grpc
 spec:
@@ -1919,8 +1919,8 @@ spec:
       path: /v1/traces
 ---
 _err: 'exactly one of the fields in [secretRef gcp] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-credential-secretref-and-gcp
 spec:
@@ -1939,8 +1939,8 @@ spec:
         gcp: {}
 ---
 _err: 'exactly one of the fields in [secretRef gcp] must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-credential-no-source
 spec:
@@ -1956,8 +1956,8 @@ spec:
             name: Proxy-Authorization
 ---
 _err: googleModelArmor policies.auth supports only gcp
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: google-model-armor-key-auth
 spec:
@@ -1977,8 +1977,8 @@ spec:
               key: foo
 ---
 _err: openAIModeration policies.auth supports only key or secretRef
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: openai-moderation-aws-auth
 spec:
@@ -1996,8 +1996,8 @@ spec:
               aws: {}
 ---
 _err: bedrockGuardrails policies.auth supports only key, secretRef, or aws
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-guardrails-gcp-auth
 spec:
@@ -2018,8 +2018,8 @@ spec:
               gcp: {}
 ---
 _err: policies is not supported for regex guards
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-policies-regex
 spec:
@@ -2039,8 +2039,8 @@ spec:
               insecureSkipVerify: All
 ---
 _err: policies may not be set together with the deprecated provider-level policies
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-both-policies-request
 spec:
@@ -2061,8 +2061,8 @@ spec:
               key: new
 ---
 _err: policies may not be set together with the deprecated provider-level policies
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-both-policies-response
 spec:
@@ -2085,8 +2085,8 @@ spec:
               gcp: {}
 ---
 _err: 'kind File requires file'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-file-kind-without-file
 spec:
@@ -2101,8 +2101,8 @@ spec:
 
 ---
 _err: 'kind File requires file'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-file-kind-with-name
 spec:
@@ -2121,8 +2121,8 @@ spec:
 
 ---
 _err: 'requires name and no file'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-secret-with-file
 spec:
@@ -2140,8 +2140,8 @@ spec:
 
 ---
 _err: 'key'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-file-missing-key
 spec:
@@ -2157,8 +2157,8 @@ spec:
           cert: /etc/certs/tls.crt
 ---
 _err: 'use file.root instead'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-file-with-ca-refs
 spec:
@@ -2177,8 +2177,8 @@ spec:
       - name: ca-bundle
 ---
 _err: 'use file.root instead'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-file-root-with-ca-refs
 spec:
@@ -2198,8 +2198,8 @@ spec:
       - name: ca-bundle
 ---
 _err: at least one of analyzeText or detectJailbreak must be set
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-no-checks
 spec:
@@ -2215,8 +2215,8 @@ spec:
             endpoint: my-resource.cognitiveservices.azure.com
 ---
 _err: azureContentSafety.detectJailbreak is only supported on request guards
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-response-jailbreak
 spec:
@@ -2233,8 +2233,8 @@ spec:
             detectJailbreak: {}
 ---
 _err: exactly one
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-and-model-armor
 spec:
@@ -2254,8 +2254,8 @@ spec:
             projectId: project
 ---
 _err: location may only be set for key or secretRef auth
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-azure-location
 spec:
@@ -2278,8 +2278,8 @@ spec:
                   name: Ocp-Apim-Subscription-Key
 ---
 _err: should be less than or equal to 6
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-severity-too-high
 spec:
@@ -2297,8 +2297,8 @@ spec:
               severityThreshold: 7
 ---
 _err: azureContentSafety policies.auth supports only key, secretRef, or azure
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-gcp-auth
 spec:
@@ -2318,8 +2318,8 @@ spec:
               gcp: {}
 ---
 _err: googleModelArmor policies.auth supports only gcp
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: google-model-armor-guard-level-azure-auth
 spec:
@@ -2339,8 +2339,8 @@ spec:
               azure: {}
 ---
 _err: severityThreshold and categoryThresholds are mutually exclusive
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-thresholds-conflict
 spec:
@@ -2360,8 +2360,8 @@ spec:
                 selfHarm: 2
 ---
 _err: should be less than or equal to 6
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-category-threshold-too-high
 spec:
@@ -2380,8 +2380,8 @@ spec:
                 hate: 7
 ---
 _err: 'authorizationEndpoint, tokenEndpoint, and jwks must either all be set or all be omitted'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-partially-explicit
 spec:
@@ -2401,8 +2401,8 @@ spec:
       redirectURI: https://app.example.com/oauth/callback
 ---
 _err: 'spec.traffic.oidc.redirectURI in body should match'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-root-callback
 spec:
@@ -2425,8 +2425,8 @@ spec:
       redirectURI: https://app.example.com/
 ---
 _err: 'login.path and logout.path must differ'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-login-logout-collision
 spec:
@@ -2453,8 +2453,8 @@ spec:
         path: /auth
 ---
 _err: 'login.path must differ from the redirectURI path'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-login-callback-collision
 spec:
@@ -2479,8 +2479,8 @@ spec:
         path: /oauth/callback
 ---
 _err: 'spec.traffic.oidc.client.method: Unsupported value: "PrivateKeyJwt"'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-private-key-jwt
 spec:
@@ -2504,8 +2504,8 @@ spec:
       redirectURI: https://app.example.com/oauth/callback
 ---
 _err: 'authorizationParams may not set a parameter the gateway sets itself'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-reserved-authorization-param
 spec:
@@ -2530,8 +2530,8 @@ spec:
         Redirect_URI: https://evil.example.com/
 ---
 _err: 'claimExpressions names must not be empty'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-sign-claim-expression-empty-name
 spec:
@@ -2548,8 +2548,8 @@ spec:
           "": request.path
 ---
 _err: 'exactly one of secretRef or privateKeyJwt must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-secret-and-private-key-jwt
 spec:
@@ -2572,8 +2572,8 @@ spec:
       redirectURI: https://app.example.com/oauth/callback
 ---
 _err: 'exactly one of secretRef or privateKeyJwt must be set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-no-client-credential
 spec:
@@ -2590,8 +2590,8 @@ spec:
       redirectURI: https://app.example.com/oauth/callback
 ---
 _err: 'method must be omitted when privateKeyJwt is set'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-private-key-jwt-with-method
 spec:

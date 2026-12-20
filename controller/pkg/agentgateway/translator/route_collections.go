@@ -24,17 +24,17 @@ import (
 	inf "sigs.k8s.io/gateway-api-inference-extension/api/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwir "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwir "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type resolvedBinding struct {
@@ -494,7 +494,7 @@ func AgwRouteCollection(
 					}
 					conversionRule := r
 					if modelServing {
-						// AgentgatewayModel is a selector, not a conventional backend.
+						// TaegisModel is a selector, not a conventional backend.
 						conversionRule.BackendRefs = nil
 					}
 					res, err := ConvertHTTPRouteToAgw(ctx, conversionRule, obj, n)
@@ -1062,7 +1062,7 @@ func computeRoute[T controllers.Object, O comparable](ctx RouteContext, obj T, t
 	return parentRefs, gwResult
 }
 
-// RouteContext defines a common set of inputs to a route collection for agentgateway.
+// RouteContext defines a common set of inputs to a route collection for taegis.
 // This should be built once per route translation and not shared outside of that.
 // The embedded RouteContextInputs is typically based into a collection, then translated to a RouteContext with RouteContextInputs.WithCtx().
 type RouteContext struct {
@@ -1080,8 +1080,8 @@ type RouteContextInputs struct {
 	InferencePools      krt.Collection[*inf.InferencePool]
 	Namespaces          krt.Collection[*corev1.Namespace]
 	ServiceEntries      krt.Collection[*networkingclient.ServiceEntry]
-	Backends            krt.Collection[*agentgateway.AgentgatewayBackend]
-	Models              krt.Collection[*agentgateway.AgentgatewayModel]
+	Backends            krt.Collection[*taegis.TaegisBackend]
+	Models              krt.Collection[*taegis.TaegisModel]
 	References          plugins.ReferenceTypes
 	ControllerName      string
 	BackendRefGrantMode apisettings.BackendRefGrantMode
@@ -1099,7 +1099,7 @@ func RouteParentRefsCollection(
 	tcpRouteCol krt.Collection[*gwv1.TCPRoute],
 	tlsRouteCol krt.Collection[*gwv1.TLSRoute],
 	udpRouteCol krt.Collection[*gwv1.UDPRoute],
-	models krt.Collection[*agentgateway.AgentgatewayModel],
+	models krt.Collection[*taegis.TaegisModel],
 	krtopts krtutil.KrtOptions,
 ) krt.Collection[RouteParentRefs] {
 	collections := []krt.Collection[RouteParentRefs]{
@@ -1108,7 +1108,7 @@ func RouteParentRefsCollection(
 		routeParentRefsCollection(inputs, tcpRouteCol, wellknown.TCPRouteGVK, krtopts),
 		routeParentRefsCollection(inputs, tlsRouteCol, wellknown.TLSRouteGVK, krtopts),
 		routeParentRefsCollection(inputs, udpRouteCol, wellknown.UDPRouteGVK, krtopts),
-		routeParentRefsCollection(inputs, models, wellknown.AgentgatewayModelGVK, krtopts),
+		routeParentRefsCollection(inputs, models, wellknown.TaegisModelGVK, krtopts),
 	}
 	if inputs.Collections != nil {
 		for _, source := range inputs.Collections.ModelSources {

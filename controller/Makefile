@@ -28,7 +28,7 @@ help: ## Output the self-documenting make targets
 ROOTDIR := $(shell pwd)
 OUTPUT_DIR ?= $(ROOTDIR)/_output
 
-export IMAGE_REGISTRY ?= ghcr.io/agentgateway
+export IMAGE_REGISTRY ?= ghcr.io/rickmwas
 
 # Kind of a hack to make sure _output exists
 z := $(shell mkdir -p $(OUTPUT_DIR))
@@ -42,7 +42,7 @@ VERSION ?= v1.0.1-dev
 TAG ?= $(VERSION)
 export VERSION
 
-export LDFLAGS := -X 'github.com/agentgateway/agentgateway/controller/pkg/version.Version=$(VERSION)' -s -w
+export LDFLAGS := -X 'github.com/rickmwas/t-aegis/controller/pkg/version.Version=$(VERSION)' -s -w
 export GCFLAGS ?=
 
 UNAME_M := $(shell uname -m)
@@ -340,7 +340,7 @@ clean-gen:
 	rm -rf api/applyconfiguration
 	rm -rf pkg/generated/openapi
 	rm -rf pkg/client
-	rm -f install/helm/agentgateway-crds/files/crds/agentgateway.dev_*.yaml
+	rm -f install/helm/t-aegis-crds/files/crds/agentgateway.dev_*.yaml
 
 # Clean all stamp files to force regeneration
 .PHONY: clean-stamps
@@ -418,47 +418,47 @@ generate-licenses: $(STAMP_DIR)/generate-licenses  ## Generate the licenses for 
 
 # TODO: rename to agentgateway-controller
 CONTROLLER_OUTPUT_DIR=$(OUTPUT_DIR)/pkg/agentgateway
-export AGENTGATEWAY_IMAGE_REPO ?= agentgateway-controller
+export AGENTGATEWAY_IMAGE_REPO ?= t-aegis-controller
 
 .PHONY: agentgateway-controller
 agentgateway-controller:
-	 $(GO_BUILD_FLAGS) GOOS=linux go build -trimpath -tags=disable_pgv,agent -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(CONTROLLER_OUTPUT_DIR)/agentgateway-linux-$(GOARCH) ./cmd/agentgateway
+	 $(GO_BUILD_FLAGS) GOOS=linux go build -trimpath -tags=disable_pgv,agent -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(CONTROLLER_OUTPUT_DIR)/t-aegis-controller-linux-$(GOARCH) ./cmd/t-aegis-controller
 
 #----------------------------------------------------------------------------------
-# agctl CLI
+# taegisctl CLI
 #----------------------------------------------------------------------------------
 
-AGCTL_OUTPUT_DIR=$(OUTPUT_DIR)/pkg/agctl
+AGCTL_OUTPUT_DIR=$(OUTPUT_DIR)/pkg/taegisctl
 
-.PHONY: agctl
-agctl: ## Build agctl for the host OS/arch
-	CGO_ENABLED=0 GOARCH=$(GOARCH) go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/agctl-$(GOOS)-$(GOARCH) ./cmd/agctl
+.PHONY: taegisctl
+taegisctl: ## Build taegisctl for the host OS/arch
+	CGO_ENABLED=0 GOARCH=$(GOARCH) go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/taegisctl-$(GOOS)-$(GOARCH) ./cmd/taegisctl
 
-.PHONY: agctl-linux-amd64
-agctl-linux-amd64: ## Build agctl for linux/amd64
-	CGO_ENABLED=0 GOARCH=amd64 GOOS=linux go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/agctl-linux-amd64 ./cmd/agctl
+.PHONY: taegisctl-linux-amd64
+taegisctl-linux-amd64: ## Build taegisctl for linux/amd64
+	CGO_ENABLED=0 GOARCH=amd64 GOOS=linux go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/taegisctl-linux-amd64 ./cmd/taegisctl
 
-.PHONY: agctl-linux-arm64
-agctl-linux-arm64: ## Build agctl for linux/arm64
-	CGO_ENABLED=0 GOARCH=arm64 GOOS=linux go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/agctl-linux-arm64 ./cmd/agctl
+.PHONY: taegisctl-linux-arm64
+taegisctl-linux-arm64: ## Build taegisctl for linux/arm64
+	CGO_ENABLED=0 GOARCH=arm64 GOOS=linux go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/taegisctl-linux-arm64 ./cmd/taegisctl
 
-.PHONY: agctl-darwin-arm64
-agctl-darwin-arm64: ## Build agctl for darwin/arm64
-	CGO_ENABLED=0 GOARCH=arm64 GOOS=darwin go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/agctl-darwin-arm64 ./cmd/agctl
+.PHONY: taegisctl-darwin-arm64
+taegisctl-darwin-arm64: ## Build taegisctl for darwin/arm64
+	CGO_ENABLED=0 GOARCH=arm64 GOOS=darwin go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/taegisctl-darwin-arm64 ./cmd/taegisctl
 
-.PHONY: agctl-windows-amd64
-agctl-windows-amd64: ## Build agctl for windows/amd64
-	CGO_ENABLED=0 GOARCH=amd64 GOOS=windows go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/agctl-windows-amd64.exe ./cmd/agctl
+.PHONY: taegisctl-windows-amd64
+taegisctl-windows-amd64: ## Build taegisctl for windows/amd64
+	CGO_ENABLED=0 GOARCH=amd64 GOOS=windows go build -ldflags='$(LDFLAGS)' -gcflags='$(GCFLAGS)' -o $(AGCTL_OUTPUT_DIR)/taegisctl-windows-amd64.exe ./cmd/taegisctl
 
-.PHONY: agctl-release
-agctl-release: agctl-linux-amd64 agctl-linux-arm64 agctl-darwin-arm64 agctl-windows-amd64 ## Build agctl for all release targets
+.PHONY: taegisctl-release
+taegisctl-release: taegisctl-linux-amd64 taegisctl-linux-arm64 taegisctl-darwin-arm64 taegisctl-windows-amd64 ## Build taegisctl for all release targets
 
-$(CONTROLLER_OUTPUT_DIR)/Dockerfile.agentgateway: cmd/agentgateway/Dockerfile.agentgateway
+$(CONTROLLER_OUTPUT_DIR)/Dockerfile.controller: cmd/agentgateway/Dockerfile.controller
 	cp $< $@
 
 .PHONY: agentgateway-controller-docker
-agentgateway-controller-docker: agentgateway-controller $(CONTROLLER_OUTPUT_DIR)/Dockerfile.agentgateway
-	$(BUILDX_BUILD) --load $(PLATFORM) $(CONTROLLER_OUTPUT_DIR) -f $(CONTROLLER_OUTPUT_DIR)/Dockerfile.agentgateway \
+agentgateway-controller-docker: agentgateway-controller $(CONTROLLER_OUTPUT_DIR)/Dockerfile.controller
+	$(BUILDX_BUILD) --load $(PLATFORM) $(CONTROLLER_OUTPUT_DIR) -f $(CONTROLLER_OUTPUT_DIR)/Dockerfile.controller \
 		--build-arg GOARCH=$(GOARCH) \
 		-t $(IMAGE_REGISTRY)/$(AGENTGATEWAY_IMAGE_REPO):$(VERSION)
 
@@ -467,8 +467,8 @@ agentgateway-docker: ## Build the proxy Docker image from the root Makefile
 	$(MAKE) -C .. docker IMAGE_TAG=$(VERSION)
 
 .PHONY: agentgateway-controller-docker-local
-agentgateway-controller-docker-local: agentgateway-controller $(CONTROLLER_OUTPUT_DIR)/Dockerfile.agentgateway
-	docker buildx build --push $(PLATFORM) $(CONTROLLER_OUTPUT_DIR) -f $(CONTROLLER_OUTPUT_DIR)/Dockerfile.agentgateway \
+agentgateway-controller-docker-local: agentgateway-controller $(CONTROLLER_OUTPUT_DIR)/Dockerfile.controller
+	docker buildx build --push $(PLATFORM) $(CONTROLLER_OUTPUT_DIR) -f $(CONTROLLER_OUTPUT_DIR)/Dockerfile.controller \
 		--build-arg GOARCH=$(GOARCH) \
 		-t localhost:5000/$(AGENTGATEWAY_IMAGE_REPO):$(TAG)
 
@@ -509,11 +509,11 @@ HELM_CHART_VERSION_NO_V ?= $(patsubst v%,%,$(VERSION))
 HELM_CHART_VERSION_V ?= v$(HELM_CHART_VERSION_NO_V)
 HELM_PACKAGE_ARGS ?= --version $(HELM_CHART_VERSION_NO_V) --app-version $(HELM_CHART_VERSION_NO_V)
 EXTRA_HELM_TAG ?=
-HELM_CHART_DIR_AGW=install/helm/agentgateway
-HELM_CHART_DIR_AGW_CRD=install/helm/agentgateway-crds
+HELM_CHART_DIR_AGW=install/helm/t-aegis
+HELM_CHART_DIR_AGW_CRD=install/helm/t-aegis-crds
 # Copy of the CRD chart that gets packaged, with the CRDs stored as compact JSON.
-HELM_CHART_DIR_AGW_CRD_STAGED=$(TEST_ASSET_DIR)/staged/agentgateway-crds
-HELM_CHART_DIR_AGW_STANDALONE=install/helm/agentgateway-standalone
+HELM_CHART_DIR_AGW_CRD_STAGED=$(TEST_ASSET_DIR)/staged/t-aegis-crds
+HELM_CHART_DIR_AGW_STANDALONE=install/helm/t-aegis-standalone
 HELM_ADDITIONAL_VALUES ?= hack/helm/dev.yaml
 
 .PHONY: package-agentgateway-charts
@@ -540,7 +540,7 @@ package-agentgateway-standalone-chart: ## Package the standalone agentgateway ch
 	$(HELM) package $(HELM_PACKAGE_ARGS) --destination $(TEST_ASSET_DIR) $(HELM_CHART_DIR_AGW_STANDALONE); \
 	$(HELM) repo index $(TEST_ASSET_DIR);
 
-CHART_NAMES := agentgateway agentgateway-crds agentgateway-standalone
+CHART_NAMES := t-aegis t-aegis-crds t-aegis-standalone
 
 .PHONY: release-charts
 release-charts: package-agentgateway-charts
@@ -604,7 +604,7 @@ release-notes: ## Generate release notes (PREVIOUS_TAG required, CURRENT_TAG opt
 #----------------------------------------------------------------------------------
 
 CLUSTER_NAME ?= kind
-INSTALL_NAMESPACE ?= agentgateway-system
+INSTALL_NAMESPACE ?= t-aegis-system
 
 # The version of the Node Docker image to use for booting the kind cluster: https://hub.docker.com/r/kindest/node/tags
 # This version should stay in sync with the default node version in (controller)`test/setup/setup-kind-ci.sh`.
@@ -714,7 +714,7 @@ kind-load: kind-load-testbox
 
 # Agent Gateway conformance test configuration
 AGW_CONFORMANCE_GATEWAY_CLASS ?= agentgateway
-AGW_CONFORMANCE_REPORT_ARGS ?= -report-output=$(TEST_ASSET_DIR)/conformance/agw-$(VERSION)-report.yaml -organization=agentgateway -project=agentgateway -version=$(VERSION) -url=https://github.com/agentgateway/agentgateway -contact=https://github.com/agentgateway/agentgateway/issues/new/choose
+AGW_CONFORMANCE_REPORT_ARGS ?= -report-output=$(TEST_ASSET_DIR)/conformance/agw-$(VERSION)-report.yaml -organization=agentgateway -project=agentgateway -version=$(VERSION) -url=https://github.com/rickmwas/t-aegis -contact=https://github.com/rickmwas/t-aegis/issues/new/choose
 AGW_CONFORMANCE_SKIP_TESTS ?=
 AGW_CONFORMANCE_SKIP_ARGS := $(if $(AGW_CONFORMANCE_SKIP_TESTS),-skip-tests=$(AGW_CONFORMANCE_SKIP_TESTS))
 AGW_CONFORMANCE_ARGS := -gateway-class=$(AGW_CONFORMANCE_GATEWAY_CLASS) $(AGW_CONFORMANCE_REPORT_ARGS) $(AGW_CONFORMANCE_SKIP_ARGS)
@@ -733,8 +733,8 @@ GIE_CONFORMANCE_REPORT_ARGS ?= \
     -organization=agentgateway \
     -project=agentgateway \
     -version=$(VERSION) \
-    -url=github.com/agentgateway/agentgateway \
-    -contact=github.com/agentgateway/agentgateway/issues/new/choose
+    -url=github.com/rickmwas/t-aegis \
+    -contact=github.com/rickmwas/t-aegis/issues/new/choose
 
 # The args to pass into the Gateway API Inference Extension conformance test suite.
 GIE_CONFORMANCE_GATEWAY_CLASS ?= agentgateway

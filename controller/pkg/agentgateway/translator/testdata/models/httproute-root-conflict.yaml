@@ -11,13 +11,13 @@ spec:
     protocol: HTTP
     allowedRoutes:
       kinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
       - group: gateway.networking.k8s.io
         kind: HTTPRoute
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: direct-model
   namespace: default
@@ -38,16 +38,16 @@ spec:
     sectionName: http
   rules:
   - backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
     matches:
     - path:
         type: PathPrefix
         value: /
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: route-model
   namespace: default
@@ -110,8 +110,8 @@ output:
       match:
         model: direct-model
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: direct-model
     namespace: default
@@ -120,7 +120,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -129,15 +129,15 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: model-gateway
         namespace: default
         sectionName: http
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: route-model
     namespace: default
@@ -156,7 +156,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: HTTPRoute
@@ -208,8 +208,8 @@ status:
       supportedKinds:
       - group: gateway.networking.k8s.io
         kind: HTTPRoute
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
 - apiVersion: gateway.networking.k8s.io/v1
   kind: HTTPRoute
   metadata:
@@ -230,7 +230,7 @@ status:
         reason: ModelRoutingConflict
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

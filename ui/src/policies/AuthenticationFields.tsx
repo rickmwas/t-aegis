@@ -197,7 +197,7 @@ export function useSigningKeys(initial: unknown) {
 							placeholder={
 								mode === 'url'
 									? 'https://issuer.example.com/.well-known/jwks.json'
-									: '/etc/agentgateway/jwks.json'
+									: '/etc/t-aegis/jwks.json'
 							}
 						/>
 					</Field>

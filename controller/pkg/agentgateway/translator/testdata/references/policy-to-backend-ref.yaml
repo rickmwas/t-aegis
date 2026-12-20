@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: policy-be
   namespace: default
@@ -10,8 +10,8 @@ spec:
 ---
 # Policy is attached to gateway via HTTPRoute
 # policy-be should be attached via BE -> Policy -> Route -> Gateway
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: default
@@ -25,8 +25,8 @@ spec:
       grpc: {}
       backendRef:
         name: policy-be
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
 # Output
 output:
@@ -49,7 +49,7 @@ output:
     policy:
       key: traffic/default/agw:extauth:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:

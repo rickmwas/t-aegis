@@ -1,7 +1,7 @@
 package deployer
 
 import (
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 // helmConfig stores the top-level helm values used by the deployer.
@@ -48,7 +48,7 @@ type AgentgatewayHelmService struct {
 }
 
 type AgentgatewayHelmGateway struct {
-	agentgateway.AgentgatewayParametersConfigs `json:",inline"`
+	taegis.TaegisParametersConfigs `json:",inline"`
 	// SessionKeySecretName is the Secret name used by the dataplane mount.
 	SessionKeySecretName *string `json:"sessionKeySecretName,omitempty"`
 	// OIDCCookieKeySecretName is the Secret holding the key that encrypts OIDC session cookies.

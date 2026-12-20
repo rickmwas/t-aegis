@@ -22,8 +22,8 @@ stringData:
   clientSecret: oidc-e2e-secret
 ---
 # Endpoints and keys come from the discovery document of hack/testbox/dummy_oidc.go.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-discovery
   namespace: agentgateway-base

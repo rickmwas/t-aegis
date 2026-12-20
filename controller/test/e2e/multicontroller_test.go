@@ -16,14 +16,14 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	e2e "github.com/agentgateway/agentgateway/controller/test/e2e"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	e2e "github.com/rickmwas/t-aegis/controller/test/e2e"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 const (
-	secondaryControllerName      = "test.agentgateway.dev/secondary"
+	secondaryControllerName      = "test.t-aegis.terraseptsolutions.com/secondary"
 	secondaryGatewayClass        = "agentgateway-secondary"
 	secondaryControllerNamespace = "agentgateway-secondary"
 	secondaryWorkloadNamespace   = "agentgateway-secondary-workload"
@@ -135,16 +135,16 @@ func installationImageHelmArgs(image string, env []corev1.EnvVar) ([]string, err
 	}
 	for _, variable := range env {
 		switch variable.Name {
-		case "AGW_PROXY_IMAGE_REGISTRY":
+		case "TAEGIS_PROXY_IMAGE_REGISTRY":
 			proxyImage["registry"] = variable.Value
-		case "AGW_PROXY_IMAGE_REPOSITORY":
+		case "TAEGIS_PROXY_IMAGE_REPOSITORY":
 			proxyImage["repository"] = variable.Value
-		case "AGW_PROXY_IMAGE_TAG":
+		case "TAEGIS_PROXY_IMAGE_TAG":
 			proxyImage["tag"] = variable.Value
 		}
 	}
 	if proxyImage["repository"] == "" {
-		return nil, fmt.Errorf("primary controller deployment does not configure AGW_PROXY_IMAGE_REPOSITORY")
+		return nil, fmt.Errorf("primary controller deployment does not configure TAEGIS_PROXY_IMAGE_REPOSITORY")
 	}
 
 	args = append(args,
@@ -164,17 +164,17 @@ func TestInstallationImageHelmArgs(t *testing.T) {
 	}{
 		{
 			name:  "default registry",
-			image: "cr.agentgateway.dev/agentgateway/controller:v1.2.3",
+			image: "ghcr.io/rickmwas/agentgateway/controller:v1.2.3",
 			env: []corev1.EnvVar{
-				{Name: "AGW_PROXY_IMAGE_REGISTRY", Value: "cr.agentgateway.dev/agentgateway"},
-				{Name: "AGW_PROXY_IMAGE_REPOSITORY", Value: "agentgateway"},
-				{Name: "AGW_PROXY_IMAGE_TAG", Value: "v1.2.3"},
+				{Name: "TAEGIS_PROXY_IMAGE_REGISTRY", Value: "ghcr.io/rickmwas/agentgateway"},
+				{Name: "TAEGIS_PROXY_IMAGE_REPOSITORY", Value: "agentgateway"},
+				{Name: "TAEGIS_PROXY_IMAGE_TAG", Value: "v1.2.3"},
 			},
 			want: []string{
-				"--set-string", "controller.image.registry=cr.agentgateway.dev/agentgateway",
+				"--set-string", "controller.image.registry=ghcr.io/rickmwas/agentgateway",
 				"--set-string", "controller.image.repository=controller",
 				"--set-string", "controller.image.tag=v1.2.3",
-				"--set-string", "proxy.image.registry=cr.agentgateway.dev/agentgateway",
+				"--set-string", "proxy.image.registry=ghcr.io/rickmwas/agentgateway",
 				"--set-string", "proxy.image.repository=agentgateway",
 				"--set-string", "proxy.image.tag=v1.2.3",
 			},
@@ -183,9 +183,9 @@ func TestInstallationImageHelmArgs(t *testing.T) {
 			name:  "registry with port and alternate repository",
 			image: "localhost:5000/team/enterprise-controller:test",
 			env: []corev1.EnvVar{
-				{Name: "AGW_PROXY_IMAGE_REGISTRY", Value: "localhost:5000/team"},
-				{Name: "AGW_PROXY_IMAGE_REPOSITORY", Value: "enterprise-proxy"},
-				{Name: "AGW_PROXY_IMAGE_TAG", Value: "test"},
+				{Name: "TAEGIS_PROXY_IMAGE_REGISTRY", Value: "localhost:5000/team"},
+				{Name: "TAEGIS_PROXY_IMAGE_REPOSITORY", Value: "enterprise-proxy"},
+				{Name: "TAEGIS_PROXY_IMAGE_TAG", Value: "test"},
 			},
 			want: []string{
 				"--set-string", "controller.image.registry=localhost:5000/team",
@@ -210,7 +210,7 @@ func TestInstallationImageHelmArgs(t *testing.T) {
 	assert.EqualError(t, err, `primary controller image "controller:latest" does not contain a registry, repository, and tag`)
 
 	_, err = installationImageHelmArgs("registry.example/controller:latest", nil)
-	assert.EqualError(t, err, "primary controller deployment does not configure AGW_PROXY_IMAGE_REPOSITORY")
+	assert.EqualError(t, err, "primary controller deployment does not configure TAEGIS_PROXY_IMAGE_REPOSITORY")
 }
 
 func assertGatewayClassController(t base.Test, name, controllerName string) {

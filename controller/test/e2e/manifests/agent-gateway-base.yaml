@@ -3,8 +3,8 @@ kind: Namespace
 metadata:
   name: agentgateway-base
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: base-gateway-params
   namespace: agentgateway-base
@@ -28,8 +28,8 @@ spec:
       from: Same
   infrastructure:
     parametersRef:
-      group: agentgateway.dev
-      kind: AgentgatewayParameters
+      group: t-aegis.terraseptsolutions.com
+      kind: TaegisParameters
       name: base-gateway-params
   listeners:
     - protocol: HTTP
@@ -227,7 +227,7 @@ spec:
     - protocol: TCP
       port: 9999
       targetPort: 9999
-      appProtocol: agentgateway.dev/a2a
+      appProtocol: t-aegis.terraseptsolutions.com/a2a
 ---
 apiVersion: v1
 kind: Service
@@ -270,7 +270,7 @@ spec:
   ports:
     - port: 80
       targetPort: 8000
-      appProtocol: agentgateway.dev/mcp
+      appProtocol: t-aegis.terraseptsolutions.com/mcp
 ---
 apiVersion: v1
 kind: Service
@@ -285,7 +285,7 @@ spec:
     - name: http
       port: 80
       targetPort: 3001
-      appProtocol: agentgateway.dev/mcp
+      appProtocol: t-aegis.terraseptsolutions.com/mcp
   type: ClusterIP
 ---
 apiVersion: v1

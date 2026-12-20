@@ -8,8 +8,8 @@ import (
 
 	"github.com/onsi/gomega"
 
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 const (
@@ -32,7 +32,7 @@ func TestHostRewrite(tt *testing.T) {
 		assertHostRewrite(t, svcNoneHost, svcNoneHost)
 		assertHostRewrite(t, svcAutoHost, hostRewriteBackendHost)
 	})
-	t.Run("AgentgatewayBackend", func(t base.Test) {
+	t.Run("TaegisBackend", func(t base.Test) {
 		t.Apply(manifest("hostrewrite", "agbe-routes.yaml"))
 
 		assertHostRewrite(t, agbeDefaultHost, hostRewriteBackendHost)

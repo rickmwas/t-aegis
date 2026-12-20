@@ -3643,9 +3643,9 @@ type Bind struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Key            string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
 	Port           uint32                 `protobuf:"varint,2,opt,name=port,proto3" json:"port,omitempty"`
-	Protocol       Bind_Protocol          `protobuf:"varint,3,opt,name=protocol,proto3,enum=agentgateway.dev.resource.Bind_Protocol" json:"protocol,omitempty"`
-	TunnelProtocol Bind_TunnelProtocol    `protobuf:"varint,4,opt,name=tunnel_protocol,json=tunnelProtocol,proto3,enum=agentgateway.dev.resource.Bind_TunnelProtocol" json:"tunnel_protocol,omitempty"`
-	Mode           Bind_Mode              `protobuf:"varint,5,opt,name=mode,proto3,enum=agentgateway.dev.resource.Bind_Mode" json:"mode,omitempty"`
+	Protocol       Bind_Protocol          `protobuf:"varint,3,opt,name=protocol,proto3,enum=taegis.resource.Bind_Protocol" json:"protocol,omitempty"`
+	TunnelProtocol Bind_TunnelProtocol    `protobuf:"varint,4,opt,name=tunnel_protocol,json=tunnelProtocol,proto3,enum=taegis.resource.Bind_TunnelProtocol" json:"tunnel_protocol,omitempty"`
+	Mode           Bind_Mode              `protobuf:"varint,5,opt,name=mode,proto3,enum=taegis.resource.Bind_Mode" json:"mode,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -3982,7 +3982,7 @@ type Listener struct {
 	// User facing name for this resource
 	Name     *ListenerName `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	Hostname string        `protobuf:"bytes,4,opt,name=hostname,proto3" json:"hostname,omitempty"`
-	Protocol Protocol      `protobuf:"varint,5,opt,name=protocol,proto3,enum=agentgateway.dev.resource.Protocol" json:"protocol,omitempty"`
+	Protocol Protocol      `protobuf:"varint,5,opt,name=protocol,proto3,enum=taegis.resource.Protocol" json:"protocol,omitempty"`
 	Tls      *TLSConfig    `protobuf:"bytes,6,opt,name=tls,proto3" json:"tls,omitempty"`
 	// Traffic policies applied to all requests on the listener, before route selection.
 	TrafficPolicies []*TrafficPolicySpec `protobuf:"bytes,7,rep,name=traffic_policies,json=trafficPolicies,proto3" json:"traffic_policies,omitempty"`
@@ -4557,7 +4557,7 @@ type Policy struct {
 	Target *PolicyTarget      `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
 	// Controls whether more-specific child policy levels can be included when
 	// computing the effective policy.
-	Inheritance Policy_Inheritance `protobuf:"varint,8,opt,name=inheritance,proto3,enum=agentgateway.dev.resource.Policy_Inheritance" json:"inheritance,omitempty"`
+	Inheritance Policy_Inheritance `protobuf:"varint,8,opt,name=inheritance,proto3,enum=taegis.resource.Policy_Inheritance" json:"inheritance,omitempty"`
 	// Kubernetes creationTimestamp as Unix seconds. Older policies take
 	// precedence when multiple policies of the same kind target the same level.
 	CreationTimestamp int64 `protobuf:"varint,9,opt,name=creation_timestamp,json=creationTimestamp,proto3" json:"creation_timestamp,omitempty"`
@@ -5067,14 +5067,14 @@ type TLSConfig struct {
 	PrivateKey []byte                 `protobuf:"bytes,2,opt,name=private_key,json=privateKey,proto3" json:"private_key,omitempty"`
 	// Root to verify client certificates. If not set, mTLS will not be used
 	Root         []byte                  `protobuf:"bytes,3,opt,name=root,proto3,oneof" json:"root,omitempty"`
-	CipherSuites []TLSConfig_CipherSuite `protobuf:"varint,4,rep,packed,name=cipher_suites,json=cipherSuites,proto3,enum=agentgateway.dev.resource.TLSConfig_CipherSuite" json:"cipher_suites,omitempty"`
-	MinVersion   *TLSConfig_TLSVersion   `protobuf:"varint,5,opt,name=min_version,json=minVersion,proto3,enum=agentgateway.dev.resource.TLSConfig_TLSVersion,oneof" json:"min_version,omitempty"`
-	MaxVersion   *TLSConfig_TLSVersion   `protobuf:"varint,6,opt,name=max_version,json=maxVersion,proto3,enum=agentgateway.dev.resource.TLSConfig_TLSVersion,oneof" json:"max_version,omitempty"`
-	MtlsMode     TLSConfig_MTLSMode      `protobuf:"varint,7,opt,name=mtls_mode,json=mtlsMode,proto3,enum=agentgateway.dev.resource.TLSConfig_MTLSMode" json:"mtls_mode,omitempty"`
+	CipherSuites []TLSConfig_CipherSuite `protobuf:"varint,4,rep,packed,name=cipher_suites,json=cipherSuites,proto3,enum=taegis.resource.TLSConfig_CipherSuite" json:"cipher_suites,omitempty"`
+	MinVersion   *TLSConfig_TLSVersion   `protobuf:"varint,5,opt,name=min_version,json=minVersion,proto3,enum=taegis.resource.TLSConfig_TLSVersion,oneof" json:"min_version,omitempty"`
+	MaxVersion   *TLSConfig_TLSVersion   `protobuf:"varint,6,opt,name=max_version,json=maxVersion,proto3,enum=taegis.resource.TLSConfig_TLSVersion,oneof" json:"max_version,omitempty"`
+	MtlsMode     TLSConfig_MTLSMode      `protobuf:"varint,7,opt,name=mtls_mode,json=mtlsMode,proto3,enum=taegis.resource.TLSConfig_MTLSMode" json:"mtls_mode,omitempty"`
 	// Key exchange groups allowed for negotiating TLS.
 	// If empty, defaults are used.
-	KeyExchangeGroups []TLSConfig_KeyExchangeGroup `protobuf:"varint,8,rep,packed,name=key_exchange_groups,json=keyExchangeGroups,proto3,enum=agentgateway.dev.resource.TLSConfig_KeyExchangeGroup" json:"key_exchange_groups,omitempty"`
-	CertificateSource TLSConfig_CertificateSource  `protobuf:"varint,9,opt,name=certificate_source,json=certificateSource,proto3,enum=agentgateway.dev.resource.TLSConfig_CertificateSource" json:"certificate_source,omitempty"`
+	KeyExchangeGroups []TLSConfig_KeyExchangeGroup `protobuf:"varint,8,rep,packed,name=key_exchange_groups,json=keyExchangeGroups,proto3,enum=taegis.resource.TLSConfig_KeyExchangeGroup" json:"key_exchange_groups,omitempty"`
+	CertificateSource TLSConfig_CertificateSource  `protobuf:"varint,9,opt,name=certificate_source,json=certificateSource,proto3,enum=taegis.resource.TLSConfig_CertificateSource" json:"certificate_source,omitempty"`
 	// Federated trust domains (beyond the gateway's own) whose inbound client SVIDs are accepted.
 	// The local trust domain is always implicit. Only applicable when certificate_source is SPIFFE.
 	SpiffeAdditionalTrustDomains []string `protobuf:"bytes,10,rep,name=spiffe_additional_trust_domains,json=spiffeAdditionalTrustDomains,proto3" json:"spiffe_additional_trust_domains,omitempty"`
@@ -5886,7 +5886,7 @@ type JwtSign struct {
 	// algorithms; EC keys are used with ES* algorithms.
 	SigningKey string `protobuf:"bytes,1,opt,name=signing_key,json=signingKey,proto3" json:"signing_key,omitempty"`
 	// JWS signing algorithm. Defaults to RS256.
-	Alg JwtSigningAlg `protobuf:"varint,2,opt,name=alg,proto3,enum=agentgateway.dev.resource.JwtSigningAlg" json:"alg,omitempty"`
+	Alg JwtSigningAlg `protobuf:"varint,2,opt,name=alg,proto3,enum=taegis.resource.JwtSigningAlg" json:"alg,omitempty"`
 	// Optional JWS key ID header.
 	Kid *string `protobuf:"bytes,3,opt,name=kid,proto3,oneof" json:"kid,omitempty"`
 	// Static claims added to every token (e.g. iss, sub, aud); see
@@ -8370,7 +8370,7 @@ func (x *JWTValidationOptions) GetRequiredClaims() []string {
 
 type TrafficPolicySpec struct {
 	state protoimpl.MessageState        `protogen:"open.v1"`
-	Phase TrafficPolicySpec_PolicyPhase `protobuf:"varint,1,opt,name=phase,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_PolicyPhase" json:"phase,omitempty"`
+	Phase TrafficPolicySpec_PolicyPhase `protobuf:"varint,1,opt,name=phase,proto3,enum=taegis.resource.TrafficPolicySpec_PolicyPhase" json:"phase,omitempty"`
 	// Types that are valid to be assigned to Kind:
 	//
 	//	*TrafficPolicySpec_Timeout
@@ -9496,10 +9496,10 @@ type MCPBackend struct {
 	// Whether or not this backend should serve stateful MCP connections.
 	// We set this at the backend level because it would be illegal/nonsensical
 	// to mix stateful and stateless targets in the same backend.
-	StatefulMode MCPBackend_StatefulMode `protobuf:"varint,3,opt,name=stateful_mode,json=statefulMode,proto3,enum=agentgateway.dev.resource.MCPBackend_StatefulMode" json:"stateful_mode,omitempty"`
+	StatefulMode MCPBackend_StatefulMode `protobuf:"varint,3,opt,name=stateful_mode,json=statefulMode,proto3,enum=taegis.resource.MCPBackend_StatefulMode" json:"stateful_mode,omitempty"`
 	// Whether to always prefix the tool name using the target name
-	PrefixMode  MCPBackend_PrefixMode  `protobuf:"varint,4,opt,name=prefix_mode,json=prefixMode,proto3,enum=agentgateway.dev.resource.MCPBackend_PrefixMode" json:"prefix_mode,omitempty"`
-	FailureMode MCPBackend_FailureMode `protobuf:"varint,5,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.MCPBackend_FailureMode" json:"failure_mode,omitempty"`
+	PrefixMode  MCPBackend_PrefixMode  `protobuf:"varint,4,opt,name=prefix_mode,json=prefixMode,proto3,enum=taegis.resource.MCPBackend_PrefixMode" json:"prefix_mode,omitempty"`
+	FailureMode MCPBackend_FailureMode `protobuf:"varint,5,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.MCPBackend_FailureMode" json:"failure_mode,omitempty"`
 	// Interval at which SSE keep-alive comments are sent on long-lived MCP
 	// streams. Disabled when unset. Without it, a stream that legitimately
 	// carries no traffic (for example a FAIL_OPEN GET stream held open with
@@ -9581,7 +9581,7 @@ type MCPTarget struct {
 	Name     string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Backend  *BackendReference      `protobuf:"bytes,2,opt,name=backend,proto3" json:"backend,omitempty"`
 	Path     string                 `protobuf:"bytes,3,opt,name=path,proto3" json:"path,omitempty"`
-	Protocol MCPTarget_Protocol     `protobuf:"varint,4,opt,name=protocol,proto3,enum=agentgateway.dev.resource.MCPTarget_Protocol" json:"protocol,omitempty"`
+	Protocol MCPTarget_Protocol     `protobuf:"varint,4,opt,name=protocol,proto3,enum=taegis.resource.MCPTarget_Protocol" json:"protocol,omitempty"`
 	// CEL expression; when it evaluates to false, the target is excluded from the request.
 	Condition     *string       `protobuf:"bytes,5,opt,name=condition,proto3,oneof" json:"condition,omitempty"`
 	ListCache     *MCPListCache `protobuf:"bytes,6,opt,name=list_cache,json=listCache,proto3,oneof" json:"list_cache,omitempty"`
@@ -9880,7 +9880,7 @@ type OAuthClientAuth struct {
 	// client_auth unset. An explicitly empty secret is rejected.
 	ClientSecret *string `protobuf:"bytes,2,opt,name=client_secret,json=clientSecret,proto3,oneof" json:"client_secret,omitempty"`
 	// RFC 6749 §2.3 client authentication method.
-	Method OAuthClientAuth_Method `protobuf:"varint,3,opt,name=method,proto3,enum=agentgateway.dev.resource.OAuthClientAuth_Method" json:"method,omitempty"`
+	Method OAuthClientAuth_Method `protobuf:"varint,3,opt,name=method,proto3,enum=taegis.resource.OAuthClientAuth_Method" json:"method,omitempty"`
 	// Required when method is PRIVATE_KEY_JWT.
 	PrivateKeyJwt *OAuthClientAuth_PrivateKeyJwt `protobuf:"bytes,4,opt,name=private_key_jwt,json=privateKeyJwt,proto3" json:"private_key_jwt,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -9956,7 +9956,7 @@ type OAuthTokenExchange struct {
 	InlinePolicies []*BackendPolicySpec `protobuf:"bytes,15,rep,name=inline_policies,json=inlinePolicies,proto3" json:"inline_policies,omitempty"`
 	// ----- Grant and incoming tokens -----
 	// Selects which RFC the request follows. Defaults to TOKEN_EXCHANGE (RFC 8693)
-	GrantType OAuthTokenExchange_GrantType `protobuf:"varint,9,opt,name=grant_type,json=grantType,proto3,enum=agentgateway.dev.resource.OAuthTokenExchange_GrantType" json:"grant_type,omitempty"`
+	GrantType OAuthTokenExchange_GrantType `protobuf:"varint,9,opt,name=grant_type,json=grantType,proto3,enum=taegis.resource.OAuthTokenExchange_GrantType" json:"grant_type,omitempty"`
 	// Subject token (RFC 8693) / assertion (RFC 7523). When unset, defaults to
 	// {source: Authorization header, Bearer prefix; token_type: access_token}
 	SubjectToken *OAuthTokenExchange_TokenSpec `protobuf:"bytes,10,opt,name=subject_token,json=subjectToken,proto3" json:"subject_token,omitempty"`
@@ -11477,12 +11477,12 @@ type FrontendPolicySpec_HTTP struct {
 	MaxConnectionDuration     *durationpb.Duration   `protobuf:"bytes,9,opt,name=max_connection_duration,json=maxConnectionDuration,proto3" json:"max_connection_duration,omitempty"`
 	Http2MaxHeaderSize        *uint32                `protobuf:"varint,10,opt,name=http2_max_header_size,json=http2MaxHeaderSize,proto3,oneof" json:"http2_max_header_size,omitempty"`
 	// Controls HTTP/1 request header casing when encoding responses.
-	Http1HeaderCase FrontendPolicySpec_HTTP_HTTPHeaderCase `protobuf:"varint,11,opt,name=http1_header_case,json=http1HeaderCase,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_HTTP_HTTPHeaderCase" json:"http1_header_case,omitempty"`
+	Http1HeaderCase FrontendPolicySpec_HTTP_HTTPHeaderCase `protobuf:"varint,11,opt,name=http1_header_case,json=http1HeaderCase,proto3,enum=taegis.resource.FrontendPolicySpec_HTTP_HTTPHeaderCase" json:"http1_header_case,omitempty"`
 	// Maximum number of in-flight HTTP requests across this bind. This includes
 	// HTTP/1 requests and HTTP/2 streams. Unset means unlimited.
 	MaxConcurrentRequests *uint32 `protobuf:"varint,12,opt,name=max_concurrent_requests,json=maxConcurrentRequests,proto3,oneof" json:"max_concurrent_requests,omitempty"`
 	// Path normalization rules applied before route matching and forwarding.
-	Normalize     []FrontendPolicySpec_HTTP_Normalize `protobuf:"varint,13,rep,packed,name=normalize,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_HTTP_Normalize" json:"normalize,omitempty"`
+	Normalize     []FrontendPolicySpec_HTTP_Normalize `protobuf:"varint,13,rep,packed,name=normalize,proto3,enum=taegis.resource.FrontendPolicySpec_HTTP_Normalize" json:"normalize,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -11618,14 +11618,14 @@ type FrontendPolicySpec_TLS struct {
 	Alpn *Alpn `protobuf:"bytes,2,opt,name=alpn,proto3" json:"alpn,omitempty"`
 	// Cipher suites allowed for negotiating TLS.
 	// If empty, defaults are used.
-	CipherSuites []TLSConfig_CipherSuite `protobuf:"varint,3,rep,packed,name=cipher_suites,json=cipherSuites,proto3,enum=agentgateway.dev.resource.TLSConfig_CipherSuite" json:"cipher_suites,omitempty"`
+	CipherSuites []TLSConfig_CipherSuite `protobuf:"varint,3,rep,packed,name=cipher_suites,json=cipherSuites,proto3,enum=taegis.resource.TLSConfig_CipherSuite" json:"cipher_suites,omitempty"`
 	// TLS version range allowed for negotiating TLS.
 	// If unset, defaults are used.
-	MinVersion *TLSConfig_TLSVersion `protobuf:"varint,4,opt,name=min_version,json=minVersion,proto3,enum=agentgateway.dev.resource.TLSConfig_TLSVersion,oneof" json:"min_version,omitempty"`
-	MaxVersion *TLSConfig_TLSVersion `protobuf:"varint,5,opt,name=max_version,json=maxVersion,proto3,enum=agentgateway.dev.resource.TLSConfig_TLSVersion,oneof" json:"max_version,omitempty"`
+	MinVersion *TLSConfig_TLSVersion `protobuf:"varint,4,opt,name=min_version,json=minVersion,proto3,enum=taegis.resource.TLSConfig_TLSVersion,oneof" json:"min_version,omitempty"`
+	MaxVersion *TLSConfig_TLSVersion `protobuf:"varint,5,opt,name=max_version,json=maxVersion,proto3,enum=taegis.resource.TLSConfig_TLSVersion,oneof" json:"max_version,omitempty"`
 	// Key exchange groups allowed for negotiating TLS.
 	// If empty, defaults are used.
-	KeyExchangeGroups []TLSConfig_KeyExchangeGroup `protobuf:"varint,6,rep,packed,name=key_exchange_groups,json=keyExchangeGroups,proto3,enum=agentgateway.dev.resource.TLSConfig_KeyExchangeGroup" json:"key_exchange_groups,omitempty"`
+	KeyExchangeGroups []TLSConfig_KeyExchangeGroup `protobuf:"varint,6,rep,packed,name=key_exchange_groups,json=keyExchangeGroups,proto3,enum=taegis.resource.TLSConfig_KeyExchangeGroup" json:"key_exchange_groups,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -11826,7 +11826,7 @@ type FrontendPolicySpec_Logging struct {
 	// Optional OTLP access log export configuration.
 	OtlpAccessLog *FrontendPolicySpec_Logging_OtlpAccessLog `protobuf:"bytes,3,opt,name=otlp_access_log,json=otlpAccessLog,proto3" json:"otlp_access_log,omitempty"`
 	// Default stdout access log fields. Unspecified keeps the human-oriented legacy fields.
-	Preset        FrontendPolicySpec_Logging_Preset `protobuf:"varint,4,opt,name=preset,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_Logging_Preset" json:"preset,omitempty"`
+	Preset        FrontendPolicySpec_Logging_Preset `protobuf:"varint,4,opt,name=preset,proto3,enum=taegis.resource.FrontendPolicySpec_Logging_Preset" json:"preset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -11986,7 +11986,7 @@ type FrontendPolicySpec_Tracing struct {
 	// OTLP/HTTP path. Only applicable when protocol is HTTP. Default is /v1/traces
 	Path *string `protobuf:"bytes,6,opt,name=path,proto3,oneof" json:"path,omitempty"`
 	// protocol specifies the OTLP protocol variant to use. Default is HTTP
-	Protocol FrontendPolicySpec_Tracing_Protocol `protobuf:"varint,7,opt,name=protocol,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_Tracing_Protocol" json:"protocol,omitempty"`
+	Protocol FrontendPolicySpec_Tracing_Protocol `protobuf:"varint,7,opt,name=protocol,proto3,enum=taegis.resource.FrontendPolicySpec_Tracing_Protocol" json:"protocol,omitempty"`
 	// CEL expression to filter exported spans with keep semantics. If unset, all sampled spans are exported.
 	Filter *string `protobuf:"bytes,9,opt,name=filter,proto3,oneof" json:"filter,omitempty"`
 	// Batching and queueing of exported spans.
@@ -12163,8 +12163,8 @@ func (x *FrontendPolicySpec_TracingAttribute) GetValue() string {
 
 type FrontendPolicySpec_ProxyProtocol struct {
 	state         protoimpl.MessageState                   `protogen:"open.v1"`
-	Version       FrontendPolicySpec_ProxyProtocol_Version `protobuf:"varint,1,opt,name=version,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_ProxyProtocol_Version" json:"version,omitempty"`
-	Mode          FrontendPolicySpec_ProxyProtocol_Mode    `protobuf:"varint,2,opt,name=mode,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_ProxyProtocol_Mode" json:"mode,omitempty"`
+	Version       FrontendPolicySpec_ProxyProtocol_Version `protobuf:"varint,1,opt,name=version,proto3,enum=taegis.resource.FrontendPolicySpec_ProxyProtocol_Version" json:"version,omitempty"`
+	Mode          FrontendPolicySpec_ProxyProtocol_Mode    `protobuf:"varint,2,opt,name=mode,proto3,enum=taegis.resource.FrontendPolicySpec_ProxyProtocol_Mode" json:"mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12215,7 +12215,7 @@ func (x *FrontendPolicySpec_ProxyProtocol) GetMode() FrontendPolicySpec_ProxyPro
 
 type FrontendPolicySpec_Connect struct {
 	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Mode          FrontendPolicySpec_Connect_Mode `protobuf:"varint,1,opt,name=mode,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_Connect_Mode" json:"mode,omitempty"`
+	Mode          FrontendPolicySpec_Connect_Mode `protobuf:"varint,1,opt,name=mode,proto3,enum=taegis.resource.FrontendPolicySpec_Connect_Mode" json:"mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12419,7 +12419,7 @@ type FrontendPolicySpec_Logging_OtlpAccessLog struct {
 	// Inline backend policies (e.g. TLS, auth) for the OTLP backend.
 	InlinePolicies []*BackendPolicySpec `protobuf:"bytes,2,rep,name=inline_policies,json=inlinePolicies,proto3" json:"inline_policies,omitempty"`
 	// OTLP protocol variant. Default is HTTP.
-	Protocol FrontendPolicySpec_Logging_OtlpAccessLog_Protocol `protobuf:"varint,3,opt,name=protocol,proto3,enum=agentgateway.dev.resource.FrontendPolicySpec_Logging_OtlpAccessLog_Protocol" json:"protocol,omitempty"`
+	Protocol FrontendPolicySpec_Logging_OtlpAccessLog_Protocol `protobuf:"varint,3,opt,name=protocol,proto3,enum=taegis.resource.FrontendPolicySpec_Logging_OtlpAccessLog_Protocol" json:"protocol,omitempty"`
 	// OTLP/HTTP path. Only applicable when protocol is HTTP. Default is /v1/logs.
 	Path *string `protobuf:"bytes,4,opt,name=path,proto3,oneof" json:"path,omitempty"`
 	// CEL expression to filter OTLP logs. If unset, inherits Logging.filter.
@@ -12729,7 +12729,7 @@ type TrafficPolicySpec_RemoteRateLimit struct {
 	Domain      string                                          `protobuf:"bytes,1,opt,name=domain,proto3" json:"domain,omitempty"`
 	Descriptors []*TrafficPolicySpec_RemoteRateLimit_Descriptor `protobuf:"bytes,2,rep,name=descriptors,proto3" json:"descriptors,omitempty"`
 	Target      *BackendReference                               `protobuf:"bytes,3,opt,name=target,proto3" json:"target,omitempty"`
-	FailureMode TrafficPolicySpec_RemoteRateLimit_FailureMode   `protobuf:"varint,4,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_RemoteRateLimit_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode TrafficPolicySpec_RemoteRateLimit_FailureMode   `protobuf:"varint,4,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.TrafficPolicySpec_RemoteRateLimit_FailureMode" json:"failure_mode,omitempty"`
 	// Inline backend policies (e.g. TLS, auth) for the remote rate limit backend.
 	InlinePolicies []*BackendPolicySpec `protobuf:"bytes,5,rep,name=inline_policies,json=inlinePolicies,proto3" json:"inline_policies,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -12852,7 +12852,7 @@ type TrafficPolicySpec_LocalRateLimit struct {
 	MaxTokens     uint64                                   `protobuf:"varint,1,opt,name=max_tokens,json=maxTokens,proto3" json:"max_tokens,omitempty"`
 	TokensPerFill uint64                                   `protobuf:"varint,2,opt,name=tokens_per_fill,json=tokensPerFill,proto3" json:"tokens_per_fill,omitempty"`
 	FillInterval  *durationpb.Duration                     `protobuf:"bytes,3,opt,name=fill_interval,json=fillInterval,proto3" json:"fill_interval,omitempty"`
-	Type          TrafficPolicySpec_LocalRateLimit_Type    `protobuf:"varint,4,opt,name=type,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_LocalRateLimit_Type" json:"type,omitempty"`
+	Type          TrafficPolicySpec_LocalRateLimit_Type    `protobuf:"varint,4,opt,name=type,proto3,enum=taegis.resource.TrafficPolicySpec_LocalRateLimit_Type" json:"type,omitempty"`
 	Rules         []*TrafficPolicySpec_LocalRateLimit_Rule `protobuf:"bytes,5,rep,name=rules,proto3" json:"rules,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -12931,7 +12931,7 @@ type TrafficPolicySpec_ExternalAuth struct {
 	//	*TrafficPolicySpec_ExternalAuth_Grpc
 	//	*TrafficPolicySpec_ExternalAuth_Http
 	Protocol              isTrafficPolicySpec_ExternalAuth_Protocol   `protobuf_oneof:"protocol"`
-	FailureMode           TrafficPolicySpec_ExternalAuth_FailureMode  `protobuf:"varint,4,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExternalAuth_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode           TrafficPolicySpec_ExternalAuth_FailureMode  `protobuf:"varint,4,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExternalAuth_FailureMode" json:"failure_mode,omitempty"`
 	StatusOnError         *uint32                                     `protobuf:"varint,5,opt,name=status_on_error,json=statusOnError,proto3,oneof" json:"status_on_error,omitempty"`
 	IncludeRequestHeaders []string                                    `protobuf:"bytes,6,rep,name=include_request_headers,json=includeRequestHeaders,proto3" json:"include_request_headers,omitempty"`
 	IncludeRequestBody    *TrafficPolicySpec_ExternalAuth_BodyOptions `protobuf:"bytes,7,opt,name=include_request_body,json=includeRequestBody,proto3" json:"include_request_body,omitempty"`
@@ -13222,7 +13222,7 @@ func (*TrafficPolicySpec_JWTProvider_Inline) isTrafficPolicySpec_JWTProvider_Jwk
 type TrafficPolicySpec_JWT struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// How the JWT validation should behave
-	Mode                  TrafficPolicySpec_JWT_Mode       `protobuf:"varint,1,opt,name=mode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_JWT_Mode" json:"mode,omitempty"`
+	Mode                  TrafficPolicySpec_JWT_Mode       `protobuf:"varint,1,opt,name=mode,proto3,enum=taegis.resource.TrafficPolicySpec_JWT_Mode" json:"mode,omitempty"`
 	Providers             []*TrafficPolicySpec_JWTProvider `protobuf:"bytes,2,rep,name=providers,proto3" json:"providers,omitempty"`
 	Mcp                   *TrafficPolicySpec_JWT_MCP       `protobuf:"bytes,3,opt,name=mcp,proto3" json:"mcp,omitempty"`
 	AuthorizationLocation *AuthorizationLocation           `protobuf:"bytes,4,opt,name=authorization_location,json=authorizationLocation,proto3" json:"authorization_location,omitempty"`
@@ -13305,7 +13305,7 @@ type TrafficPolicySpec_Oidc struct {
 	Issuer                string                                   `protobuf:"bytes,2,opt,name=issuer,proto3" json:"issuer,omitempty"`
 	AuthorizationEndpoint string                                   `protobuf:"bytes,3,opt,name=authorization_endpoint,json=authorizationEndpoint,proto3" json:"authorization_endpoint,omitempty"`
 	TokenEndpoint         string                                   `protobuf:"bytes,4,opt,name=token_endpoint,json=tokenEndpoint,proto3" json:"token_endpoint,omitempty"`
-	TokenEndpointAuth     TrafficPolicySpec_Oidc_TokenEndpointAuth `protobuf:"varint,5,opt,name=token_endpoint_auth,json=tokenEndpointAuth,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_Oidc_TokenEndpointAuth" json:"token_endpoint_auth,omitempty"`
+	TokenEndpointAuth     TrafficPolicySpec_Oidc_TokenEndpointAuth `protobuf:"varint,5,opt,name=token_endpoint_auth,json=tokenEndpointAuth,proto3,enum=taegis.resource.TrafficPolicySpec_Oidc_TokenEndpointAuth" json:"token_endpoint_auth,omitempty"`
 	// JWKS JSON used to validate ID tokens.
 	JwksInline   string                             `protobuf:"bytes,6,opt,name=jwks_inline,json=jwksInline,proto3" json:"jwks_inline,omitempty"`
 	ClientId     string                             `protobuf:"bytes,7,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
@@ -13315,7 +13315,7 @@ type TrafficPolicySpec_Oidc struct {
 	SessionTtl   *durationpb.Duration               `protobuf:"bytes,11,opt,name=session_ttl,json=sessionTtl,proto3" json:"session_ttl,omitempty"`
 	Login        *TrafficPolicySpec_Oidc_Endpoint   `protobuf:"bytes,12,opt,name=login,proto3" json:"login,omitempty"`
 	Logout       *TrafficPolicySpec_Oidc_Endpoint   `protobuf:"bytes,13,opt,name=logout,proto3" json:"logout,omitempty"`
-	Credentials  TrafficPolicySpec_Oidc_Credentials `protobuf:"varint,14,opt,name=credentials,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_Oidc_Credentials" json:"credentials,omitempty"`
+	Credentials  TrafficPolicySpec_Oidc_Credentials `protobuf:"varint,14,opt,name=credentials,proto3,enum=taegis.resource.TrafficPolicySpec_Oidc_Credentials" json:"credentials,omitempty"`
 	// Extra query parameters for the authorization request.
 	AuthorizationParams map[string]string `protobuf:"bytes,15,rep,name=authorization_params,json=authorizationParams,proto3" json:"authorization_params,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// Token endpoint client authentication. When set, it is used instead of client_id,
@@ -13475,7 +13475,7 @@ type TrafficPolicySpec_BasicAuthentication struct {
 	// Realm name for WWW-Authenticate header
 	Realm *string `protobuf:"bytes,2,opt,name=realm,proto3,oneof" json:"realm,omitempty"`
 	// How the basic authentication should behave
-	Mode                  TrafficPolicySpec_BasicAuthentication_Mode `protobuf:"varint,3,opt,name=mode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_BasicAuthentication_Mode" json:"mode,omitempty"`
+	Mode                  TrafficPolicySpec_BasicAuthentication_Mode `protobuf:"varint,3,opt,name=mode,proto3,enum=taegis.resource.TrafficPolicySpec_BasicAuthentication_Mode" json:"mode,omitempty"`
 	AuthorizationLocation *AuthorizationLocation                     `protobuf:"bytes,4,opt,name=authorization_location,json=authorizationLocation,proto3" json:"authorization_location,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
@@ -13544,7 +13544,7 @@ type TrafficPolicySpec_APIKey struct {
 	state   protoimpl.MessageState           `protogen:"open.v1"`
 	ApiKeys []*TrafficPolicySpec_APIKey_User `protobuf:"bytes,1,rep,name=api_keys,json=apiKeys,proto3" json:"api_keys,omitempty"`
 	// How the API key authentication should behave
-	Mode                  TrafficPolicySpec_APIKey_Mode `protobuf:"varint,2,opt,name=mode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_APIKey_Mode" json:"mode,omitempty"`
+	Mode                  TrafficPolicySpec_APIKey_Mode `protobuf:"varint,2,opt,name=mode,proto3,enum=taegis.resource.TrafficPolicySpec_APIKey_Mode" json:"mode,omitempty"`
 	AuthorizationLocation *AuthorizationLocation        `protobuf:"bytes,3,opt,name=authorization_location,json=authorizationLocation,proto3" json:"authorization_location,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
@@ -13800,7 +13800,7 @@ func (x *TrafficPolicySpec_CSRF) GetAdditionalOrigins() []string {
 type TrafficPolicySpec_ExtProc struct {
 	state              protoimpl.MessageState                                          `protogen:"open.v1"`
 	Target             *BackendReference                                               `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
-	FailureMode        TrafficPolicySpec_ExtProc_FailureMode                           `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode        TrafficPolicySpec_ExtProc_FailureMode                           `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_FailureMode" json:"failure_mode,omitempty"`
 	RequestAttributes  map[string]string                                               `protobuf:"bytes,3,rep,name=request_attributes,json=requestAttributes,proto3" json:"request_attributes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	ResponseAttributes map[string]string                                               `protobuf:"bytes,4,rep,name=response_attributes,json=responseAttributes,proto3" json:"response_attributes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	MetadataContext    map[string]*TrafficPolicySpec_ExtProc_NamespacedMetadataContext `protobuf:"bytes,5,rep,name=metadata_context,json=metadataContext,proto3" json:"metadata_context,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
@@ -13892,7 +13892,7 @@ func (x *TrafficPolicySpec_ExtProc) GetInlinePolicies() []*BackendPolicySpec {
 
 type TrafficPolicySpec_HostRewrite struct {
 	state         protoimpl.MessageState             `protogen:"open.v1"`
-	Mode          TrafficPolicySpec_HostRewrite_Mode `protobuf:"varint,1,opt,name=mode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_HostRewrite_Mode" json:"mode,omitempty"`
+	Mode          TrafficPolicySpec_HostRewrite_Mode `protobuf:"varint,1,opt,name=mode,proto3,enum=taegis.resource.TrafficPolicySpec_HostRewrite_Mode" json:"mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -14041,7 +14041,7 @@ func (x *TrafficPolicySpec_Compression) GetRequest() *TrafficPolicySpec_Compress
 type TrafficPolicySpec_RemoteRateLimit_Descriptor struct {
 	state         protoimpl.MessageState                     `protogen:"open.v1"`
 	Entries       []*TrafficPolicySpec_RemoteRateLimit_Entry `protobuf:"bytes,1,rep,name=entries,proto3" json:"entries,omitempty"`
-	Type          TrafficPolicySpec_RemoteRateLimit_Type     `protobuf:"varint,2,opt,name=type,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_RemoteRateLimit_Type" json:"type,omitempty"`
+	Type          TrafficPolicySpec_RemoteRateLimit_Type     `protobuf:"varint,2,opt,name=type,proto3,enum=taegis.resource.TrafficPolicySpec_RemoteRateLimit_Type" json:"type,omitempty"`
 	LimitOverride *string                                    `protobuf:"bytes,3,opt,name=limit_override,json=limitOverride,proto3,oneof" json:"limit_override,omitempty"` // CEL expr returning {unit, requestsPerUnit}
 	Cost          *string                                    `protobuf:"bytes,4,opt,name=cost,proto3,oneof" json:"cost,omitempty"`                                        // CEL expr
 	unknownFields protoimpl.UnknownFields
@@ -14218,7 +14218,7 @@ type TrafficPolicySpec_LocalRateLimit_Rule struct {
 	MaxTokens     uint64                                `protobuf:"varint,1,opt,name=max_tokens,json=maxTokens,proto3" json:"max_tokens,omitempty"`
 	TokensPerFill uint64                                `protobuf:"varint,2,opt,name=tokens_per_fill,json=tokensPerFill,proto3" json:"tokens_per_fill,omitempty"`
 	FillInterval  *durationpb.Duration                  `protobuf:"bytes,3,opt,name=fill_interval,json=fillInterval,proto3" json:"fill_interval,omitempty"`
-	Type          TrafficPolicySpec_LocalRateLimit_Type `protobuf:"varint,4,opt,name=type,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_LocalRateLimit_Type" json:"type,omitempty"`
+	Type          TrafficPolicySpec_LocalRateLimit_Type `protobuf:"varint,4,opt,name=type,proto3,enum=taegis.resource.TrafficPolicySpec_LocalRateLimit_Type" json:"type,omitempty"`
 	// CEL expression selecting the bucket, for example `jwt.sub`. Each distinct value gets its
 	// own bucket with the limits above; when unset, all requests share one bucket.
 	Key           *string `protobuf:"bytes,5,opt,name=key,proto3,oneof" json:"key,omitempty"`
@@ -14549,7 +14549,7 @@ func (x *TrafficPolicySpec_ExternalAuth_HTTPProtocol) GetBody() string {
 
 type TrafficPolicySpec_JWT_MCP struct {
 	state            protoimpl.MessageState                                `protogen:"open.v1"`
-	Provider         BackendPolicySpec_McpAuthentication_McpIDP            `protobuf:"varint,1,opt,name=provider,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_McpAuthentication_McpIDP" json:"provider,omitempty"`
+	Provider         BackendPolicySpec_McpAuthentication_McpIDP            `protobuf:"varint,1,opt,name=provider,proto3,enum=taegis.resource.BackendPolicySpec_McpAuthentication_McpIDP" json:"provider,omitempty"`
 	ResourceMetadata *BackendPolicySpec_McpAuthentication_ResourceMetadata `protobuf:"bytes,2,opt,name=resource_metadata,json=resourceMetadata,proto3" json:"resource_metadata,omitempty"`
 	ClientId         *string                                               `protobuf:"bytes,3,opt,name=client_id,json=clientId,proto3,oneof" json:"client_id,omitempty"`
 	// OAuth client secret injected into proxied token requests for confidential clients
@@ -14851,12 +14851,12 @@ func (x *TrafficPolicySpec_ExtProc_NamespacedMetadataContext) GetContext() map[s
 
 type TrafficPolicySpec_ExtProc_ProcessingOptions struct {
 	state               protoimpl.MessageState                          `protogen:"open.v1"`
-	RequestBodyMode     TrafficPolicySpec_ExtProc_BodySendMode          `protobuf:"varint,1,opt,name=request_body_mode,json=requestBodyMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_BodySendMode" json:"request_body_mode,omitempty"`
-	ResponseBodyMode    TrafficPolicySpec_ExtProc_BodySendMode          `protobuf:"varint,2,opt,name=response_body_mode,json=responseBodyMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_BodySendMode" json:"response_body_mode,omitempty"`
-	RequestHeaderMode   TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,3,opt,name=request_header_mode,json=requestHeaderMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"request_header_mode,omitempty"`
-	ResponseHeaderMode  TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,4,opt,name=response_header_mode,json=responseHeaderMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"response_header_mode,omitempty"`
-	RequestTrailerMode  TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,5,opt,name=request_trailer_mode,json=requestTrailerMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"request_trailer_mode,omitempty"`
-	ResponseTrailerMode TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,6,opt,name=response_trailer_mode,json=responseTrailerMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"response_trailer_mode,omitempty"`
+	RequestBodyMode     TrafficPolicySpec_ExtProc_BodySendMode          `protobuf:"varint,1,opt,name=request_body_mode,json=requestBodyMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_BodySendMode" json:"request_body_mode,omitempty"`
+	ResponseBodyMode    TrafficPolicySpec_ExtProc_BodySendMode          `protobuf:"varint,2,opt,name=response_body_mode,json=responseBodyMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_BodySendMode" json:"response_body_mode,omitempty"`
+	RequestHeaderMode   TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,3,opt,name=request_header_mode,json=requestHeaderMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"request_header_mode,omitempty"`
+	ResponseHeaderMode  TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,4,opt,name=response_header_mode,json=responseHeaderMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"response_header_mode,omitempty"`
+	RequestTrailerMode  TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,5,opt,name=request_trailer_mode,json=requestTrailerMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"request_trailer_mode,omitempty"`
+	ResponseTrailerMode TrafficPolicySpec_ExtProc_HeaderTrailerSendMode `protobuf:"varint,6,opt,name=response_trailer_mode,json=responseTrailerMode,proto3,enum=taegis.resource.TrafficPolicySpec_ExtProc_HeaderTrailerSendMode" json:"response_trailer_mode,omitempty"`
 	// Allow ext_proc mode_override values from matching headers responses to update
 	// subsequent request/response processing phases for this exchange.
 	AllowModeOverride bool `protobuf:"varint,7,opt,name=allow_mode_override,json=allowModeOverride,proto3" json:"allow_mode_override,omitempty"`
@@ -14946,7 +14946,7 @@ func (x *TrafficPolicySpec_ExtProc_ProcessingOptions) GetAllowModeOverride() boo
 type TrafficPolicySpec_Buffer_BufferBody struct {
 	state         protoimpl.MessageState               `protogen:"open.v1"`
 	MaxBytes      *uint32                              `protobuf:"varint,1,opt,name=max_bytes,json=maxBytes,proto3,oneof" json:"max_bytes,omitempty"`
-	FailureMode   TrafficPolicySpec_Buffer_FailureMode `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_Buffer_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode   TrafficPolicySpec_Buffer_FailureMode `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.TrafficPolicySpec_Buffer_FailureMode" json:"failure_mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -14997,7 +14997,7 @@ func (x *TrafficPolicySpec_Buffer_BufferBody) GetFailureMode() TrafficPolicySpec
 
 type TrafficPolicySpec_Compression_ResponseCompression struct {
 	state         protoimpl.MessageState                    `protogen:"open.v1"`
-	Algorithms    []TrafficPolicySpec_Compression_Algorithm `protobuf:"varint,1,rep,packed,name=algorithms,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_Compression_Algorithm" json:"algorithms,omitempty"`
+	Algorithms    []TrafficPolicySpec_Compression_Algorithm `protobuf:"varint,1,rep,packed,name=algorithms,proto3,enum=taegis.resource.TrafficPolicySpec_Compression_Algorithm" json:"algorithms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -15041,7 +15041,7 @@ func (x *TrafficPolicySpec_Compression_ResponseCompression) GetAlgorithms() []Tr
 
 type TrafficPolicySpec_Compression_RequestDecompression struct {
 	state         protoimpl.MessageState                    `protogen:"open.v1"`
-	Algorithms    []TrafficPolicySpec_Compression_Algorithm `protobuf:"varint,1,rep,packed,name=algorithms,proto3,enum=agentgateway.dev.resource.TrafficPolicySpec_Compression_Algorithm" json:"algorithms,omitempty"`
+	Algorithms    []TrafficPolicySpec_Compression_Algorithm `protobuf:"varint,1,rep,packed,name=algorithms,proto3,enum=taegis.resource.TrafficPolicySpec_Compression_Algorithm" json:"algorithms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -15192,7 +15192,7 @@ type BackendPolicySpec_Ai struct {
 	// The keys are URL suffix matches (e.g., "/v1/chat/completions", "/v1/messages").
 	// The special "*" wildcard matches any path.
 	// If empty or no route matches, the implementation defaults to COMPLETIONS behavior.
-	Routes        map[string]BackendPolicySpec_Ai_RouteType `protobuf:"bytes,7,rep,name=routes,proto3" json:"routes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_RouteType"`
+	Routes        map[string]BackendPolicySpec_Ai_RouteType `protobuf:"bytes,7,rep,name=routes,proto3" json:"routes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=taegis.resource.BackendPolicySpec_Ai_RouteType"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -15329,7 +15329,7 @@ func (*BackendPolicySpec_A2A) Descriptor() ([]byte, []int) {
 type BackendPolicySpec_InferenceRouting struct {
 	state          protoimpl.MessageState                         `protogen:"open.v1"`
 	EndpointPicker *BackendReference                              `protobuf:"bytes,1,opt,name=endpoint_picker,json=endpointPicker,proto3" json:"endpoint_picker,omitempty"`
-	FailureMode    BackendPolicySpec_InferenceRouting_FailureMode `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_InferenceRouting_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode    BackendPolicySpec_InferenceRouting_FailureMode `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_InferenceRouting_FailureMode" json:"failure_mode,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -15577,7 +15577,7 @@ type BackendPolicySpec_BackendTLS struct {
 	// Root to verify. If not set, system certs will be used.
 	// If no verification is desired, use 'insecure'
 	Root         []byte                                        `protobuf:"bytes,3,opt,name=root,proto3,oneof" json:"root,omitempty"`
-	Verification BackendPolicySpec_BackendTLS_VerificationMode `protobuf:"varint,4,opt,name=verification,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_BackendTLS_VerificationMode" json:"verification,omitempty"`
+	Verification BackendPolicySpec_BackendTLS_VerificationMode `protobuf:"varint,4,opt,name=verification,proto3,enum=taegis.resource.BackendPolicySpec_BackendTLS_VerificationMode" json:"verification,omitempty"`
 	// If set, override the SNI explicitly. Otherwise, it is auto-derived.
 	Hostname *string `protobuf:"bytes,5,opt,name=hostname,proto3,oneof" json:"hostname,omitempty"`
 	// If set, the backend certificate must match one of these names. Otherwise, the destination
@@ -15591,8 +15591,8 @@ type BackendPolicySpec_BackendTLS struct {
 	Alpn *Alpn `protobuf:"bytes,7,opt,name=alpn,proto3" json:"alpn,omitempty"`
 	// Key exchange groups allowed for negotiating TLS.
 	// If empty, defaults are used.
-	KeyExchangeGroups []TLSConfig_KeyExchangeGroup                   `protobuf:"varint,8,rep,packed,name=key_exchange_groups,json=keyExchangeGroups,proto3,enum=agentgateway.dev.resource.TLSConfig_KeyExchangeGroup" json:"key_exchange_groups,omitempty"`
-	CertificateSource BackendPolicySpec_BackendTLS_CertificateSource `protobuf:"varint,9,opt,name=certificate_source,json=certificateSource,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_BackendTLS_CertificateSource" json:"certificate_source,omitempty"`
+	KeyExchangeGroups []TLSConfig_KeyExchangeGroup                   `protobuf:"varint,8,rep,packed,name=key_exchange_groups,json=keyExchangeGroups,proto3,enum=taegis.resource.TLSConfig_KeyExchangeGroup" json:"key_exchange_groups,omitempty"`
+	CertificateSource BackendPolicySpec_BackendTLS_CertificateSource `protobuf:"varint,9,opt,name=certificate_source,json=certificateSource,proto3,enum=taegis.resource.BackendPolicySpec_BackendTLS_CertificateSource" json:"certificate_source,omitempty"`
 	// Local file paths to read the client cert, key and root from, watched and reloaded on change.
 	CertPath      *string `protobuf:"bytes,10,opt,name=cert_path,json=certPath,proto3,oneof" json:"cert_path,omitempty"`
 	KeyPath       *string `protobuf:"bytes,11,opt,name=key_path,json=keyPath,proto3,oneof" json:"key_path,omitempty"`
@@ -15717,7 +15717,7 @@ func (x *BackendPolicySpec_BackendTLS) GetRootPath() string {
 
 type BackendPolicySpec_BackendHTTP struct {
 	state                 protoimpl.MessageState                    `protogen:"open.v1"`
-	Version               BackendPolicySpec_BackendHTTP_HttpVersion `protobuf:"varint,1,opt,name=version,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_BackendHTTP_HttpVersion" json:"version,omitempty"`
+	Version               BackendPolicySpec_BackendHTTP_HttpVersion `protobuf:"varint,1,opt,name=version,proto3,enum=taegis.resource.BackendPolicySpec_BackendHTTP_HttpVersion" json:"version,omitempty"`
 	RequestTimeout        *durationpb.Duration                      `protobuf:"bytes,2,opt,name=request_timeout,json=requestTimeout,proto3" json:"request_timeout,omitempty"`
 	MaxConnectionDuration *durationpb.Duration                      `protobuf:"bytes,3,opt,name=max_connection_duration,json=maxConnectionDuration,proto3" json:"max_connection_duration,omitempty"`
 	unknownFields         protoimpl.UnknownFields
@@ -15780,7 +15780,7 @@ type BackendPolicySpec_BackendTunnel struct {
 	Proxy *BackendReference      `protobuf:"bytes,1,opt,name=proxy,proto3" json:"proxy,omitempty"`
 	// Inline backend policies (e.g. TLS, auth) for the tunnel proxy backend.
 	InlinePolicies []*BackendPolicySpec                 `protobuf:"bytes,2,rep,name=inline_policies,json=inlinePolicies,proto3" json:"inline_policies,omitempty"`
-	Mode           BackendPolicySpec_BackendTunnel_Mode `protobuf:"varint,3,opt,name=mode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_BackendTunnel_Mode" json:"mode,omitempty"`
+	Mode           BackendPolicySpec_BackendTunnel_Mode `protobuf:"varint,3,opt,name=mode,proto3,enum=taegis.resource.BackendPolicySpec_BackendTunnel_Mode" json:"mode,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -15953,10 +15953,10 @@ type BackendPolicySpec_McpAuthentication struct {
 	Issuer           string                                                `protobuf:"bytes,1,opt,name=issuer,proto3" json:"issuer,omitempty"`
 	Audiences        []string                                              `protobuf:"bytes,2,rep,name=audiences,proto3" json:"audiences,omitempty"`
 	JwksInline       string                                                `protobuf:"bytes,3,opt,name=jwks_inline,json=jwksInline,proto3" json:"jwks_inline,omitempty"`
-	Provider         BackendPolicySpec_McpAuthentication_McpIDP            `protobuf:"varint,4,opt,name=provider,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_McpAuthentication_McpIDP" json:"provider,omitempty"`
+	Provider         BackendPolicySpec_McpAuthentication_McpIDP            `protobuf:"varint,4,opt,name=provider,proto3,enum=taegis.resource.BackendPolicySpec_McpAuthentication_McpIDP" json:"provider,omitempty"`
 	ResourceMetadata *BackendPolicySpec_McpAuthentication_ResourceMetadata `protobuf:"bytes,5,opt,name=resource_metadata,json=resourceMetadata,proto3" json:"resource_metadata,omitempty"`
 	// How the JWT validation should behave
-	Mode BackendPolicySpec_McpAuthentication_Mode `protobuf:"varint,6,opt,name=mode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_McpAuthentication_Mode" json:"mode,omitempty"`
+	Mode BackendPolicySpec_McpAuthentication_Mode `protobuf:"varint,6,opt,name=mode,proto3,enum=taegis.resource.BackendPolicySpec_McpAuthentication_Mode" json:"mode,omitempty"`
 	// JWT validation options controlling which claims must be present.
 	JwtValidationOptions  *JWTValidationOptions  `protobuf:"bytes,7,opt,name=jwt_validation_options,json=jwtValidationOptions,proto3" json:"jwt_validation_options,omitempty"`
 	AuthorizationLocation *AuthorizationLocation `protobuf:"bytes,8,opt,name=authorization_location,json=authorizationLocation,proto3" json:"authorization_location,omitempty"`
@@ -16293,7 +16293,7 @@ type isBackendPolicySpec_Ai_RegexRule_Kind interface {
 }
 
 type BackendPolicySpec_Ai_RegexRule_Builtin struct {
-	Builtin BackendPolicySpec_Ai_BuiltinRegexRule `protobuf:"varint,1,opt,name=builtin,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_BuiltinRegexRule,oneof"`
+	Builtin BackendPolicySpec_Ai_BuiltinRegexRule `protobuf:"varint,1,opt,name=builtin,proto3,enum=taegis.resource.BackendPolicySpec_Ai_BuiltinRegexRule,oneof"`
 }
 
 type BackendPolicySpec_Ai_RegexRule_Regex struct {
@@ -16306,7 +16306,7 @@ func (*BackendPolicySpec_Ai_RegexRule_Regex) isBackendPolicySpec_Ai_RegexRule_Ki
 
 type BackendPolicySpec_Ai_RegexRules struct {
 	state         protoimpl.MessageState            `protogen:"open.v1"`
-	Action        BackendPolicySpec_Ai_ActionKind   `protobuf:"varint,1,opt,name=action,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_ActionKind" json:"action,omitempty"`
+	Action        BackendPolicySpec_Ai_ActionKind   `protobuf:"varint,1,opt,name=action,proto3,enum=taegis.resource.BackendPolicySpec_Ai_ActionKind" json:"action,omitempty"`
 	Rules         []*BackendPolicySpec_Ai_RegexRule `protobuf:"bytes,2,rep,name=rules,proto3" json:"rules,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -16362,10 +16362,10 @@ type BackendPolicySpec_Ai_Webhook struct {
 	// CEL-computed headers to include in webhook requests.
 	Headers              map[string]string                        `protobuf:"bytes,2,rep,name=headers,proto3" json:"headers,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	ForwardHeaderMatches []*HeaderMatch                           `protobuf:"bytes,3,rep,name=forward_header_matches,json=forwardHeaderMatches,proto3" json:"forward_header_matches,omitempty"`
-	FailureMode          BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,4,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode          BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,4,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
 	// REJECT (default) enforces the webhook's verdict; AUDIT records it
 	// without blocking or masking.
-	Action         BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,5,opt,name=action,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
+	Action         BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,5,opt,name=action,proto3,enum=taegis.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
 	InlinePolicies []*BackendPolicySpec                   `protobuf:"bytes,6,rep,name=inline_policies,json=inlinePolicies,proto3" json:"inline_policies,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -16452,9 +16452,9 @@ type BackendPolicySpec_Ai_Moderation struct {
 	BackendRef *BackendReference `protobuf:"bytes,3,opt,name=backend_ref,json=backendRef,proto3" json:"backend_ref,omitempty"`
 	// REJECT (default) rejects flagged content; AUDIT records the would-be
 	// rejection without blocking.
-	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,4,opt,name=action,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
+	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,4,opt,name=action,proto3,enum=taegis.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
 	// Behavior on provider errors. Defaults to FAIL_CLOSED.
-	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,5,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,5,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -16536,9 +16536,9 @@ type BackendPolicySpec_Ai_BedrockGuardrails struct {
 	// REJECT (default) enforces the guardrail's verdict (block or anonymize,
 	// as decided by AWS at runtime); AUDIT invokes the guardrail and records
 	// its assessment without blocking or masking.
-	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,6,opt,name=action,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
+	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,6,opt,name=action,proto3,enum=taegis.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
 	// Behavior on provider errors. Defaults to FAIL_CLOSED.
-	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,7,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,7,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -16633,9 +16633,9 @@ type BackendPolicySpec_Ai_GoogleModelArmor struct {
 	BackendRef *BackendReference `protobuf:"bytes,5,opt,name=backend_ref,json=backendRef,proto3" json:"backend_ref,omitempty"`
 	// REJECT (default) rejects flagged content; AUDIT records the would-be
 	// rejection without blocking.
-	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,6,opt,name=action,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
+	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,6,opt,name=action,proto3,enum=taegis.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
 	// Behavior on provider errors. Defaults to FAIL_CLOSED.
-	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,7,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,7,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -16728,13 +16728,13 @@ type BackendPolicySpec_Ai_AzureContentSafety struct {
 	BackendRef *BackendReference `protobuf:"bytes,7,opt,name=backend_ref,json=backendRef,proto3" json:"backend_ref,omitempty"`
 	// REJECT (default) rejects flagged content; AUDIT records the would-be
 	// rejection without blocking.
-	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,8,opt,name=action,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
+	Action BackendPolicySpec_Ai_RejectAuditAction `protobuf:"varint,8,opt,name=action,proto3,enum=taegis.resource.BackendPolicySpec_Ai_RejectAuditAction" json:"action,omitempty"`
 	// When set, content is checked with the Analyze Text API.
 	AnalyzeText *BackendPolicySpec_Ai_AzureContentSafety_AnalyzeText `protobuf:"bytes,9,opt,name=analyze_text,json=analyzeText,proto3" json:"analyze_text,omitempty"`
 	// When set, request content is checked with the Detect Text Jailbreak API.
 	DetectJailbreak *BackendPolicySpec_Ai_AzureContentSafety_DetectJailbreak `protobuf:"bytes,10,opt,name=detect_jailbreak,json=detectJailbreak,proto3" json:"detect_jailbreak,omitempty"`
 	// Behavior on provider errors. Defaults to FAIL_CLOSED.
-	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,11,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode   BackendPolicySpec_Ai_Webhook_FailureMode `protobuf:"varint,11,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_Ai_Webhook_FailureMode" json:"failure_mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -16894,7 +16894,7 @@ type BackendPolicySpec_Ai_ResponseGuard struct {
 	Kind isBackendPolicySpec_Ai_ResponseGuard_Kind `protobuf_oneof:"kind"`
 	// Which parts of the response this guard inspects. When empty, defaults to the
 	// regular message text; tool inputs/outputs are opt-in.
-	Scope         []BackendPolicySpec_Ai_ContentScope `protobuf:"varint,7,rep,packed,name=scope,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_ContentScope" json:"scope,omitempty"`
+	Scope         []BackendPolicySpec_Ai_ContentScope `protobuf:"varint,7,rep,packed,name=scope,proto3,enum=taegis.resource.BackendPolicySpec_Ai_ContentScope" json:"scope,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -17049,7 +17049,7 @@ type BackendPolicySpec_Ai_RequestGuard struct {
 	// Which parts of the request this guard inspects. When empty, defaults to the
 	// system prompt, regular message text, and tool outputs; tool inputs are opt-in.
 	// Webhook guards always inspect the system prompt and regular message text.
-	Scope         []BackendPolicySpec_Ai_ContentScope `protobuf:"varint,8,rep,packed,name=scope,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_ContentScope" json:"scope,omitempty"`
+	Scope         []BackendPolicySpec_Ai_ContentScope `protobuf:"varint,8,rep,packed,name=scope,proto3,enum=taegis.resource.BackendPolicySpec_Ai_ContentScope" json:"scope,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -17211,7 +17211,7 @@ type BackendPolicySpec_Ai_PromptGuard struct {
 	Response []*BackendPolicySpec_Ai_ResponseGuard `protobuf:"bytes,2,rep,name=response,proto3" json:"response,omitempty"`
 	// Apply guardrails to streaming responses and realtime websocket messages.
 	// Defaults to disabled to preserve streaming throughput unless explicitly enabled.
-	Streaming     BackendPolicySpec_Ai_PromptGuard_Streaming `protobuf:"varint,3,opt,name=streaming,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_Ai_PromptGuard_Streaming" json:"streaming,omitempty"`
+	Streaming     BackendPolicySpec_Ai_PromptGuard_Streaming `protobuf:"varint,3,opt,name=streaming,proto3,enum=taegis.resource.BackendPolicySpec_Ai_PromptGuard_Streaming" json:"streaming,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -17592,7 +17592,7 @@ func (x *BackendPolicySpec_McpAuthentication_ResourceMetadata) GetExtra() map[st
 type BackendPolicySpec_McpGuardrails_Remote struct {
 	state       protoimpl.MessageState                      `protogen:"open.v1"`
 	Target      *BackendReference                           `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
-	FailureMode BackendPolicySpec_McpGuardrails_FailureMode `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=agentgateway.dev.resource.BackendPolicySpec_McpGuardrails_FailureMode" json:"failure_mode,omitempty"`
+	FailureMode BackendPolicySpec_McpGuardrails_FailureMode `protobuf:"varint,2,opt,name=failure_mode,json=failureMode,proto3,enum=taegis.resource.BackendPolicySpec_McpGuardrails_FailureMode" json:"failure_mode,omitempty"`
 	// Static or CEL-evaluated context, surfaced to the policy server as
 	// fields of the `metadata_context` google.protobuf.Struct, keyed by
 	// config key.
@@ -17793,7 +17793,7 @@ type BackendPolicySpec_McpGuardrails_Processor struct {
 	// Keys may be exact, prefix ("tools/*") or suffix ("*/list") wildcards, or
 	// "*" for all methods; the most specific match wins when a method would match
 	// multiple entries.
-	Methods       map[string]BackendPolicySpec_McpGuardrails_Phase `protobuf:"bytes,2,rep,name=methods,proto3" json:"methods,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=agentgateway.dev.resource.BackendPolicySpec_McpGuardrails_Phase"`
+	Methods       map[string]BackendPolicySpec_McpGuardrails_Phase `protobuf:"bytes,2,rep,name=methods,proto3" json:"methods,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=taegis.resource.BackendPolicySpec_McpGuardrails_Phase"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -18233,7 +18233,7 @@ type AIBackend_Bedrock struct {
 	Region              string                              `protobuf:"bytes,2,opt,name=region,proto3" json:"region,omitempty"`
 	GuardrailIdentifier *string                             `protobuf:"bytes,3,opt,name=guardrail_identifier,json=guardrailIdentifier,proto3,oneof" json:"guardrail_identifier,omitempty"`
 	GuardrailVersion    *string                             `protobuf:"bytes,4,opt,name=guardrail_version,json=guardrailVersion,proto3,oneof" json:"guardrail_version,omitempty"`
-	EndpointPreference  AIBackend_BedrockEndpointPreference `protobuf:"varint,5,opt,name=endpoint_preference,json=endpointPreference,proto3,enum=agentgateway.dev.resource.AIBackend_BedrockEndpointPreference" json:"endpoint_preference,omitempty"`
+	EndpointPreference  AIBackend_BedrockEndpointPreference `protobuf:"varint,5,opt,name=endpoint_preference,json=endpointPreference,proto3,enum=taegis.resource.AIBackend_BedrockEndpointPreference" json:"endpoint_preference,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -18378,7 +18378,7 @@ type AIBackend_Azure struct {
 	// The Azure resource name used to construct the endpoint host.
 	ResourceName string `protobuf:"bytes,1,opt,name=resource_name,json=resourceName,proto3" json:"resource_name,omitempty"`
 	// The type of Azure endpoint.
-	ResourceType AIBackend_AzureResourceType `protobuf:"varint,2,opt,name=resource_type,json=resourceType,proto3,enum=agentgateway.dev.resource.AIBackend_AzureResourceType" json:"resource_type,omitempty"`
+	ResourceType AIBackend_AzureResourceType `protobuf:"varint,2,opt,name=resource_type,json=resourceType,proto3,enum=taegis.resource.AIBackend_AzureResourceType" json:"resource_type,omitempty"`
 	// Optional model name override.
 	Model *string `protobuf:"bytes,3,opt,name=model,proto3,oneof" json:"model,omitempty"`
 	// Optional Azure API version. Defaults to "v1" if not set.
@@ -18456,7 +18456,7 @@ func (x *AIBackend_Azure) GetProjectName() string {
 
 type AIBackend_ProviderFormatConfig struct {
 	state         protoimpl.MessageState   `protogen:"open.v1"`
-	Format        AIBackend_ProviderFormat `protobuf:"varint,1,opt,name=format,proto3,enum=agentgateway.dev.resource.AIBackend_ProviderFormat" json:"format,omitempty"`
+	Format        AIBackend_ProviderFormat `protobuf:"varint,1,opt,name=format,proto3,enum=taegis.resource.AIBackend_ProviderFormat" json:"format,omitempty"`
 	Path          *string                  `protobuf:"bytes,2,opt,name=path,proto3,oneof" json:"path,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -18832,7 +18832,7 @@ type AIBackend_Provider_Custom struct {
 }
 
 type AIBackend_Provider_ProviderPreset struct {
-	ProviderPreset AIBackend_ProviderPreset `protobuf:"varint,16,opt,name=provider_preset,json=providerPreset,proto3,enum=agentgateway.dev.resource.AIBackend_ProviderPreset,oneof"`
+	ProviderPreset AIBackend_ProviderPreset `protobuf:"varint,16,opt,name=provider_preset,json=providerPreset,proto3,enum=taegis.resource.AIBackend_ProviderPreset,oneof"`
 }
 
 type AIBackend_Provider_Copilot struct {
@@ -19017,7 +19017,7 @@ func (x *AIBackend_OpenAI_ModerationPolicy) GetOutput() *AIBackend_OpenAI_Modera
 
 type AIBackend_OpenAI_ModerationConfig struct {
 	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Mode          AIBackend_OpenAI_ModerationMode `protobuf:"varint,1,opt,name=mode,proto3,enum=agentgateway.dev.resource.AIBackend_OpenAI_ModerationMode" json:"mode,omitempty"`
+	Mode          AIBackend_OpenAI_ModerationMode `protobuf:"varint,1,opt,name=mode,proto3,enum=taegis.resource.AIBackend_OpenAI_ModerationMode" json:"mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -19169,7 +19169,7 @@ type OAuthClientAuth_PrivateKeyJwt struct {
 	// algorithms; EC keys are used with ES* algorithms.
 	SigningKey string `protobuf:"bytes,1,opt,name=signing_key,json=signingKey,proto3" json:"signing_key,omitempty"`
 	// JWS signing algorithm. Defaults to RS256.
-	Alg JwtSigningAlg `protobuf:"varint,2,opt,name=alg,proto3,enum=agentgateway.dev.resource.JwtSigningAlg" json:"alg,omitempty"`
+	Alg JwtSigningAlg `protobuf:"varint,2,opt,name=alg,proto3,enum=taegis.resource.JwtSigningAlg" json:"alg,omitempty"`
 	// Optional JWS key ID header.
 	Kid *string `protobuf:"bytes,3,opt,name=kid,proto3,oneof" json:"kid,omitempty"`
 	// Audience for the client assertion, typically the token endpoint URL.
@@ -19181,7 +19181,7 @@ type OAuthClientAuth_PrivateKeyJwt struct {
 	Certificate string `protobuf:"bytes,5,opt,name=certificate,proto3" json:"certificate,omitempty"`
 	// JWS certificate header. Required when certificate is set and must be
 	// unspecified otherwise.
-	CertificateHeader OAuthClientAuth_PrivateKeyJwt_CertificateHeader `protobuf:"varint,6,opt,name=certificate_header,json=certificateHeader,proto3,enum=agentgateway.dev.resource.OAuthClientAuth_PrivateKeyJwt_CertificateHeader" json:"certificate_header,omitempty"`
+	CertificateHeader OAuthClientAuth_PrivateKeyJwt_CertificateHeader `protobuf:"varint,6,opt,name=certificate_header,json=certificateHeader,proto3,enum=taegis.resource.OAuthClientAuth_PrivateKeyJwt_CertificateHeader" json:"certificate_header,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -19817,7 +19817,7 @@ type ModelRoute_ConcreteModel struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Whether this model is accessible directly through its listener
 	// vs. just an internal building block for a virtual model
-	ModelVisibility ModelRoute_ConcreteModel_ModelVisibility `protobuf:"varint,1,opt,name=model_visibility,json=modelVisibility,proto3,enum=agentgateway.dev.resource.ModelRoute_ConcreteModel_ModelVisibility" json:"model_visibility,omitempty"`
+	ModelVisibility ModelRoute_ConcreteModel_ModelVisibility `protobuf:"varint,1,opt,name=model_visibility,json=modelVisibility,proto3,enum=taegis.resource.ModelRoute_ConcreteModel_ModelVisibility" json:"model_visibility,omitempty"`
 	Backend         *BackendReference                        `protobuf:"bytes,2,opt,name=backend,proto3" json:"backend,omitempty"`
 	BackendPolicies []*BackendPolicySpec                     `protobuf:"bytes,3,rep,name=backend_policies,json=backendPolicies,proto3" json:"backend_policies,omitempty"`
 	// Catalog provider identity, used to expand wildcards and look up model metadata.
@@ -20313,29 +20313,29 @@ var File_resource_proto protoreflect.FileDescriptor
 
 const file_resource_proto_rawDesc = "" +
 	"\n" +
-	"\x0eresource.proto\x12\x19agentgateway.dev.resource\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x0eworkload.proto\"\xcc\x05\n" +
-	"\bResource\x125\n" +
-	"\x04bind\x18\x01 \x01(\v2\x1f.agentgateway.dev.resource.BindH\x00R\x04bind\x12A\n" +
-	"\blistener\x18\x02 \x01(\v2#.agentgateway.dev.resource.ListenerH\x00R\blistener\x128\n" +
-	"\x05route\x18\x03 \x01(\v2 .agentgateway.dev.resource.RouteH\x00R\x05route\x12>\n" +
-	"\abackend\x18\x04 \x01(\v2\".agentgateway.dev.resource.BackendH\x00R\abackend\x12;\n" +
-	"\x06policy\x18\x05 \x01(\v2!.agentgateway.dev.resource.PolicyH\x00R\x06policy\x12B\n" +
-	"\ttcp_route\x18\x06 \x01(\v2#.agentgateway.dev.resource.TCPRouteH\x00R\btcpRoute\x126\n" +
+	"\x0eresource.proto\x12\x0ftaegis.resource\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x0eworkload.proto\"\xf2\x04\n" +
+	"\bResource\x12+\n" +
+	"\x04bind\x18\x01 \x01(\v2\x15.taegis.resource.BindH\x00R\x04bind\x127\n" +
+	"\blistener\x18\x02 \x01(\v2\x19.taegis.resource.ListenerH\x00R\blistener\x12.\n" +
+	"\x05route\x18\x03 \x01(\v2\x16.taegis.resource.RouteH\x00R\x05route\x124\n" +
+	"\abackend\x18\x04 \x01(\v2\x18.taegis.resource.BackendH\x00R\abackend\x121\n" +
+	"\x06policy\x18\x05 \x01(\v2\x17.taegis.resource.PolicyH\x00R\x06policy\x128\n" +
+	"\ttcp_route\x18\x06 \x01(\v2\x19.taegis.resource.TCPRouteH\x00R\btcpRoute\x126\n" +
 	"\bworkload\x18\a \x01(\v2\x18.istio.workload.WorkloadH\x00R\bworkload\x123\n" +
-	"\aservice\x18\b \x01(\v2\x17.istio.workload.ServiceH\x00R\aservice\x12H\n" +
-	"\vroute_group\x18\t \x01(\v2%.agentgateway.dev.resource.RouteGroupH\x00R\n" +
-	"routeGroup\x12H\n" +
+	"\aservice\x18\b \x01(\v2\x17.istio.workload.ServiceH\x00R\aservice\x12>\n" +
+	"\vroute_group\x18\t \x01(\v2\x1b.taegis.resource.RouteGroupH\x00R\n" +
+	"routeGroup\x12>\n" +
 	"\vmodel_route\x18\n" +
-	" \x01(\v2%.agentgateway.dev.resource.ModelRouteH\x00R\n" +
-	"modelRoute\x12B\n" +
-	"\tudp_route\x18\v \x01(\v2#.agentgateway.dev.resource.UDPRouteH\x00R\budpRouteB\x06\n" +
-	"\x04kind\"\xb7\x03\n" +
+	" \x01(\v2\x1b.taegis.resource.ModelRouteH\x00R\n" +
+	"modelRoute\x128\n" +
+	"\tudp_route\x18\v \x01(\v2\x19.taegis.resource.UDPRouteH\x00R\budpRouteB\x06\n" +
+	"\x04kind\"\x99\x03\n" +
 	"\x04Bind\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x12\n" +
-	"\x04port\x18\x02 \x01(\rR\x04port\x12D\n" +
-	"\bprotocol\x18\x03 \x01(\x0e2(.agentgateway.dev.resource.Bind.ProtocolR\bprotocol\x12W\n" +
-	"\x0ftunnel_protocol\x18\x04 \x01(\x0e2..agentgateway.dev.resource.Bind.TunnelProtocolR\x0etunnelProtocol\x128\n" +
-	"\x04mode\x18\x05 \x01(\x0e2$.agentgateway.dev.resource.Bind.ModeR\x04mode\"/\n" +
+	"\x04port\x18\x02 \x01(\rR\x04port\x12:\n" +
+	"\bprotocol\x18\x03 \x01(\x0e2\x1e.taegis.resource.Bind.ProtocolR\bprotocol\x12M\n" +
+	"\x0ftunnel_protocol\x18\x04 \x01(\x0e2$.taegis.resource.Bind.TunnelProtocolR\x0etunnelProtocol\x12.\n" +
+	"\x04mode\x18\x05 \x01(\x0e2\x1a.taegis.resource.Bind.ModeR\x04mode\"/\n" +
 	"\bProtocol\x12\b\n" +
 	"\x04HTTP\x10\x00\x12\a\n" +
 	"\x03TCP\x10\x01\x12\a\n" +
@@ -20357,12 +20357,12 @@ const file_resource_proto_rawDesc = "" +
 	"\tnamespace\x18\x03 \x01(\tR\tnamespace\x12 \n" +
 	"\trule_name\x18\x04 \x01(\tH\x00R\bruleName\x88\x01\x01B\f\n" +
 	"\n" +
-	"_rule_name\"\xcf\x01\n" +
+	"_rule_name\"\xc5\x01\n" +
 	"\fListenerName\x12!\n" +
 	"\fgateway_name\x18\x01 \x01(\tR\vgatewayName\x12+\n" +
 	"\x11gateway_namespace\x18\x02 \x01(\tR\x10gatewayNamespace\x12#\n" +
-	"\rlistener_name\x18\x03 \x01(\tR\flistenerName\x12J\n" +
-	"\flistener_set\x18\x04 \x01(\v2'.agentgateway.dev.resource.ResourceNameR\vlistenerSet\"b\n" +
+	"\rlistener_name\x18\x03 \x01(\tR\flistenerName\x12@\n" +
+	"\flistener_set\x18\x04 \x01(\v2\x1d.taegis.resource.ResourceNameR\vlistenerSet\"b\n" +
 	"\fResourceName\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1c\n" +
 	"\tnamespace\x18\x02 \x01(\tR\tnamespace\x12\x17\n" +
@@ -20371,17 +20371,17 @@ const file_resource_proto_rawDesc = "" +
 	"\x11TypedResourceName\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1c\n" +
 	"\tnamespace\x18\x02 \x01(\tR\tnamespace\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\"\x87\x03\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\"\xdf\x02\n" +
 	"\bListener\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x19\n" +
-	"\bbind_key\x18\x02 \x01(\tR\abindKey\x12;\n" +
-	"\x04name\x18\x03 \x01(\v2'.agentgateway.dev.resource.ListenerNameR\x04name\x12\x1a\n" +
-	"\bhostname\x18\x04 \x01(\tR\bhostname\x12?\n" +
-	"\bprotocol\x18\x05 \x01(\x0e2#.agentgateway.dev.resource.ProtocolR\bprotocol\x126\n" +
-	"\x03tls\x18\x06 \x01(\v2$.agentgateway.dev.resource.TLSConfigR\x03tls\x12W\n" +
-	"\x10traffic_policies\x18\a \x03(\v2,.agentgateway.dev.resource.TrafficPolicySpecR\x0ftrafficPolicies\x12\x19\n" +
+	"\bbind_key\x18\x02 \x01(\tR\abindKey\x121\n" +
+	"\x04name\x18\x03 \x01(\v2\x1d.taegis.resource.ListenerNameR\x04name\x12\x1a\n" +
+	"\bhostname\x18\x04 \x01(\tR\bhostname\x125\n" +
+	"\bprotocol\x18\x05 \x01(\x0e2\x19.taegis.resource.ProtocolR\bprotocol\x12,\n" +
+	"\x03tls\x18\x06 \x01(\v2\x1a.taegis.resource.TLSConfigR\x03tls\x12M\n" +
+	"\x10traffic_policies\x18\a \x03(\v2\".taegis.resource.TrafficPolicySpecR\x0ftrafficPolicies\x12\x19\n" +
 	"\x05error\x18\b \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\x9c\x04\n" +
+	"\x06_error\"\xf4\x03\n" +
 	"\x05Route\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12!\n" +
 	"\flistener_key\x18\x02 \x01(\tR\vlistenerKey\x12C\n" +
@@ -20389,75 +20389,75 @@ const file_resource_proto_rawDesc = "" +
 	"serviceKey\x12!\n" +
 	"\fservice_port\x18\v \x01(\rR\vservicePort\x12+\n" +
 	"\x0froute_group_key\x18\n" +
-	" \x01(\tH\x00R\rrouteGroupKey\x88\x01\x01\x128\n" +
-	"\x04name\x18\x03 \x01(\v2$.agentgateway.dev.resource.RouteNameR\x04name\x12\x1c\n" +
-	"\thostnames\x18\x05 \x03(\tR\thostnames\x12?\n" +
-	"\amatches\x18\x06 \x03(\v2%.agentgateway.dev.resource.RouteMatchR\amatches\x12C\n" +
-	"\bbackends\x18\a \x03(\v2'.agentgateway.dev.resource.RouteBackendR\bbackends\x12W\n" +
-	"\x10traffic_policies\x18\b \x03(\v2,.agentgateway.dev.resource.TrafficPolicySpecR\x0ftrafficPoliciesB\x12\n" +
+	" \x01(\tH\x00R\rrouteGroupKey\x88\x01\x01\x12.\n" +
+	"\x04name\x18\x03 \x01(\v2\x1a.taegis.resource.RouteNameR\x04name\x12\x1c\n" +
+	"\thostnames\x18\x05 \x03(\tR\thostnames\x125\n" +
+	"\amatches\x18\x06 \x03(\v2\x1b.taegis.resource.RouteMatchR\amatches\x129\n" +
+	"\bbackends\x18\a \x03(\v2\x1d.taegis.resource.RouteBackendR\bbackends\x12M\n" +
+	"\x10traffic_policies\x18\b \x03(\v2\".taegis.resource.TrafficPolicySpecR\x0ftrafficPoliciesB\x12\n" +
 	"\x10_route_group_key\"P\n" +
 	"\n" +
 	"RouteGroup\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1c\n" +
 	"\tnamespace\x18\x02 \x01(\tR\tnamespace\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\"\xc4\x02\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\xb0\x02\n" +
 	"\bTCPRoute\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12!\n" +
 	"\flistener_key\x18\x02 \x01(\tR\vlistenerKey\x12C\n" +
 	"\vservice_key\x18\t \x01(\v2\".istio.workload.NamespacedHostnameR\n" +
 	"serviceKey\x12!\n" +
-	"\fservice_port\x18\v \x01(\rR\vservicePort\x128\n" +
-	"\x04name\x18\x03 \x01(\v2$.agentgateway.dev.resource.RouteNameR\x04name\x12\x1c\n" +
-	"\thostnames\x18\x05 \x03(\tR\thostnames\x12C\n" +
-	"\bbackends\x18\x06 \x03(\v2'.agentgateway.dev.resource.RouteBackendR\bbackends\"\xbe\x01\n" +
+	"\fservice_port\x18\v \x01(\rR\vservicePort\x12.\n" +
+	"\x04name\x18\x03 \x01(\v2\x1a.taegis.resource.RouteNameR\x04name\x12\x1c\n" +
+	"\thostnames\x18\x05 \x03(\tR\thostnames\x129\n" +
+	"\bbackends\x18\x06 \x03(\v2\x1d.taegis.resource.RouteBackendR\bbackends\"\xaa\x01\n" +
 	"\bUDPRoute\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12!\n" +
-	"\flistener_key\x18\x02 \x01(\tR\vlistenerKey\x128\n" +
-	"\x04name\x18\x03 \x01(\v2$.agentgateway.dev.resource.RouteNameR\x04name\x12C\n" +
-	"\bbackends\x18\x04 \x03(\v2'.agentgateway.dev.resource.RouteBackendR\bbackends\"_\n" +
-	"\x13ConditionalPolicies\x12H\n" +
-	"\bpolicies\x18\x01 \x03(\v2,.agentgateway.dev.resource.ConditionalPolicyR\bpolicies\"\x96\x01\n" +
+	"\flistener_key\x18\x02 \x01(\tR\vlistenerKey\x12.\n" +
+	"\x04name\x18\x03 \x01(\v2\x1a.taegis.resource.RouteNameR\x04name\x129\n" +
+	"\bbackends\x18\x04 \x03(\v2\x1d.taegis.resource.RouteBackendR\bbackends\"U\n" +
+	"\x13ConditionalPolicies\x12>\n" +
+	"\bpolicies\x18\x01 \x03(\v2\".taegis.resource.ConditionalPolicyR\bpolicies\"\x8c\x01\n" +
 	"\x11ConditionalPolicy\x12!\n" +
-	"\tcondition\x18\x01 \x01(\tH\x01R\tcondition\x88\x01\x01\x12H\n" +
-	"\atraffic\x18\x02 \x01(\v2,.agentgateway.dev.resource.TrafficPolicySpecH\x00R\atrafficB\x06\n" +
+	"\tcondition\x18\x01 \x01(\tH\x01R\tcondition\x88\x01\x01\x12>\n" +
+	"\atraffic\x18\x02 \x01(\v2\".taegis.resource.TrafficPolicySpecH\x00R\atrafficB\x06\n" +
 	"\x04kindB\f\n" +
 	"\n" +
-	"_condition\"\x84\x05\n" +
+	"_condition\"\xbe\x04\n" +
 	"\x06Policy\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12@\n" +
-	"\x04name\x18\x02 \x01(\v2,.agentgateway.dev.resource.TypedResourceNameR\x04name\x12?\n" +
-	"\x06target\x18\x03 \x01(\v2'.agentgateway.dev.resource.PolicyTargetR\x06target\x12O\n" +
-	"\vinheritance\x18\b \x01(\x0e2-.agentgateway.dev.resource.Policy.InheritanceR\vinheritance\x12-\n" +
-	"\x12creation_timestamp\x18\t \x01(\x03R\x11creationTimestamp\x12H\n" +
-	"\atraffic\x18\x04 \x01(\v2,.agentgateway.dev.resource.TrafficPolicySpecH\x00R\atraffic\x12H\n" +
-	"\abackend\x18\x05 \x01(\v2,.agentgateway.dev.resource.BackendPolicySpecH\x00R\abackend\x12K\n" +
-	"\bfrontend\x18\x06 \x01(\v2-.agentgateway.dev.resource.FrontendPolicySpecH\x00R\bfrontend\x12R\n" +
-	"\vconditional\x18\a \x01(\v2..agentgateway.dev.resource.ConditionalPoliciesH\x00R\vconditional\"(\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x126\n" +
+	"\x04name\x18\x02 \x01(\v2\".taegis.resource.TypedResourceNameR\x04name\x125\n" +
+	"\x06target\x18\x03 \x01(\v2\x1d.taegis.resource.PolicyTargetR\x06target\x12E\n" +
+	"\vinheritance\x18\b \x01(\x0e2#.taegis.resource.Policy.InheritanceR\vinheritance\x12-\n" +
+	"\x12creation_timestamp\x18\t \x01(\x03R\x11creationTimestamp\x12>\n" +
+	"\atraffic\x18\x04 \x01(\v2\".taegis.resource.TrafficPolicySpecH\x00R\atraffic\x12>\n" +
+	"\abackend\x18\x05 \x01(\v2\".taegis.resource.BackendPolicySpecH\x00R\abackend\x12A\n" +
+	"\bfrontend\x18\x06 \x01(\v2#.taegis.resource.FrontendPolicySpecH\x00R\bfrontend\x12H\n" +
+	"\vconditional\x18\a \x01(\v2$.taegis.resource.ConditionalPoliciesH\x00R\vconditional\"(\n" +
 	"\vInheritance\x12\v\n" +
 	"\aDEFAULT\x10\x00\x12\f\n" +
 	"\bOVERRIDE\x10\x01B\x06\n" +
-	"\x04kind\"\x96\x05\n" +
+	"\x04kind\"\xbc\x04\n" +
 	"\aBackend\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12;\n" +
-	"\x04name\x18\x02 \x01(\v2'.agentgateway.dev.resource.ResourceNameR\x04name\x12B\n" +
-	"\x06static\x18\x03 \x01(\v2(.agentgateway.dev.resource.StaticBackendH\x00R\x06static\x126\n" +
-	"\x02ai\x18\x04 \x01(\v2$.agentgateway.dev.resource.AIBackendH\x00R\x02ai\x129\n" +
-	"\x03mcp\x18\x05 \x01(\v2%.agentgateway.dev.resource.MCPBackendH\x00R\x03mcp\x12J\n" +
-	"\adynamic\x18\x06 \x01(\v2..agentgateway.dev.resource.DynamicForwardProxyH\x00R\adynamic\x129\n" +
-	"\x03aws\x18\b \x01(\v2%.agentgateway.dev.resource.AwsBackendH\x00R\x03aws\x12K\n" +
-	"\tguardrail\x18\t \x01(\v2+.agentgateway.dev.resource.GuardrailBackendH\x00R\tguardrail\x12R\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x121\n" +
+	"\x04name\x18\x02 \x01(\v2\x1d.taegis.resource.ResourceNameR\x04name\x128\n" +
+	"\x06static\x18\x03 \x01(\v2\x1e.taegis.resource.StaticBackendH\x00R\x06static\x12,\n" +
+	"\x02ai\x18\x04 \x01(\v2\x1a.taegis.resource.AIBackendH\x00R\x02ai\x12/\n" +
+	"\x03mcp\x18\x05 \x01(\v2\x1b.taegis.resource.MCPBackendH\x00R\x03mcp\x12@\n" +
+	"\adynamic\x18\x06 \x01(\v2$.taegis.resource.DynamicForwardProxyH\x00R\adynamic\x12/\n" +
+	"\x03aws\x18\b \x01(\v2\x1b.taegis.resource.AwsBackendH\x00R\x03aws\x12A\n" +
+	"\tguardrail\x18\t \x01(\v2!.taegis.resource.GuardrailBackendH\x00R\tguardrail\x12H\n" +
 	"\fmodel_router\x18\n" +
-	" \x01(\v2-.agentgateway.dev.resource.ModelRouterBackendH\x00R\vmodelRouter\x12U\n" +
-	"\x0finline_policies\x18\a \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePoliciesB\x06\n" +
+	" \x01(\v2#.taegis.resource.ModelRouterBackendH\x00R\vmodelRouter\x12K\n" +
+	"\x0finline_policies\x18\a \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePoliciesB\x06\n" +
 	"\x04kind\"3\n" +
 	"\x12ModelRouterBackend\x12\x1d\n" +
 	"\n" +
-	"router_key\x18\x01 \x01(\tR\trouterKey\"\xb2\x06\n" +
-	"\x10GuardrailBackend\x12O\n" +
-	"\abedrock\x18\x01 \x01(\v23.agentgateway.dev.resource.GuardrailBackend.BedrockH\x00R\abedrock\x12l\n" +
-	"\x12google_model_armor\x18\x02 \x01(\v2<.agentgateway.dev.resource.GuardrailBackend.GoogleModelArmorH\x00R\x10googleModelArmor\x12r\n" +
-	"\x14azure_content_safety\x18\x03 \x01(\v2>.agentgateway.dev.resource.GuardrailBackend.AzureContentSafetyH\x00R\x12azureContentSafety\x12k\n" +
-	"\x11openai_moderation\x18\x04 \x01(\v2<.agentgateway.dev.resource.GuardrailBackend.OpenAIModerationH\x00R\x10openaiModeration\x1a[\n" +
+	"router_key\x18\x01 \x01(\tR\trouterKey\"\x8a\x06\n" +
+	"\x10GuardrailBackend\x12E\n" +
+	"\abedrock\x18\x01 \x01(\v2).taegis.resource.GuardrailBackend.BedrockH\x00R\abedrock\x12b\n" +
+	"\x12google_model_armor\x18\x02 \x01(\v22.taegis.resource.GuardrailBackend.GoogleModelArmorH\x00R\x10googleModelArmor\x12h\n" +
+	"\x14azure_content_safety\x18\x03 \x01(\v24.taegis.resource.GuardrailBackend.AzureContentSafetyH\x00R\x12azureContentSafety\x12a\n" +
+	"\x11openai_moderation\x18\x04 \x01(\v22.taegis.resource.GuardrailBackend.OpenAIModerationH\x00R\x10openaiModeration\x1a[\n" +
 	"\aBedrock\x12\x1e\n" +
 	"\n" +
 	"identifier\x18\x01 \x01(\tR\n" +
@@ -20478,20 +20478,20 @@ const file_resource_proto_rawDesc = "" +
 	"\t_endpoint\x1a\x12\n" +
 	"\x10OpenAIModerationB\n" +
 	"\n" +
-	"\bprovider\"\xfa\v\n" +
+	"\bprovider\"\xbe\v\n" +
 	"\tTLSConfig\x12\x12\n" +
 	"\x04cert\x18\x01 \x01(\fR\x04cert\x12\x1f\n" +
 	"\vprivate_key\x18\x02 \x01(\fR\n" +
 	"privateKey\x12\x17\n" +
-	"\x04root\x18\x03 \x01(\fH\x00R\x04root\x88\x01\x01\x12U\n" +
-	"\rcipher_suites\x18\x04 \x03(\x0e20.agentgateway.dev.resource.TLSConfig.CipherSuiteR\fcipherSuites\x12U\n" +
-	"\vmin_version\x18\x05 \x01(\x0e2/.agentgateway.dev.resource.TLSConfig.TLSVersionH\x01R\n" +
-	"minVersion\x88\x01\x01\x12U\n" +
-	"\vmax_version\x18\x06 \x01(\x0e2/.agentgateway.dev.resource.TLSConfig.TLSVersionH\x02R\n" +
-	"maxVersion\x88\x01\x01\x12J\n" +
-	"\tmtls_mode\x18\a \x01(\x0e2-.agentgateway.dev.resource.TLSConfig.MTLSModeR\bmtlsMode\x12e\n" +
-	"\x13key_exchange_groups\x18\b \x03(\x0e25.agentgateway.dev.resource.TLSConfig.KeyExchangeGroupR\x11keyExchangeGroups\x12e\n" +
-	"\x12certificate_source\x18\t \x01(\x0e26.agentgateway.dev.resource.TLSConfig.CertificateSourceR\x11certificateSource\x12E\n" +
+	"\x04root\x18\x03 \x01(\fH\x00R\x04root\x88\x01\x01\x12K\n" +
+	"\rcipher_suites\x18\x04 \x03(\x0e2&.taegis.resource.TLSConfig.CipherSuiteR\fcipherSuites\x12K\n" +
+	"\vmin_version\x18\x05 \x01(\x0e2%.taegis.resource.TLSConfig.TLSVersionH\x01R\n" +
+	"minVersion\x88\x01\x01\x12K\n" +
+	"\vmax_version\x18\x06 \x01(\x0e2%.taegis.resource.TLSConfig.TLSVersionH\x02R\n" +
+	"maxVersion\x88\x01\x01\x12@\n" +
+	"\tmtls_mode\x18\a \x01(\x0e2#.taegis.resource.TLSConfig.MTLSModeR\bmtlsMode\x12[\n" +
+	"\x13key_exchange_groups\x18\b \x03(\x0e2+.taegis.resource.TLSConfig.KeyExchangeGroupR\x11keyExchangeGroups\x12[\n" +
+	"\x12certificate_source\x18\t \x01(\x0e2,.taegis.resource.TLSConfig.CertificateSourceR\x11certificateSource\x12E\n" +
 	"\x1fspiffe_additional_trust_domains\x18\n" +
 	" \x03(\tR\x1cspiffeAdditionalTrustDomains\"O\n" +
 	"\x11CertificateSource\x12\n" +
@@ -20546,29 +20546,29 @@ const file_resource_proto_rawDesc = "" +
 	"\tcondition\x18\x05 \x01(\tR\tconditionB\v\n" +
 	"\t_attempts\"#\n" +
 	"\x05Delay\x12\x1a\n" +
-	"\bduration\x18\x01 \x01(\tR\bduration\"\xff\x05\n" +
-	"\x11BackendAuthPolicy\x12J\n" +
-	"\vpassthrough\x18\x01 \x01(\v2&.agentgateway.dev.resource.PassthroughH\x00R\vpassthrough\x122\n" +
-	"\x03key\x18\x02 \x01(\v2\x1e.agentgateway.dev.resource.KeyH\x00R\x03key\x122\n" +
-	"\x03gcp\x18\x03 \x01(\v2\x1e.agentgateway.dev.resource.GcpH\x00R\x03gcp\x122\n" +
-	"\x03aws\x18\x04 \x01(\v2\x1e.agentgateway.dev.resource.AwsH\x00R\x03aws\x128\n" +
-	"\x05azure\x18\x05 \x01(\v2 .agentgateway.dev.resource.AzureH\x00R\x05azure\x12a\n" +
-	"\x14oauth_token_exchange\x18\x06 \x01(\v2-.agentgateway.dev.resource.OAuthTokenExchangeH\x00R\x12oauthTokenExchange\x12Y\n" +
-	"\x10cross_app_access\x18\a \x01(\v2-.agentgateway.dev.resource.CrossAppAccessAuthH\x00R\x0ecrossAppAccess\x12?\n" +
-	"\bjwt_sign\x18\t \x01(\v2\".agentgateway.dev.resource.JwtSignH\x00R\ajwtSign\x12m\n" +
+	"\bduration\x18\x01 \x01(\tR\bduration\"\x9b\x05\n" +
+	"\x11BackendAuthPolicy\x12@\n" +
+	"\vpassthrough\x18\x01 \x01(\v2\x1c.taegis.resource.PassthroughH\x00R\vpassthrough\x12(\n" +
+	"\x03key\x18\x02 \x01(\v2\x14.taegis.resource.KeyH\x00R\x03key\x12(\n" +
+	"\x03gcp\x18\x03 \x01(\v2\x14.taegis.resource.GcpH\x00R\x03gcp\x12(\n" +
+	"\x03aws\x18\x04 \x01(\v2\x14.taegis.resource.AwsH\x00R\x03aws\x12.\n" +
+	"\x05azure\x18\x05 \x01(\v2\x16.taegis.resource.AzureH\x00R\x05azure\x12W\n" +
+	"\x14oauth_token_exchange\x18\x06 \x01(\v2#.taegis.resource.OAuthTokenExchangeH\x00R\x12oauthTokenExchange\x12O\n" +
+	"\x10cross_app_access\x18\a \x01(\v2#.taegis.resource.CrossAppAccessAuthH\x00R\x0ecrossAppAccess\x125\n" +
+	"\bjwt_sign\x18\t \x01(\v2\x18.taegis.resource.JwtSignH\x00R\ajwtSign\x12c\n" +
 	"\x18oauth_client_credentials\x18\n" +
-	" \x01(\v21.agentgateway.dev.resource.OAuthClientCredentialsH\x00R\x16oauthClientCredentials\x12R\n" +
-	"\vcredentials\x18\b \x03(\v20.agentgateway.dev.resource.BackendAuthCredentialR\vcredentialsB\x06\n" +
-	"\x04kind\"\xbb\x01\n" +
-	"\x15BackendAuthCredential\x12L\n" +
-	"\blocation\x18\x01 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\blocation\x12\x16\n" +
-	"\x05value\x18\x02 \x01(\tH\x00R\x05value\x122\n" +
-	"\x03gcp\x18\x03 \x01(\v2\x1e.agentgateway.dev.resource.GcpH\x00R\x03gcpB\b\n" +
-	"\x06source\"\xdd\x03\n" +
-	"\x15AuthorizationLocation\x12Q\n" +
-	"\x06header\x18\x01 \x01(\v27.agentgateway.dev.resource.AuthorizationLocation.HeaderH\x00R\x06header\x12j\n" +
-	"\x0fquery_parameter\x18\x02 \x01(\v2?.agentgateway.dev.resource.AuthorizationLocation.QueryParameterH\x00R\x0equeryParameter\x12Q\n" +
-	"\x06cookie\x18\x03 \x01(\v27.agentgateway.dev.resource.AuthorizationLocation.CookieH\x00R\x06cookie\x12 \n" +
+	" \x01(\v2'.taegis.resource.OAuthClientCredentialsH\x00R\x16oauthClientCredentials\x12H\n" +
+	"\vcredentials\x18\b \x03(\v2&.taegis.resource.BackendAuthCredentialR\vcredentialsB\x06\n" +
+	"\x04kind\"\xa7\x01\n" +
+	"\x15BackendAuthCredential\x12B\n" +
+	"\blocation\x18\x01 \x01(\v2&.taegis.resource.AuthorizationLocationR\blocation\x12\x16\n" +
+	"\x05value\x18\x02 \x01(\tH\x00R\x05value\x12(\n" +
+	"\x03gcp\x18\x03 \x01(\v2\x14.taegis.resource.GcpH\x00R\x03gcpB\b\n" +
+	"\x06source\"\xbf\x03\n" +
+	"\x15AuthorizationLocation\x12G\n" +
+	"\x06header\x18\x01 \x01(\v2-.taegis.resource.AuthorizationLocation.HeaderH\x00R\x06header\x12`\n" +
+	"\x0fquery_parameter\x18\x02 \x01(\v25.taegis.resource.AuthorizationLocation.QueryParameterH\x00R\x0equeryParameter\x12G\n" +
+	"\x06cookie\x18\x03 \x01(\v2-.taegis.resource.AuthorizationLocation.CookieH\x00R\x06cookie\x12 \n" +
 	"\n" +
 	"expression\x18\x04 \x01(\tH\x00R\n" +
 	"expression\x1aD\n" +
@@ -20580,22 +20580,22 @@ const file_resource_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x1a\x1c\n" +
 	"\x06Cookie\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04nameB\x06\n" +
-	"\x04kind\"v\n" +
-	"\vPassthrough\x12g\n" +
-	"\x16authorization_location\x18\x01 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\"\x86\x01\n" +
+	"\x04kind\"l\n" +
+	"\vPassthrough\x12]\n" +
+	"\x16authorization_location\x18\x01 \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\"|\n" +
 	"\x03Key\x12\x16\n" +
-	"\x06secret\x18\x01 \x01(\tR\x06secret\x12g\n" +
-	"\x16authorization_location\x18\x02 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\"\xe0\x05\n" +
+	"\x06secret\x18\x01 \x01(\tR\x06secret\x12]\n" +
+	"\x16authorization_location\x18\x02 \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\"\xb8\x05\n" +
 	"\aJwtSign\x12\x1f\n" +
 	"\vsigning_key\x18\x01 \x01(\tR\n" +
-	"signingKey\x12:\n" +
-	"\x03alg\x18\x02 \x01(\x0e2(.agentgateway.dev.resource.JwtSigningAlgR\x03alg\x12\x15\n" +
-	"\x03kid\x18\x03 \x01(\tH\x00R\x03kid\x88\x01\x01\x12F\n" +
-	"\x06claims\x18\x04 \x03(\v2..agentgateway.dev.resource.JwtSign.ClaimsEntryR\x06claims\x120\n" +
-	"\x03ttl\x18\x05 \x01(\v2\x19.google.protobuf.DurationH\x01R\x03ttl\x88\x01\x01\x12g\n" +
-	"\x16authorization_location\x18\x06 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\x120\n" +
-	"\x11translation_error\x18\a \x01(\tH\x02R\x10translationError\x88\x01\x01\x12e\n" +
-	"\x11claim_expressions\x18\b \x03(\v28.agentgateway.dev.resource.JwtSign.ClaimExpressionsEntryR\x10claimExpressions\x12'\n" +
+	"signingKey\x120\n" +
+	"\x03alg\x18\x02 \x01(\x0e2\x1e.taegis.resource.JwtSigningAlgR\x03alg\x12\x15\n" +
+	"\x03kid\x18\x03 \x01(\tH\x00R\x03kid\x88\x01\x01\x12<\n" +
+	"\x06claims\x18\x04 \x03(\v2$.taegis.resource.JwtSign.ClaimsEntryR\x06claims\x120\n" +
+	"\x03ttl\x18\x05 \x01(\v2\x19.google.protobuf.DurationH\x01R\x03ttl\x88\x01\x01\x12]\n" +
+	"\x16authorization_location\x18\x06 \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\x120\n" +
+	"\x11translation_error\x18\a \x01(\tH\x02R\x10translationError\x88\x01\x01\x12[\n" +
+	"\x11claim_expressions\x18\b \x03(\v2..taegis.resource.JwtSign.ClaimExpressionsEntryR\x10claimExpressions\x12'\n" +
 	"\x0frequired_claims\x18\t \x03(\tR\x0erequiredClaims\x1aQ\n" +
 	"\vClaimsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
@@ -20605,32 +20605,32 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x06\n" +
 	"\x04_kidB\x06\n" +
 	"\x04_ttlB\x14\n" +
-	"\x12_translation_error\"\xa5\x02\n" +
+	"\x12_translation_error\"\x91\x02\n" +
 	"\x03Gcp\x12#\n" +
 	"\n" +
 	"credential\x18\x03 \x01(\tH\x01R\n" +
-	"credential\x88\x01\x01\x12O\n" +
-	"\faccess_token\x18\x01 \x01(\v2*.agentgateway.dev.resource.Gcp.AccessTokenH\x00R\vaccessToken\x12C\n" +
-	"\bid_token\x18\x02 \x01(\v2&.agentgateway.dev.resource.Gcp.IdTokenH\x00R\aidToken\x1a\r\n" +
+	"credential\x88\x01\x01\x12E\n" +
+	"\faccess_token\x18\x01 \x01(\v2 .taegis.resource.Gcp.AccessTokenH\x00R\vaccessToken\x129\n" +
+	"\bid_token\x18\x02 \x01(\v2\x1c.taegis.resource.Gcp.IdTokenH\x00R\aidToken\x1a\r\n" +
 	"\vAccessToken\x1a7\n" +
 	"\aIdToken\x12\x1f\n" +
 	"\baudience\x18\x01 \x01(\tH\x00R\baudience\x88\x01\x01B\v\n" +
 	"\t_audienceB\f\n" +
 	"\n" +
 	"token_typeB\r\n" +
-	"\v_credential\"\xb2\x02\n" +
-	"\x03Aws\x12W\n" +
-	"\x0fexplicit_config\x18\x01 \x01(\v2,.agentgateway.dev.resource.AwsExplicitConfigH\x00R\x0eexplicitConfig\x12D\n" +
-	"\bimplicit\x18\x02 \x01(\v2&.agentgateway.dev.resource.AwsImplicitH\x00R\bimplicit\x12!\n" +
-	"\fservice_name\x18\x03 \x01(\tR\vserviceName\x12I\n" +
-	"\vassume_role\x18\x04 \x01(\v2(.agentgateway.dev.resource.AwsAssumeRoleR\n" +
+	"\v_credential\"\x94\x02\n" +
+	"\x03Aws\x12M\n" +
+	"\x0fexplicit_config\x18\x01 \x01(\v2\".taegis.resource.AwsExplicitConfigH\x00R\x0eexplicitConfig\x12:\n" +
+	"\bimplicit\x18\x02 \x01(\v2\x1c.taegis.resource.AwsImplicitH\x00R\bimplicit\x12!\n" +
+	"\fservice_name\x18\x03 \x01(\tR\vserviceName\x12?\n" +
+	"\vassume_role\x18\x04 \x01(\v2\x1e.taegis.resource.AwsAssumeRoleR\n" +
 	"assumeRole\x12\x16\n" +
 	"\x06region\x18\x05 \x01(\tR\x06regionB\x06\n" +
-	"\x04kind\"\xae\x02\n" +
-	"\x05Azure\x12Y\n" +
-	"\x0fexplicit_config\x18\x01 \x01(\v2..agentgateway.dev.resource.AzureExplicitConfigH\x00R\x0eexplicitConfig\x12b\n" +
-	"\x12developer_implicit\x18\x02 \x01(\v21.agentgateway.dev.resource.AzureDeveloperImplicitH\x00R\x11developerImplicit\x12F\n" +
-	"\bimplicit\x18\x03 \x01(\v2(.agentgateway.dev.resource.AzureImplicitH\x00R\bimplicit\x12\x16\n" +
+	"\x04kind\"\x90\x02\n" +
+	"\x05Azure\x12O\n" +
+	"\x0fexplicit_config\x18\x01 \x01(\v2$.taegis.resource.AzureExplicitConfigH\x00R\x0eexplicitConfig\x12X\n" +
+	"\x12developer_implicit\x18\x02 \x01(\v2'.taegis.resource.AzureDeveloperImplicitH\x00R\x11developerImplicit\x12<\n" +
+	"\bimplicit\x18\x03 \x01(\v2\x1e.taegis.resource.AzureImplicitH\x00R\bimplicit\x12\x16\n" +
 	"\x06scopes\x18\x04 \x03(\tR\x06scopesB\x06\n" +
 	"\x04kind\"\xb7\x01\n" +
 	"\x11AwsExplicitConfig\x12\"\n" +
@@ -20639,11 +20639,11 @@ const file_resource_proto_rawDesc = "" +
 	"\x06region\x18\x03 \x01(\tR\x06region\x12(\n" +
 	"\rsession_token\x18\x04 \x01(\tH\x00R\fsessionToken\x88\x01\x01B\x10\n" +
 	"\x0e_session_token\"\r\n" +
-	"\vAwsImplicit\"\xe4\x01\n" +
+	"\vAwsImplicit\"\xda\x01\n" +
 	"\rAwsAssumeRole\x12\x19\n" +
 	"\brole_arn\x18\x01 \x01(\tR\aroleArn\x12!\n" +
-	"\fsession_name\x18\x02 \x01(\tR\vsessionName\x12<\n" +
-	"\x04tags\x18\x03 \x03(\v2(.agentgateway.dev.resource.AwsSessionTagR\x04tags\x126\n" +
+	"\fsession_name\x18\x02 \x01(\tR\vsessionName\x122\n" +
+	"\x04tags\x18\x03 \x03(\v2\x1e.taegis.resource.AwsSessionTagR\x04tags\x126\n" +
 	"\x17session_name_expression\x18\x04 \x01(\tR\x15sessionNameExpression\x12\x1f\n" +
 	"\vexternal_id\x18\x05 \x01(\tR\n" +
 	"externalId\"W\n" +
@@ -20652,18 +20652,18 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value\x12\x1e\n" +
 	"\n" +
 	"expression\x18\x03 \x01(\tR\n" +
-	"expression\"\xfc\x02\n" +
-	"\x13AzureExplicitConfig\x12S\n" +
-	"\rclient_secret\x18\x01 \x01(\v2,.agentgateway.dev.resource.AzureClientSecretH\x00R\fclientSecret\x12{\n" +
-	"\x1bmanaged_identity_credential\x18\x02 \x01(\v29.agentgateway.dev.resource.AzureManagedIdentityCredentialH\x00R\x19managedIdentityCredential\x12~\n" +
-	"\x1cworkload_identity_credential\x18\x03 \x01(\v2:.agentgateway.dev.resource.AzureWorkloadIdentityCredentialH\x00R\x1aworkloadIdentityCredentialB\x13\n" +
+	"expression\"\xde\x02\n" +
+	"\x13AzureExplicitConfig\x12I\n" +
+	"\rclient_secret\x18\x01 \x01(\v2\".taegis.resource.AzureClientSecretH\x00R\fclientSecret\x12q\n" +
+	"\x1bmanaged_identity_credential\x18\x02 \x01(\v2/.taegis.resource.AzureManagedIdentityCredentialH\x00R\x19managedIdentityCredential\x12t\n" +
+	"\x1cworkload_identity_credential\x18\x03 \x01(\v20.taegis.resource.AzureWorkloadIdentityCredentialH\x00R\x1aworkloadIdentityCredentialB\x13\n" +
 	"\x11credential_source\"r\n" +
 	"\x11AzureClientSecret\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12#\n" +
-	"\rclient_secret\x18\x03 \x01(\tR\fclientSecret\"\xc6\x02\n" +
-	"\x1eAzureManagedIdentityCredential\x12\x89\x01\n" +
-	"\x16user_assigned_identity\x18\x01 \x01(\v2N.agentgateway.dev.resource.AzureManagedIdentityCredential.UserAssignedIdentityH\x00R\x14userAssignedIdentity\x88\x01\x01\x1a}\n" +
+	"\rclient_secret\x18\x03 \x01(\tR\fclientSecret\"\xbb\x02\n" +
+	"\x1eAzureManagedIdentityCredential\x12\x7f\n" +
+	"\x16user_assigned_identity\x18\x01 \x01(\v2D.taegis.resource.AzureManagedIdentityCredential.UserAssignedIdentityH\x00R\x14userAssignedIdentity\x88\x01\x01\x1a}\n" +
 	"\x14UserAssignedIdentity\x12\x1d\n" +
 	"\tclient_id\x18\x01 \x01(\tH\x00R\bclientId\x12\x1d\n" +
 	"\tobject_id\x18\x02 \x01(\tH\x00R\bobjectId\x12!\n" +
@@ -20673,13 +20673,13 @@ const file_resource_proto_rawDesc = "" +
 	"\x17_user_assigned_identity\"!\n" +
 	"\x1fAzureWorkloadIdentityCredential\"\x18\n" +
 	"\x16AzureDeveloperImplicit\"\x0f\n" +
-	"\rAzureImplicit\"\x92\x02\n" +
+	"\rAzureImplicit\"\xea\x01\n" +
 	"\n" +
-	"RouteMatch\x128\n" +
-	"\x04path\x18\x01 \x01(\v2$.agentgateway.dev.resource.PathMatchR\x04path\x12@\n" +
-	"\aheaders\x18\x02 \x03(\v2&.agentgateway.dev.resource.HeaderMatchR\aheaders\x12>\n" +
-	"\x06method\x18\x03 \x01(\v2&.agentgateway.dev.resource.MethodMatchR\x06method\x12H\n" +
-	"\fquery_params\x18\x04 \x03(\v2%.agentgateway.dev.resource.QueryMatchR\vqueryParams\"f\n" +
+	"RouteMatch\x12.\n" +
+	"\x04path\x18\x01 \x01(\v2\x1a.taegis.resource.PathMatchR\x04path\x126\n" +
+	"\aheaders\x18\x02 \x03(\v2\x1c.taegis.resource.HeaderMatchR\aheaders\x124\n" +
+	"\x06method\x18\x03 \x01(\v2\x1c.taegis.resource.MethodMatchR\x06method\x12>\n" +
+	"\fquery_params\x18\x04 \x03(\v2\x1b.taegis.resource.QueryMatchR\vqueryParams\"f\n" +
 	"\tPathMatch\x12\x16\n" +
 	"\x05exact\x18\x01 \x01(\tH\x00R\x05exact\x12!\n" +
 	"\vpath_prefix\x18\x02 \x01(\tH\x00R\n" +
@@ -20705,25 +20705,25 @@ const file_resource_proto_rawDesc = "" +
 	"\rallow_methods\x18\x03 \x03(\tR\fallowMethods\x12#\n" +
 	"\rallow_origins\x18\x04 \x03(\tR\fallowOrigins\x12%\n" +
 	"\x0eexpose_headers\x18\x05 \x03(\tR\rexposeHeaders\x122\n" +
-	"\amax_age\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\x06maxAge\"\xac\x01\n" +
+	"\amax_age\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\x06maxAge\"\xa2\x01\n" +
 	"\x0eDirectResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\rR\x06status\x12\x12\n" +
 	"\x04body\x18\x02 \x01(\fR\x04body\x12'\n" +
-	"\x0fbody_expression\x18\x03 \x01(\tR\x0ebodyExpression\x12E\n" +
-	"\aheaders\x18\x04 \x03(\v2+.agentgateway.dev.resource.ExpressionHeaderR\aheaders\"F\n" +
+	"\x0fbody_expression\x18\x03 \x01(\tR\x0ebodyExpression\x12;\n" +
+	"\aheaders\x18\x04 \x03(\v2!.taegis.resource.ExpressionHeaderR\aheaders\"F\n" +
 	"\x10ExpressionHeader\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1e\n" +
 	"\n" +
 	"expression\x18\x02 \x01(\tR\n" +
-	"expression\"\x92\x01\n" +
-	"\x0eHeaderModifier\x123\n" +
-	"\x03add\x18\x01 \x03(\v2!.agentgateway.dev.resource.HeaderR\x03add\x123\n" +
-	"\x03set\x18\x02 \x03(\v2!.agentgateway.dev.resource.HeaderR\x03set\x12\x16\n" +
-	"\x06remove\x18\x03 \x03(\tR\x06remove\"\xcd\x01\n" +
-	"\x0eRequestMirrors\x12J\n" +
-	"\amirrors\x18\x01 \x03(\v20.agentgateway.dev.resource.RequestMirrors.MirrorR\amirrors\x1ao\n" +
-	"\x06Mirror\x12E\n" +
-	"\abackend\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\abackend\x12\x1e\n" +
+	"expression\"~\n" +
+	"\x0eHeaderModifier\x12)\n" +
+	"\x03add\x18\x01 \x03(\v2\x17.taegis.resource.HeaderR\x03add\x12)\n" +
+	"\x03set\x18\x02 \x03(\v2\x17.taegis.resource.HeaderR\x03set\x12\x16\n" +
+	"\x06remove\x18\x03 \x03(\tR\x06remove\"\xb9\x01\n" +
+	"\x0eRequestMirrors\x12@\n" +
+	"\amirrors\x18\x01 \x03(\v2&.taegis.resource.RequestMirrors.MirrorR\amirrors\x1ae\n" +
+	"\x06Mirror\x12;\n" +
+	"\abackend\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\abackend\x12\x1e\n" +
 	"\n" +
 	"percentage\x18\x02 \x01(\x01R\n" +
 	"percentage\"\xa1\x01\n" +
@@ -20743,19 +20743,19 @@ const file_resource_proto_rawDesc = "" +
 	"\x04path\"2\n" +
 	"\x06Header\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\x8d\x02\n" +
-	"\fRouteBackend\x12E\n" +
-	"\abackend\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\abackend\x12+\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\xf9\x01\n" +
+	"\fRouteBackend\x12;\n" +
+	"\abackend\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\abackend\x12+\n" +
 	"\x0froute_group_key\x18\x06 \x01(\tH\x00R\rrouteGroupKey\x88\x01\x01\x12\x16\n" +
-	"\x06weight\x18\x02 \x01(\x05R\x06weight\x12W\n" +
-	"\x10backend_policies\x18\x05 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0fbackendPoliciesB\x12\n" +
-	"\x10_route_group_keyJ\x04\b\x04\x10\x05\"\xc9\b\n" +
-	"\fPolicyTarget\x12Q\n" +
-	"\agateway\x18\x01 \x01(\v25.agentgateway.dev.resource.PolicyTarget.GatewayTargetH\x00R\agateway\x12K\n" +
-	"\x05route\x18\x02 \x01(\v23.agentgateway.dev.resource.PolicyTarget.RouteTargetH\x00R\x05route\x12Q\n" +
-	"\abackend\x18\x03 \x01(\v25.agentgateway.dev.resource.PolicyTarget.BackendTargetH\x00R\abackend\x12Q\n" +
-	"\aservice\x18\x04 \x01(\v25.agentgateway.dev.resource.PolicyTarget.ServiceTargetH\x00R\aservice\x12^\n" +
-	"\flistener_set\x18\x05 \x01(\v29.agentgateway.dev.resource.PolicyTarget.ListenerSetTargetH\x00R\vlistenerSet\x1ak\n" +
+	"\x06weight\x18\x02 \x01(\x05R\x06weight\x12M\n" +
+	"\x10backend_policies\x18\x05 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0fbackendPoliciesB\x12\n" +
+	"\x10_route_group_keyJ\x04\b\x04\x10\x05\"\x97\b\n" +
+	"\fPolicyTarget\x12G\n" +
+	"\agateway\x18\x01 \x01(\v2+.taegis.resource.PolicyTarget.GatewayTargetH\x00R\agateway\x12A\n" +
+	"\x05route\x18\x02 \x01(\v2).taegis.resource.PolicyTarget.RouteTargetH\x00R\x05route\x12G\n" +
+	"\abackend\x18\x03 \x01(\v2+.taegis.resource.PolicyTarget.BackendTargetH\x00R\abackend\x12G\n" +
+	"\aservice\x18\x04 \x01(\v2+.taegis.resource.PolicyTarget.ServiceTargetH\x00R\aservice\x12T\n" +
+	"\flistener_set\x18\x05 \x01(\v2/.taegis.resource.PolicyTarget.ListenerSetTargetH\x00R\vlistenerSet\x1ak\n" +
 	"\rServiceTarget\x12\x1c\n" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x1a\n" +
 	"\bhostname\x18\x02 \x01(\tR\bhostname\x12\x17\n" +
@@ -20795,17 +20795,17 @@ const file_resource_proto_rawDesc = "" +
 	"\binterval\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\binterval\x12\x1d\n" +
 	"\aretries\x18\x03 \x01(\rH\x00R\aretries\x88\x01\x01B\n" +
 	"\n" +
-	"\b_retries\"\xcb/\n" +
-	"\x12FrontendPolicySpec\x12E\n" +
-	"\x03tcp\x18\x01 \x01(\v21.agentgateway.dev.resource.FrontendPolicySpec.TCPH\x00R\x03tcp\x12E\n" +
-	"\x03tls\x18\x02 \x01(\v21.agentgateway.dev.resource.FrontendPolicySpec.TLSH\x00R\x03tls\x12H\n" +
-	"\x04http\x18\x03 \x01(\v22.agentgateway.dev.resource.FrontendPolicySpec.HTTPH\x00R\x04http\x12Q\n" +
-	"\alogging\x18\x04 \x01(\v25.agentgateway.dev.resource.FrontendPolicySpec.LoggingH\x00R\alogging\x12Q\n" +
-	"\atracing\x18\x05 \x01(\v25.agentgateway.dev.resource.FrontendPolicySpec.TracingH\x00R\atracing\x12y\n" +
-	"\x15network_authorization\x18\x06 \x01(\v2B.agentgateway.dev.resource.FrontendPolicySpec.NetworkAuthorizationH\x00R\x14networkAuthorization\x12d\n" +
-	"\x0eproxy_protocol\x18\a \x01(\v2;.agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocolH\x00R\rproxyProtocol\x12Q\n" +
-	"\ametrics\x18\b \x01(\v25.agentgateway.dev.resource.FrontendPolicySpec.MetricsH\x00R\ametrics\x12Q\n" +
-	"\aconnect\x18\t \x01(\v25.agentgateway.dev.resource.FrontendPolicySpec.ConnectH\x00R\aconnect\x1a\xf9\t\n" +
+	"\b_retries\"\xc4,\n" +
+	"\x12FrontendPolicySpec\x12;\n" +
+	"\x03tcp\x18\x01 \x01(\v2'.taegis.resource.FrontendPolicySpec.TCPH\x00R\x03tcp\x12;\n" +
+	"\x03tls\x18\x02 \x01(\v2'.taegis.resource.FrontendPolicySpec.TLSH\x00R\x03tls\x12>\n" +
+	"\x04http\x18\x03 \x01(\v2(.taegis.resource.FrontendPolicySpec.HTTPH\x00R\x04http\x12G\n" +
+	"\alogging\x18\x04 \x01(\v2+.taegis.resource.FrontendPolicySpec.LoggingH\x00R\alogging\x12G\n" +
+	"\atracing\x18\x05 \x01(\v2+.taegis.resource.FrontendPolicySpec.TracingH\x00R\atracing\x12o\n" +
+	"\x15network_authorization\x18\x06 \x01(\v28.taegis.resource.FrontendPolicySpec.NetworkAuthorizationH\x00R\x14networkAuthorization\x12Z\n" +
+	"\x0eproxy_protocol\x18\a \x01(\v21.taegis.resource.FrontendPolicySpec.ProxyProtocolH\x00R\rproxyProtocol\x12G\n" +
+	"\ametrics\x18\b \x01(\v2+.taegis.resource.FrontendPolicySpec.MetricsH\x00R\ametrics\x12G\n" +
+	"\aconnect\x18\t \x01(\v2+.taegis.resource.FrontendPolicySpec.ConnectH\x00R\aconnect\x1a\xe5\t\n" +
 	"\x04HTTP\x12+\n" +
 	"\x0fmax_buffer_size\x18\x01 \x01(\rH\x00R\rmaxBufferSize\x88\x01\x01\x12/\n" +
 	"\x11http1_max_headers\x18\x02 \x01(\rH\x01R\x0fhttp1MaxHeaders\x88\x01\x01\x12G\n" +
@@ -20817,10 +20817,10 @@ const file_resource_proto_rawDesc = "" +
 	"\x17http2_keepalive_timeout\x18\b \x01(\v2\x19.google.protobuf.DurationR\x15http2KeepaliveTimeout\x12Q\n" +
 	"\x17max_connection_duration\x18\t \x01(\v2\x19.google.protobuf.DurationR\x15maxConnectionDuration\x126\n" +
 	"\x15http2_max_header_size\x18\n" +
-	" \x01(\rH\x05R\x12http2MaxHeaderSize\x88\x01\x01\x12m\n" +
-	"\x11http1_header_case\x18\v \x01(\x0e2A.agentgateway.dev.resource.FrontendPolicySpec.HTTP.HTTPHeaderCaseR\x0fhttp1HeaderCase\x12;\n" +
-	"\x17max_concurrent_requests\x18\f \x01(\rH\x06R\x15maxConcurrentRequests\x88\x01\x01\x12Z\n" +
-	"\tnormalize\x18\r \x03(\x0e2<.agentgateway.dev.resource.FrontendPolicySpec.HTTP.NormalizeR\tnormalize\"-\n" +
+	" \x01(\rH\x05R\x12http2MaxHeaderSize\x88\x01\x01\x12c\n" +
+	"\x11http1_header_case\x18\v \x01(\x0e27.taegis.resource.FrontendPolicySpec.HTTP.HTTPHeaderCaseR\x0fhttp1HeaderCase\x12;\n" +
+	"\x17max_concurrent_requests\x18\f \x01(\rH\x06R\x15maxConcurrentRequests\x88\x01\x01\x12P\n" +
+	"\tnormalize\x18\r \x03(\x0e22.taegis.resource.FrontendPolicySpec.HTTP.NormalizeR\tnormalize\"-\n" +
 	"\x0eHTTPHeaderCase\x12\r\n" +
 	"\tLOWERCASE\x10\x00\x12\f\n" +
 	"\bPRESERVE\x10\x01\"\x8d\x01\n" +
@@ -20837,49 +20837,49 @@ const file_resource_proto_rawDesc = "" +
 	"\x1d_http2_connection_window_sizeB\x13\n" +
 	"\x11_http2_frame_sizeB\x18\n" +
 	"\x16_http2_max_header_sizeB\x1a\n" +
-	"\x18_max_concurrent_requests\x1a\x8e\x04\n" +
+	"\x18_max_concurrent_requests\x1a\xdc\x03\n" +
 	"\x03TLS\x12F\n" +
-	"\x11handshake_timeout\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x10handshakeTimeout\x123\n" +
-	"\x04alpn\x18\x02 \x01(\v2\x1f.agentgateway.dev.resource.AlpnR\x04alpn\x12U\n" +
-	"\rcipher_suites\x18\x03 \x03(\x0e20.agentgateway.dev.resource.TLSConfig.CipherSuiteR\fcipherSuites\x12U\n" +
-	"\vmin_version\x18\x04 \x01(\x0e2/.agentgateway.dev.resource.TLSConfig.TLSVersionH\x00R\n" +
-	"minVersion\x88\x01\x01\x12U\n" +
-	"\vmax_version\x18\x05 \x01(\x0e2/.agentgateway.dev.resource.TLSConfig.TLSVersionH\x01R\n" +
-	"maxVersion\x88\x01\x01\x12e\n" +
-	"\x13key_exchange_groups\x18\x06 \x03(\x0e25.agentgateway.dev.resource.TLSConfig.KeyExchangeGroupR\x11keyExchangeGroupsB\x0e\n" +
+	"\x11handshake_timeout\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x10handshakeTimeout\x12)\n" +
+	"\x04alpn\x18\x02 \x01(\v2\x15.taegis.resource.AlpnR\x04alpn\x12K\n" +
+	"\rcipher_suites\x18\x03 \x03(\x0e2&.taegis.resource.TLSConfig.CipherSuiteR\fcipherSuites\x12K\n" +
+	"\vmin_version\x18\x04 \x01(\x0e2%.taegis.resource.TLSConfig.TLSVersionH\x00R\n" +
+	"minVersion\x88\x01\x01\x12K\n" +
+	"\vmax_version\x18\x05 \x01(\x0e2%.taegis.resource.TLSConfig.TLSVersionH\x01R\n" +
+	"maxVersion\x88\x01\x01\x12[\n" +
+	"\x13key_exchange_groups\x18\x06 \x03(\x0e2+.taegis.resource.TLSConfig.KeyExchangeGroupR\x11keyExchangeGroupsB\x0e\n" +
 	"\f_min_versionB\x0e\n" +
-	"\f_max_version\x1a\x93\x01\n" +
-	"\x03TCP\x12J\n" +
+	"\f_max_version\x1a\x89\x01\n" +
+	"\x03TCP\x12@\n" +
 	"\n" +
-	"keepalives\x18\x01 \x01(\v2*.agentgateway.dev.resource.KeepaliveConfigR\n" +
+	"keepalives\x18\x01 \x01(\v2 .taegis.resource.KeepaliveConfigR\n" +
 	"keepalives\x12,\n" +
 	"\x0fmax_connections\x18\x02 \x01(\rH\x00R\x0emaxConnections\x88\x01\x01B\x12\n" +
 	"\x10_max_connections\x1aZ\n" +
 	"\x14NetworkAuthorization\x12\x14\n" +
 	"\x05allow\x18\x01 \x03(\tR\x05allow\x12\x12\n" +
 	"\x04deny\x18\x02 \x03(\tR\x04deny\x12\x18\n" +
-	"\arequire\x18\x03 \x03(\tR\arequire\x1a\xe1\b\n" +
+	"\arequire\x18\x03 \x03(\tR\arequire\x1a\x87\b\n" +
 	"\aLogging\x12\x1b\n" +
-	"\x06filter\x18\x01 \x01(\tH\x00R\x06filter\x88\x01\x01\x12T\n" +
-	"\x06fields\x18\x02 \x01(\v2<.agentgateway.dev.resource.FrontendPolicySpec.Logging.FieldsR\x06fields\x12k\n" +
-	"\x0fotlp_access_log\x18\x03 \x01(\v2C.agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLogR\rotlpAccessLog\x12T\n" +
-	"\x06preset\x18\x04 \x01(\x0e2<.agentgateway.dev.resource.FrontendPolicySpec.Logging.PresetR\x06preset\x1a;\n" +
+	"\x06filter\x18\x01 \x01(\tH\x00R\x06filter\x88\x01\x01\x12J\n" +
+	"\x06fields\x18\x02 \x01(\v22.taegis.resource.FrontendPolicySpec.Logging.FieldsR\x06fields\x12a\n" +
+	"\x0fotlp_access_log\x18\x03 \x01(\v29.taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLogR\rotlpAccessLog\x12J\n" +
+	"\x06preset\x18\x04 \x01(\x0e22.taegis.resource.FrontendPolicySpec.Logging.PresetR\x06preset\x1a;\n" +
 	"\x05Field\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1e\n" +
 	"\n" +
 	"expression\x18\x02 \x01(\tR\n" +
-	"expression\x1ao\n" +
+	"expression\x1ae\n" +
 	"\x06Fields\x12\x16\n" +
-	"\x06remove\x18\x01 \x03(\tR\x06remove\x12M\n" +
-	"\x03add\x18\x02 \x03(\v2;.agentgateway.dev.resource.FrontendPolicySpec.Logging.FieldR\x03add\x1a\xba\x04\n" +
-	"\rOtlpAccessLog\x12V\n" +
-	"\x10provider_backend\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x0fproviderBackend\x12U\n" +
-	"\x0finline_policies\x18\x02 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12h\n" +
-	"\bprotocol\x18\x03 \x01(\x0e2L.agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.ProtocolR\bprotocol\x12\x17\n" +
+	"\x06remove\x18\x01 \x03(\tR\x06remove\x12C\n" +
+	"\x03add\x18\x02 \x03(\v21.taegis.resource.FrontendPolicySpec.Logging.FieldR\x03add\x1a\x88\x04\n" +
+	"\rOtlpAccessLog\x12L\n" +
+	"\x10provider_backend\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x0fproviderBackend\x12K\n" +
+	"\x0finline_policies\x18\x02 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12^\n" +
+	"\bprotocol\x18\x03 \x01(\x0e2B.taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.ProtocolR\bprotocol\x12\x17\n" +
 	"\x04path\x18\x04 \x01(\tH\x00R\x04path\x88\x01\x01\x12\x1b\n" +
-	"\x06filter\x18\x05 \x01(\tH\x01R\x06filter\x88\x01\x01\x12T\n" +
-	"\x06fields\x18\x06 \x01(\v2<.agentgateway.dev.resource.FrontendPolicySpec.Logging.FieldsR\x06fields\x12P\n" +
-	"\x06export\x18\a \x01(\v28.agentgateway.dev.resource.FrontendPolicySpec.OtlpExportR\x06export\"\x1e\n" +
+	"\x06filter\x18\x05 \x01(\tH\x01R\x06filter\x88\x01\x01\x12J\n" +
+	"\x06fields\x18\x06 \x01(\v22.taegis.resource.FrontendPolicySpec.Logging.FieldsR\x06fields\x12F\n" +
+	"\x06export\x18\a \x01(\v2..taegis.resource.FrontendPolicySpec.OtlpExportR\x06export\"\x1e\n" +
 	"\bProtocol\x12\b\n" +
 	"\x04HTTP\x10\x00\x12\b\n" +
 	"\x04GRPC\x10\x01B\a\n" +
@@ -20888,11 +20888,11 @@ const file_resource_proto_rawDesc = "" +
 	"\x06Preset\x12\x16\n" +
 	"\x12PRESET_UNSPECIFIED\x10\x00\x12\b\n" +
 	"\x04OTEL\x10\x01B\t\n" +
-	"\a_filter\x1a\x85\x04\n" +
+	"\a_filter\x1a\xf1\x03\n" +
 	"\n" +
-	"OtlpExport\x12T\n" +
-	"\x05batch\x18\x01 \x01(\v2>.agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.BatchR\x05batch\x12T\n" +
-	"\x05queue\x18\x02 \x01(\v2>.agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.QueueR\x05queue\x12%\n" +
+	"OtlpExport\x12J\n" +
+	"\x05batch\x18\x01 \x01(\v24.taegis.resource.FrontendPolicySpec.OtlpExport.BatchR\x05batch\x12J\n" +
+	"\x05queue\x18\x02 \x01(\v24.taegis.resource.FrontendPolicySpec.OtlpExport.QueueR\x05queue\x12%\n" +
 	"\vconcurrency\x18\x03 \x01(\rH\x00R\vconcurrency\x88\x01\x01\x1a\xa4\x01\n" +
 	"\x05Batch\x12$\n" +
 	"\vmax_records\x18\x01 \x01(\rH\x00R\n" +
@@ -20909,23 +20909,23 @@ const file_resource_proto_rawDesc = "" +
 	"\f_max_recordsB\f\n" +
 	"\n" +
 	"_max_bytesB\x0e\n" +
-	"\f_concurrency\x1a\xf4\x06\n" +
-	"\aTracing\x12V\n" +
-	"\x10provider_backend\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x0fproviderBackend\x12^\n" +
+	"\f_concurrency\x1a\xb8\x06\n" +
+	"\aTracing\x12L\n" +
+	"\x10provider_backend\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x0fproviderBackend\x12T\n" +
 	"\n" +
-	"attributes\x18\x02 \x03(\v2>.agentgateway.dev.resource.FrontendPolicySpec.TracingAttributeR\n" +
-	"attributes\x12\\\n" +
-	"\tresources\x18\x03 \x03(\v2>.agentgateway.dev.resource.FrontendPolicySpec.TracingAttributeR\tresources\x12U\n" +
+	"attributes\x18\x02 \x03(\v24.taegis.resource.FrontendPolicySpec.TracingAttributeR\n" +
+	"attributes\x12R\n" +
+	"\tresources\x18\x03 \x03(\v24.taegis.resource.FrontendPolicySpec.TracingAttributeR\tresources\x12K\n" +
 	"\x0finline_policies\x18\n" +
-	" \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12\x16\n" +
+	" \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12\x16\n" +
 	"\x06remove\x18\b \x03(\tR\x06remove\x12,\n" +
 	"\x0frandom_sampling\x18\x04 \x01(\tH\x00R\x0erandomSampling\x88\x01\x01\x12,\n" +
 	"\x0fclient_sampling\x18\x05 \x01(\tH\x01R\x0eclientSampling\x88\x01\x01\x121\n" +
 	"\x12parent_not_sampled\x18\v \x01(\tH\x02R\x10parentNotSampled\x88\x01\x01\x12\x17\n" +
-	"\x04path\x18\x06 \x01(\tH\x03R\x04path\x88\x01\x01\x12Z\n" +
-	"\bprotocol\x18\a \x01(\x0e2>.agentgateway.dev.resource.FrontendPolicySpec.Tracing.ProtocolR\bprotocol\x12\x1b\n" +
-	"\x06filter\x18\t \x01(\tH\x04R\x06filter\x88\x01\x01\x12P\n" +
-	"\x06export\x18\f \x01(\v28.agentgateway.dev.resource.FrontendPolicySpec.OtlpExportR\x06export\"\x1e\n" +
+	"\x04path\x18\x06 \x01(\tH\x03R\x04path\x88\x01\x01\x12P\n" +
+	"\bprotocol\x18\a \x01(\x0e24.taegis.resource.FrontendPolicySpec.Tracing.ProtocolR\bprotocol\x12\x1b\n" +
+	"\x06filter\x18\t \x01(\tH\x04R\x06filter\x88\x01\x01\x12F\n" +
+	"\x06export\x18\f \x01(\v2..taegis.resource.FrontendPolicySpec.OtlpExportR\x06export\"\x1e\n" +
 	"\bProtocol\x12\b\n" +
 	"\x04HTTP\x10\x00\x12\b\n" +
 	"\x04GRPC\x10\x01B\x12\n" +
@@ -20936,10 +20936,10 @@ const file_resource_proto_rawDesc = "" +
 	"\a_filter\x1a<\n" +
 	"\x10TracingAttribute\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\x1a\x8a\x02\n" +
-	"\rProxyProtocol\x12]\n" +
-	"\aversion\x18\x01 \x01(\x0e2C.agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.VersionR\aversion\x12T\n" +
-	"\x04mode\x18\x02 \x01(\x0e2@.agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.ModeR\x04mode\"\"\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\x1a\xf6\x01\n" +
+	"\rProxyProtocol\x12S\n" +
+	"\aversion\x18\x01 \x01(\x0e29.taegis.resource.FrontendPolicySpec.ProxyProtocol.VersionR\aversion\x12J\n" +
+	"\x04mode\x18\x02 \x01(\x0e26.taegis.resource.FrontendPolicySpec.ProxyProtocol.ModeR\x04mode\"\"\n" +
 	"\aVersion\x12\x06\n" +
 	"\x02V2\x10\x00\x12\x06\n" +
 	"\x02V1\x10\x01\x12\a\n" +
@@ -20947,67 +20947,67 @@ const file_resource_proto_rawDesc = "" +
 	"\x04Mode\x12\n" +
 	"\n" +
 	"\x06STRICT\x10\x00\x12\f\n" +
-	"\bOPTIONAL\x10\x01\x1a\x82\x01\n" +
-	"\aConnect\x12N\n" +
-	"\x04mode\x18\x01 \x01(\x0e2:.agentgateway.dev.resource.FrontendPolicySpec.Connect.ModeR\x04mode\"'\n" +
+	"\bOPTIONAL\x10\x01\x1ax\n" +
+	"\aConnect\x12D\n" +
+	"\x04mode\x18\x01 \x01(\x0e20.taegis.resource.FrontendPolicySpec.Connect.ModeR\x04mode\"'\n" +
 	"\x04Mode\x12\b\n" +
 	"\x04DENY\x10\x00\x12\t\n" +
 	"\x05ROUTE\x10\x01\x12\n" +
 	"\n" +
-	"\x06TUNNEL\x10\x02\x1a\xf5\x01\n" +
-	"\aMetrics\x12T\n" +
-	"\x06fields\x18\x01 \x01(\v2<.agentgateway.dev.resource.FrontendPolicySpec.Metrics.FieldsR\x06fields\x1a;\n" +
+	"\x06TUNNEL\x10\x02\x1a\xe1\x01\n" +
+	"\aMetrics\x12J\n" +
+	"\x06fields\x18\x01 \x01(\v22.taegis.resource.FrontendPolicySpec.Metrics.FieldsR\x06fields\x1a;\n" +
 	"\x05Field\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1e\n" +
 	"\n" +
 	"expression\x18\x02 \x01(\tR\n" +
-	"expression\x1aW\n" +
-	"\x06Fields\x12M\n" +
-	"\x03add\x18\x01 \x03(\v2;.agentgateway.dev.resource.FrontendPolicySpec.Metrics.FieldR\x03addB\x06\n" +
+	"expression\x1aM\n" +
+	"\x06Fields\x12C\n" +
+	"\x03add\x18\x01 \x03(\v21.taegis.resource.FrontendPolicySpec.Metrics.FieldR\x03addB\x06\n" +
 	"\x04kind\"?\n" +
 	"\x14JWTValidationOptions\x12'\n" +
-	"\x0frequired_claims\x18\x01 \x03(\tR\x0erequiredClaims\"\x89j\n" +
-	"\x11TrafficPolicySpec\x12N\n" +
-	"\x05phase\x18\x01 \x01(\x0e28.agentgateway.dev.resource.TrafficPolicySpec.PolicyPhaseR\x05phase\x12>\n" +
-	"\atimeout\x18\x02 \x01(\v2\".agentgateway.dev.resource.TimeoutH\x00R\atimeout\x128\n" +
-	"\x05retry\x18\x03 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x12g\n" +
-	"\x10local_rate_limit\x18\x04 \x01(\v2;.agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimitH\x00R\x0elocalRateLimit\x12X\n" +
-	"\text_authz\x18\x05 \x01(\v29.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuthH\x00R\bextAuthz\x12Y\n" +
-	"\rauthorization\x18\x06 \x01(\v21.agentgateway.dev.resource.TrafficPolicySpec.RBACH\x00R\rauthorization\x12D\n" +
-	"\x03jwt\x18\a \x01(\v20.agentgateway.dev.resource.TrafficPolicySpec.JWTH\x00R\x03jwt\x12k\n" +
-	"\x0etransformation\x18\b \x01(\v2A.agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicyH\x00R\x0etransformation\x12j\n" +
-	"\x11remote_rate_limit\x18\t \x01(\v2<.agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimitH\x00R\x0fremoteRateLimit\x12G\n" +
+	"\x0frequired_claims\x18\x01 \x03(\tR\x0erequiredClaims\"\xc8b\n" +
+	"\x11TrafficPolicySpec\x12D\n" +
+	"\x05phase\x18\x01 \x01(\x0e2..taegis.resource.TrafficPolicySpec.PolicyPhaseR\x05phase\x124\n" +
+	"\atimeout\x18\x02 \x01(\v2\x18.taegis.resource.TimeoutH\x00R\atimeout\x12.\n" +
+	"\x05retry\x18\x03 \x01(\v2\x16.taegis.resource.RetryH\x00R\x05retry\x12]\n" +
+	"\x10local_rate_limit\x18\x04 \x01(\v21.taegis.resource.TrafficPolicySpec.LocalRateLimitH\x00R\x0elocalRateLimit\x12N\n" +
+	"\text_authz\x18\x05 \x01(\v2/.taegis.resource.TrafficPolicySpec.ExternalAuthH\x00R\bextAuthz\x12O\n" +
+	"\rauthorization\x18\x06 \x01(\v2'.taegis.resource.TrafficPolicySpec.RBACH\x00R\rauthorization\x12:\n" +
+	"\x03jwt\x18\a \x01(\v2&.taegis.resource.TrafficPolicySpec.JWTH\x00R\x03jwt\x12a\n" +
+	"\x0etransformation\x18\b \x01(\v27.taegis.resource.TrafficPolicySpec.TransformationPolicyH\x00R\x0etransformation\x12`\n" +
+	"\x11remote_rate_limit\x18\t \x01(\v22.taegis.resource.TrafficPolicySpec.RemoteRateLimitH\x00R\x0fremoteRateLimit\x12=\n" +
 	"\x04csrf\x18\n" +
-	" \x01(\v21.agentgateway.dev.resource.TrafficPolicySpec.CSRFH\x00R\x04csrf\x12Q\n" +
-	"\bext_proc\x18\v \x01(\v24.agentgateway.dev.resource.TrafficPolicySpec.ExtProcH\x00R\aextProc\x12c\n" +
-	"\x17request_header_modifier\x18\f \x01(\v2).agentgateway.dev.resource.HeaderModifierH\x00R\x15requestHeaderModifier\x12e\n" +
-	"\x18response_header_modifier\x18\r \x01(\v2).agentgateway.dev.resource.HeaderModifierH\x00R\x16responseHeaderModifier\x12W\n" +
-	"\x10request_redirect\x18\x0e \x01(\v2*.agentgateway.dev.resource.RequestRedirectH\x00R\x0frequestRedirect\x12H\n" +
-	"\vurl_rewrite\x18\x0f \x01(\v2%.agentgateway.dev.resource.UrlRewriteH\x00R\n" +
-	"urlRewrite\x12R\n" +
-	"\x0erequest_mirror\x18\x10 \x01(\v2).agentgateway.dev.resource.RequestMirrorsH\x00R\rrequestMirror\x12T\n" +
-	"\x0fdirect_response\x18\x11 \x01(\v2).agentgateway.dev.resource.DirectResponseH\x00R\x0edirectResponse\x125\n" +
-	"\x04cors\x18\x12 \x01(\v2\x1f.agentgateway.dev.resource.CORSH\x00R\x04cors\x12a\n" +
+	" \x01(\v2'.taegis.resource.TrafficPolicySpec.CSRFH\x00R\x04csrf\x12G\n" +
+	"\bext_proc\x18\v \x01(\v2*.taegis.resource.TrafficPolicySpec.ExtProcH\x00R\aextProc\x12Y\n" +
+	"\x17request_header_modifier\x18\f \x01(\v2\x1f.taegis.resource.HeaderModifierH\x00R\x15requestHeaderModifier\x12[\n" +
+	"\x18response_header_modifier\x18\r \x01(\v2\x1f.taegis.resource.HeaderModifierH\x00R\x16responseHeaderModifier\x12M\n" +
+	"\x10request_redirect\x18\x0e \x01(\v2 .taegis.resource.RequestRedirectH\x00R\x0frequestRedirect\x12>\n" +
+	"\vurl_rewrite\x18\x0f \x01(\v2\x1b.taegis.resource.UrlRewriteH\x00R\n" +
+	"urlRewrite\x12H\n" +
+	"\x0erequest_mirror\x18\x10 \x01(\v2\x1f.taegis.resource.RequestMirrorsH\x00R\rrequestMirror\x12J\n" +
+	"\x0fdirect_response\x18\x11 \x01(\v2\x1f.taegis.resource.DirectResponseH\x00R\x0edirectResponse\x12+\n" +
+	"\x04cors\x18\x12 \x01(\v2\x15.taegis.resource.CORSH\x00R\x04cors\x12W\n" +
 	"\n" +
-	"basic_auth\x18\x13 \x01(\v2@.agentgateway.dev.resource.TrafficPolicySpec.BasicAuthenticationH\x00R\tbasicAuth\x12W\n" +
-	"\fapi_key_auth\x18\x14 \x01(\v23.agentgateway.dev.resource.TrafficPolicySpec.APIKeyH\x00R\n" +
-	"apiKeyAuth\x12]\n" +
-	"\fhost_rewrite\x18\x15 \x01(\v28.agentgateway.dev.resource.TrafficPolicySpec.HostRewriteH\x00R\vhostRewrite\x12M\n" +
-	"\x06buffer\x18\x16 \x01(\v23.agentgateway.dev.resource.TrafficPolicySpec.BufferH\x00R\x06buffer\x128\n" +
-	"\x05delay\x18\x17 \x01(\v2 .agentgateway.dev.resource.DelayH\x00R\x05delay\x12\\\n" +
-	"\vcompression\x18\x18 \x01(\v28.agentgateway.dev.resource.TrafficPolicySpec.CompressionH\x00R\vcompression\x12l\n" +
-	"\x11concurrency_limit\x18\x1a \x01(\v2=.agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimitH\x00R\x10concurrencyLimit\x12G\n" +
-	"\x04oidc\x18\x1b \x01(\v21.agentgateway.dev.resource.TrafficPolicySpec.OidcH\x00R\x04oidc\x1a\xc4\x06\n" +
+	"basic_auth\x18\x13 \x01(\v26.taegis.resource.TrafficPolicySpec.BasicAuthenticationH\x00R\tbasicAuth\x12M\n" +
+	"\fapi_key_auth\x18\x14 \x01(\v2).taegis.resource.TrafficPolicySpec.APIKeyH\x00R\n" +
+	"apiKeyAuth\x12S\n" +
+	"\fhost_rewrite\x18\x15 \x01(\v2..taegis.resource.TrafficPolicySpec.HostRewriteH\x00R\vhostRewrite\x12C\n" +
+	"\x06buffer\x18\x16 \x01(\v2).taegis.resource.TrafficPolicySpec.BufferH\x00R\x06buffer\x12.\n" +
+	"\x05delay\x18\x17 \x01(\v2\x16.taegis.resource.DelayH\x00R\x05delay\x12R\n" +
+	"\vcompression\x18\x18 \x01(\v2..taegis.resource.TrafficPolicySpec.CompressionH\x00R\vcompression\x12b\n" +
+	"\x11concurrency_limit\x18\x1a \x01(\v23.taegis.resource.TrafficPolicySpec.ConcurrencyLimitH\x00R\x10concurrencyLimit\x12=\n" +
+	"\x04oidc\x18\x1b \x01(\v2'.taegis.resource.TrafficPolicySpec.OidcH\x00R\x04oidc\x1a\x88\x06\n" +
 	"\x0fRemoteRateLimit\x12\x16\n" +
-	"\x06domain\x18\x01 \x01(\tR\x06domain\x12i\n" +
-	"\vdescriptors\x18\x02 \x03(\v2G.agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.DescriptorR\vdescriptors\x12C\n" +
-	"\x06target\x18\x03 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x06target\x12k\n" +
-	"\ffailure_mode\x18\x04 \x01(\x0e2H.agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.FailureModeR\vfailureMode\x12U\n" +
-	"\x0finline_policies\x18\x05 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x1a\xa2\x02\n" +
+	"\x06domain\x18\x01 \x01(\tR\x06domain\x12_\n" +
+	"\vdescriptors\x18\x02 \x03(\v2=.taegis.resource.TrafficPolicySpec.RemoteRateLimit.DescriptorR\vdescriptors\x129\n" +
+	"\x06target\x18\x03 \x01(\v2!.taegis.resource.BackendReferenceR\x06target\x12a\n" +
+	"\ffailure_mode\x18\x04 \x01(\x0e2>.taegis.resource.TrafficPolicySpec.RemoteRateLimit.FailureModeR\vfailureMode\x12K\n" +
+	"\x0finline_policies\x18\x05 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x1a\x8e\x02\n" +
 	"\n" +
-	"Descriptor\x12\\\n" +
-	"\aentries\x18\x01 \x03(\v2B.agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.EntryR\aentries\x12U\n" +
-	"\x04type\x18\x02 \x01(\x0e2A.agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.TypeR\x04type\x12*\n" +
+	"Descriptor\x12R\n" +
+	"\aentries\x18\x01 \x03(\v28.taegis.resource.TrafficPolicySpec.RemoteRateLimit.EntryR\aentries\x12K\n" +
+	"\x04type\x18\x02 \x01(\x0e27.taegis.resource.TrafficPolicySpec.RemoteRateLimit.TypeR\x04type\x12*\n" +
 	"\x0elimit_override\x18\x03 \x01(\tH\x00R\rlimitOverride\x88\x01\x01\x12\x17\n" +
 	"\x04cost\x18\x04 \x01(\tH\x01R\x04cost\x88\x01\x01B\x11\n" +
 	"\x0f_limit_overrideB\a\n" +
@@ -21021,41 +21021,41 @@ const file_resource_proto_rawDesc = "" +
 	"\x06TOKENS\x10\x01\"-\n" +
 	"\vFailureMode\x12\x0f\n" +
 	"\vFAIL_CLOSED\x10\x00\x12\r\n" +
-	"\tFAIL_OPEN\x10\x01\x1a\xa9\x01\n" +
-	"\x10ConcurrencyLimit\x12X\n" +
-	"\x05rules\x18\x01 \x03(\v2B.agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimit.RuleR\x05rules\x1a;\n" +
+	"\tFAIL_OPEN\x10\x01\x1a\x9f\x01\n" +
+	"\x10ConcurrencyLimit\x12N\n" +
+	"\x05rules\x18\x01 \x03(\v28.taegis.resource.TrafficPolicySpec.ConcurrencyLimit.RuleR\x05rules\x1a;\n" +
 	"\x04Rule\x12\x14\n" +
 	"\x05limit\x18\x01 \x01(\rR\x05limit\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\tH\x00R\x03key\x88\x01\x01B\x06\n" +
-	"\x04_key\x1a\xea\x04\n" +
+	"\x04_key\x1a\xcc\x04\n" +
 	"\x0eLocalRateLimit\x12\x1d\n" +
 	"\n" +
 	"max_tokens\x18\x01 \x01(\x04R\tmaxTokens\x12&\n" +
 	"\x0ftokens_per_fill\x18\x02 \x01(\x04R\rtokensPerFill\x12>\n" +
-	"\rfill_interval\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\ffillInterval\x12T\n" +
-	"\x04type\x18\x04 \x01(\x0e2@.agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.TypeR\x04type\x12V\n" +
-	"\x05rules\x18\x05 \x03(\v2@.agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.RuleR\x05rules\x1a\x82\x02\n" +
+	"\rfill_interval\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\ffillInterval\x12J\n" +
+	"\x04type\x18\x04 \x01(\x0e26.taegis.resource.TrafficPolicySpec.LocalRateLimit.TypeR\x04type\x12L\n" +
+	"\x05rules\x18\x05 \x03(\v26.taegis.resource.TrafficPolicySpec.LocalRateLimit.RuleR\x05rules\x1a\xf8\x01\n" +
 	"\x04Rule\x12\x1d\n" +
 	"\n" +
 	"max_tokens\x18\x01 \x01(\x04R\tmaxTokens\x12&\n" +
 	"\x0ftokens_per_fill\x18\x02 \x01(\x04R\rtokensPerFill\x12>\n" +
-	"\rfill_interval\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\ffillInterval\x12T\n" +
-	"\x04type\x18\x04 \x01(\x0e2@.agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.TypeR\x04type\x12\x15\n" +
+	"\rfill_interval\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\ffillInterval\x12J\n" +
+	"\x04type\x18\x04 \x01(\x0e26.taegis.resource.TrafficPolicySpec.LocalRateLimit.TypeR\x04type\x12\x15\n" +
 	"\x03key\x18\x05 \x01(\tH\x00R\x03key\x88\x01\x01B\x06\n" +
 	"\x04_key\"\x1e\n" +
 	"\x04Type\x12\v\n" +
 	"\aREQUEST\x10\x00\x12\t\n" +
-	"\x05TOKEN\x10\x01\x1a\xf7\x0f\n" +
-	"\fExternalAuth\x12C\n" +
-	"\x06target\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x06target\x12\\\n" +
-	"\x04grpc\x18\x02 \x01(\v2F.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocolH\x00R\x04grpc\x12\\\n" +
-	"\x04http\x18\x03 \x01(\v2F.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocolH\x00R\x04http\x12h\n" +
-	"\ffailure_mode\x18\x04 \x01(\x0e2E.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.FailureModeR\vfailureMode\x12+\n" +
+	"\x05TOKEN\x10\x01\x1a\x89\x0f\n" +
+	"\fExternalAuth\x129\n" +
+	"\x06target\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x06target\x12R\n" +
+	"\x04grpc\x18\x02 \x01(\v2<.taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocolH\x00R\x04grpc\x12R\n" +
+	"\x04http\x18\x03 \x01(\v2<.taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocolH\x00R\x04http\x12^\n" +
+	"\ffailure_mode\x18\x04 \x01(\x0e2;.taegis.resource.TrafficPolicySpec.ExternalAuth.FailureModeR\vfailureMode\x12+\n" +
 	"\x0fstatus_on_error\x18\x05 \x01(\rH\x01R\rstatusOnError\x88\x01\x01\x126\n" +
-	"\x17include_request_headers\x18\x06 \x03(\tR\x15includeRequestHeaders\x12w\n" +
-	"\x14include_request_body\x18\a \x01(\v2E.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.BodyOptionsR\x12includeRequestBody\x12U\n" +
-	"\x05cache\x18\b \x01(\v2?.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.CacheR\x05cache\x12U\n" +
-	"\x0finline_policies\x18\t \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x1a\x91\x01\n" +
+	"\x17include_request_headers\x18\x06 \x03(\tR\x15includeRequestHeaders\x12m\n" +
+	"\x14include_request_body\x18\a \x01(\v2;.taegis.resource.TrafficPolicySpec.ExternalAuth.BodyOptionsR\x12includeRequestBody\x12K\n" +
+	"\x05cache\x18\b \x01(\v25.taegis.resource.TrafficPolicySpec.ExternalAuth.CacheR\x05cache\x12K\n" +
+	"\x0finline_policies\x18\t \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x1a\x91\x01\n" +
 	"\vBodyOptions\x12*\n" +
 	"\x11max_request_bytes\x18\x01 \x01(\rR\x0fmaxRequestBytes\x122\n" +
 	"\x15allow_partial_message\x18\x02 \x01(\bR\x13allowPartialMessage\x12\"\n" +
@@ -21064,22 +21064,22 @@ const file_resource_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x03(\tR\x03key\x12\x10\n" +
 	"\x03ttl\x18\x02 \x01(\tR\x03ttl\x12\x1f\n" +
 	"\vmax_entries\x18\x03 \x01(\rR\n" +
-	"maxEntries\x1a\xe8\x02\n" +
-	"\fGRPCProtocol\x12m\n" +
-	"\acontext\x18\x01 \x03(\v2S.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.ContextEntryR\acontext\x12p\n" +
-	"\bmetadata\x18\x02 \x03(\v2T.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.MetadataEntryR\bmetadata\x1a:\n" +
+	"maxEntries\x1a\xd4\x02\n" +
+	"\fGRPCProtocol\x12c\n" +
+	"\acontext\x18\x01 \x03(\v2I.taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.ContextEntryR\acontext\x12f\n" +
+	"\bmetadata\x18\x02 \x03(\v2J.taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.MetadataEntryR\bmetadata\x1a:\n" +
 	"\fContextEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xbf\x04\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xab\x04\n" +
 	"\fHTTPProtocol\x12\x17\n" +
 	"\x04path\x18\x01 \x01(\tH\x00R\x04path\x88\x01\x01\x12\x1f\n" +
 	"\bredirect\x18\x02 \x01(\tH\x01R\bredirect\x88\x01\x01\x128\n" +
-	"\x18include_response_headers\x18\x03 \x03(\tR\x16includeResponseHeaders\x12\x8d\x01\n" +
-	"\x13add_request_headers\x18\x04 \x03(\v2].agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.AddRequestHeadersEntryR\x11addRequestHeaders\x12p\n" +
-	"\bmetadata\x18\x05 \x03(\v2T.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.MetadataEntryR\bmetadata\x12\x17\n" +
+	"\x18include_response_headers\x18\x03 \x03(\tR\x16includeResponseHeaders\x12\x83\x01\n" +
+	"\x13add_request_headers\x18\x04 \x03(\v2S.taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.AddRequestHeadersEntryR\x11addRequestHeaders\x12f\n" +
+	"\bmetadata\x18\x05 \x03(\v2J.taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.MetadataEntryR\bmetadata\x12\x17\n" +
 	"\x04body\x18\x06 \x01(\tH\x02R\x04body\x88\x01\x01\x1aD\n" +
 	"\x16AddRequestHeadersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -21100,22 +21100,22 @@ const file_resource_proto_rawDesc = "" +
 	"\x04RBAC\x12\x14\n" +
 	"\x05allow\x18\x01 \x03(\tR\x05allow\x12\x12\n" +
 	"\x04deny\x18\x02 \x03(\tR\x04deny\x12\x18\n" +
-	"\arequire\x18\x03 \x03(\tR\arequire\x1a\xd3\x01\n" +
+	"\arequire\x18\x03 \x03(\tR\arequire\x1a\xc9\x01\n" +
 	"\vJWTProvider\x12\x16\n" +
 	"\x06issuer\x18\x01 \x01(\tR\x06issuer\x12\x1c\n" +
 	"\taudiences\x18\x02 \x03(\tR\taudiences\x12\x18\n" +
-	"\x06inline\x18\x03 \x01(\tH\x00R\x06inline\x12e\n" +
-	"\x16jwt_validation_options\x18\x04 \x01(\v2/.agentgateway.dev.resource.JWTValidationOptionsR\x14jwtValidationOptionsB\r\n" +
-	"\vjwks_source\x1a\x87\x06\n" +
-	"\x03JWT\x12I\n" +
-	"\x04mode\x18\x01 \x01(\x0e25.agentgateway.dev.resource.TrafficPolicySpec.JWT.ModeR\x04mode\x12V\n" +
-	"\tproviders\x18\x02 \x03(\v28.agentgateway.dev.resource.TrafficPolicySpec.JWTProviderR\tproviders\x12F\n" +
-	"\x03mcp\x18\x03 \x01(\v24.agentgateway.dev.resource.TrafficPolicySpec.JWT.MCPR\x03mcp\x12g\n" +
-	"\x16authorization_location\x18\x04 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\x12%\n" +
-	"\x0epreserve_token\x18\x05 \x01(\bR\rpreserveToken\x1a\xd2\x02\n" +
-	"\x03MCP\x12a\n" +
-	"\bprovider\x18\x01 \x01(\x0e2E.agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.McpIDPR\bprovider\x12|\n" +
-	"\x11resource_metadata\x18\x02 \x01(\v2O.agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadataR\x10resourceMetadata\x12 \n" +
+	"\x06inline\x18\x03 \x01(\tH\x00R\x06inline\x12[\n" +
+	"\x16jwt_validation_options\x18\x04 \x01(\v2%.taegis.resource.JWTValidationOptionsR\x14jwtValidationOptionsB\r\n" +
+	"\vjwks_source\x1a\xcb\x05\n" +
+	"\x03JWT\x12?\n" +
+	"\x04mode\x18\x01 \x01(\x0e2+.taegis.resource.TrafficPolicySpec.JWT.ModeR\x04mode\x12L\n" +
+	"\tproviders\x18\x02 \x03(\v2..taegis.resource.TrafficPolicySpec.JWTProviderR\tproviders\x12<\n" +
+	"\x03mcp\x18\x03 \x01(\v2*.taegis.resource.TrafficPolicySpec.JWT.MCPR\x03mcp\x12]\n" +
+	"\x16authorization_location\x18\x04 \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\x12%\n" +
+	"\x0epreserve_token\x18\x05 \x01(\bR\rpreserveToken\x1a\xbe\x02\n" +
+	"\x03MCP\x12W\n" +
+	"\bprovider\x18\x01 \x01(\x0e2;.taegis.resource.BackendPolicySpec.McpAuthentication.McpIDPR\bprovider\x12r\n" +
+	"\x11resource_metadata\x18\x02 \x01(\v2E.taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadataR\x10resourceMetadata\x12 \n" +
 	"\tclient_id\x18\x03 \x01(\tH\x00R\bclientId\x88\x01\x01\x12(\n" +
 	"\rclient_secret\x18\x04 \x01(\tH\x01R\fclientSecret\x88\x01\x01B\f\n" +
 	"\n" +
@@ -21126,13 +21126,13 @@ const file_resource_proto_rawDesc = "" +
 	"\n" +
 	"\x06STRICT\x10\x01\x12\x0e\n" +
 	"\n" +
-	"PERMISSIVE\x10\x02\x1a\xda\t\n" +
+	"PERMISSIVE\x10\x02\x1a\x9e\t\n" +
 	"\x04Oidc\x12\x1b\n" +
 	"\tpolicy_id\x18\x01 \x01(\tR\bpolicyId\x12\x16\n" +
 	"\x06issuer\x18\x02 \x01(\tR\x06issuer\x125\n" +
 	"\x16authorization_endpoint\x18\x03 \x01(\tR\x15authorizationEndpoint\x12%\n" +
-	"\x0etoken_endpoint\x18\x04 \x01(\tR\rtokenEndpoint\x12s\n" +
-	"\x13token_endpoint_auth\x18\x05 \x01(\x0e2C.agentgateway.dev.resource.TrafficPolicySpec.Oidc.TokenEndpointAuthR\x11tokenEndpointAuth\x12\x1f\n" +
+	"\x0etoken_endpoint\x18\x04 \x01(\tR\rtokenEndpoint\x12i\n" +
+	"\x13token_endpoint_auth\x18\x05 \x01(\x0e29.taegis.resource.TrafficPolicySpec.Oidc.TokenEndpointAuthR\x11tokenEndpointAuth\x12\x1f\n" +
 	"\vjwks_inline\x18\x06 \x01(\tR\n" +
 	"jwksInline\x12\x1b\n" +
 	"\tclient_id\x18\a \x01(\tR\bclientId\x12#\n" +
@@ -21141,12 +21141,12 @@ const file_resource_proto_rawDesc = "" +
 	"\x06scopes\x18\n" +
 	" \x03(\tR\x06scopes\x12:\n" +
 	"\vsession_ttl\x18\v \x01(\v2\x19.google.protobuf.DurationR\n" +
-	"sessionTtl\x12P\n" +
-	"\x05login\x18\f \x01(\v2:.agentgateway.dev.resource.TrafficPolicySpec.Oidc.EndpointR\x05login\x12R\n" +
-	"\x06logout\x18\r \x01(\v2:.agentgateway.dev.resource.TrafficPolicySpec.Oidc.EndpointR\x06logout\x12_\n" +
-	"\vcredentials\x18\x0e \x01(\x0e2=.agentgateway.dev.resource.TrafficPolicySpec.Oidc.CredentialsR\vcredentials\x12}\n" +
-	"\x14authorization_params\x18\x0f \x03(\v2J.agentgateway.dev.resource.TrafficPolicySpec.Oidc.AuthorizationParamsEntryR\x13authorizationParams\x12K\n" +
-	"\vclient_auth\x18\x10 \x01(\v2*.agentgateway.dev.resource.OAuthClientAuthR\n" +
+	"sessionTtl\x12F\n" +
+	"\x05login\x18\f \x01(\v20.taegis.resource.TrafficPolicySpec.Oidc.EndpointR\x05login\x12H\n" +
+	"\x06logout\x18\r \x01(\v20.taegis.resource.TrafficPolicySpec.Oidc.EndpointR\x06logout\x12U\n" +
+	"\vcredentials\x18\x0e \x01(\x0e23.taegis.resource.TrafficPolicySpec.Oidc.CredentialsR\vcredentials\x12s\n" +
+	"\x14authorization_params\x18\x0f \x03(\v2@.taegis.resource.TrafficPolicySpec.Oidc.AuthorizationParamsEntryR\x13authorizationParams\x12A\n" +
+	"\vclient_auth\x18\x10 \x01(\v2 .taegis.resource.OAuthClientAuthR\n" +
 	"clientAuth\x1aL\n" +
 	"\bEndpoint\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12\x1f\n" +
@@ -21162,21 +21162,21 @@ const file_resource_proto_rawDesc = "" +
 	"\aSESSION\x10\x00\x12\x15\n" +
 	"\x11SESSION_OR_BEARER\x10\x01\x12\x0e\n" +
 	"\n" +
-	"PERMISSIVE\x10\x02\x1a\xcb\x02\n" +
+	"PERMISSIVE\x10\x02\x1a\xb7\x02\n" +
 	"\x13BasicAuthentication\x12)\n" +
 	"\x10htpasswd_content\x18\x01 \x01(\tR\x0fhtpasswdContent\x12\x19\n" +
-	"\x05realm\x18\x02 \x01(\tH\x00R\x05realm\x88\x01\x01\x12Y\n" +
-	"\x04mode\x18\x03 \x01(\x0e2E.agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication.ModeR\x04mode\x12g\n" +
-	"\x16authorization_location\x18\x04 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\" \n" +
+	"\x05realm\x18\x02 \x01(\tH\x00R\x05realm\x88\x01\x01\x12O\n" +
+	"\x04mode\x18\x03 \x01(\x0e2;.taegis.resource.TrafficPolicySpec.BasicAuthentication.ModeR\x04mode\x12]\n" +
+	"\x16authorization_location\x18\x04 \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\" \n" +
 	"\x04Mode\x12\n" +
 	"\n" +
 	"\x06STRICT\x10\x00\x12\f\n" +
 	"\bOPTIONAL\x10\x01B\b\n" +
-	"\x06_realm\x1a\xb0\x03\n" +
-	"\x06APIKey\x12S\n" +
-	"\bapi_keys\x18\x01 \x03(\v28.agentgateway.dev.resource.TrafficPolicySpec.APIKey.UserR\aapiKeys\x12L\n" +
-	"\x04mode\x18\x02 \x01(\x0e28.agentgateway.dev.resource.TrafficPolicySpec.APIKey.ModeR\x04mode\x12g\n" +
-	"\x16authorization_location\x18\x03 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\x1ah\n" +
+	"\x06_realm\x1a\x92\x03\n" +
+	"\x06APIKey\x12I\n" +
+	"\bapi_keys\x18\x01 \x03(\v2..taegis.resource.TrafficPolicySpec.APIKey.UserR\aapiKeys\x12B\n" +
+	"\x04mode\x18\x02 \x01(\x0e2..taegis.resource.TrafficPolicySpec.APIKey.ModeR\x04mode\x12]\n" +
+	"\x16authorization_location\x18\x03 \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\x1ah\n" +
 	"\x04User\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x123\n" +
 	"\bmetadata\x18\x02 \x01(\v2\x17.google.protobuf.StructR\bmetadata\x12\x19\n" +
@@ -21186,16 +21186,16 @@ const file_resource_proto_rawDesc = "" +
 	"\x06STRICT\x10\x00\x12\f\n" +
 	"\bOPTIONAL\x10\x01\x12\x0e\n" +
 	"\n" +
-	"PERMISSIVE\x10\x02\x1a\xbf\x05\n" +
-	"\x14TransformationPolicy\x12e\n" +
-	"\arequest\x18\x01 \x01(\v2K.agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.TransformR\arequest\x12g\n" +
-	"\bresponse\x18\x02 \x01(\v2K.agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.TransformR\bresponse\x1a\xd6\x03\n" +
-	"\tTransform\x12S\n" +
-	"\x03set\x18\x01 \x03(\v2A.agentgateway.dev.resource.TrafficPolicySpec.HeaderTransformationR\x03set\x12S\n" +
-	"\x03add\x18\x02 \x03(\v2A.agentgateway.dev.resource.TrafficPolicySpec.HeaderTransformationR\x03add\x12\x16\n" +
-	"\x06remove\x18\x03 \x03(\tR\x06remove\x12S\n" +
-	"\x04body\x18\x04 \x01(\v2?.agentgateway.dev.resource.TrafficPolicySpec.BodyTransformationR\x04body\x12u\n" +
-	"\bmetadata\x18\x05 \x03(\v2Y.agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.MetadataEntryR\bmetadata\x1a;\n" +
+	"PERMISSIVE\x10\x02\x1a\x83\x05\n" +
+	"\x14TransformationPolicy\x12[\n" +
+	"\arequest\x18\x01 \x01(\v2A.taegis.resource.TrafficPolicySpec.TransformationPolicy.TransformR\arequest\x12]\n" +
+	"\bresponse\x18\x02 \x01(\v2A.taegis.resource.TrafficPolicySpec.TransformationPolicy.TransformR\bresponse\x1a\xae\x03\n" +
+	"\tTransform\x12I\n" +
+	"\x03set\x18\x01 \x03(\v27.taegis.resource.TrafficPolicySpec.HeaderTransformationR\x03set\x12I\n" +
+	"\x03add\x18\x02 \x03(\v27.taegis.resource.TrafficPolicySpec.HeaderTransformationR\x03add\x12\x16\n" +
+	"\x06remove\x18\x03 \x03(\tR\x06remove\x12I\n" +
+	"\x04body\x18\x04 \x01(\v25.taegis.resource.TrafficPolicySpec.BodyTransformationR\x04body\x12k\n" +
+	"\bmetadata\x18\x05 \x03(\v2O.taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.MetadataEntryR\bmetadata\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aJ\n" +
@@ -21209,37 +21209,37 @@ const file_resource_proto_rawDesc = "" +
 	"expression\x18\x01 \x01(\tR\n" +
 	"expression\x1a5\n" +
 	"\x04CSRF\x12-\n" +
-	"\x12additional_origins\x18\x01 \x03(\tR\x11additionalOrigins\x1a\xc8\x11\n" +
-	"\aExtProc\x12C\n" +
-	"\x06target\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x06target\x12c\n" +
-	"\ffailure_mode\x18\x02 \x01(\x0e2@.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.FailureModeR\vfailureMode\x12z\n" +
-	"\x12request_attributes\x18\x03 \x03(\v2K.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.RequestAttributesEntryR\x11requestAttributes\x12}\n" +
-	"\x13response_attributes\x18\x04 \x03(\v2L.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ResponseAttributesEntryR\x12responseAttributes\x12t\n" +
-	"\x10metadata_context\x18\x05 \x03(\v2I.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.MetadataContextEntryR\x0fmetadataContext\x12u\n" +
-	"\x12processing_options\x18\x06 \x01(\v2F.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptionsR\x11processingOptions\x12U\n" +
-	"\x0finline_policies\x18\a \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x1aD\n" +
+	"\x12additional_origins\x18\x01 \x03(\tR\x11additionalOrigins\x1a\xb2\x10\n" +
+	"\aExtProc\x129\n" +
+	"\x06target\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x06target\x12Y\n" +
+	"\ffailure_mode\x18\x02 \x01(\x0e26.taegis.resource.TrafficPolicySpec.ExtProc.FailureModeR\vfailureMode\x12p\n" +
+	"\x12request_attributes\x18\x03 \x03(\v2A.taegis.resource.TrafficPolicySpec.ExtProc.RequestAttributesEntryR\x11requestAttributes\x12s\n" +
+	"\x13response_attributes\x18\x04 \x03(\v2B.taegis.resource.TrafficPolicySpec.ExtProc.ResponseAttributesEntryR\x12responseAttributes\x12j\n" +
+	"\x10metadata_context\x18\x05 \x03(\v2?.taegis.resource.TrafficPolicySpec.ExtProc.MetadataContextEntryR\x0fmetadataContext\x12k\n" +
+	"\x12processing_options\x18\x06 \x01(\v2<.taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptionsR\x11processingOptions\x12K\n" +
+	"\x0finline_policies\x18\a \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x1aD\n" +
 	"\x16RequestAttributesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aE\n" +
 	"\x17ResponseAttributesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xce\x01\n" +
-	"\x19NamespacedMetadataContext\x12u\n" +
-	"\acontext\x18\x01 \x03(\v2[.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.ContextEntryR\acontext\x1a:\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xc4\x01\n" +
+	"\x19NamespacedMetadataContext\x12k\n" +
+	"\acontext\x18\x01 \x03(\v2Q.taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.ContextEntryR\acontext\x1a:\n" +
 	"\fContextEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\x9b\x06\n" +
-	"\x11ProcessingOptions\x12m\n" +
-	"\x11request_body_mode\x18\x01 \x01(\x0e2A.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.BodySendModeR\x0frequestBodyMode\x12o\n" +
-	"\x12response_body_mode\x18\x02 \x01(\x0e2A.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.BodySendModeR\x10responseBodyMode\x12z\n" +
-	"\x13request_header_mode\x18\x03 \x01(\x0e2J.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x11requestHeaderMode\x12|\n" +
-	"\x14response_header_mode\x18\x04 \x01(\x0e2J.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x12responseHeaderMode\x12|\n" +
-	"\x14request_trailer_mode\x18\x05 \x01(\x0e2J.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x12requestTrailerMode\x12~\n" +
-	"\x15response_trailer_mode\x18\x06 \x01(\x0e2J.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x13responseTrailerMode\x12.\n" +
-	"\x13allow_mode_override\x18\a \x01(\bR\x11allowModeOverride\x1a\x92\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xdf\x05\n" +
+	"\x11ProcessingOptions\x12c\n" +
+	"\x11request_body_mode\x18\x01 \x01(\x0e27.taegis.resource.TrafficPolicySpec.ExtProc.BodySendModeR\x0frequestBodyMode\x12e\n" +
+	"\x12response_body_mode\x18\x02 \x01(\x0e27.taegis.resource.TrafficPolicySpec.ExtProc.BodySendModeR\x10responseBodyMode\x12p\n" +
+	"\x13request_header_mode\x18\x03 \x01(\x0e2@.taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x11requestHeaderMode\x12r\n" +
+	"\x14response_header_mode\x18\x04 \x01(\x0e2@.taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x12responseHeaderMode\x12r\n" +
+	"\x14request_trailer_mode\x18\x05 \x01(\x0e2@.taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x12requestTrailerMode\x12t\n" +
+	"\x15response_trailer_mode\x18\x06 \x01(\x0e2@.taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendModeR\x13responseTrailerMode\x12.\n" +
+	"\x13allow_mode_override\x18\a \x01(\bR\x11allowModeOverride\x1a\x88\x01\n" +
 	"\x14MetadataContextEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12d\n" +
-	"\x05value\x18\x02 \x01(\v2N.agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContextR\x05value:\x028\x01\"-\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12Z\n" +
+	"\x05value\x18\x02 \x01(\v2D.taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContextR\x05value:\x028\x01\"-\n" +
 	"\vFailureMode\x12\x0f\n" +
 	"\vFAIL_CLOSED\x10\x00\x12\r\n" +
 	"\tFAIL_OPEN\x10\x01\"\\\n" +
@@ -21251,19 +21251,19 @@ const file_resource_proto_rawDesc = "" +
 	"\x15HeaderTrailerSendMode\x12\t\n" +
 	"\x05UNSET\x10\x00\x12\b\n" +
 	"\x04SEND\x10\x01\x12\b\n" +
-	"\x04SKIP\x10\x02\x1a|\n" +
-	"\vHostRewrite\x12Q\n" +
-	"\x04mode\x18\x01 \x01(\x0e2=.agentgateway.dev.resource.TrafficPolicySpec.HostRewrite.ModeR\x04mode\"\x1a\n" +
+	"\x04SKIP\x10\x02\x1ar\n" +
+	"\vHostRewrite\x12G\n" +
+	"\x04mode\x18\x01 \x01(\x0e23.taegis.resource.TrafficPolicySpec.HostRewrite.ModeR\x04mode\"\x1a\n" +
 	"\x04Mode\x12\b\n" +
 	"\x04NONE\x10\x00\x12\b\n" +
-	"\x04AUTO\x10\x01\x1a\xb3\x03\n" +
-	"\x06Buffer\x12]\n" +
-	"\arequest\x18\x01 \x01(\v2>.agentgateway.dev.resource.TrafficPolicySpec.Buffer.BufferBodyH\x00R\arequest\x88\x01\x01\x12_\n" +
-	"\bresponse\x18\x02 \x01(\v2>.agentgateway.dev.resource.TrafficPolicySpec.Buffer.BufferBodyH\x01R\bresponse\x88\x01\x01\x1a\xa0\x01\n" +
+	"\x04AUTO\x10\x01\x1a\x95\x03\n" +
+	"\x06Buffer\x12S\n" +
+	"\arequest\x18\x01 \x01(\v24.taegis.resource.TrafficPolicySpec.Buffer.BufferBodyH\x00R\arequest\x88\x01\x01\x12U\n" +
+	"\bresponse\x18\x02 \x01(\v24.taegis.resource.TrafficPolicySpec.Buffer.BufferBodyH\x01R\bresponse\x88\x01\x01\x1a\x96\x01\n" +
 	"\n" +
 	"BufferBody\x12 \n" +
-	"\tmax_bytes\x18\x01 \x01(\rH\x00R\bmaxBytes\x88\x01\x01\x12b\n" +
-	"\ffailure_mode\x18\x02 \x01(\x0e2?.agentgateway.dev.resource.TrafficPolicySpec.Buffer.FailureModeR\vfailureModeB\f\n" +
+	"\tmax_bytes\x18\x01 \x01(\rH\x00R\bmaxBytes\x88\x01\x01\x12X\n" +
+	"\ffailure_mode\x18\x02 \x01(\x0e25.taegis.resource.TrafficPolicySpec.Buffer.FailureModeR\vfailureModeB\f\n" +
 	"\n" +
 	"_max_bytes\"-\n" +
 	"\vFailureMode\x12\x0f\n" +
@@ -21271,24 +21271,24 @@ const file_resource_proto_rawDesc = "" +
 	"\tFAIL_OPEN\x10\x01B\n" +
 	"\n" +
 	"\b_requestB\v\n" +
-	"\t_response\x1a\xb4\x06\n" +
-	"\vCompression\x12b\n" +
-	"\bresponse\x18\x01 \x01(\v2A.agentgateway.dev.resource.TrafficPolicySpec.Compression.ResponseH\x00R\bresponse\x88\x01\x01\x12_\n" +
-	"\arequest\x18\x02 \x01(\v2@.agentgateway.dev.resource.TrafficPolicySpec.Compression.RequestH\x01R\arequest\x88\x01\x01\x1ay\n" +
-	"\x13ResponseCompression\x12b\n" +
+	"\t_response\x1a\xf7\x05\n" +
+	"\vCompression\x12X\n" +
+	"\bresponse\x18\x01 \x01(\v27.taegis.resource.TrafficPolicySpec.Compression.ResponseH\x00R\bresponse\x88\x01\x01\x12U\n" +
+	"\arequest\x18\x02 \x01(\v26.taegis.resource.TrafficPolicySpec.Compression.RequestH\x01R\arequest\x88\x01\x01\x1ao\n" +
+	"\x13ResponseCompression\x12X\n" +
 	"\n" +
-	"algorithms\x18\x01 \x03(\x0e2B.agentgateway.dev.resource.TrafficPolicySpec.Compression.AlgorithmR\n" +
-	"algorithms\x1az\n" +
-	"\x14RequestDecompression\x12b\n" +
+	"algorithms\x18\x01 \x03(\x0e28.taegis.resource.TrafficPolicySpec.Compression.AlgorithmR\n" +
+	"algorithms\x1ap\n" +
+	"\x14RequestDecompression\x12X\n" +
 	"\n" +
-	"algorithms\x18\x01 \x03(\x0e2B.agentgateway.dev.resource.TrafficPolicySpec.Compression.AlgorithmR\n" +
-	"algorithms\x1a\x86\x01\n" +
-	"\bResponse\x12m\n" +
-	"\bcompress\x18\x01 \x01(\v2L.agentgateway.dev.resource.TrafficPolicySpec.Compression.ResponseCompressionH\x00R\bcompress\x88\x01\x01B\v\n" +
-	"\t_compress\x1a\x8c\x01\n" +
-	"\aRequest\x12r\n" +
+	"algorithms\x18\x01 \x03(\x0e28.taegis.resource.TrafficPolicySpec.Compression.AlgorithmR\n" +
+	"algorithms\x1a|\n" +
+	"\bResponse\x12c\n" +
+	"\bcompress\x18\x01 \x01(\v2B.taegis.resource.TrafficPolicySpec.Compression.ResponseCompressionH\x00R\bcompress\x88\x01\x01B\v\n" +
+	"\t_compress\x1a\x82\x01\n" +
+	"\aRequest\x12h\n" +
 	"\n" +
-	"decompress\x18\x01 \x01(\v2M.agentgateway.dev.resource.TrafficPolicySpec.Compression.RequestDecompressionH\x00R\n" +
+	"decompress\x18\x01 \x01(\v2C.taegis.resource.TrafficPolicySpec.Compression.RequestDecompressionH\x00R\n" +
 	"decompress\x88\x01\x01B\r\n" +
 	"\v_decompress\"8\n" +
 	"\tAlgorithm\x12\b\n" +
@@ -21303,120 +21303,121 @@ const file_resource_proto_rawDesc = "" +
 	"\vPolicyPhase\x12\t\n" +
 	"\x05ROUTE\x10\x00\x12\v\n" +
 	"\aGATEWAY\x10\x01B\x06\n" +
-	"\x04kindJ\x04\b\x19\x10\x1a\"\xf9x\n" +
-	"\x11BackendPolicySpec\x12D\n" +
-	"\x03a2a\x18\x01 \x01(\v20.agentgateway.dev.resource.BackendPolicySpec.A2aH\x00R\x03a2a\x12l\n" +
-	"\x11inference_routing\x18\x02 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.InferenceRoutingH\x00R\x10inferenceRouting\x12Z\n" +
-	"\vbackend_tls\x18\x03 \x01(\v27.agentgateway.dev.resource.BackendPolicySpec.BackendTLSH\x00R\n" +
-	"backendTls\x12B\n" +
-	"\x04auth\x18\x04 \x01(\v2,.agentgateway.dev.resource.BackendAuthPolicyH\x00R\x04auth\x12l\n" +
-	"\x11mcp_authorization\x18\x05 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.McpAuthorizationH\x00R\x10mcpAuthorization\x12o\n" +
-	"\x12mcp_authentication\x18\x06 \x01(\v2>.agentgateway.dev.resource.BackendPolicySpec.McpAuthenticationH\x00R\x11mcpAuthentication\x12A\n" +
-	"\x02ai\x18\a \x01(\v2/.agentgateway.dev.resource.BackendPolicySpec.AiH\x00R\x02ai\x12c\n" +
-	"\x17request_header_modifier\x18\b \x01(\v2).agentgateway.dev.resource.HeaderModifierH\x00R\x15requestHeaderModifier\x12e\n" +
-	"\x18response_header_modifier\x18\t \x01(\v2).agentgateway.dev.resource.HeaderModifierH\x00R\x16responseHeaderModifier\x12W\n" +
+	"\x04kindJ\x04\b\x19\x10\x1a\"\xbfp\n" +
+	"\x11BackendPolicySpec\x12:\n" +
+	"\x03a2a\x18\x01 \x01(\v2&.taegis.resource.BackendPolicySpec.A2aH\x00R\x03a2a\x12b\n" +
+	"\x11inference_routing\x18\x02 \x01(\v23.taegis.resource.BackendPolicySpec.InferenceRoutingH\x00R\x10inferenceRouting\x12P\n" +
+	"\vbackend_tls\x18\x03 \x01(\v2-.taegis.resource.BackendPolicySpec.BackendTLSH\x00R\n" +
+	"backendTls\x128\n" +
+	"\x04auth\x18\x04 \x01(\v2\".taegis.resource.BackendAuthPolicyH\x00R\x04auth\x12b\n" +
+	"\x11mcp_authorization\x18\x05 \x01(\v23.taegis.resource.BackendPolicySpec.McpAuthorizationH\x00R\x10mcpAuthorization\x12e\n" +
+	"\x12mcp_authentication\x18\x06 \x01(\v24.taegis.resource.BackendPolicySpec.McpAuthenticationH\x00R\x11mcpAuthentication\x127\n" +
+	"\x02ai\x18\a \x01(\v2%.taegis.resource.BackendPolicySpec.AiH\x00R\x02ai\x12Y\n" +
+	"\x17request_header_modifier\x18\b \x01(\v2\x1f.taegis.resource.HeaderModifierH\x00R\x15requestHeaderModifier\x12[\n" +
+	"\x18response_header_modifier\x18\t \x01(\v2\x1f.taegis.resource.HeaderModifierH\x00R\x16responseHeaderModifier\x12M\n" +
 	"\x10request_redirect\x18\n" +
-	" \x01(\v2*.agentgateway.dev.resource.RequestRedirectH\x00R\x0frequestRedirect\x12R\n" +
-	"\x0erequest_mirror\x18\v \x01(\v2).agentgateway.dev.resource.RequestMirrorsH\x00R\rrequestMirror\x12]\n" +
-	"\fbackend_http\x18\f \x01(\v28.agentgateway.dev.resource.BackendPolicySpec.BackendHTTPH\x00R\vbackendHttp\x12Z\n" +
-	"\vbackend_tcp\x18\r \x01(\v27.agentgateway.dev.resource.BackendPolicySpec.BackendTCPH\x00R\n" +
-	"backendTcp\x12k\n" +
-	"\x0etransformation\x18\x0e \x01(\v2A.agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicyH\x00R\x0etransformation\x12M\n" +
-	"\x06health\x18\x0f \x01(\v23.agentgateway.dev.resource.BackendPolicySpec.HealthH\x00R\x06health\x12c\n" +
-	"\x0ebackend_tunnel\x18\x10 \x01(\v2:.agentgateway.dev.resource.BackendPolicySpec.BackendTunnelH\x00R\rbackendTunnel\x12X\n" +
-	"\text_authz\x18\x11 \x01(\v29.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuthH\x00R\bextAuthz\x12c\n" +
-	"\x0emcp_guardrails\x18\x12 \x01(\v2:.agentgateway.dev.resource.BackendPolicySpec.McpGuardrailsH\x00R\rmcpGuardrails\x12Y\n" +
-	"\rauthorization\x18\x13 \x01(\v21.agentgateway.dev.resource.TrafficPolicySpec.RBACH\x00R\rauthorization\x12i\n" +
-	"\x10session_affinity\x18\x14 \x01(\v2<.agentgateway.dev.resource.BackendPolicySpec.SessionAffinityH\x00R\x0fsessionAffinity\x12H\n" +
-	"\vurl_rewrite\x18\x15 \x01(\v2%.agentgateway.dev.resource.UrlRewriteH\x00R\n" +
-	"urlRewrite\x128\n" +
-	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xceA\n" +
-	"\x02Ai\x12^\n" +
-	"\fprompt_guard\x18\x01 \x01(\v2;.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuardR\vpromptGuard\x12Y\n" +
-	"\bdefaults\x18\x02 \x03(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntryR\bdefaults\x12\\\n" +
-	"\toverrides\x18\x03 \x03(\v2>.agentgateway.dev.resource.BackendPolicySpec.Ai.OverridesEntryR\toverrides\x12n\n" +
-	"\x0ftransformations\x18\b \x03(\v2D.agentgateway.dev.resource.BackendPolicySpec.Ai.TransformationsEntryR\x0ftransformations\x12~\n" +
-	"\x15final_transformations\x18\t \x03(\v2I.agentgateway.dev.resource.BackendPolicySpec.Ai.FinalTransformationsEntryR\x14finalTransformations\x12Z\n" +
-	"\aprompts\x18\x04 \x01(\v2@.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptEnrichmentR\aprompts\x12f\n" +
-	"\rmodel_aliases\x18\x05 \x03(\v2A.agentgateway.dev.resource.BackendPolicySpec.Ai.ModelAliasesEntryR\fmodelAliases\x12d\n" +
-	"\x0eprompt_caching\x18\x06 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptCachingR\rpromptCaching\x12S\n" +
-	"\x06routes\x18\a \x03(\v2;.agentgateway.dev.resource.BackendPolicySpec.Ai.RoutesEntryR\x06routes\x1a7\n" +
+	" \x01(\v2 .taegis.resource.RequestRedirectH\x00R\x0frequestRedirect\x12H\n" +
+	"\x0erequest_mirror\x18\v \x01(\v2\x1f.taegis.resource.RequestMirrorsH\x00R\rrequestMirror\x12S\n" +
+	"\fbackend_http\x18\f \x01(\v2..taegis.resource.BackendPolicySpec.BackendHTTPH\x00R\vbackendHttp\x12P\n" +
+	"\vbackend_tcp\x18\r \x01(\v2-.taegis.resource.BackendPolicySpec.BackendTCPH\x00R\n" +
+	"backendTcp\x12a\n" +
+	"\x0etransformation\x18\x0e \x01(\v27.taegis.resource.TrafficPolicySpec.TransformationPolicyH\x00R\x0etransformation\x12C\n" +
+	"\x06health\x18\x0f \x01(\v2).taegis.resource.BackendPolicySpec.HealthH\x00R\x06health\x12Y\n" +
+	"\x0ebackend_tunnel\x18\x10 \x01(\v20.taegis.resource.BackendPolicySpec.BackendTunnelH\x00R\rbackendTunnel\x12N\n" +
+	"\text_authz\x18\x11 \x01(\v2/.taegis.resource.TrafficPolicySpec.ExternalAuthH\x00R\bextAuthz\x12Y\n" +
+	"\x0emcp_guardrails\x18\x12 \x01(\v20.taegis.resource.BackendPolicySpec.McpGuardrailsH\x00R\rmcpGuardrails\x12O\n" +
+	"\rauthorization\x18\x13 \x01(\v2'.taegis.resource.TrafficPolicySpec.RBACH\x00R\rauthorization\x12_\n" +
+	"\x10session_affinity\x18\x14 \x01(\v22.taegis.resource.BackendPolicySpec.SessionAffinityH\x00R\x0fsessionAffinity\x12>\n" +
+	"\vurl_rewrite\x18\x15 \x01(\v2\x1b.taegis.resource.UrlRewriteH\x00R\n" +
+	"urlRewrite\x12.\n" +
+	"\x05retry\x18\x16 \x01(\v2\x16.taegis.resource.RetryH\x00R\x05retry\x1a\xfe<\n" +
+	"\x02Ai\x12T\n" +
+	"\fprompt_guard\x18\x01 \x01(\v21.taegis.resource.BackendPolicySpec.Ai.PromptGuardR\vpromptGuard\x12O\n" +
+	"\bdefaults\x18\x02 \x03(\v23.taegis.resource.BackendPolicySpec.Ai.DefaultsEntryR\bdefaults\x12R\n" +
+	"\toverrides\x18\x03 \x03(\v24.taegis.resource.BackendPolicySpec.Ai.OverridesEntryR\toverrides\x12d\n" +
+	"\x0ftransformations\x18\b \x03(\v2:.taegis.resource.BackendPolicySpec.Ai.TransformationsEntryR\x0ftransformations\x12t\n" +
+	"\x15final_transformations\x18\t \x03(\v2?.taegis.resource.BackendPolicySpec.Ai.FinalTransformationsEntryR\x14finalTransformations\x12P\n" +
+	"\aprompts\x18\x04 \x01(\v26.taegis.resource.BackendPolicySpec.Ai.PromptEnrichmentR\aprompts\x12\\\n" +
+	"\rmodel_aliases\x18\x05 \x03(\v27.taegis.resource.BackendPolicySpec.Ai.ModelAliasesEntryR\fmodelAliases\x12Z\n" +
+	"\x0eprompt_caching\x18\x06 \x01(\v23.taegis.resource.BackendPolicySpec.Ai.PromptCachingR\rpromptCaching\x12I\n" +
+	"\x06routes\x18\a \x03(\v21.taegis.resource.BackendPolicySpec.Ai.RoutesEntryR\x06routes\x1a7\n" +
 	"\aMessage\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x18\n" +
-	"\acontent\x18\x02 \x01(\tR\acontent\x1a\xb6\x01\n" +
-	"\x10PromptEnrichment\x12O\n" +
-	"\x06append\x18\x01 \x03(\v27.agentgateway.dev.resource.BackendPolicySpec.Ai.MessageR\x06append\x12Q\n" +
-	"\aprepend\x18\x02 \x03(\v27.agentgateway.dev.resource.BackendPolicySpec.Ai.MessageR\aprepend\x1a\x89\x01\n" +
-	"\tRegexRule\x12\\\n" +
-	"\abuiltin\x18\x01 \x01(\x0e2@.agentgateway.dev.resource.BackendPolicySpec.Ai.BuiltinRegexRuleH\x00R\abuiltin\x12\x16\n" +
+	"\acontent\x18\x02 \x01(\tR\acontent\x1a\xa2\x01\n" +
+	"\x10PromptEnrichment\x12E\n" +
+	"\x06append\x18\x01 \x03(\v2-.taegis.resource.BackendPolicySpec.Ai.MessageR\x06append\x12G\n" +
+	"\aprepend\x18\x02 \x03(\v2-.taegis.resource.BackendPolicySpec.Ai.MessageR\aprepend\x1a\x7f\n" +
+	"\tRegexRule\x12R\n" +
+	"\abuiltin\x18\x01 \x01(\x0e26.taegis.resource.BackendPolicySpec.Ai.BuiltinRegexRuleH\x00R\abuiltin\x12\x16\n" +
 	"\x05regex\x18\x02 \x01(\tH\x00R\x05regexB\x06\n" +
-	"\x04kind\x1a\xb1\x01\n" +
+	"\x04kind\x1a\x9d\x01\n" +
 	"\n" +
-	"RegexRules\x12R\n" +
-	"\x06action\x18\x01 \x01(\x0e2:.agentgateway.dev.resource.BackendPolicySpec.Ai.ActionKindR\x06action\x12O\n" +
-	"\x05rules\x18\x02 \x03(\v29.agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRuleR\x05rules\x1a\x93\x05\n" +
-	"\aWebhook\x12E\n" +
-	"\abackend\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\abackend\x12^\n" +
-	"\aheaders\x18\x02 \x03(\v2D.agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.HeadersEntryR\aheaders\x12\\\n" +
-	"\x16forward_header_matches\x18\x03 \x03(\v2&.agentgateway.dev.resource.HeaderMatchR\x14forwardHeaderMatches\x12f\n" +
-	"\ffailure_mode\x18\x04 \x01(\x0e2C.agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureMode\x12Y\n" +
-	"\x06action\x18\x05 \x01(\x0e2A.agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12U\n" +
-	"\x0finline_policies\x18\x06 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x1a:\n" +
+	"RegexRules\x12H\n" +
+	"\x06action\x18\x01 \x01(\x0e20.taegis.resource.BackendPolicySpec.Ai.ActionKindR\x06action\x12E\n" +
+	"\x05rules\x18\x02 \x03(\v2/.taegis.resource.BackendPolicySpec.Ai.RegexRuleR\x05rules\x1a\xd7\x04\n" +
+	"\aWebhook\x12;\n" +
+	"\abackend\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\abackend\x12T\n" +
+	"\aheaders\x18\x02 \x03(\v2:.taegis.resource.BackendPolicySpec.Ai.Webhook.HeadersEntryR\aheaders\x12R\n" +
+	"\x16forward_header_matches\x18\x03 \x03(\v2\x1c.taegis.resource.HeaderMatchR\x14forwardHeaderMatches\x12\\\n" +
+	"\ffailure_mode\x18\x04 \x01(\x0e29.taegis.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureMode\x12O\n" +
+	"\x06action\x18\x05 \x01(\x0e27.taegis.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12K\n" +
+	"\x0finline_policies\x18\x06 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x1a:\n" +
 	"\fHeadersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"-\n" +
 	"\vFailureMode\x12\x0f\n" +
 	"\vFAIL_CLOSED\x10\x00\x12\r\n" +
-	"\tFAIL_OPEN\x10\x01\x1a\x99\x03\n" +
+	"\tFAIL_OPEN\x10\x01\x1a\xf1\x02\n" +
 	"\n" +
 	"Moderation\x12\x19\n" +
-	"\x05model\x18\x01 \x01(\tH\x00R\x05model\x88\x01\x01\x12U\n" +
-	"\x0finline_policies\x18\x02 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12L\n" +
-	"\vbackend_ref\x18\x03 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\n" +
-	"backendRef\x12Y\n" +
-	"\x06action\x18\x04 \x01(\x0e2A.agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12f\n" +
-	"\ffailure_mode\x18\x05 \x01(\x0e2C.agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureModeB\b\n" +
-	"\x06_model\x1a\xcd\x03\n" +
+	"\x05model\x18\x01 \x01(\tH\x00R\x05model\x88\x01\x01\x12K\n" +
+	"\x0finline_policies\x18\x02 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12B\n" +
+	"\vbackend_ref\x18\x03 \x01(\v2!.taegis.resource.BackendReferenceR\n" +
+	"backendRef\x12O\n" +
+	"\x06action\x18\x04 \x01(\x0e27.taegis.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12\\\n" +
+	"\ffailure_mode\x18\x05 \x01(\x0e29.taegis.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureModeB\b\n" +
+	"\x06_model\x1a\xa5\x03\n" +
 	"\x11BedrockGuardrails\x12\x1e\n" +
 	"\n" +
 	"identifier\x18\x01 \x01(\tR\n" +
 	"identifier\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12\x16\n" +
-	"\x06region\x18\x03 \x01(\tR\x06region\x12U\n" +
-	"\x0finline_policies\x18\x04 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12L\n" +
-	"\vbackend_ref\x18\x05 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\n" +
-	"backendRef\x12Y\n" +
-	"\x06action\x18\x06 \x01(\x0e2A.agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12f\n" +
-	"\ffailure_mode\x18\a \x01(\x0e2C.agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureMode\x1a\xe8\x03\n" +
+	"\x06region\x18\x03 \x01(\tR\x06region\x12K\n" +
+	"\x0finline_policies\x18\x04 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12B\n" +
+	"\vbackend_ref\x18\x05 \x01(\v2!.taegis.resource.BackendReferenceR\n" +
+	"backendRef\x12O\n" +
+	"\x06action\x18\x06 \x01(\x0e27.taegis.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12\\\n" +
+	"\ffailure_mode\x18\a \x01(\x0e29.taegis.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureMode\x1a\xc0\x03\n" +
 	"\x10GoogleModelArmor\x12\x1f\n" +
 	"\vtemplate_id\x18\x01 \x01(\tR\n" +
 	"templateId\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x02 \x01(\tR\tprojectId\x12\x1f\n" +
-	"\blocation\x18\x03 \x01(\tH\x00R\blocation\x88\x01\x01\x12U\n" +
-	"\x0finline_policies\x18\x04 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12L\n" +
-	"\vbackend_ref\x18\x05 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\n" +
-	"backendRef\x12Y\n" +
-	"\x06action\x18\x06 \x01(\x0e2A.agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12f\n" +
-	"\ffailure_mode\x18\a \x01(\x0e2C.agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureModeB\v\n" +
-	"\t_location\x1a\x94\v\n" +
+	"\blocation\x18\x03 \x01(\tH\x00R\blocation\x88\x01\x01\x12K\n" +
+	"\x0finline_policies\x18\x04 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12B\n" +
+	"\vbackend_ref\x18\x05 \x01(\v2!.taegis.resource.BackendReferenceR\n" +
+	"backendRef\x12O\n" +
+	"\x06action\x18\x06 \x01(\x0e27.taegis.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12\\\n" +
+	"\ffailure_mode\x18\a \x01(\x0e29.taegis.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureModeB\v\n" +
+	"\t_location\x1a\xce\n" +
+	"\n" +
 	"\x12AzureContentSafety\x12\x1a\n" +
-	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12U\n" +
-	"\x0finline_policies\x18\x06 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12L\n" +
-	"\vbackend_ref\x18\a \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\n" +
-	"backendRef\x12Y\n" +
-	"\x06action\x18\b \x01(\x0e2A.agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12q\n" +
-	"\fanalyze_text\x18\t \x01(\v2N.agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeTextR\vanalyzeText\x12}\n" +
+	"\bendpoint\x18\x01 \x01(\tR\bendpoint\x12K\n" +
+	"\x0finline_policies\x18\x06 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12B\n" +
+	"\vbackend_ref\x18\a \x01(\v2!.taegis.resource.BackendReferenceR\n" +
+	"backendRef\x12O\n" +
+	"\x06action\x18\b \x01(\x0e27.taegis.resource.BackendPolicySpec.Ai.RejectAuditActionR\x06action\x12g\n" +
+	"\fanalyze_text\x18\t \x01(\v2D.taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeTextR\vanalyzeText\x12s\n" +
 	"\x10detect_jailbreak\x18\n" +
-	" \x01(\v2R.agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.DetectJailbreakR\x0fdetectJailbreak\x12f\n" +
-	"\ffailure_mode\x18\v \x01(\x0e2C.agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureMode\x1a\xdd\x04\n" +
+	" \x01(\v2H.taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.DetectJailbreakR\x0fdetectJailbreak\x12\\\n" +
+	"\ffailure_mode\x18\v \x01(\x0e29.taegis.resource.BackendPolicySpec.Ai.Webhook.FailureModeR\vfailureMode\x1a\xd3\x04\n" +
 	"\vAnalyzeText\x122\n" +
 	"\x12severity_threshold\x18\x01 \x01(\x05H\x00R\x11severityThreshold\x88\x01\x01\x12$\n" +
 	"\vapi_version\x18\x02 \x01(\tH\x01R\n" +
 	"apiVersion\x88\x01\x01\x12'\n" +
 	"\x0fblocklist_names\x18\x03 \x03(\tR\x0eblocklistNames\x126\n" +
-	"\x15halt_on_blocklist_hit\x18\x04 \x01(\bH\x02R\x12haltOnBlocklistHit\x88\x01\x01\x12\x92\x01\n" +
-	"\x13category_thresholds\x18\x05 \x01(\v2a.agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.CategoryThresholdsR\x12categoryThresholds\x1a\xbc\x01\n" +
+	"\x15halt_on_blocklist_hit\x18\x04 \x01(\bH\x02R\x12haltOnBlocklistHit\x88\x01\x01\x12\x88\x01\n" +
+	"\x13category_thresholds\x18\x05 \x01(\v2W.taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.CategoryThresholdsR\x12categoryThresholds\x1a\xbc\x01\n" +
 	"\x12CategoryThresholds\x12\x17\n" +
 	"\x04hate\x18\x01 \x01(\x05H\x00R\x04hate\x88\x01\x01\x12 \n" +
 	"\tself_harm\x18\x02 \x01(\x05H\x01R\bselfHarm\x88\x01\x01\x12\x1b\n" +
@@ -21433,34 +21434,34 @@ const file_resource_proto_rawDesc = "" +
 	"\x0fDetectJailbreak\x12$\n" +
 	"\vapi_version\x18\x01 \x01(\tH\x00R\n" +
 	"apiVersion\x88\x01\x01B\x0e\n" +
-	"\f_api_versionJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\x12severity_thresholdR\vapi_versionR\x0fblocklist_namesR\x15halt_on_blocklist_hit\x1a\x83\x01\n" +
+	"\f_api_versionJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\x12severity_thresholdR\vapi_versionR\x0fblocklist_namesR\x15halt_on_blocklist_hit\x1ay\n" +
 	"\x10RequestRejection\x12\x12\n" +
 	"\x04body\x18\x01 \x01(\fR\x04body\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\rR\x06status\x12C\n" +
-	"\aheaders\x18\x03 \x01(\v2).agentgateway.dev.resource.HeaderModifierR\aheaders\x1a\xd2\x05\n" +
-	"\rResponseGuard\x12^\n" +
-	"\trejection\x18\x01 \x01(\v2@.agentgateway.dev.resource.BackendPolicySpec.Ai.RequestRejectionR\trejection\x12R\n" +
-	"\x05regex\x18\x02 \x01(\v2:.agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRulesH\x00R\x05regex\x12S\n" +
-	"\awebhook\x18\x03 \x01(\v27.agentgateway.dev.resource.BackendPolicySpec.Ai.WebhookH\x00R\awebhook\x12p\n" +
-	"\x12google_model_armor\x18\x04 \x01(\v2@.agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmorH\x00R\x10googleModelArmor\x12r\n" +
-	"\x12bedrock_guardrails\x18\x05 \x01(\v2A.agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrailsH\x00R\x11bedrockGuardrails\x12v\n" +
-	"\x14azure_content_safety\x18\x06 \x01(\v2B.agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafetyH\x00R\x12azureContentSafety\x12R\n" +
-	"\x05scope\x18\a \x03(\x0e2<.agentgateway.dev.resource.BackendPolicySpec.Ai.ContentScopeR\x05scopeB\x06\n" +
-	"\x04kind\x1a\xbc\x06\n" +
-	"\fRequestGuard\x12^\n" +
-	"\trejection\x18\x01 \x01(\v2@.agentgateway.dev.resource.BackendPolicySpec.Ai.RequestRejectionR\trejection\x12R\n" +
-	"\x05regex\x18\x02 \x01(\v2:.agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRulesH\x00R\x05regex\x12S\n" +
-	"\awebhook\x18\x03 \x01(\v27.agentgateway.dev.resource.BackendPolicySpec.Ai.WebhookH\x00R\awebhook\x12i\n" +
-	"\x11openai_moderation\x18\x04 \x01(\v2:.agentgateway.dev.resource.BackendPolicySpec.Ai.ModerationH\x00R\x10openaiModeration\x12p\n" +
-	"\x12google_model_armor\x18\x05 \x01(\v2@.agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmorH\x00R\x10googleModelArmor\x12r\n" +
-	"\x12bedrock_guardrails\x18\x06 \x01(\v2A.agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrailsH\x00R\x11bedrockGuardrails\x12v\n" +
-	"\x14azure_content_safety\x18\a \x01(\v2B.agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafetyH\x00R\x12azureContentSafety\x12R\n" +
-	"\x05scope\x18\b \x03(\x0e2<.agentgateway.dev.resource.BackendPolicySpec.Ai.ContentScopeR\x05scopeB\x06\n" +
-	"\x04kind\x1a\xcd\x02\n" +
-	"\vPromptGuard\x12V\n" +
-	"\arequest\x18\x01 \x03(\v2<.agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuardR\arequest\x12Y\n" +
-	"\bresponse\x18\x02 \x03(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuardR\bresponse\x12c\n" +
-	"\tstreaming\x18\x03 \x01(\x0e2E.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard.StreamingR\tstreaming\"&\n" +
+	"\x06status\x18\x02 \x01(\rR\x06status\x129\n" +
+	"\aheaders\x18\x03 \x01(\v2\x1f.taegis.resource.HeaderModifierR\aheaders\x1a\x8c\x05\n" +
+	"\rResponseGuard\x12T\n" +
+	"\trejection\x18\x01 \x01(\v26.taegis.resource.BackendPolicySpec.Ai.RequestRejectionR\trejection\x12H\n" +
+	"\x05regex\x18\x02 \x01(\v20.taegis.resource.BackendPolicySpec.Ai.RegexRulesH\x00R\x05regex\x12I\n" +
+	"\awebhook\x18\x03 \x01(\v2-.taegis.resource.BackendPolicySpec.Ai.WebhookH\x00R\awebhook\x12f\n" +
+	"\x12google_model_armor\x18\x04 \x01(\v26.taegis.resource.BackendPolicySpec.Ai.GoogleModelArmorH\x00R\x10googleModelArmor\x12h\n" +
+	"\x12bedrock_guardrails\x18\x05 \x01(\v27.taegis.resource.BackendPolicySpec.Ai.BedrockGuardrailsH\x00R\x11bedrockGuardrails\x12l\n" +
+	"\x14azure_content_safety\x18\x06 \x01(\v28.taegis.resource.BackendPolicySpec.Ai.AzureContentSafetyH\x00R\x12azureContentSafety\x12H\n" +
+	"\x05scope\x18\a \x03(\x0e22.taegis.resource.BackendPolicySpec.Ai.ContentScopeR\x05scopeB\x06\n" +
+	"\x04kind\x1a\xec\x05\n" +
+	"\fRequestGuard\x12T\n" +
+	"\trejection\x18\x01 \x01(\v26.taegis.resource.BackendPolicySpec.Ai.RequestRejectionR\trejection\x12H\n" +
+	"\x05regex\x18\x02 \x01(\v20.taegis.resource.BackendPolicySpec.Ai.RegexRulesH\x00R\x05regex\x12I\n" +
+	"\awebhook\x18\x03 \x01(\v2-.taegis.resource.BackendPolicySpec.Ai.WebhookH\x00R\awebhook\x12_\n" +
+	"\x11openai_moderation\x18\x04 \x01(\v20.taegis.resource.BackendPolicySpec.Ai.ModerationH\x00R\x10openaiModeration\x12f\n" +
+	"\x12google_model_armor\x18\x05 \x01(\v26.taegis.resource.BackendPolicySpec.Ai.GoogleModelArmorH\x00R\x10googleModelArmor\x12h\n" +
+	"\x12bedrock_guardrails\x18\x06 \x01(\v27.taegis.resource.BackendPolicySpec.Ai.BedrockGuardrailsH\x00R\x11bedrockGuardrails\x12l\n" +
+	"\x14azure_content_safety\x18\a \x01(\v28.taegis.resource.BackendPolicySpec.Ai.AzureContentSafetyH\x00R\x12azureContentSafety\x12H\n" +
+	"\x05scope\x18\b \x03(\x0e22.taegis.resource.BackendPolicySpec.Ai.ContentScopeR\x05scopeB\x06\n" +
+	"\x04kind\x1a\xaf\x02\n" +
+	"\vPromptGuard\x12L\n" +
+	"\arequest\x18\x01 \x03(\v22.taegis.resource.BackendPolicySpec.Ai.RequestGuardR\arequest\x12O\n" +
+	"\bresponse\x18\x02 \x03(\v23.taegis.resource.BackendPolicySpec.Ai.ResponseGuardR\bresponse\x12Y\n" +
+	"\tstreaming\x18\x03 \x01(\x0e2;.taegis.resource.BackendPolicySpec.Ai.PromptGuard.StreamingR\tstreaming\"&\n" +
 	"\tStreaming\x12\f\n" +
 	"\bDISABLED\x10\x00\x12\v\n" +
 	"\aENABLED\x10\x01\x1a\xfd\x01\n" +
@@ -21488,10 +21489,10 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
 	"\x11ModelAliasesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1at\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aj\n" +
 	"\vRoutesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12O\n" +
-	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"n\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12E\n" +
+	"\x05value\x18\x02 \x01(\x0e2/.taegis.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"n\n" +
 	"\x10BuiltinRegexRule\x12\x17\n" +
 	"\x13BUILTIN_UNSPECIFIED\x10\x00\x12\a\n" +
 	"\x03SSN\x10\x01\x12\x0f\n" +
@@ -21539,10 +21540,10 @@ const file_resource_proto_rawDesc = "" +
 	"\tDECISIONS\x10\r\x12\x0e\n" +
 	"\n" +
 	"SYSTEM_ONE\x10\x0e\x1a\x05\n" +
-	"\x03A2a\x1a\x92\x02\n" +
-	"\x10InferenceRouting\x12T\n" +
-	"\x0fendpoint_picker\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x0eendpointPicker\x12l\n" +
-	"\ffailure_mode\x18\x02 \x01(\x0e2I.agentgateway.dev.resource.BackendPolicySpec.InferenceRouting.FailureModeR\vfailureMode\":\n" +
+	"\x03A2a\x1a\xfe\x01\n" +
+	"\x10InferenceRouting\x12J\n" +
+	"\x0fendpoint_picker\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x0eendpointPicker\x12b\n" +
+	"\ffailure_mode\x18\x02 \x01(\x0e2?.taegis.resource.BackendPolicySpec.InferenceRouting.FailureModeR\vfailureMode\":\n" +
 	"\vFailureMode\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\x0f\n" +
 	"\vFAIL_CLOSED\x10\x01\x12\r\n" +
@@ -21556,21 +21557,21 @@ const file_resource_proto_rawDesc = "" +
 	"\x10health_threshold\x18\x06 \x01(\x01H\x02R\x0fhealthThreshold\x88\x01\x01B\x11\n" +
 	"\x0f_restore_healthB\x17\n" +
 	"\x15_consecutive_failuresB\x13\n" +
-	"\x11_health_thresholdJ\x04\b\x02\x10\x03J\x04\b\x04\x10\x05R\x11max_eviction_timeR\x14max_eviction_percent\x1a\x8c\x01\n" +
+	"\x11_health_thresholdJ\x04\b\x02\x10\x03J\x04\b\x04\x10\x05R\x11max_eviction_timeR\x14max_eviction_percent\x1a\x82\x01\n" +
 	"\x06Health\x12/\n" +
-	"\x13unhealthy_condition\x18\x01 \x01(\tR\x12unhealthyCondition\x12Q\n" +
-	"\beviction\x18\x02 \x01(\v25.agentgateway.dev.resource.BackendPolicySpec.EvictionR\beviction\x1a\x80\a\n" +
+	"\x13unhealthy_condition\x18\x01 \x01(\tR\x12unhealthyCondition\x12G\n" +
+	"\beviction\x18\x02 \x01(\v2+.taegis.resource.BackendPolicySpec.EvictionR\beviction\x1a\xd8\x06\n" +
 	"\n" +
 	"BackendTLS\x12\x17\n" +
 	"\x04cert\x18\x01 \x01(\fH\x00R\x04cert\x88\x01\x01\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\fH\x01R\x03key\x88\x01\x01\x12\x17\n" +
-	"\x04root\x18\x03 \x01(\fH\x02R\x04root\x88\x01\x01\x12l\n" +
-	"\fverification\x18\x04 \x01(\x0e2H.agentgateway.dev.resource.BackendPolicySpec.BackendTLS.VerificationModeR\fverification\x12\x1f\n" +
+	"\x04root\x18\x03 \x01(\fH\x02R\x04root\x88\x01\x01\x12b\n" +
+	"\fverification\x18\x04 \x01(\x0e2>.taegis.resource.BackendPolicySpec.BackendTLS.VerificationModeR\fverification\x12\x1f\n" +
 	"\bhostname\x18\x05 \x01(\tH\x03R\bhostname\x88\x01\x01\x127\n" +
-	"\x18verify_subject_alt_names\x18\x06 \x03(\tR\x15verifySubjectAltNames\x123\n" +
-	"\x04alpn\x18\a \x01(\v2\x1f.agentgateway.dev.resource.AlpnR\x04alpn\x12e\n" +
-	"\x13key_exchange_groups\x18\b \x03(\x0e25.agentgateway.dev.resource.TLSConfig.KeyExchangeGroupR\x11keyExchangeGroups\x12x\n" +
-	"\x12certificate_source\x18\t \x01(\x0e2I.agentgateway.dev.resource.BackendPolicySpec.BackendTLS.CertificateSourceR\x11certificateSource\x12 \n" +
+	"\x18verify_subject_alt_names\x18\x06 \x03(\tR\x15verifySubjectAltNames\x12)\n" +
+	"\x04alpn\x18\a \x01(\v2\x15.taegis.resource.AlpnR\x04alpn\x12[\n" +
+	"\x13key_exchange_groups\x18\b \x03(\x0e2+.taegis.resource.TLSConfig.KeyExchangeGroupR\x11keyExchangeGroups\x12n\n" +
+	"\x12certificate_source\x18\t \x01(\x0e2?.taegis.resource.BackendPolicySpec.BackendTLS.CertificateSourceR\x11certificateSource\x12 \n" +
 	"\tcert_path\x18\n" +
 	" \x01(\tH\x04R\bcertPath\x88\x01\x01\x12\x1e\n" +
 	"\bkey_path\x18\v \x01(\tH\x05R\akeyPath\x88\x01\x01\x12 \n" +
@@ -21593,45 +21594,45 @@ const file_resource_proto_rawDesc = "" +
 	"_cert_pathB\v\n" +
 	"\t_key_pathB\f\n" +
 	"\n" +
-	"_root_pathJ\x04\b\r\x10\x0eR\x1fspiffe_additional_trust_domains\x1a\xba\x02\n" +
-	"\vBackendHTTP\x12^\n" +
-	"\aversion\x18\x01 \x01(\x0e2D.agentgateway.dev.resource.BackendPolicySpec.BackendHTTP.HttpVersionR\aversion\x12B\n" +
+	"_root_pathJ\x04\b\r\x10\x0eR\x1fspiffe_additional_trust_domains\x1a\xb0\x02\n" +
+	"\vBackendHTTP\x12T\n" +
+	"\aversion\x18\x01 \x01(\x0e2:.taegis.resource.BackendPolicySpec.BackendHTTP.HttpVersionR\aversion\x12B\n" +
 	"\x0frequest_timeout\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0erequestTimeout\x12Q\n" +
 	"\x17max_connection_duration\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\x15maxConnectionDuration\"4\n" +
 	"\vHttpVersion\x12\x0f\n" +
 	"\vUNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05HTTP1\x10\x01\x12\t\n" +
-	"\x05HTTP2\x10\x02\x1a\x9d\x02\n" +
-	"\rBackendTunnel\x12A\n" +
-	"\x05proxy\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x05proxy\x12U\n" +
-	"\x0finline_policies\x18\x02 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12S\n" +
-	"\x04mode\x18\x03 \x01(\x0e2?.agentgateway.dev.resource.BackendPolicySpec.BackendTunnel.ModeR\x04mode\"\x1d\n" +
+	"\x05HTTP2\x10\x02\x1a\xff\x01\n" +
+	"\rBackendTunnel\x127\n" +
+	"\x05proxy\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x05proxy\x12K\n" +
+	"\x0finline_policies\x18\x02 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12I\n" +
+	"\x04mode\x18\x03 \x01(\x0e25.taegis.resource.BackendPolicySpec.BackendTunnel.ModeR\x04mode\"\x1d\n" +
 	"\x04Mode\x12\b\n" +
 	"\x04AUTO\x10\x00\x12\v\n" +
-	"\aCONNECT\x10\x01\x1a\x9a\x01\n" +
+	"\aCONNECT\x10\x01\x1a\x90\x01\n" +
 	"\n" +
-	"BackendTCP\x12H\n" +
-	"\tkeepalive\x18\x01 \x01(\v2*.agentgateway.dev.resource.KeepaliveConfigR\tkeepalive\x12B\n" +
+	"BackendTCP\x12>\n" +
+	"\tkeepalive\x18\x01 \x01(\v2 .taegis.resource.KeepaliveConfigR\tkeepalive\x12B\n" +
 	"\x0fconnect_timeout\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\x0econnectTimeout\x1aV\n" +
 	"\x10McpAuthorization\x12\x14\n" +
 	"\x05allow\x18\x01 \x03(\tR\x05allow\x12\x12\n" +
 	"\x04deny\x18\x02 \x03(\tR\x04deny\x12\x18\n" +
-	"\arequire\x18\x03 \x03(\tR\arequire\x1a\xd0\b\n" +
+	"\arequire\x18\x03 \x03(\tR\arequire\x1a\x94\b\n" +
 	"\x11McpAuthentication\x12\x16\n" +
 	"\x06issuer\x18\x01 \x01(\tR\x06issuer\x12\x1c\n" +
 	"\taudiences\x18\x02 \x03(\tR\taudiences\x12\x1f\n" +
 	"\vjwks_inline\x18\x03 \x01(\tR\n" +
-	"jwksInline\x12a\n" +
-	"\bprovider\x18\x04 \x01(\x0e2E.agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.McpIDPR\bprovider\x12|\n" +
-	"\x11resource_metadata\x18\x05 \x01(\v2O.agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadataR\x10resourceMetadata\x12W\n" +
-	"\x04mode\x18\x06 \x01(\x0e2C.agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ModeR\x04mode\x12e\n" +
-	"\x16jwt_validation_options\x18\a \x01(\v2/.agentgateway.dev.resource.JWTValidationOptionsR\x14jwtValidationOptions\x12g\n" +
-	"\x16authorization_location\x18\b \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\x12 \n" +
+	"jwksInline\x12W\n" +
+	"\bprovider\x18\x04 \x01(\x0e2;.taegis.resource.BackendPolicySpec.McpAuthentication.McpIDPR\bprovider\x12r\n" +
+	"\x11resource_metadata\x18\x05 \x01(\v2E.taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadataR\x10resourceMetadata\x12M\n" +
+	"\x04mode\x18\x06 \x01(\x0e29.taegis.resource.BackendPolicySpec.McpAuthentication.ModeR\x04mode\x12[\n" +
+	"\x16jwt_validation_options\x18\a \x01(\v2%.taegis.resource.JWTValidationOptionsR\x14jwtValidationOptions\x12]\n" +
+	"\x16authorization_location\x18\b \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\x12 \n" +
 	"\tclient_id\x18\t \x01(\tH\x00R\bclientId\x88\x01\x01\x12(\n" +
 	"\rclient_secret\x18\n" +
-	" \x01(\tH\x01R\fclientSecret\x88\x01\x01\x1a\xd6\x01\n" +
-	"\x10ResourceMetadata\x12p\n" +
-	"\x05extra\x18\x01 \x03(\v2Z.agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntryR\x05extra\x1aP\n" +
+	" \x01(\tH\x01R\fclientSecret\x88\x01\x01\x1a\xcc\x01\n" +
+	"\x10ResourceMetadata\x12f\n" +
+	"\x05extra\x18\x01 \x03(\v2P.taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntryR\x05extra\x1aP\n" +
 	"\n" +
 	"ExtraEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
@@ -21652,19 +21653,19 @@ const file_resource_proto_rawDesc = "" +
 	"PERMISSIVE\x10\x02B\f\n" +
 	"\n" +
 	"_client_idB\x10\n" +
-	"\x0e_client_secret\x1a\xea\n" +
+	"\x0e_client_secret\x1a\x90\n" +
 	"\n" +
-	"\rMcpGuardrails\x12d\n" +
+	"\rMcpGuardrails\x12Z\n" +
 	"\n" +
-	"processors\x18\x03 \x03(\v2D.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.ProcessorR\n" +
-	"processors\x1a\xaf\x04\n" +
-	"\x06Remote\x12C\n" +
-	"\x06target\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x06target\x12i\n" +
-	"\ffailure_mode\x18\x02 \x01(\x0e2F.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.FailureModeR\vfailureMode\x12k\n" +
-	"\bmetadata\x18\x03 \x03(\v2O.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.MetadataEntryR\bmetadata\x126\n" +
+	"processors\x18\x03 \x03(\v2:.taegis.resource.BackendPolicySpec.McpGuardrails.ProcessorR\n" +
+	"processors\x1a\x87\x04\n" +
+	"\x06Remote\x129\n" +
+	"\x06target\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x06target\x12_\n" +
+	"\ffailure_mode\x18\x02 \x01(\x0e2<.taegis.resource.BackendPolicySpec.McpGuardrails.FailureModeR\vfailureMode\x12a\n" +
+	"\bmetadata\x18\x03 \x03(\v2E.taegis.resource.BackendPolicySpec.McpGuardrails.Remote.MetadataEntryR\bmetadata\x126\n" +
 	"\x17allowed_request_headers\x18\x04 \x03(\tR\x15allowedRequestHeaders\x12<\n" +
-	"\x1adisallowed_request_headers\x18\x05 \x03(\tR\x18disallowedRequestHeaders\x12U\n" +
-	"\x0finline_policies\x18\x06 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x1a;\n" +
+	"\x1adisallowed_request_headers\x18\x05 \x03(\tR\x18disallowedRequestHeaders\x12K\n" +
+	"\x0finline_policies\x18\x06 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\x81\x01\n" +
@@ -21675,16 +21676,16 @@ const file_resource_proto_rawDesc = "" +
 	"\ttransform\x18\x03 \x01(\tH\x00R\ttransformB\b\n" +
 	"\x06actionB\f\n" +
 	"\n" +
-	"_condition\x1a\xc4\x03\n" +
-	"\tProcessor\x12[\n" +
-	"\x06remote\x18\x01 \x01(\v2A.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.RemoteH\x00R\x06remote\x12g\n" +
+	"_condition\x1a\x9c\x03\n" +
+	"\tProcessor\x12Q\n" +
+	"\x06remote\x18\x01 \x01(\v27.taegis.resource.BackendPolicySpec.McpGuardrails.RemoteH\x00R\x06remote\x12]\n" +
 	"\n" +
-	"expression\x18\x03 \x01(\v2E.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.ExpressionH\x00R\n" +
-	"expression\x12k\n" +
-	"\amethods\x18\x02 \x03(\v2Q.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntryR\amethods\x1a|\n" +
+	"expression\x18\x03 \x01(\v2;.taegis.resource.BackendPolicySpec.McpGuardrails.ExpressionH\x00R\n" +
+	"expression\x12a\n" +
+	"\amethods\x18\x02 \x03(\v2G.taegis.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntryR\amethods\x1ar\n" +
 	"\fMethodsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12V\n" +
-	"\x05value\x18\x02 \x01(\x0e2@.agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.PhaseR\x05value:\x028\x01B\x06\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12L\n" +
+	"\x05value\x18\x02 \x01(\x0e26.taegis.resource.BackendPolicySpec.McpGuardrails.PhaseR\x05value:\x028\x01B\x06\n" +
 	"\x04kind\"5\n" +
 	"\x05Phase\x12\a\n" +
 	"\x03OFF\x10\x00\x12\v\n" +
@@ -21699,36 +21700,36 @@ const file_resource_proto_rawDesc = "" +
 	"\x04host\x18\x01 \x01(\tR\x04host\x12\x12\n" +
 	"\x04port\x18\x02 \x01(\x05R\x04port\x12\x1b\n" +
 	"\tunix_path\x18\x03 \x01(\tR\bunixPath\"\x15\n" +
-	"\x13DynamicForwardProxy\"h\n" +
+	"\x13DynamicForwardProxy\"^\n" +
 	"\n" +
-	"AwsBackend\x12O\n" +
+	"AwsBackend\x12E\n" +
 	"\n" +
-	"agent_core\x18\x01 \x01(\v2..agentgateway.dev.resource.AwsAgentCoreBackendH\x00R\tagentCoreB\t\n" +
+	"agent_core\x18\x01 \x01(\v2$.taegis.resource.AwsAgentCoreBackendH\x00R\tagentCoreB\t\n" +
 	"\aservice\"r\n" +
 	"\x13AwsAgentCoreBackend\x12*\n" +
 	"\x11agent_runtime_arn\x18\x01 \x01(\tR\x0fagentRuntimeArn\x12!\n" +
 	"\tqualifier\x18\x02 \x01(\tH\x00R\tqualifier\x88\x01\x01B\f\n" +
 	"\n" +
-	"_qualifier\"\xc7&\n" +
-	"\tAIBackend\x12[\n" +
-	"\x0fprovider_groups\x18\x01 \x03(\v22.agentgateway.dev.resource.AIBackend.ProviderGroupR\x0eproviderGroups\x1a6\n" +
+	"_qualifier\"\xcc$\n" +
+	"\tAIBackend\x12Q\n" +
+	"\x0fprovider_groups\x18\x01 \x03(\v2(.taegis.resource.AIBackend.ProviderGroupR\x0eproviderGroups\x1a6\n" +
 	"\fHostOverride\x12\x12\n" +
 	"\x04host\x18\x01 \x01(\tR\x04host\x12\x12\n" +
-	"\x04port\x18\x02 \x01(\x05R\x04port\x1a\x8b\x05\n" +
+	"\x04port\x18\x02 \x01(\x05R\x04port\x1a\xd9\x04\n" +
 	"\x06OpenAI\x12\x19\n" +
-	"\x05model\x18\x01 \x01(\tH\x00R\x05model\x88\x01\x01\x12V\n" +
+	"\x05model\x18\x01 \x01(\tH\x00R\x05model\x88\x01\x01\x12L\n" +
 	"\n" +
-	"moderation\x18\x02 \x01(\v26.agentgateway.dev.resource.AIBackend.OpenAI.ModerationR\n" +
-	"moderation\x1ax\n" +
+	"moderation\x18\x02 \x01(\v2,.taegis.resource.AIBackend.OpenAI.ModerationR\n" +
+	"moderation\x1an\n" +
 	"\n" +
 	"Moderation\x12\x14\n" +
-	"\x05model\x18\x01 \x01(\tR\x05model\x12T\n" +
-	"\x06policy\x18\x02 \x01(\v2<.agentgateway.dev.resource.AIBackend.OpenAI.ModerationPolicyR\x06policy\x1a\xbc\x01\n" +
-	"\x10ModerationPolicy\x12R\n" +
-	"\x05input\x18\x01 \x01(\v2<.agentgateway.dev.resource.AIBackend.OpenAI.ModerationConfigR\x05input\x12T\n" +
-	"\x06output\x18\x02 \x01(\v2<.agentgateway.dev.resource.AIBackend.OpenAI.ModerationConfigR\x06output\x1ab\n" +
-	"\x10ModerationConfig\x12N\n" +
-	"\x04mode\x18\x01 \x01(\x0e2:.agentgateway.dev.resource.AIBackend.OpenAI.ModerationModeR\x04mode\"g\n" +
+	"\x05model\x18\x01 \x01(\tR\x05model\x12J\n" +
+	"\x06policy\x18\x02 \x01(\v22.taegis.resource.AIBackend.OpenAI.ModerationPolicyR\x06policy\x1a\xa8\x01\n" +
+	"\x10ModerationPolicy\x12H\n" +
+	"\x05input\x18\x01 \x01(\v22.taegis.resource.AIBackend.OpenAI.ModerationConfigR\x05input\x12J\n" +
+	"\x06output\x18\x02 \x01(\v22.taegis.resource.AIBackend.OpenAI.ModerationConfigR\x06output\x1aX\n" +
+	"\x10ModerationConfig\x12D\n" +
+	"\x04mode\x18\x01 \x01(\x0e20.taegis.resource.AIBackend.OpenAI.ModerationModeR\x04mode\"g\n" +
 	"\x0eModerationMode\x12\x1f\n" +
 	"\x1bMODERATION_MODE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15MODERATION_MODE_SCORE\x10\x01\x12\x19\n" +
@@ -21753,13 +21754,13 @@ const file_resource_proto_rawDesc = "" +
 	"\x06_model\x1a0\n" +
 	"\tAnthropic\x12\x19\n" +
 	"\x05model\x18\x01 \x01(\tH\x00R\x05model\x88\x01\x01B\b\n" +
-	"\x06_model\x1a\xd0\x02\n" +
+	"\x06_model\x1a\xc6\x02\n" +
 	"\aBedrock\x12\x19\n" +
 	"\x05model\x18\x01 \x01(\tH\x00R\x05model\x88\x01\x01\x12\x16\n" +
 	"\x06region\x18\x02 \x01(\tR\x06region\x126\n" +
 	"\x14guardrail_identifier\x18\x03 \x01(\tH\x01R\x13guardrailIdentifier\x88\x01\x01\x120\n" +
-	"\x11guardrail_version\x18\x04 \x01(\tH\x02R\x10guardrailVersion\x88\x01\x01\x12o\n" +
-	"\x13endpoint_preference\x18\x05 \x01(\x0e2>.agentgateway.dev.resource.AIBackend.BedrockEndpointPreferenceR\x12endpointPreferenceB\b\n" +
+	"\x11guardrail_version\x18\x04 \x01(\tH\x02R\x10guardrailVersion\x88\x01\x01\x12e\n" +
+	"\x13endpoint_preference\x18\x05 \x01(\x0e24.taegis.resource.AIBackend.BedrockEndpointPreferenceR\x12endpointPreferenceB\b\n" +
 	"\x06_modelB\x17\n" +
 	"\x15_guardrail_identifierB\x14\n" +
 	"\x12_guardrail_version\x1a\xb5\x01\n" +
@@ -21771,60 +21772,59 @@ const file_resource_proto_rawDesc = "" +
 	"\fproject_name\x18\x04 \x01(\tH\x02R\vprojectName\x88\x01\x01B\b\n" +
 	"\x06_modelB\x0e\n" +
 	"\f_api_versionB\x0f\n" +
-	"\r_project_name\x1a\x9d\x02\n" +
+	"\r_project_name\x1a\x93\x02\n" +
 	"\x05Azure\x12#\n" +
-	"\rresource_name\x18\x01 \x01(\tR\fresourceName\x12[\n" +
-	"\rresource_type\x18\x02 \x01(\x0e26.agentgateway.dev.resource.AIBackend.AzureResourceTypeR\fresourceType\x12\x19\n" +
+	"\rresource_name\x18\x01 \x01(\tR\fresourceName\x12Q\n" +
+	"\rresource_type\x18\x02 \x01(\x0e2,.taegis.resource.AIBackend.AzureResourceTypeR\fresourceType\x12\x19\n" +
 	"\x05model\x18\x03 \x01(\tH\x00R\x05model\x88\x01\x01\x12$\n" +
 	"\vapi_version\x18\x04 \x01(\tH\x01R\n" +
 	"apiVersion\x88\x01\x01\x12&\n" +
 	"\fproject_name\x18\x05 \x01(\tH\x02R\vprojectName\x88\x01\x01B\b\n" +
 	"\x06_modelB\x0e\n" +
 	"\f_api_versionB\x0f\n" +
-	"\r_project_name\x1a\x85\x01\n" +
-	"\x14ProviderFormatConfig\x12K\n" +
-	"\x06format\x18\x01 \x01(\x0e23.agentgateway.dev.resource.AIBackend.ProviderFormatR\x06format\x12\x17\n" +
+	"\r_project_name\x1a{\n" +
+	"\x14ProviderFormatConfig\x12A\n" +
+	"\x06format\x18\x01 \x01(\x0e2).taegis.resource.AIBackend.ProviderFormatR\x06format\x12\x17\n" +
 	"\x04path\x18\x02 \x01(\tH\x00R\x04path\x88\x01\x01B\a\n" +
-	"\x05_path\x1a\xca\x01\n" +
-	"\x06Custom\x12S\n" +
-	"\aformats\x18\x01 \x03(\v29.agentgateway.dev.resource.AIBackend.ProviderFormatConfigR\aformats\x12\x19\n" +
+	"\x05_path\x1a\xc0\x01\n" +
+	"\x06Custom\x12I\n" +
+	"\aformats\x18\x01 \x03(\v2/.taegis.resource.AIBackend.ProviderFormatConfigR\aformats\x12\x19\n" +
 	"\x05model\x18\x02 \x01(\tH\x00R\x05model\x88\x01\x01\x120\n" +
 	"\x11provider_override\x18\x03 \x01(\tH\x01R\x10providerOverride\x88\x01\x01B\b\n" +
 	"\x06_modelB\x14\n" +
-	"\x12_provider_override\x1a\xdc\n" +
-	"\n" +
+	"\x12_provider_override\x1a\xd0\t\n" +
 	"\bProvider\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12V\n" +
-	"\rhost_override\x18\x02 \x01(\v21.agentgateway.dev.resource.AIBackend.HostOverrideR\fhostOverride\x12(\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12L\n" +
+	"\rhost_override\x18\x02 \x01(\v2'.taegis.resource.AIBackend.HostOverrideR\fhostOverride\x12(\n" +
 	"\rpath_override\x18\x03 \x01(\tH\x01R\fpathOverride\x88\x01\x01\x12$\n" +
 	"\vpath_prefix\x18\f \x01(\tH\x02R\n" +
 	"pathPrefix\x88\x01\x01\x12\x1e\n" +
 	"\bbase_url\x18\x11 \x01(\tH\x03R\abaseUrl\x88\x01\x01\x12*\n" +
-	"\x0emodel_override\x18\x12 \x01(\tH\x04R\rmodelOverride\x88\x01\x01\x12V\n" +
-	"\x10provider_backend\x18\x0e \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x0fproviderBackend\x12E\n" +
-	"\x06openai\x18\x04 \x01(\v2+.agentgateway.dev.resource.AIBackend.OpenAIH\x00R\x06openai\x12E\n" +
-	"\x06gemini\x18\x05 \x01(\v2+.agentgateway.dev.resource.AIBackend.GeminiH\x00R\x06gemini\x12E\n" +
-	"\x06vertex\x18\x06 \x01(\v2+.agentgateway.dev.resource.AIBackend.VertexH\x00R\x06vertex\x12N\n" +
-	"\tanthropic\x18\a \x01(\v2..agentgateway.dev.resource.AIBackend.AnthropicH\x00R\tanthropic\x12H\n" +
-	"\abedrock\x18\b \x01(\v2,.agentgateway.dev.resource.AIBackend.BedrockH\x00R\abedrock\x12T\n" +
-	"\vazureopenai\x18\v \x01(\v20.agentgateway.dev.resource.AIBackend.AzureOpenAIH\x00R\vazureopenai\x12B\n" +
-	"\x05azure\x18\r \x01(\v2*.agentgateway.dev.resource.AIBackend.AzureH\x00R\x05azure\x12E\n" +
-	"\x06custom\x18\x0f \x01(\v2+.agentgateway.dev.resource.AIBackend.CustomH\x00R\x06custom\x12^\n" +
-	"\x0fprovider_preset\x18\x10 \x01(\x0e23.agentgateway.dev.resource.AIBackend.ProviderPresetH\x00R\x0eproviderPreset\x12H\n" +
-	"\acopilot\x18\x13 \x01(\v2,.agentgateway.dev.resource.AIBackend.CopilotH\x00R\acopilot\x12Q\n" +
+	"\x0emodel_override\x18\x12 \x01(\tH\x04R\rmodelOverride\x88\x01\x01\x12L\n" +
+	"\x10provider_backend\x18\x0e \x01(\v2!.taegis.resource.BackendReferenceR\x0fproviderBackend\x12;\n" +
+	"\x06openai\x18\x04 \x01(\v2!.taegis.resource.AIBackend.OpenAIH\x00R\x06openai\x12;\n" +
+	"\x06gemini\x18\x05 \x01(\v2!.taegis.resource.AIBackend.GeminiH\x00R\x06gemini\x12;\n" +
+	"\x06vertex\x18\x06 \x01(\v2!.taegis.resource.AIBackend.VertexH\x00R\x06vertex\x12D\n" +
+	"\tanthropic\x18\a \x01(\v2$.taegis.resource.AIBackend.AnthropicH\x00R\tanthropic\x12>\n" +
+	"\abedrock\x18\b \x01(\v2\".taegis.resource.AIBackend.BedrockH\x00R\abedrock\x12J\n" +
+	"\vazureopenai\x18\v \x01(\v2&.taegis.resource.AIBackend.AzureOpenAIH\x00R\vazureopenai\x128\n" +
+	"\x05azure\x18\r \x01(\v2 .taegis.resource.AIBackend.AzureH\x00R\x05azure\x12;\n" +
+	"\x06custom\x18\x0f \x01(\v2!.taegis.resource.AIBackend.CustomH\x00R\x06custom\x12T\n" +
+	"\x0fprovider_preset\x18\x10 \x01(\x0e2).taegis.resource.AIBackend.ProviderPresetH\x00R\x0eproviderPreset\x12>\n" +
+	"\acopilot\x18\x13 \x01(\v2\".taegis.resource.AIBackend.CopilotH\x00R\acopilot\x12G\n" +
 	"\n" +
-	"databricks\x18\x14 \x01(\v2/.agentgateway.dev.resource.AIBackend.DatabricksH\x00R\n" +
-	"databricks\x12U\n" +
+	"databricks\x18\x14 \x01(\v2%.taegis.resource.AIBackend.DatabricksH\x00R\n" +
+	"databricks\x12K\n" +
 	"\x0finline_policies\x18\n" +
-	" \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePoliciesB\n" +
+	" \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePoliciesB\n" +
 	"\n" +
 	"\bproviderB\x10\n" +
 	"\x0e_path_overrideB\x0e\n" +
 	"\f_path_prefixB\v\n" +
 	"\t_base_urlB\x11\n" +
-	"\x0f_model_override\x1a\\\n" +
-	"\rProviderGroup\x12K\n" +
-	"\tproviders\x18\x01 \x03(\v2-.agentgateway.dev.resource.AIBackend.ProviderR\tproviders\"\xdb\x01\n" +
+	"\x0f_model_override\x1aR\n" +
+	"\rProviderGroup\x12A\n" +
+	"\tproviders\x18\x01 \x03(\v2#.taegis.resource.AIBackend.ProviderR\tproviders\"\xdb\x01\n" +
 	"\x19BedrockEndpointPreference\x121\n" +
 	"-BEDROCK_ENDPOINT_PREFERENCE_RUNTIME_PREFERRED\x10\x00\x12+\n" +
 	"'BEDROCK_ENDPOINT_PREFERENCE_MANTLE_ONLY\x10\x01\x12,\n" +
@@ -21877,14 +21877,14 @@ const file_resource_proto_rawDesc = "" +
 	"\x1aPROVIDER_PRESET_PERPLEXITY\x10\x0f\x12\x1c\n" +
 	"\x18PROVIDER_PRESET_TYPESAFE\x10\x10\x12\x1a\n" +
 	"\x16PROVIDER_PRESET_NEBIUS\x10\x11\x12\x1d\n" +
-	"\x19PROVIDER_PRESET_COREWEAVE\x10\x12\"\xb9\x04\n" +
+	"\x19PROVIDER_PRESET_COREWEAVE\x10\x12\"\x91\x04\n" +
 	"\n" +
-	"MCPBackend\x12>\n" +
-	"\atargets\x18\x02 \x03(\v2$.agentgateway.dev.resource.MCPTargetR\atargets\x12W\n" +
-	"\rstateful_mode\x18\x03 \x01(\x0e22.agentgateway.dev.resource.MCPBackend.StatefulModeR\fstatefulMode\x12Q\n" +
-	"\vprefix_mode\x18\x04 \x01(\x0e20.agentgateway.dev.resource.MCPBackend.PrefixModeR\n" +
-	"prefixMode\x12T\n" +
-	"\ffailure_mode\x18\x05 \x01(\x0e21.agentgateway.dev.resource.MCPBackend.FailureModeR\vfailureMode\x12D\n" +
+	"MCPBackend\x124\n" +
+	"\atargets\x18\x02 \x03(\v2\x1a.taegis.resource.MCPTargetR\atargets\x12M\n" +
+	"\rstateful_mode\x18\x03 \x01(\x0e2(.taegis.resource.MCPBackend.StatefulModeR\fstatefulMode\x12G\n" +
+	"\vprefix_mode\x18\x04 \x01(\x0e2&.taegis.resource.MCPBackend.PrefixModeR\n" +
+	"prefixMode\x12J\n" +
+	"\ffailure_mode\x18\x05 \x01(\x0e2'.taegis.resource.MCPBackend.FailureModeR\vfailureMode\x12D\n" +
 	"\x0esse_keep_alive\x18\x06 \x01(\v2\x19.google.protobuf.DurationH\x00R\fsseKeepAlive\x88\x01\x01\"+\n" +
 	"\fStatefulMode\x12\f\n" +
 	"\bSTATEFUL\x10\x00\x12\r\n" +
@@ -21898,15 +21898,15 @@ const file_resource_proto_rawDesc = "" +
 	"\vFailureMode\x12\x0f\n" +
 	"\vFAIL_CLOSED\x10\x00\x12\r\n" +
 	"\tFAIL_OPEN\x10\x01B\x11\n" +
-	"\x0f_sse_keep_alive\"\x8b\x03\n" +
+	"\x0f_sse_keep_alive\"\xed\x02\n" +
 	"\tMCPTarget\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12E\n" +
-	"\abackend\x18\x02 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\abackend\x12\x12\n" +
-	"\x04path\x18\x03 \x01(\tR\x04path\x12I\n" +
-	"\bprotocol\x18\x04 \x01(\x0e2-.agentgateway.dev.resource.MCPTarget.ProtocolR\bprotocol\x12!\n" +
-	"\tcondition\x18\x05 \x01(\tH\x00R\tcondition\x88\x01\x01\x12K\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12;\n" +
+	"\abackend\x18\x02 \x01(\v2!.taegis.resource.BackendReferenceR\abackend\x12\x12\n" +
+	"\x04path\x18\x03 \x01(\tR\x04path\x12?\n" +
+	"\bprotocol\x18\x04 \x01(\x0e2#.taegis.resource.MCPTarget.ProtocolR\bprotocol\x12!\n" +
+	"\tcondition\x18\x05 \x01(\tH\x00R\tcondition\x88\x01\x01\x12A\n" +
 	"\n" +
-	"list_cache\x18\x06 \x01(\v2'.agentgateway.dev.resource.MCPListCacheH\x01R\tlistCache\x88\x01\x01\"7\n" +
+	"list_cache\x18\x06 \x01(\v2\x1d.taegis.resource.MCPListCacheH\x01R\tlistCache\x88\x01\x01\"7\n" +
 	"\bProtocol\x12\r\n" +
 	"\tUNDEFINED\x10\x00\x12\a\n" +
 	"\x03SSE\x10\x01\x12\x13\n" +
@@ -21916,11 +21916,11 @@ const file_resource_proto_rawDesc = "" +
 	"\v_list_cache\"M\n" +
 	"\fMCPListCache\x12+\n" +
 	"\x03ttl\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\x03ttl\x12\x10\n" +
-	"\x03key\x18\x02 \x01(\tR\x03key\"\xe8\x02\n" +
-	"\x10BackendReference\x12O\n" +
-	"\aservice\x18\x01 \x01(\v23.agentgateway.dev.resource.BackendReference.ServiceH\x00R\aservice\x12\x1a\n" +
-	"\abackend\x18\x02 \x01(\tH\x00R\abackend\x12L\n" +
-	"\x06inline\x18\x04 \x01(\v22.agentgateway.dev.resource.BackendReference.InlineH\x00R\x06inline\x12\x12\n" +
+	"\x03key\x18\x02 \x01(\tR\x03key\"\xd4\x02\n" +
+	"\x10BackendReference\x12E\n" +
+	"\aservice\x18\x01 \x01(\v2).taegis.resource.BackendReference.ServiceH\x00R\aservice\x12\x1a\n" +
+	"\abackend\x18\x02 \x01(\tH\x00R\abackend\x12B\n" +
+	"\x06inline\x18\x04 \x01(\v2(.taegis.resource.BackendReference.InlineH\x00R\x06inline\x12\x12\n" +
 	"\x04port\x18\x03 \x01(\rR\x04port\x1aC\n" +
 	"\aService\x12\x1c\n" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x1a\n" +
@@ -21930,20 +21930,20 @@ const file_resource_proto_rawDesc = "" +
 	"\x04port\x18\x02 \x01(\rR\x04portB\x06\n" +
 	"\x04kind\"$\n" +
 	"\x04Alpn\x12\x1c\n" +
-	"\tprotocols\x18\x01 \x03(\tR\tprotocols\"\xa2\x06\n" +
+	"\tprotocols\x18\x01 \x03(\tR\tprotocols\"\xfa\x05\n" +
 	"\x0fOAuthClientAuth\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12(\n" +
-	"\rclient_secret\x18\x02 \x01(\tH\x00R\fclientSecret\x88\x01\x01\x12I\n" +
-	"\x06method\x18\x03 \x01(\x0e21.agentgateway.dev.resource.OAuthClientAuth.MethodR\x06method\x12`\n" +
-	"\x0fprivate_key_jwt\x18\x04 \x01(\v28.agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwtR\rprivateKeyJwt\x1a\xa7\x03\n" +
+	"\rclient_secret\x18\x02 \x01(\tH\x00R\fclientSecret\x88\x01\x01\x12?\n" +
+	"\x06method\x18\x03 \x01(\x0e2'.taegis.resource.OAuthClientAuth.MethodR\x06method\x12V\n" +
+	"\x0fprivate_key_jwt\x18\x04 \x01(\v2..taegis.resource.OAuthClientAuth.PrivateKeyJwtR\rprivateKeyJwt\x1a\x93\x03\n" +
 	"\rPrivateKeyJwt\x12\x1f\n" +
 	"\vsigning_key\x18\x01 \x01(\tR\n" +
-	"signingKey\x12:\n" +
-	"\x03alg\x18\x02 \x01(\x0e2(.agentgateway.dev.resource.JwtSigningAlgR\x03alg\x12\x15\n" +
+	"signingKey\x120\n" +
+	"\x03alg\x18\x02 \x01(\x0e2\x1e.taegis.resource.JwtSigningAlgR\x03alg\x12\x15\n" +
 	"\x03kid\x18\x03 \x01(\tH\x00R\x03kid\x88\x01\x01\x12-\n" +
 	"\x12assertion_audience\x18\x04 \x01(\tR\x11assertionAudience\x12 \n" +
-	"\vcertificate\x18\x05 \x01(\tR\vcertificate\x12y\n" +
-	"\x12certificate_header\x18\x06 \x01(\x0e2J.agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt.CertificateHeaderR\x11certificateHeader\"N\n" +
+	"\vcertificate\x18\x05 \x01(\tR\vcertificate\x12o\n" +
+	"\x12certificate_header\x18\x06 \x01(\x0e2@.taegis.resource.OAuthClientAuth.PrivateKeyJwt.CertificateHeaderR\x11certificateHeader\"N\n" +
 	"\x11CertificateHeader\x12\"\n" +
 	"\x1eCERTIFICATE_HEADER_UNSPECIFIED\x10\x00\x12\a\n" +
 	"\x03X5C\x10\x01\x12\f\n" +
@@ -21954,43 +21954,43 @@ const file_resource_proto_rawDesc = "" +
 	"\x13CLIENT_SECRET_BASIC\x10\x01\x12\x16\n" +
 	"\x12CLIENT_SECRET_POST\x10\x02\x12\x13\n" +
 	"\x0fPRIVATE_KEY_JWT\x10\x03B\x10\n" +
-	"\x0e_client_secret\"\xa1\x0e\n" +
-	"\x12OAuthTokenExchange\x12R\n" +
-	"\x0etoken_endpoint\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\rtokenEndpoint\x123\n" +
-	"\x13token_endpoint_path\x18\a \x01(\tH\x00R\x11tokenEndpointPath\x88\x01\x01\x12U\n" +
-	"\x0finline_policies\x18\x0f \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12V\n" +
+	"\x0e_client_secret\"\xa9\r\n" +
+	"\x12OAuthTokenExchange\x12H\n" +
+	"\x0etoken_endpoint\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\rtokenEndpoint\x123\n" +
+	"\x13token_endpoint_path\x18\a \x01(\tH\x00R\x11tokenEndpointPath\x88\x01\x01\x12K\n" +
+	"\x0finline_policies\x18\x0f \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12L\n" +
 	"\n" +
-	"grant_type\x18\t \x01(\x0e27.agentgateway.dev.resource.OAuthTokenExchange.GrantTypeR\tgrantType\x12\\\n" +
+	"grant_type\x18\t \x01(\x0e2-.taegis.resource.OAuthTokenExchange.GrantTypeR\tgrantType\x12R\n" +
 	"\rsubject_token\x18\n" +
-	" \x01(\v27.agentgateway.dev.resource.OAuthTokenExchange.TokenSpecR\fsubjectToken\x12Y\n" +
-	"\vactor_token\x18\v \x01(\v28.agentgateway.dev.resource.OAuthTokenExchange.ActorTokenR\n" +
+	" \x01(\v2-.taegis.resource.OAuthTokenExchange.TokenSpecR\fsubjectToken\x12O\n" +
+	"\vactor_token\x18\v \x01(\v2..taegis.resource.OAuthTokenExchange.ActorTokenR\n" +
 	"actorToken\x12\x1c\n" +
 	"\taudiences\x18\x02 \x03(\tR\taudiences\x12\x16\n" +
 	"\x06scopes\x18\x03 \x03(\tR\x06scopes\x12\x1c\n" +
 	"\tresources\x18\x04 \x03(\tR\tresources\x125\n" +
-	"\x14requested_token_type\x18\x05 \x01(\tH\x01R\x12requestedTokenType\x88\x01\x01\x12p\n" +
-	"\x11additional_params\x18\f \x03(\v2C.agentgateway.dev.resource.OAuthTokenExchange.AdditionalParamsEntryR\x10additionalParams\x12K\n" +
-	"\vclient_auth\x18\x06 \x01(\v2*.agentgateway.dev.resource.OAuthClientAuthR\n" +
-	"clientAuth\x12g\n" +
-	"\x16authorization_location\x18\r \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\x12N\n" +
-	"\x05cache\x18\x0e \x01(\v28.agentgateway.dev.resource.OAuthTokenExchange.TokenCacheR\x05cache\x120\n" +
-	"\x11translation_error\x18\x10 \x01(\tH\x02R\x10translationError\x88\x01\x01\x1at\n" +
-	"\tTokenSpec\x12H\n" +
-	"\x06source\x18\x01 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x06source\x12\x1d\n" +
+	"\x14requested_token_type\x18\x05 \x01(\tH\x01R\x12requestedTokenType\x88\x01\x01\x12f\n" +
+	"\x11additional_params\x18\f \x03(\v29.taegis.resource.OAuthTokenExchange.AdditionalParamsEntryR\x10additionalParams\x12A\n" +
+	"\vclient_auth\x18\x06 \x01(\v2 .taegis.resource.OAuthClientAuthR\n" +
+	"clientAuth\x12]\n" +
+	"\x16authorization_location\x18\r \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\x12D\n" +
+	"\x05cache\x18\x0e \x01(\v2..taegis.resource.OAuthTokenExchange.TokenCacheR\x05cache\x120\n" +
+	"\x11translation_error\x18\x10 \x01(\tH\x02R\x10translationError\x88\x01\x01\x1aj\n" +
+	"\tTokenSpec\x12>\n" +
+	"\x06source\x18\x01 \x01(\v2&.taegis.resource.AuthorizationLocationR\x06source\x12\x1d\n" +
 	"\n" +
-	"token_type\x18\x02 \x01(\tR\ttokenType\x1a\x9d\x01\n" +
+	"token_type\x18\x02 \x01(\tR\ttokenType\x1a\x93\x01\n" +
 	"\n" +
-	"ActorToken\x12H\n" +
-	"\x06source\x18\x01 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x06source\x12\x1d\n" +
+	"ActorToken\x12>\n" +
+	"\x06source\x18\x01 \x01(\v2&.taegis.resource.AuthorizationLocationR\x06source\x12\x1d\n" +
 	"\n" +
 	"token_type\x18\x02 \x01(\tR\ttokenType\x12&\n" +
 	"\x0fenforce_may_act\x18\x03 \x01(\bR\renforceMayAct\x1aC\n" +
 	"\x15AdditionalParamsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\x80\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\xf6\x01\n" +
 	"\n" +
-	"TokenCache\x12^\n" +
-	"\tin_memory\x18\x01 \x01(\v2A.agentgateway.dev.resource.OAuthTokenExchange.TokenCache.InMemoryR\binMemory\x1a\x91\x01\n" +
+	"TokenCache\x12T\n" +
+	"\tin_memory\x18\x01 \x01(\v27.taegis.resource.OAuthTokenExchange.TokenCache.InMemoryR\binMemory\x1a\x91\x01\n" +
 	"\bInMemory\x12$\n" +
 	"\vmax_entries\x18\x01 \x01(\rH\x00R\n" +
 	"maxEntries\x88\x01\x01\x12?\n" +
@@ -22005,97 +22005,97 @@ const file_resource_proto_rawDesc = "" +
 	"JWT_BEARER\x10\x02B\x16\n" +
 	"\x14_token_endpoint_pathB\x17\n" +
 	"\x15_requested_token_typeB\x14\n" +
-	"\x12_translation_error\"\xed\x06\n" +
-	"\x16OAuthClientCredentials\x12R\n" +
-	"\x0etoken_endpoint\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\rtokenEndpoint\x123\n" +
-	"\x13token_endpoint_path\x18\x02 \x01(\tH\x00R\x11tokenEndpointPath\x88\x01\x01\x12U\n" +
-	"\x0finline_policies\x18\x03 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12K\n" +
-	"\vclient_auth\x18\x04 \x01(\v2*.agentgateway.dev.resource.OAuthClientAuthR\n" +
+	"\x12_translation_error\"\xb1\x06\n" +
+	"\x16OAuthClientCredentials\x12H\n" +
+	"\x0etoken_endpoint\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\rtokenEndpoint\x123\n" +
+	"\x13token_endpoint_path\x18\x02 \x01(\tH\x00R\x11tokenEndpointPath\x88\x01\x01\x12K\n" +
+	"\x0finline_policies\x18\x03 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12A\n" +
+	"\vclient_auth\x18\x04 \x01(\v2 .taegis.resource.OAuthClientAuthR\n" +
 	"clientAuth\x12\x1c\n" +
 	"\taudiences\x18\x05 \x03(\tR\taudiences\x12\x16\n" +
 	"\x06scopes\x18\x06 \x03(\tR\x06scopes\x12\x1c\n" +
-	"\tresources\x18\a \x03(\tR\tresources\x12t\n" +
-	"\x11additional_params\x18\b \x03(\v2G.agentgateway.dev.resource.OAuthClientCredentials.AdditionalParamsEntryR\x10additionalParams\x12g\n" +
-	"\x16authorization_location\x18\t \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x15authorizationLocation\x12N\n" +
+	"\tresources\x18\a \x03(\tR\tresources\x12j\n" +
+	"\x11additional_params\x18\b \x03(\v2=.taegis.resource.OAuthClientCredentials.AdditionalParamsEntryR\x10additionalParams\x12]\n" +
+	"\x16authorization_location\x18\t \x01(\v2&.taegis.resource.AuthorizationLocationR\x15authorizationLocation\x12D\n" +
 	"\x05cache\x18\n" +
-	" \x01(\v28.agentgateway.dev.resource.OAuthTokenExchange.TokenCacheR\x05cache\x120\n" +
+	" \x01(\v2..taegis.resource.OAuthTokenExchange.TokenCacheR\x05cache\x120\n" +
 	"\x11translation_error\x18\v \x01(\tH\x01R\x10translationError\x88\x01\x01\x1aC\n" +
 	"\x15AdditionalParamsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x16\n" +
 	"\x14_token_endpoint_pathB\x14\n" +
-	"\x12_translation_error\"\xa1\t\n" +
-	"\x12CrossAppAccessAuth\x12c\n" +
-	"\x11identity_provider\x18\x01 \x01(\v26.agentgateway.dev.resource.CrossAppAccessAuth.EndpointR\x10identityProvider\x12z\n" +
-	"\x1dresource_authorization_server\x18\x02 \x01(\v26.agentgateway.dev.resource.CrossAppAccessAuth.EndpointR\x1bresourceAuthorizationServer\x12\x1a\n" +
+	"\x12_translation_error\"\xc7\b\n" +
+	"\x12CrossAppAccessAuth\x12Y\n" +
+	"\x11identity_provider\x18\x01 \x01(\v2,.taegis.resource.CrossAppAccessAuth.EndpointR\x10identityProvider\x12p\n" +
+	"\x1dresource_authorization_server\x18\x02 \x01(\v2,.taegis.resource.CrossAppAccessAuth.EndpointR\x1bresourceAuthorizationServer\x12\x1a\n" +
 	"\baudience\x18\x03 \x01(\tR\baudience\x12\x1c\n" +
 	"\tresources\x18\x04 \x03(\tR\tresources\x12\x16\n" +
-	"\x06scopes\x18\x05 \x03(\tR\x06scopes\x12N\n" +
-	"\x05cache\x18\x06 \x01(\v28.agentgateway.dev.resource.OAuthTokenExchange.TokenCacheR\x05cache\x12_\n" +
-	"\rsubject_token\x18\a \x01(\v2:.agentgateway.dev.resource.CrossAppAccessAuth.SubjectTokenR\fsubjectToken\x12k\n" +
-	"\x13access_token_scopes\x18\b \x01(\v2;.agentgateway.dev.resource.CrossAppAccessAuth.ScopeOverrideR\x11accessTokenScopes\x120\n" +
+	"\x06scopes\x18\x05 \x03(\tR\x06scopes\x12D\n" +
+	"\x05cache\x18\x06 \x01(\v2..taegis.resource.OAuthTokenExchange.TokenCacheR\x05cache\x12U\n" +
+	"\rsubject_token\x18\a \x01(\v20.taegis.resource.CrossAppAccessAuth.SubjectTokenR\fsubjectToken\x12a\n" +
+	"\x13access_token_scopes\x18\b \x01(\v21.taegis.resource.CrossAppAccessAuth.ScopeOverrideR\x11accessTokenScopes\x120\n" +
 	"\x11translation_error\x18\t \x01(\tH\x00R\x10translationError\x88\x01\x01\x1a'\n" +
 	"\rScopeOverride\x12\x16\n" +
-	"\x06values\x18\x01 \x03(\tR\x06values\x1a\xcf\x02\n" +
-	"\bEndpoint\x12R\n" +
-	"\x0etoken_endpoint\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\rtokenEndpoint\x123\n" +
-	"\x13token_endpoint_path\x18\x02 \x01(\tH\x00R\x11tokenEndpointPath\x88\x01\x01\x12K\n" +
-	"\vclient_auth\x18\x03 \x01(\v2*.agentgateway.dev.resource.OAuthClientAuthR\n" +
-	"clientAuth\x12U\n" +
-	"\x0finline_policies\x18\x04 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePoliciesB\x16\n" +
-	"\x14_token_endpoint_path\x1aw\n" +
-	"\fSubjectToken\x12H\n" +
-	"\x06source\x18\x01 \x01(\v20.agentgateway.dev.resource.AuthorizationLocationR\x06source\x12\x1d\n" +
+	"\x06values\x18\x01 \x03(\tR\x06values\x1a\xb1\x02\n" +
+	"\bEndpoint\x12H\n" +
+	"\x0etoken_endpoint\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\rtokenEndpoint\x123\n" +
+	"\x13token_endpoint_path\x18\x02 \x01(\tH\x00R\x11tokenEndpointPath\x88\x01\x01\x12A\n" +
+	"\vclient_auth\x18\x03 \x01(\v2 .taegis.resource.OAuthClientAuthR\n" +
+	"clientAuth\x12K\n" +
+	"\x0finline_policies\x18\x04 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePoliciesB\x16\n" +
+	"\x14_token_endpoint_path\x1am\n" +
+	"\fSubjectToken\x12>\n" +
+	"\x06source\x18\x01 \x01(\v2&.taegis.resource.AuthorizationLocationR\x06source\x12\x1d\n" +
 	"\n" +
 	"token_type\x18\x02 \x01(\tR\ttokenTypeB\x14\n" +
-	"\x12_translation_error\"\x99\x16\n" +
+	"\x12_translation_error\"\xc7\x14\n" +
 	"\n" +
 	"ModelRoute\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12!\n" +
-	"\flistener_key\x18\x02 \x01(\tR\vlistenerKey\x12A\n" +
-	"\x05match\x18\x03 \x01(\v2+.agentgateway.dev.resource.ModelRoute.MatchR\x05match\x12Y\n" +
-	"\rvirtual_model\x18\x04 \x01(\v22.agentgateway.dev.resource.ModelRoute.VirtualModelH\x00R\fvirtualModel\x12\\\n" +
-	"\x0econcrete_model\x18\x05 \x01(\v23.agentgateway.dev.resource.ModelRoute.ConcreteModelH\x00R\rconcreteModel\x12L\n" +
-	"\tai_policy\x18\x06 \x01(\v2/.agentgateway.dev.resource.BackendPolicySpec.AiR\baiPolicy\x12\x18\n" +
-	"\acreated\x18\a \x01(\x04R\acreated\x12W\n" +
-	"\rauthorization\x18\b \x01(\v21.agentgateway.dev.resource.TrafficPolicySpec.RBACR\rauthorization\x12\x1d\n" +
+	"\flistener_key\x18\x02 \x01(\tR\vlistenerKey\x127\n" +
+	"\x05match\x18\x03 \x01(\v2!.taegis.resource.ModelRoute.MatchR\x05match\x12O\n" +
+	"\rvirtual_model\x18\x04 \x01(\v2(.taegis.resource.ModelRoute.VirtualModelH\x00R\fvirtualModel\x12R\n" +
+	"\x0econcrete_model\x18\x05 \x01(\v2).taegis.resource.ModelRoute.ConcreteModelH\x00R\rconcreteModel\x12B\n" +
+	"\tai_policy\x18\x06 \x01(\v2%.taegis.resource.BackendPolicySpec.AiR\baiPolicy\x12\x18\n" +
+	"\acreated\x18\a \x01(\x04R\acreated\x12M\n" +
+	"\rauthorization\x18\b \x01(\v2'.taegis.resource.TrafficPolicySpec.RBACR\rauthorization\x12\x1d\n" +
 	"\n" +
 	"router_key\x18\t \x01(\tR\trouterKey\x1a\x1d\n" +
 	"\x05Match\x12\x14\n" +
-	"\x05model\x18\x01 \x01(\tR\x05model\x1a\xcd\r\n" +
-	"\fVirtualModel\x12Y\n" +
-	"\bweighted\x18\x01 \x01(\v2;.agentgateway.dev.resource.ModelRoute.VirtualModel.WeightedH\x00R\bweighted\x12b\n" +
-	"\vconditional\x18\x02 \x01(\v2>.agentgateway.dev.resource.ModelRoute.VirtualModel.ConditionalH\x00R\vconditional\x12Y\n" +
-	"\bfailover\x18\x03 \x01(\v2;.agentgateway.dev.resource.ModelRoute.VirtualModel.FailoverH\x00R\bfailover\x12V\n" +
-	"\acallout\x18\x04 \x01(\v2:.agentgateway.dev.resource.ModelRoute.VirtualModel.CalloutH\x00R\acallout\x1a\xdf\x01\n" +
-	"\bWeighted\x12\\\n" +
-	"\atargets\x18\x01 \x03(\v2B.agentgateway.dev.resource.ModelRoute.VirtualModel.Weighted.TargetR\atargets\x1au\n" +
+	"\x05model\x18\x01 \x01(\tR\x05model\x1a\xd5\f\n" +
+	"\fVirtualModel\x12O\n" +
+	"\bweighted\x18\x01 \x01(\v21.taegis.resource.ModelRoute.VirtualModel.WeightedH\x00R\bweighted\x12X\n" +
+	"\vconditional\x18\x02 \x01(\v24.taegis.resource.ModelRoute.VirtualModel.ConditionalH\x00R\vconditional\x12O\n" +
+	"\bfailover\x18\x03 \x01(\v21.taegis.resource.ModelRoute.VirtualModel.FailoverH\x00R\bfailover\x12L\n" +
+	"\acallout\x18\x04 \x01(\v20.taegis.resource.ModelRoute.VirtualModel.CalloutH\x00R\acallout\x1a\xd5\x01\n" +
+	"\bWeighted\x12R\n" +
+	"\atargets\x18\x01 \x03(\v28.taegis.resource.ModelRoute.VirtualModel.Weighted.TargetR\atargets\x1au\n" +
 	"\x06Target\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12\x16\n" +
 	"\x06weight\x18\x02 \x01(\rR\x06weight\x12\x18\n" +
 	"\ainvalid\x18\x03 \x01(\bR\ainvalid\x12\x19\n" +
 	"\x05route\x18\x04 \x01(\tH\x00R\x05route\x88\x01\x01B\b\n" +
-	"\x06_route\x1a\xef\x01\n" +
-	"\vConditional\x12_\n" +
-	"\atargets\x18\x01 \x03(\v2E.agentgateway.dev.resource.ModelRoute.VirtualModel.Conditional.TargetR\atargets\x1a\x7f\n" +
+	"\x06_route\x1a\xe5\x01\n" +
+	"\vConditional\x12U\n" +
+	"\atargets\x18\x01 \x03(\v2;.taegis.resource.ModelRoute.VirtualModel.Conditional.TargetR\atargets\x1a\x7f\n" +
 	"\x06Target\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12\x17\n" +
 	"\x04when\x18\x02 \x01(\tH\x00R\x04when\x88\x01\x01\x12\x18\n" +
 	"\ainvalid\x18\x03 \x01(\bR\ainvalid\x12\x19\n" +
 	"\x05route\x18\x04 \x01(\tH\x01R\x05route\x88\x01\x01B\a\n" +
 	"\x05_whenB\b\n" +
-	"\x06_route\x1aQ\n" +
-	"\bFailover\x12E\n" +
-	"\abackend\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\abackend\x1a\x98\x06\n" +
-	"\aCallout\x12C\n" +
-	"\x06target\x18\x01 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\x06target\x12U\n" +
-	"\x0finline_policies\x18\x02 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0einlinePolicies\x12\x17\n" +
-	"\x04path\x18\x03 \x01(\tH\x00R\x04path\x88\x01\x01\x12a\n" +
-	"\aheaders\x18\x04 \x03(\v2G.agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.HeadersEntryR\aheaders\x12\x17\n" +
-	"\x04body\x18\x05 \x01(\tH\x01R\x04body\x88\x01\x01\x12v\n" +
-	"\x0etransformation\x18\x06 \x03(\v2N.agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.TransformationEntryR\x0etransformation\x12*\n" +
-	"\x0efallback_model\x18\a \x01(\tH\x02R\rfallbackModel\x88\x01\x01\x12U\n" +
-	"\x05cache\x18\b \x01(\v2?.agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.CacheR\x05cache\x12*\n" +
+	"\x06_route\x1aG\n" +
+	"\bFailover\x12;\n" +
+	"\abackend\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\abackend\x1a\xe6\x05\n" +
+	"\aCallout\x129\n" +
+	"\x06target\x18\x01 \x01(\v2!.taegis.resource.BackendReferenceR\x06target\x12K\n" +
+	"\x0finline_policies\x18\x02 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0einlinePolicies\x12\x17\n" +
+	"\x04path\x18\x03 \x01(\tH\x00R\x04path\x88\x01\x01\x12W\n" +
+	"\aheaders\x18\x04 \x03(\v2=.taegis.resource.ModelRoute.VirtualModel.Callout.HeadersEntryR\aheaders\x12\x17\n" +
+	"\x04body\x18\x05 \x01(\tH\x01R\x04body\x88\x01\x01\x12l\n" +
+	"\x0etransformation\x18\x06 \x03(\v2D.taegis.resource.ModelRoute.VirtualModel.Callout.TransformationEntryR\x0etransformation\x12*\n" +
+	"\x0efallback_model\x18\a \x01(\tH\x02R\rfallbackModel\x88\x01\x01\x12K\n" +
+	"\x05cache\x18\b \x01(\v25.taegis.resource.TrafficPolicySpec.ExternalAuth.CacheR\x05cache\x12*\n" +
 	"\x0efallback_route\x18\t \x01(\tH\x03R\rfallbackRoute\x88\x01\x01\x1a:\n" +
 	"\fHeadersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -22107,13 +22107,13 @@ const file_resource_proto_rawDesc = "" +
 	"\x05_bodyB\x11\n" +
 	"\x0f_fallback_modelB\x11\n" +
 	"\x0f_fallback_routeB\t\n" +
-	"\arouting\x1a\x82\x04\n" +
-	"\rConcreteModel\x12n\n" +
-	"\x10model_visibility\x18\x01 \x01(\x0e2C.agentgateway.dev.resource.ModelRoute.ConcreteModel.ModelVisibilityR\x0fmodelVisibility\x12E\n" +
-	"\abackend\x18\x02 \x01(\v2+.agentgateway.dev.resource.BackendReferenceR\abackend\x12W\n" +
-	"\x10backend_policies\x18\x03 \x03(\v2,.agentgateway.dev.resource.BackendPolicySpecR\x0fbackendPolicies\x122\n" +
-	"\x12discovery_provider\x18\x04 \x01(\tH\x00R\x11discoveryProvider\x88\x01\x01\x12i\n" +
-	"\x19discovery_provider_config\x18\x05 \x01(\v2-.agentgateway.dev.resource.AIBackend.ProviderR\x17discoveryProviderConfig\"+\n" +
+	"\arouting\x1a\xda\x03\n" +
+	"\rConcreteModel\x12d\n" +
+	"\x10model_visibility\x18\x01 \x01(\x0e29.taegis.resource.ModelRoute.ConcreteModel.ModelVisibilityR\x0fmodelVisibility\x12;\n" +
+	"\abackend\x18\x02 \x01(\v2!.taegis.resource.BackendReferenceR\abackend\x12M\n" +
+	"\x10backend_policies\x18\x03 \x03(\v2\".taegis.resource.BackendPolicySpecR\x0fbackendPolicies\x122\n" +
+	"\x12discovery_provider\x18\x04 \x01(\tH\x00R\x11discoveryProvider\x88\x01\x01\x12_\n" +
+	"\x19discovery_provider_config\x18\x05 \x01(\v2#.taegis.resource.AIBackend.ProviderR\x17discoveryProviderConfig\"+\n" +
 	"\x0fModelVisibility\x12\n" +
 	"\n" +
 	"\x06PUBLIC\x10\x00\x12\f\n" +
@@ -22135,7 +22135,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x05RS512\x10\x03\x12\t\n" +
 	"\x05ES256\x10\x04\x12\t\n" +
 	"\x05ES384\x10\x05\x12\t\n" +
-	"\x05PS256\x10\x06B1Z/github.com/agentgateway/agentgateway/go/api;apib\x06proto3"
+	"\x05PS256\x10\x06B%Z#github.com/rickmwas/t-aegis/api;apib\x06proto3"
 
 var (
 	file_resource_proto_rawDescOnce sync.Once
@@ -22152,312 +22152,312 @@ func file_resource_proto_rawDescGZIP() []byte {
 var file_resource_proto_enumTypes = make([]protoimpl.EnumInfo, 64)
 var file_resource_proto_msgTypes = make([]protoimpl.MessageInfo, 242)
 var file_resource_proto_goTypes = []any{
-	(Protocol)(0),                                               // 0: agentgateway.dev.resource.Protocol
-	(JwtSigningAlg)(0),                                          // 1: agentgateway.dev.resource.JwtSigningAlg
-	(Bind_Protocol)(0),                                          // 2: agentgateway.dev.resource.Bind.Protocol
-	(Bind_TunnelProtocol)(0),                                    // 3: agentgateway.dev.resource.Bind.TunnelProtocol
-	(Bind_Mode)(0),                                              // 4: agentgateway.dev.resource.Bind.Mode
-	(Policy_Inheritance)(0),                                     // 5: agentgateway.dev.resource.Policy.Inheritance
-	(TLSConfig_CertificateSource)(0),                            // 6: agentgateway.dev.resource.TLSConfig.CertificateSource
-	(TLSConfig_TLSVersion)(0),                                   // 7: agentgateway.dev.resource.TLSConfig.TLSVersion
-	(TLSConfig_MTLSMode)(0),                                     // 8: agentgateway.dev.resource.TLSConfig.MTLSMode
-	(TLSConfig_CipherSuite)(0),                                  // 9: agentgateway.dev.resource.TLSConfig.CipherSuite
-	(TLSConfig_KeyExchangeGroup)(0),                             // 10: agentgateway.dev.resource.TLSConfig.KeyExchangeGroup
-	(FrontendPolicySpec_HTTP_HTTPHeaderCase)(0),                 // 11: agentgateway.dev.resource.FrontendPolicySpec.HTTP.HTTPHeaderCase
-	(FrontendPolicySpec_HTTP_Normalize)(0),                      // 12: agentgateway.dev.resource.FrontendPolicySpec.HTTP.Normalize
-	(FrontendPolicySpec_Logging_Preset)(0),                      // 13: agentgateway.dev.resource.FrontendPolicySpec.Logging.Preset
-	(FrontendPolicySpec_Logging_OtlpAccessLog_Protocol)(0),      // 14: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.Protocol
-	(FrontendPolicySpec_Tracing_Protocol)(0),                    // 15: agentgateway.dev.resource.FrontendPolicySpec.Tracing.Protocol
-	(FrontendPolicySpec_ProxyProtocol_Version)(0),               // 16: agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.Version
-	(FrontendPolicySpec_ProxyProtocol_Mode)(0),                  // 17: agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.Mode
-	(FrontendPolicySpec_Connect_Mode)(0),                        // 18: agentgateway.dev.resource.FrontendPolicySpec.Connect.Mode
-	(TrafficPolicySpec_PolicyPhase)(0),                          // 19: agentgateway.dev.resource.TrafficPolicySpec.PolicyPhase
-	(TrafficPolicySpec_RemoteRateLimit_Type)(0),                 // 20: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Type
-	(TrafficPolicySpec_RemoteRateLimit_FailureMode)(0),          // 21: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.FailureMode
-	(TrafficPolicySpec_LocalRateLimit_Type)(0),                  // 22: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Type
-	(TrafficPolicySpec_ExternalAuth_FailureMode)(0),             // 23: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.FailureMode
-	(TrafficPolicySpec_JWT_Mode)(0),                             // 24: agentgateway.dev.resource.TrafficPolicySpec.JWT.Mode
-	(TrafficPolicySpec_Oidc_TokenEndpointAuth)(0),               // 25: agentgateway.dev.resource.TrafficPolicySpec.Oidc.TokenEndpointAuth
-	(TrafficPolicySpec_Oidc_Credentials)(0),                     // 26: agentgateway.dev.resource.TrafficPolicySpec.Oidc.Credentials
-	(TrafficPolicySpec_BasicAuthentication_Mode)(0),             // 27: agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication.Mode
-	(TrafficPolicySpec_APIKey_Mode)(0),                          // 28: agentgateway.dev.resource.TrafficPolicySpec.APIKey.Mode
-	(TrafficPolicySpec_ExtProc_FailureMode)(0),                  // 29: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.FailureMode
-	(TrafficPolicySpec_ExtProc_BodySendMode)(0),                 // 30: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.BodySendMode
-	(TrafficPolicySpec_ExtProc_HeaderTrailerSendMode)(0),        // 31: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
-	(TrafficPolicySpec_HostRewrite_Mode)(0),                     // 32: agentgateway.dev.resource.TrafficPolicySpec.HostRewrite.Mode
-	(TrafficPolicySpec_Buffer_FailureMode)(0),                   // 33: agentgateway.dev.resource.TrafficPolicySpec.Buffer.FailureMode
-	(TrafficPolicySpec_Compression_Algorithm)(0),                // 34: agentgateway.dev.resource.TrafficPolicySpec.Compression.Algorithm
-	(BackendPolicySpec_Ai_BuiltinRegexRule)(0),                  // 35: agentgateway.dev.resource.BackendPolicySpec.Ai.BuiltinRegexRule
-	(BackendPolicySpec_Ai_ActionKind)(0),                        // 36: agentgateway.dev.resource.BackendPolicySpec.Ai.ActionKind
-	(BackendPolicySpec_Ai_RejectAuditAction)(0),                 // 37: agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditAction
-	(BackendPolicySpec_Ai_ContentScope)(0),                      // 38: agentgateway.dev.resource.BackendPolicySpec.Ai.ContentScope
-	(BackendPolicySpec_Ai_RouteType)(0),                         // 39: agentgateway.dev.resource.BackendPolicySpec.Ai.RouteType
-	(BackendPolicySpec_Ai_Webhook_FailureMode)(0),               // 40: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureMode
-	(BackendPolicySpec_Ai_PromptGuard_Streaming)(0),             // 41: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard.Streaming
-	(BackendPolicySpec_InferenceRouting_FailureMode)(0),         // 42: agentgateway.dev.resource.BackendPolicySpec.InferenceRouting.FailureMode
-	(BackendPolicySpec_BackendTLS_VerificationMode)(0),          // 43: agentgateway.dev.resource.BackendPolicySpec.BackendTLS.VerificationMode
-	(BackendPolicySpec_BackendTLS_CertificateSource)(0),         // 44: agentgateway.dev.resource.BackendPolicySpec.BackendTLS.CertificateSource
-	(BackendPolicySpec_BackendHTTP_HttpVersion)(0),              // 45: agentgateway.dev.resource.BackendPolicySpec.BackendHTTP.HttpVersion
-	(BackendPolicySpec_BackendTunnel_Mode)(0),                   // 46: agentgateway.dev.resource.BackendPolicySpec.BackendTunnel.Mode
-	(BackendPolicySpec_McpAuthentication_McpIDP)(0),             // 47: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.McpIDP
-	(BackendPolicySpec_McpAuthentication_Mode)(0),               // 48: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.Mode
-	(BackendPolicySpec_McpGuardrails_Phase)(0),                  // 49: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Phase
-	(BackendPolicySpec_McpGuardrails_FailureMode)(0),            // 50: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.FailureMode
-	(AIBackend_BedrockEndpointPreference)(0),                    // 51: agentgateway.dev.resource.AIBackend.BedrockEndpointPreference
-	(AIBackend_AzureResourceType)(0),                            // 52: agentgateway.dev.resource.AIBackend.AzureResourceType
-	(AIBackend_ProviderFormat)(0),                               // 53: agentgateway.dev.resource.AIBackend.ProviderFormat
-	(AIBackend_ProviderPreset)(0),                               // 54: agentgateway.dev.resource.AIBackend.ProviderPreset
-	(AIBackend_OpenAI_ModerationMode)(0),                        // 55: agentgateway.dev.resource.AIBackend.OpenAI.ModerationMode
-	(MCPBackend_StatefulMode)(0),                                // 56: agentgateway.dev.resource.MCPBackend.StatefulMode
-	(MCPBackend_PrefixMode)(0),                                  // 57: agentgateway.dev.resource.MCPBackend.PrefixMode
-	(MCPBackend_FailureMode)(0),                                 // 58: agentgateway.dev.resource.MCPBackend.FailureMode
-	(MCPTarget_Protocol)(0),                                     // 59: agentgateway.dev.resource.MCPTarget.Protocol
-	(OAuthClientAuth_Method)(0),                                 // 60: agentgateway.dev.resource.OAuthClientAuth.Method
-	(OAuthClientAuth_PrivateKeyJwt_CertificateHeader)(0),        // 61: agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt.CertificateHeader
-	(OAuthTokenExchange_GrantType)(0),                           // 62: agentgateway.dev.resource.OAuthTokenExchange.GrantType
-	(ModelRoute_ConcreteModel_ModelVisibility)(0),               // 63: agentgateway.dev.resource.ModelRoute.ConcreteModel.ModelVisibility
-	(*Resource)(nil),                                            // 64: agentgateway.dev.resource.Resource
-	(*Bind)(nil),                                                // 65: agentgateway.dev.resource.Bind
-	(*RouteName)(nil),                                           // 66: agentgateway.dev.resource.RouteName
-	(*ListenerName)(nil),                                        // 67: agentgateway.dev.resource.ListenerName
-	(*ResourceName)(nil),                                        // 68: agentgateway.dev.resource.ResourceName
-	(*TypedResourceName)(nil),                                   // 69: agentgateway.dev.resource.TypedResourceName
-	(*Listener)(nil),                                            // 70: agentgateway.dev.resource.Listener
-	(*Route)(nil),                                               // 71: agentgateway.dev.resource.Route
-	(*RouteGroup)(nil),                                          // 72: agentgateway.dev.resource.RouteGroup
-	(*TCPRoute)(nil),                                            // 73: agentgateway.dev.resource.TCPRoute
-	(*UDPRoute)(nil),                                            // 74: agentgateway.dev.resource.UDPRoute
-	(*ConditionalPolicies)(nil),                                 // 75: agentgateway.dev.resource.ConditionalPolicies
-	(*ConditionalPolicy)(nil),                                   // 76: agentgateway.dev.resource.ConditionalPolicy
-	(*Policy)(nil),                                              // 77: agentgateway.dev.resource.Policy
-	(*Backend)(nil),                                             // 78: agentgateway.dev.resource.Backend
-	(*ModelRouterBackend)(nil),                                  // 79: agentgateway.dev.resource.ModelRouterBackend
-	(*GuardrailBackend)(nil),                                    // 80: agentgateway.dev.resource.GuardrailBackend
-	(*TLSConfig)(nil),                                           // 81: agentgateway.dev.resource.TLSConfig
-	(*Timeout)(nil),                                             // 82: agentgateway.dev.resource.Timeout
-	(*Retry)(nil),                                               // 83: agentgateway.dev.resource.Retry
-	(*Delay)(nil),                                               // 84: agentgateway.dev.resource.Delay
-	(*BackendAuthPolicy)(nil),                                   // 85: agentgateway.dev.resource.BackendAuthPolicy
-	(*BackendAuthCredential)(nil),                               // 86: agentgateway.dev.resource.BackendAuthCredential
-	(*AuthorizationLocation)(nil),                               // 87: agentgateway.dev.resource.AuthorizationLocation
-	(*Passthrough)(nil),                                         // 88: agentgateway.dev.resource.Passthrough
-	(*Key)(nil),                                                 // 89: agentgateway.dev.resource.Key
-	(*JwtSign)(nil),                                             // 90: agentgateway.dev.resource.JwtSign
-	(*Gcp)(nil),                                                 // 91: agentgateway.dev.resource.Gcp
-	(*Aws)(nil),                                                 // 92: agentgateway.dev.resource.Aws
-	(*Azure)(nil),                                               // 93: agentgateway.dev.resource.Azure
-	(*AwsExplicitConfig)(nil),                                   // 94: agentgateway.dev.resource.AwsExplicitConfig
-	(*AwsImplicit)(nil),                                         // 95: agentgateway.dev.resource.AwsImplicit
-	(*AwsAssumeRole)(nil),                                       // 96: agentgateway.dev.resource.AwsAssumeRole
-	(*AwsSessionTag)(nil),                                       // 97: agentgateway.dev.resource.AwsSessionTag
-	(*AzureExplicitConfig)(nil),                                 // 98: agentgateway.dev.resource.AzureExplicitConfig
-	(*AzureClientSecret)(nil),                                   // 99: agentgateway.dev.resource.AzureClientSecret
-	(*AzureManagedIdentityCredential)(nil),                      // 100: agentgateway.dev.resource.AzureManagedIdentityCredential
-	(*AzureWorkloadIdentityCredential)(nil),                     // 101: agentgateway.dev.resource.AzureWorkloadIdentityCredential
-	(*AzureDeveloperImplicit)(nil),                              // 102: agentgateway.dev.resource.AzureDeveloperImplicit
-	(*AzureImplicit)(nil),                                       // 103: agentgateway.dev.resource.AzureImplicit
-	(*RouteMatch)(nil),                                          // 104: agentgateway.dev.resource.RouteMatch
-	(*PathMatch)(nil),                                           // 105: agentgateway.dev.resource.PathMatch
-	(*QueryMatch)(nil),                                          // 106: agentgateway.dev.resource.QueryMatch
-	(*MethodMatch)(nil),                                         // 107: agentgateway.dev.resource.MethodMatch
-	(*HeaderMatch)(nil),                                         // 108: agentgateway.dev.resource.HeaderMatch
-	(*CORS)(nil),                                                // 109: agentgateway.dev.resource.CORS
-	(*DirectResponse)(nil),                                      // 110: agentgateway.dev.resource.DirectResponse
-	(*ExpressionHeader)(nil),                                    // 111: agentgateway.dev.resource.ExpressionHeader
-	(*HeaderModifier)(nil),                                      // 112: agentgateway.dev.resource.HeaderModifier
-	(*RequestMirrors)(nil),                                      // 113: agentgateway.dev.resource.RequestMirrors
-	(*RequestRedirect)(nil),                                     // 114: agentgateway.dev.resource.RequestRedirect
-	(*UrlRewrite)(nil),                                          // 115: agentgateway.dev.resource.UrlRewrite
-	(*Header)(nil),                                              // 116: agentgateway.dev.resource.Header
-	(*RouteBackend)(nil),                                        // 117: agentgateway.dev.resource.RouteBackend
-	(*PolicyTarget)(nil),                                        // 118: agentgateway.dev.resource.PolicyTarget
-	(*KeepaliveConfig)(nil),                                     // 119: agentgateway.dev.resource.KeepaliveConfig
-	(*FrontendPolicySpec)(nil),                                  // 120: agentgateway.dev.resource.FrontendPolicySpec
-	(*JWTValidationOptions)(nil),                                // 121: agentgateway.dev.resource.JWTValidationOptions
-	(*TrafficPolicySpec)(nil),                                   // 122: agentgateway.dev.resource.TrafficPolicySpec
-	(*BackendPolicySpec)(nil),                                   // 123: agentgateway.dev.resource.BackendPolicySpec
-	(*StaticBackend)(nil),                                       // 124: agentgateway.dev.resource.StaticBackend
-	(*DynamicForwardProxy)(nil),                                 // 125: agentgateway.dev.resource.DynamicForwardProxy
-	(*AwsBackend)(nil),                                          // 126: agentgateway.dev.resource.AwsBackend
-	(*AwsAgentCoreBackend)(nil),                                 // 127: agentgateway.dev.resource.AwsAgentCoreBackend
-	(*AIBackend)(nil),                                           // 128: agentgateway.dev.resource.AIBackend
-	(*MCPBackend)(nil),                                          // 129: agentgateway.dev.resource.MCPBackend
-	(*MCPTarget)(nil),                                           // 130: agentgateway.dev.resource.MCPTarget
-	(*MCPListCache)(nil),                                        // 131: agentgateway.dev.resource.MCPListCache
-	(*BackendReference)(nil),                                    // 132: agentgateway.dev.resource.BackendReference
-	(*Alpn)(nil),                                                // 133: agentgateway.dev.resource.Alpn
-	(*OAuthClientAuth)(nil),                                     // 134: agentgateway.dev.resource.OAuthClientAuth
-	(*OAuthTokenExchange)(nil),                                  // 135: agentgateway.dev.resource.OAuthTokenExchange
-	(*OAuthClientCredentials)(nil),                              // 136: agentgateway.dev.resource.OAuthClientCredentials
-	(*CrossAppAccessAuth)(nil),                                  // 137: agentgateway.dev.resource.CrossAppAccessAuth
-	(*ModelRoute)(nil),                                          // 138: agentgateway.dev.resource.ModelRoute
-	(*GuardrailBackend_Bedrock)(nil),                            // 139: agentgateway.dev.resource.GuardrailBackend.Bedrock
-	(*GuardrailBackend_GoogleModelArmor)(nil),                   // 140: agentgateway.dev.resource.GuardrailBackend.GoogleModelArmor
-	(*GuardrailBackend_AzureContentSafety)(nil),                 // 141: agentgateway.dev.resource.GuardrailBackend.AzureContentSafety
-	(*GuardrailBackend_OpenAIModeration)(nil),                   // 142: agentgateway.dev.resource.GuardrailBackend.OpenAIModeration
-	(*AuthorizationLocation_Header)(nil),                        // 143: agentgateway.dev.resource.AuthorizationLocation.Header
-	(*AuthorizationLocation_QueryParameter)(nil),                // 144: agentgateway.dev.resource.AuthorizationLocation.QueryParameter
-	(*AuthorizationLocation_Cookie)(nil),                        // 145: agentgateway.dev.resource.AuthorizationLocation.Cookie
-	nil,                                                         // 146: agentgateway.dev.resource.JwtSign.ClaimsEntry
-	nil,                                                         // 147: agentgateway.dev.resource.JwtSign.ClaimExpressionsEntry
-	(*Gcp_AccessToken)(nil),                                     // 148: agentgateway.dev.resource.Gcp.AccessToken
-	(*Gcp_IdToken)(nil),                                         // 149: agentgateway.dev.resource.Gcp.IdToken
-	(*AzureManagedIdentityCredential_UserAssignedIdentity)(nil), // 150: agentgateway.dev.resource.AzureManagedIdentityCredential.UserAssignedIdentity
-	(*RequestMirrors_Mirror)(nil),                               // 151: agentgateway.dev.resource.RequestMirrors.Mirror
-	(*PolicyTarget_ServiceTarget)(nil),                          // 152: agentgateway.dev.resource.PolicyTarget.ServiceTarget
-	(*PolicyTarget_BackendTarget)(nil),                          // 153: agentgateway.dev.resource.PolicyTarget.BackendTarget
-	(*PolicyTarget_GatewayTarget)(nil),                          // 154: agentgateway.dev.resource.PolicyTarget.GatewayTarget
-	(*PolicyTarget_RouteTarget)(nil),                            // 155: agentgateway.dev.resource.PolicyTarget.RouteTarget
-	(*PolicyTarget_ListenerSetTarget)(nil),                      // 156: agentgateway.dev.resource.PolicyTarget.ListenerSetTarget
-	(*FrontendPolicySpec_HTTP)(nil),                             // 157: agentgateway.dev.resource.FrontendPolicySpec.HTTP
-	(*FrontendPolicySpec_TLS)(nil),                              // 158: agentgateway.dev.resource.FrontendPolicySpec.TLS
-	(*FrontendPolicySpec_TCP)(nil),                              // 159: agentgateway.dev.resource.FrontendPolicySpec.TCP
-	(*FrontendPolicySpec_NetworkAuthorization)(nil),             // 160: agentgateway.dev.resource.FrontendPolicySpec.NetworkAuthorization
-	(*FrontendPolicySpec_Logging)(nil),                          // 161: agentgateway.dev.resource.FrontendPolicySpec.Logging
-	(*FrontendPolicySpec_OtlpExport)(nil),                       // 162: agentgateway.dev.resource.FrontendPolicySpec.OtlpExport
-	(*FrontendPolicySpec_Tracing)(nil),                          // 163: agentgateway.dev.resource.FrontendPolicySpec.Tracing
-	(*FrontendPolicySpec_TracingAttribute)(nil),                 // 164: agentgateway.dev.resource.FrontendPolicySpec.TracingAttribute
-	(*FrontendPolicySpec_ProxyProtocol)(nil),                    // 165: agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol
-	(*FrontendPolicySpec_Connect)(nil),                          // 166: agentgateway.dev.resource.FrontendPolicySpec.Connect
-	(*FrontendPolicySpec_Metrics)(nil),                          // 167: agentgateway.dev.resource.FrontendPolicySpec.Metrics
-	(*FrontendPolicySpec_Logging_Field)(nil),                    // 168: agentgateway.dev.resource.FrontendPolicySpec.Logging.Field
-	(*FrontendPolicySpec_Logging_Fields)(nil),                   // 169: agentgateway.dev.resource.FrontendPolicySpec.Logging.Fields
-	(*FrontendPolicySpec_Logging_OtlpAccessLog)(nil),            // 170: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog
-	(*FrontendPolicySpec_OtlpExport_Batch)(nil),                 // 171: agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.Batch
-	(*FrontendPolicySpec_OtlpExport_Queue)(nil),                 // 172: agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.Queue
-	(*FrontendPolicySpec_Metrics_Field)(nil),                    // 173: agentgateway.dev.resource.FrontendPolicySpec.Metrics.Field
-	(*FrontendPolicySpec_Metrics_Fields)(nil),                   // 174: agentgateway.dev.resource.FrontendPolicySpec.Metrics.Fields
-	(*TrafficPolicySpec_RemoteRateLimit)(nil),                   // 175: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit
-	(*TrafficPolicySpec_ConcurrencyLimit)(nil),                  // 176: agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimit
-	(*TrafficPolicySpec_LocalRateLimit)(nil),                    // 177: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit
-	(*TrafficPolicySpec_ExternalAuth)(nil),                      // 178: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth
-	(*TrafficPolicySpec_RBAC)(nil),                              // 179: agentgateway.dev.resource.TrafficPolicySpec.RBAC
-	(*TrafficPolicySpec_JWTProvider)(nil),                       // 180: agentgateway.dev.resource.TrafficPolicySpec.JWTProvider
-	(*TrafficPolicySpec_JWT)(nil),                               // 181: agentgateway.dev.resource.TrafficPolicySpec.JWT
-	(*TrafficPolicySpec_Oidc)(nil),                              // 182: agentgateway.dev.resource.TrafficPolicySpec.Oidc
-	(*TrafficPolicySpec_BasicAuthentication)(nil),               // 183: agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication
-	(*TrafficPolicySpec_APIKey)(nil),                            // 184: agentgateway.dev.resource.TrafficPolicySpec.APIKey
-	(*TrafficPolicySpec_TransformationPolicy)(nil),              // 185: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy
-	(*TrafficPolicySpec_HeaderTransformation)(nil),              // 186: agentgateway.dev.resource.TrafficPolicySpec.HeaderTransformation
-	(*TrafficPolicySpec_BodyTransformation)(nil),                // 187: agentgateway.dev.resource.TrafficPolicySpec.BodyTransformation
-	(*TrafficPolicySpec_CSRF)(nil),                              // 188: agentgateway.dev.resource.TrafficPolicySpec.CSRF
-	(*TrafficPolicySpec_ExtProc)(nil),                           // 189: agentgateway.dev.resource.TrafficPolicySpec.ExtProc
-	(*TrafficPolicySpec_HostRewrite)(nil),                       // 190: agentgateway.dev.resource.TrafficPolicySpec.HostRewrite
-	(*TrafficPolicySpec_Buffer)(nil),                            // 191: agentgateway.dev.resource.TrafficPolicySpec.Buffer
-	(*TrafficPolicySpec_Compression)(nil),                       // 192: agentgateway.dev.resource.TrafficPolicySpec.Compression
-	(*TrafficPolicySpec_RemoteRateLimit_Descriptor)(nil),        // 193: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor
-	(*TrafficPolicySpec_RemoteRateLimit_Entry)(nil),             // 194: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Entry
-	(*TrafficPolicySpec_ConcurrencyLimit_Rule)(nil),             // 195: agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimit.Rule
-	(*TrafficPolicySpec_LocalRateLimit_Rule)(nil),               // 196: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Rule
-	(*TrafficPolicySpec_ExternalAuth_BodyOptions)(nil),          // 197: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.BodyOptions
-	(*TrafficPolicySpec_ExternalAuth_Cache)(nil),                // 198: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.Cache
-	(*TrafficPolicySpec_ExternalAuth_GRPCProtocol)(nil),         // 199: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol
-	(*TrafficPolicySpec_ExternalAuth_HTTPProtocol)(nil),         // 200: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol
-	nil,                                     // 201: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.ContextEntry
-	nil,                                     // 202: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.MetadataEntry
-	nil,                                     // 203: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.AddRequestHeadersEntry
-	nil,                                     // 204: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.MetadataEntry
-	(*TrafficPolicySpec_JWT_MCP)(nil),       // 205: agentgateway.dev.resource.TrafficPolicySpec.JWT.MCP
-	(*TrafficPolicySpec_Oidc_Endpoint)(nil), // 206: agentgateway.dev.resource.TrafficPolicySpec.Oidc.Endpoint
-	nil,                                     // 207: agentgateway.dev.resource.TrafficPolicySpec.Oidc.AuthorizationParamsEntry
-	(*TrafficPolicySpec_APIKey_User)(nil),   // 208: agentgateway.dev.resource.TrafficPolicySpec.APIKey.User
-	(*TrafficPolicySpec_TransformationPolicy_Transform)(nil), // 209: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform
-	nil, // 210: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.MetadataEntry
-	nil, // 211: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.RequestAttributesEntry
-	nil, // 212: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ResponseAttributesEntry
-	(*TrafficPolicySpec_ExtProc_NamespacedMetadataContext)(nil), // 213: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext
-	(*TrafficPolicySpec_ExtProc_ProcessingOptions)(nil),         // 214: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions
-	nil, // 215: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.MetadataContextEntry
-	nil, // 216: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.ContextEntry
-	(*TrafficPolicySpec_Buffer_BufferBody)(nil),                // 217: agentgateway.dev.resource.TrafficPolicySpec.Buffer.BufferBody
-	(*TrafficPolicySpec_Compression_ResponseCompression)(nil),  // 218: agentgateway.dev.resource.TrafficPolicySpec.Compression.ResponseCompression
-	(*TrafficPolicySpec_Compression_RequestDecompression)(nil), // 219: agentgateway.dev.resource.TrafficPolicySpec.Compression.RequestDecompression
-	(*TrafficPolicySpec_Compression_Response)(nil),             // 220: agentgateway.dev.resource.TrafficPolicySpec.Compression.Response
-	(*TrafficPolicySpec_Compression_Request)(nil),              // 221: agentgateway.dev.resource.TrafficPolicySpec.Compression.Request
-	(*BackendPolicySpec_Ai)(nil),                               // 222: agentgateway.dev.resource.BackendPolicySpec.Ai
-	(*BackendPolicySpec_A2A)(nil),                              // 223: agentgateway.dev.resource.BackendPolicySpec.A2a
-	(*BackendPolicySpec_InferenceRouting)(nil),                 // 224: agentgateway.dev.resource.BackendPolicySpec.InferenceRouting
-	(*BackendPolicySpec_SessionAffinity)(nil),                  // 225: agentgateway.dev.resource.BackendPolicySpec.SessionAffinity
-	(*BackendPolicySpec_Eviction)(nil),                         // 226: agentgateway.dev.resource.BackendPolicySpec.Eviction
-	(*BackendPolicySpec_Health)(nil),                           // 227: agentgateway.dev.resource.BackendPolicySpec.Health
-	(*BackendPolicySpec_BackendTLS)(nil),                       // 228: agentgateway.dev.resource.BackendPolicySpec.BackendTLS
-	(*BackendPolicySpec_BackendHTTP)(nil),                      // 229: agentgateway.dev.resource.BackendPolicySpec.BackendHTTP
-	(*BackendPolicySpec_BackendTunnel)(nil),                    // 230: agentgateway.dev.resource.BackendPolicySpec.BackendTunnel
-	(*BackendPolicySpec_BackendTCP)(nil),                       // 231: agentgateway.dev.resource.BackendPolicySpec.BackendTCP
-	(*BackendPolicySpec_McpAuthorization)(nil),                 // 232: agentgateway.dev.resource.BackendPolicySpec.McpAuthorization
-	(*BackendPolicySpec_McpAuthentication)(nil),                // 233: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication
-	(*BackendPolicySpec_McpGuardrails)(nil),                    // 234: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails
-	(*BackendPolicySpec_Ai_Message)(nil),                       // 235: agentgateway.dev.resource.BackendPolicySpec.Ai.Message
-	(*BackendPolicySpec_Ai_PromptEnrichment)(nil),              // 236: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptEnrichment
-	(*BackendPolicySpec_Ai_RegexRule)(nil),                     // 237: agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRule
-	(*BackendPolicySpec_Ai_RegexRules)(nil),                    // 238: agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRules
-	(*BackendPolicySpec_Ai_Webhook)(nil),                       // 239: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook
-	(*BackendPolicySpec_Ai_Moderation)(nil),                    // 240: agentgateway.dev.resource.BackendPolicySpec.Ai.Moderation
-	(*BackendPolicySpec_Ai_BedrockGuardrails)(nil),             // 241: agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails
-	(*BackendPolicySpec_Ai_GoogleModelArmor)(nil),              // 242: agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor
-	(*BackendPolicySpec_Ai_AzureContentSafety)(nil),            // 243: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety
-	(*BackendPolicySpec_Ai_RequestRejection)(nil),              // 244: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestRejection
-	(*BackendPolicySpec_Ai_ResponseGuard)(nil),                 // 245: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard
-	(*BackendPolicySpec_Ai_RequestGuard)(nil),                  // 246: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard
-	(*BackendPolicySpec_Ai_PromptGuard)(nil),                   // 247: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard
-	(*BackendPolicySpec_Ai_PromptCaching)(nil),                 // 248: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptCaching
-	nil, // 249: agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntry
-	nil, // 250: agentgateway.dev.resource.BackendPolicySpec.Ai.OverridesEntry
-	nil, // 251: agentgateway.dev.resource.BackendPolicySpec.Ai.TransformationsEntry
-	nil, // 252: agentgateway.dev.resource.BackendPolicySpec.Ai.FinalTransformationsEntry
-	nil, // 253: agentgateway.dev.resource.BackendPolicySpec.Ai.ModelAliasesEntry
-	nil, // 254: agentgateway.dev.resource.BackendPolicySpec.Ai.RoutesEntry
-	nil, // 255: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.HeadersEntry
-	(*BackendPolicySpec_Ai_AzureContentSafety_AnalyzeText)(nil),                    // 256: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText
-	(*BackendPolicySpec_Ai_AzureContentSafety_DetectJailbreak)(nil),                // 257: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.DetectJailbreak
-	(*BackendPolicySpec_Ai_AzureContentSafety_AnalyzeText_CategoryThresholds)(nil), // 258: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.CategoryThresholds
-	(*BackendPolicySpec_McpAuthentication_ResourceMetadata)(nil),                   // 259: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata
-	nil, // 260: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntry
-	(*BackendPolicySpec_McpGuardrails_Remote)(nil),     // 261: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote
-	(*BackendPolicySpec_McpGuardrails_Expression)(nil), // 262: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Expression
-	(*BackendPolicySpec_McpGuardrails_Processor)(nil),  // 263: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor
-	nil,                                            // 264: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.MetadataEntry
-	nil,                                            // 265: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntry
-	(*AIBackend_HostOverride)(nil),                 // 266: agentgateway.dev.resource.AIBackend.HostOverride
-	(*AIBackend_OpenAI)(nil),                       // 267: agentgateway.dev.resource.AIBackend.OpenAI
-	(*AIBackend_Copilot)(nil),                      // 268: agentgateway.dev.resource.AIBackend.Copilot
-	(*AIBackend_Databricks)(nil),                   // 269: agentgateway.dev.resource.AIBackend.Databricks
-	(*AIBackend_Gemini)(nil),                       // 270: agentgateway.dev.resource.AIBackend.Gemini
-	(*AIBackend_Vertex)(nil),                       // 271: agentgateway.dev.resource.AIBackend.Vertex
-	(*AIBackend_Anthropic)(nil),                    // 272: agentgateway.dev.resource.AIBackend.Anthropic
-	(*AIBackend_Bedrock)(nil),                      // 273: agentgateway.dev.resource.AIBackend.Bedrock
-	(*AIBackend_AzureOpenAI)(nil),                  // 274: agentgateway.dev.resource.AIBackend.AzureOpenAI
-	(*AIBackend_Azure)(nil),                        // 275: agentgateway.dev.resource.AIBackend.Azure
-	(*AIBackend_ProviderFormatConfig)(nil),         // 276: agentgateway.dev.resource.AIBackend.ProviderFormatConfig
-	(*AIBackend_Custom)(nil),                       // 277: agentgateway.dev.resource.AIBackend.Custom
-	(*AIBackend_Provider)(nil),                     // 278: agentgateway.dev.resource.AIBackend.Provider
-	(*AIBackend_ProviderGroup)(nil),                // 279: agentgateway.dev.resource.AIBackend.ProviderGroup
-	(*AIBackend_OpenAI_Moderation)(nil),            // 280: agentgateway.dev.resource.AIBackend.OpenAI.Moderation
-	(*AIBackend_OpenAI_ModerationPolicy)(nil),      // 281: agentgateway.dev.resource.AIBackend.OpenAI.ModerationPolicy
-	(*AIBackend_OpenAI_ModerationConfig)(nil),      // 282: agentgateway.dev.resource.AIBackend.OpenAI.ModerationConfig
-	(*BackendReference_Service)(nil),               // 283: agentgateway.dev.resource.BackendReference.Service
-	(*BackendReference_Inline)(nil),                // 284: agentgateway.dev.resource.BackendReference.Inline
-	(*OAuthClientAuth_PrivateKeyJwt)(nil),          // 285: agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt
-	(*OAuthTokenExchange_TokenSpec)(nil),           // 286: agentgateway.dev.resource.OAuthTokenExchange.TokenSpec
-	(*OAuthTokenExchange_ActorToken)(nil),          // 287: agentgateway.dev.resource.OAuthTokenExchange.ActorToken
-	nil,                                            // 288: agentgateway.dev.resource.OAuthTokenExchange.AdditionalParamsEntry
-	(*OAuthTokenExchange_TokenCache)(nil),          // 289: agentgateway.dev.resource.OAuthTokenExchange.TokenCache
-	(*OAuthTokenExchange_TokenCache_InMemory)(nil), // 290: agentgateway.dev.resource.OAuthTokenExchange.TokenCache.InMemory
-	nil,                                                // 291: agentgateway.dev.resource.OAuthClientCredentials.AdditionalParamsEntry
-	(*CrossAppAccessAuth_ScopeOverride)(nil),           // 292: agentgateway.dev.resource.CrossAppAccessAuth.ScopeOverride
-	(*CrossAppAccessAuth_Endpoint)(nil),                // 293: agentgateway.dev.resource.CrossAppAccessAuth.Endpoint
-	(*CrossAppAccessAuth_SubjectToken)(nil),            // 294: agentgateway.dev.resource.CrossAppAccessAuth.SubjectToken
-	(*ModelRoute_Match)(nil),                           // 295: agentgateway.dev.resource.ModelRoute.Match
-	(*ModelRoute_VirtualModel)(nil),                    // 296: agentgateway.dev.resource.ModelRoute.VirtualModel
-	(*ModelRoute_ConcreteModel)(nil),                   // 297: agentgateway.dev.resource.ModelRoute.ConcreteModel
-	(*ModelRoute_VirtualModel_Weighted)(nil),           // 298: agentgateway.dev.resource.ModelRoute.VirtualModel.Weighted
-	(*ModelRoute_VirtualModel_Conditional)(nil),        // 299: agentgateway.dev.resource.ModelRoute.VirtualModel.Conditional
-	(*ModelRoute_VirtualModel_Failover)(nil),           // 300: agentgateway.dev.resource.ModelRoute.VirtualModel.Failover
-	(*ModelRoute_VirtualModel_Callout)(nil),            // 301: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout
-	(*ModelRoute_VirtualModel_Weighted_Target)(nil),    // 302: agentgateway.dev.resource.ModelRoute.VirtualModel.Weighted.Target
-	(*ModelRoute_VirtualModel_Conditional_Target)(nil), // 303: agentgateway.dev.resource.ModelRoute.VirtualModel.Conditional.Target
-	nil,                                    // 304: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.HeadersEntry
-	nil,                                    // 305: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.TransformationEntry
+	(Protocol)(0),                                               // 0: taegis.resource.Protocol
+	(JwtSigningAlg)(0),                                          // 1: taegis.resource.JwtSigningAlg
+	(Bind_Protocol)(0),                                          // 2: taegis.resource.Bind.Protocol
+	(Bind_TunnelProtocol)(0),                                    // 3: taegis.resource.Bind.TunnelProtocol
+	(Bind_Mode)(0),                                              // 4: taegis.resource.Bind.Mode
+	(Policy_Inheritance)(0),                                     // 5: taegis.resource.Policy.Inheritance
+	(TLSConfig_CertificateSource)(0),                            // 6: taegis.resource.TLSConfig.CertificateSource
+	(TLSConfig_TLSVersion)(0),                                   // 7: taegis.resource.TLSConfig.TLSVersion
+	(TLSConfig_MTLSMode)(0),                                     // 8: taegis.resource.TLSConfig.MTLSMode
+	(TLSConfig_CipherSuite)(0),                                  // 9: taegis.resource.TLSConfig.CipherSuite
+	(TLSConfig_KeyExchangeGroup)(0),                             // 10: taegis.resource.TLSConfig.KeyExchangeGroup
+	(FrontendPolicySpec_HTTP_HTTPHeaderCase)(0),                 // 11: taegis.resource.FrontendPolicySpec.HTTP.HTTPHeaderCase
+	(FrontendPolicySpec_HTTP_Normalize)(0),                      // 12: taegis.resource.FrontendPolicySpec.HTTP.Normalize
+	(FrontendPolicySpec_Logging_Preset)(0),                      // 13: taegis.resource.FrontendPolicySpec.Logging.Preset
+	(FrontendPolicySpec_Logging_OtlpAccessLog_Protocol)(0),      // 14: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.Protocol
+	(FrontendPolicySpec_Tracing_Protocol)(0),                    // 15: taegis.resource.FrontendPolicySpec.Tracing.Protocol
+	(FrontendPolicySpec_ProxyProtocol_Version)(0),               // 16: taegis.resource.FrontendPolicySpec.ProxyProtocol.Version
+	(FrontendPolicySpec_ProxyProtocol_Mode)(0),                  // 17: taegis.resource.FrontendPolicySpec.ProxyProtocol.Mode
+	(FrontendPolicySpec_Connect_Mode)(0),                        // 18: taegis.resource.FrontendPolicySpec.Connect.Mode
+	(TrafficPolicySpec_PolicyPhase)(0),                          // 19: taegis.resource.TrafficPolicySpec.PolicyPhase
+	(TrafficPolicySpec_RemoteRateLimit_Type)(0),                 // 20: taegis.resource.TrafficPolicySpec.RemoteRateLimit.Type
+	(TrafficPolicySpec_RemoteRateLimit_FailureMode)(0),          // 21: taegis.resource.TrafficPolicySpec.RemoteRateLimit.FailureMode
+	(TrafficPolicySpec_LocalRateLimit_Type)(0),                  // 22: taegis.resource.TrafficPolicySpec.LocalRateLimit.Type
+	(TrafficPolicySpec_ExternalAuth_FailureMode)(0),             // 23: taegis.resource.TrafficPolicySpec.ExternalAuth.FailureMode
+	(TrafficPolicySpec_JWT_Mode)(0),                             // 24: taegis.resource.TrafficPolicySpec.JWT.Mode
+	(TrafficPolicySpec_Oidc_TokenEndpointAuth)(0),               // 25: taegis.resource.TrafficPolicySpec.Oidc.TokenEndpointAuth
+	(TrafficPolicySpec_Oidc_Credentials)(0),                     // 26: taegis.resource.TrafficPolicySpec.Oidc.Credentials
+	(TrafficPolicySpec_BasicAuthentication_Mode)(0),             // 27: taegis.resource.TrafficPolicySpec.BasicAuthentication.Mode
+	(TrafficPolicySpec_APIKey_Mode)(0),                          // 28: taegis.resource.TrafficPolicySpec.APIKey.Mode
+	(TrafficPolicySpec_ExtProc_FailureMode)(0),                  // 29: taegis.resource.TrafficPolicySpec.ExtProc.FailureMode
+	(TrafficPolicySpec_ExtProc_BodySendMode)(0),                 // 30: taegis.resource.TrafficPolicySpec.ExtProc.BodySendMode
+	(TrafficPolicySpec_ExtProc_HeaderTrailerSendMode)(0),        // 31: taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
+	(TrafficPolicySpec_HostRewrite_Mode)(0),                     // 32: taegis.resource.TrafficPolicySpec.HostRewrite.Mode
+	(TrafficPolicySpec_Buffer_FailureMode)(0),                   // 33: taegis.resource.TrafficPolicySpec.Buffer.FailureMode
+	(TrafficPolicySpec_Compression_Algorithm)(0),                // 34: taegis.resource.TrafficPolicySpec.Compression.Algorithm
+	(BackendPolicySpec_Ai_BuiltinRegexRule)(0),                  // 35: taegis.resource.BackendPolicySpec.Ai.BuiltinRegexRule
+	(BackendPolicySpec_Ai_ActionKind)(0),                        // 36: taegis.resource.BackendPolicySpec.Ai.ActionKind
+	(BackendPolicySpec_Ai_RejectAuditAction)(0),                 // 37: taegis.resource.BackendPolicySpec.Ai.RejectAuditAction
+	(BackendPolicySpec_Ai_ContentScope)(0),                      // 38: taegis.resource.BackendPolicySpec.Ai.ContentScope
+	(BackendPolicySpec_Ai_RouteType)(0),                         // 39: taegis.resource.BackendPolicySpec.Ai.RouteType
+	(BackendPolicySpec_Ai_Webhook_FailureMode)(0),               // 40: taegis.resource.BackendPolicySpec.Ai.Webhook.FailureMode
+	(BackendPolicySpec_Ai_PromptGuard_Streaming)(0),             // 41: taegis.resource.BackendPolicySpec.Ai.PromptGuard.Streaming
+	(BackendPolicySpec_InferenceRouting_FailureMode)(0),         // 42: taegis.resource.BackendPolicySpec.InferenceRouting.FailureMode
+	(BackendPolicySpec_BackendTLS_VerificationMode)(0),          // 43: taegis.resource.BackendPolicySpec.BackendTLS.VerificationMode
+	(BackendPolicySpec_BackendTLS_CertificateSource)(0),         // 44: taegis.resource.BackendPolicySpec.BackendTLS.CertificateSource
+	(BackendPolicySpec_BackendHTTP_HttpVersion)(0),              // 45: taegis.resource.BackendPolicySpec.BackendHTTP.HttpVersion
+	(BackendPolicySpec_BackendTunnel_Mode)(0),                   // 46: taegis.resource.BackendPolicySpec.BackendTunnel.Mode
+	(BackendPolicySpec_McpAuthentication_McpIDP)(0),             // 47: taegis.resource.BackendPolicySpec.McpAuthentication.McpIDP
+	(BackendPolicySpec_McpAuthentication_Mode)(0),               // 48: taegis.resource.BackendPolicySpec.McpAuthentication.Mode
+	(BackendPolicySpec_McpGuardrails_Phase)(0),                  // 49: taegis.resource.BackendPolicySpec.McpGuardrails.Phase
+	(BackendPolicySpec_McpGuardrails_FailureMode)(0),            // 50: taegis.resource.BackendPolicySpec.McpGuardrails.FailureMode
+	(AIBackend_BedrockEndpointPreference)(0),                    // 51: taegis.resource.AIBackend.BedrockEndpointPreference
+	(AIBackend_AzureResourceType)(0),                            // 52: taegis.resource.AIBackend.AzureResourceType
+	(AIBackend_ProviderFormat)(0),                               // 53: taegis.resource.AIBackend.ProviderFormat
+	(AIBackend_ProviderPreset)(0),                               // 54: taegis.resource.AIBackend.ProviderPreset
+	(AIBackend_OpenAI_ModerationMode)(0),                        // 55: taegis.resource.AIBackend.OpenAI.ModerationMode
+	(MCPBackend_StatefulMode)(0),                                // 56: taegis.resource.MCPBackend.StatefulMode
+	(MCPBackend_PrefixMode)(0),                                  // 57: taegis.resource.MCPBackend.PrefixMode
+	(MCPBackend_FailureMode)(0),                                 // 58: taegis.resource.MCPBackend.FailureMode
+	(MCPTarget_Protocol)(0),                                     // 59: taegis.resource.MCPTarget.Protocol
+	(OAuthClientAuth_Method)(0),                                 // 60: taegis.resource.OAuthClientAuth.Method
+	(OAuthClientAuth_PrivateKeyJwt_CertificateHeader)(0),        // 61: taegis.resource.OAuthClientAuth.PrivateKeyJwt.CertificateHeader
+	(OAuthTokenExchange_GrantType)(0),                           // 62: taegis.resource.OAuthTokenExchange.GrantType
+	(ModelRoute_ConcreteModel_ModelVisibility)(0),               // 63: taegis.resource.ModelRoute.ConcreteModel.ModelVisibility
+	(*Resource)(nil),                                            // 64: taegis.resource.Resource
+	(*Bind)(nil),                                                // 65: taegis.resource.Bind
+	(*RouteName)(nil),                                           // 66: taegis.resource.RouteName
+	(*ListenerName)(nil),                                        // 67: taegis.resource.ListenerName
+	(*ResourceName)(nil),                                        // 68: taegis.resource.ResourceName
+	(*TypedResourceName)(nil),                                   // 69: taegis.resource.TypedResourceName
+	(*Listener)(nil),                                            // 70: taegis.resource.Listener
+	(*Route)(nil),                                               // 71: taegis.resource.Route
+	(*RouteGroup)(nil),                                          // 72: taegis.resource.RouteGroup
+	(*TCPRoute)(nil),                                            // 73: taegis.resource.TCPRoute
+	(*UDPRoute)(nil),                                            // 74: taegis.resource.UDPRoute
+	(*ConditionalPolicies)(nil),                                 // 75: taegis.resource.ConditionalPolicies
+	(*ConditionalPolicy)(nil),                                   // 76: taegis.resource.ConditionalPolicy
+	(*Policy)(nil),                                              // 77: taegis.resource.Policy
+	(*Backend)(nil),                                             // 78: taegis.resource.Backend
+	(*ModelRouterBackend)(nil),                                  // 79: taegis.resource.ModelRouterBackend
+	(*GuardrailBackend)(nil),                                    // 80: taegis.resource.GuardrailBackend
+	(*TLSConfig)(nil),                                           // 81: taegis.resource.TLSConfig
+	(*Timeout)(nil),                                             // 82: taegis.resource.Timeout
+	(*Retry)(nil),                                               // 83: taegis.resource.Retry
+	(*Delay)(nil),                                               // 84: taegis.resource.Delay
+	(*BackendAuthPolicy)(nil),                                   // 85: taegis.resource.BackendAuthPolicy
+	(*BackendAuthCredential)(nil),                               // 86: taegis.resource.BackendAuthCredential
+	(*AuthorizationLocation)(nil),                               // 87: taegis.resource.AuthorizationLocation
+	(*Passthrough)(nil),                                         // 88: taegis.resource.Passthrough
+	(*Key)(nil),                                                 // 89: taegis.resource.Key
+	(*JwtSign)(nil),                                             // 90: taegis.resource.JwtSign
+	(*Gcp)(nil),                                                 // 91: taegis.resource.Gcp
+	(*Aws)(nil),                                                 // 92: taegis.resource.Aws
+	(*Azure)(nil),                                               // 93: taegis.resource.Azure
+	(*AwsExplicitConfig)(nil),                                   // 94: taegis.resource.AwsExplicitConfig
+	(*AwsImplicit)(nil),                                         // 95: taegis.resource.AwsImplicit
+	(*AwsAssumeRole)(nil),                                       // 96: taegis.resource.AwsAssumeRole
+	(*AwsSessionTag)(nil),                                       // 97: taegis.resource.AwsSessionTag
+	(*AzureExplicitConfig)(nil),                                 // 98: taegis.resource.AzureExplicitConfig
+	(*AzureClientSecret)(nil),                                   // 99: taegis.resource.AzureClientSecret
+	(*AzureManagedIdentityCredential)(nil),                      // 100: taegis.resource.AzureManagedIdentityCredential
+	(*AzureWorkloadIdentityCredential)(nil),                     // 101: taegis.resource.AzureWorkloadIdentityCredential
+	(*AzureDeveloperImplicit)(nil),                              // 102: taegis.resource.AzureDeveloperImplicit
+	(*AzureImplicit)(nil),                                       // 103: taegis.resource.AzureImplicit
+	(*RouteMatch)(nil),                                          // 104: taegis.resource.RouteMatch
+	(*PathMatch)(nil),                                           // 105: taegis.resource.PathMatch
+	(*QueryMatch)(nil),                                          // 106: taegis.resource.QueryMatch
+	(*MethodMatch)(nil),                                         // 107: taegis.resource.MethodMatch
+	(*HeaderMatch)(nil),                                         // 108: taegis.resource.HeaderMatch
+	(*CORS)(nil),                                                // 109: taegis.resource.CORS
+	(*DirectResponse)(nil),                                      // 110: taegis.resource.DirectResponse
+	(*ExpressionHeader)(nil),                                    // 111: taegis.resource.ExpressionHeader
+	(*HeaderModifier)(nil),                                      // 112: taegis.resource.HeaderModifier
+	(*RequestMirrors)(nil),                                      // 113: taegis.resource.RequestMirrors
+	(*RequestRedirect)(nil),                                     // 114: taegis.resource.RequestRedirect
+	(*UrlRewrite)(nil),                                          // 115: taegis.resource.UrlRewrite
+	(*Header)(nil),                                              // 116: taegis.resource.Header
+	(*RouteBackend)(nil),                                        // 117: taegis.resource.RouteBackend
+	(*PolicyTarget)(nil),                                        // 118: taegis.resource.PolicyTarget
+	(*KeepaliveConfig)(nil),                                     // 119: taegis.resource.KeepaliveConfig
+	(*FrontendPolicySpec)(nil),                                  // 120: taegis.resource.FrontendPolicySpec
+	(*JWTValidationOptions)(nil),                                // 121: taegis.resource.JWTValidationOptions
+	(*TrafficPolicySpec)(nil),                                   // 122: taegis.resource.TrafficPolicySpec
+	(*BackendPolicySpec)(nil),                                   // 123: taegis.resource.BackendPolicySpec
+	(*StaticBackend)(nil),                                       // 124: taegis.resource.StaticBackend
+	(*DynamicForwardProxy)(nil),                                 // 125: taegis.resource.DynamicForwardProxy
+	(*AwsBackend)(nil),                                          // 126: taegis.resource.AwsBackend
+	(*AwsAgentCoreBackend)(nil),                                 // 127: taegis.resource.AwsAgentCoreBackend
+	(*AIBackend)(nil),                                           // 128: taegis.resource.AIBackend
+	(*MCPBackend)(nil),                                          // 129: taegis.resource.MCPBackend
+	(*MCPTarget)(nil),                                           // 130: taegis.resource.MCPTarget
+	(*MCPListCache)(nil),                                        // 131: taegis.resource.MCPListCache
+	(*BackendReference)(nil),                                    // 132: taegis.resource.BackendReference
+	(*Alpn)(nil),                                                // 133: taegis.resource.Alpn
+	(*OAuthClientAuth)(nil),                                     // 134: taegis.resource.OAuthClientAuth
+	(*OAuthTokenExchange)(nil),                                  // 135: taegis.resource.OAuthTokenExchange
+	(*OAuthClientCredentials)(nil),                              // 136: taegis.resource.OAuthClientCredentials
+	(*CrossAppAccessAuth)(nil),                                  // 137: taegis.resource.CrossAppAccessAuth
+	(*ModelRoute)(nil),                                          // 138: taegis.resource.ModelRoute
+	(*GuardrailBackend_Bedrock)(nil),                            // 139: taegis.resource.GuardrailBackend.Bedrock
+	(*GuardrailBackend_GoogleModelArmor)(nil),                   // 140: taegis.resource.GuardrailBackend.GoogleModelArmor
+	(*GuardrailBackend_AzureContentSafety)(nil),                 // 141: taegis.resource.GuardrailBackend.AzureContentSafety
+	(*GuardrailBackend_OpenAIModeration)(nil),                   // 142: taegis.resource.GuardrailBackend.OpenAIModeration
+	(*AuthorizationLocation_Header)(nil),                        // 143: taegis.resource.AuthorizationLocation.Header
+	(*AuthorizationLocation_QueryParameter)(nil),                // 144: taegis.resource.AuthorizationLocation.QueryParameter
+	(*AuthorizationLocation_Cookie)(nil),                        // 145: taegis.resource.AuthorizationLocation.Cookie
+	nil,                                                         // 146: taegis.resource.JwtSign.ClaimsEntry
+	nil,                                                         // 147: taegis.resource.JwtSign.ClaimExpressionsEntry
+	(*Gcp_AccessToken)(nil),                                     // 148: taegis.resource.Gcp.AccessToken
+	(*Gcp_IdToken)(nil),                                         // 149: taegis.resource.Gcp.IdToken
+	(*AzureManagedIdentityCredential_UserAssignedIdentity)(nil), // 150: taegis.resource.AzureManagedIdentityCredential.UserAssignedIdentity
+	(*RequestMirrors_Mirror)(nil),                               // 151: taegis.resource.RequestMirrors.Mirror
+	(*PolicyTarget_ServiceTarget)(nil),                          // 152: taegis.resource.PolicyTarget.ServiceTarget
+	(*PolicyTarget_BackendTarget)(nil),                          // 153: taegis.resource.PolicyTarget.BackendTarget
+	(*PolicyTarget_GatewayTarget)(nil),                          // 154: taegis.resource.PolicyTarget.GatewayTarget
+	(*PolicyTarget_RouteTarget)(nil),                            // 155: taegis.resource.PolicyTarget.RouteTarget
+	(*PolicyTarget_ListenerSetTarget)(nil),                      // 156: taegis.resource.PolicyTarget.ListenerSetTarget
+	(*FrontendPolicySpec_HTTP)(nil),                             // 157: taegis.resource.FrontendPolicySpec.HTTP
+	(*FrontendPolicySpec_TLS)(nil),                              // 158: taegis.resource.FrontendPolicySpec.TLS
+	(*FrontendPolicySpec_TCP)(nil),                              // 159: taegis.resource.FrontendPolicySpec.TCP
+	(*FrontendPolicySpec_NetworkAuthorization)(nil),             // 160: taegis.resource.FrontendPolicySpec.NetworkAuthorization
+	(*FrontendPolicySpec_Logging)(nil),                          // 161: taegis.resource.FrontendPolicySpec.Logging
+	(*FrontendPolicySpec_OtlpExport)(nil),                       // 162: taegis.resource.FrontendPolicySpec.OtlpExport
+	(*FrontendPolicySpec_Tracing)(nil),                          // 163: taegis.resource.FrontendPolicySpec.Tracing
+	(*FrontendPolicySpec_TracingAttribute)(nil),                 // 164: taegis.resource.FrontendPolicySpec.TracingAttribute
+	(*FrontendPolicySpec_ProxyProtocol)(nil),                    // 165: taegis.resource.FrontendPolicySpec.ProxyProtocol
+	(*FrontendPolicySpec_Connect)(nil),                          // 166: taegis.resource.FrontendPolicySpec.Connect
+	(*FrontendPolicySpec_Metrics)(nil),                          // 167: taegis.resource.FrontendPolicySpec.Metrics
+	(*FrontendPolicySpec_Logging_Field)(nil),                    // 168: taegis.resource.FrontendPolicySpec.Logging.Field
+	(*FrontendPolicySpec_Logging_Fields)(nil),                   // 169: taegis.resource.FrontendPolicySpec.Logging.Fields
+	(*FrontendPolicySpec_Logging_OtlpAccessLog)(nil),            // 170: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog
+	(*FrontendPolicySpec_OtlpExport_Batch)(nil),                 // 171: taegis.resource.FrontendPolicySpec.OtlpExport.Batch
+	(*FrontendPolicySpec_OtlpExport_Queue)(nil),                 // 172: taegis.resource.FrontendPolicySpec.OtlpExport.Queue
+	(*FrontendPolicySpec_Metrics_Field)(nil),                    // 173: taegis.resource.FrontendPolicySpec.Metrics.Field
+	(*FrontendPolicySpec_Metrics_Fields)(nil),                   // 174: taegis.resource.FrontendPolicySpec.Metrics.Fields
+	(*TrafficPolicySpec_RemoteRateLimit)(nil),                   // 175: taegis.resource.TrafficPolicySpec.RemoteRateLimit
+	(*TrafficPolicySpec_ConcurrencyLimit)(nil),                  // 176: taegis.resource.TrafficPolicySpec.ConcurrencyLimit
+	(*TrafficPolicySpec_LocalRateLimit)(nil),                    // 177: taegis.resource.TrafficPolicySpec.LocalRateLimit
+	(*TrafficPolicySpec_ExternalAuth)(nil),                      // 178: taegis.resource.TrafficPolicySpec.ExternalAuth
+	(*TrafficPolicySpec_RBAC)(nil),                              // 179: taegis.resource.TrafficPolicySpec.RBAC
+	(*TrafficPolicySpec_JWTProvider)(nil),                       // 180: taegis.resource.TrafficPolicySpec.JWTProvider
+	(*TrafficPolicySpec_JWT)(nil),                               // 181: taegis.resource.TrafficPolicySpec.JWT
+	(*TrafficPolicySpec_Oidc)(nil),                              // 182: taegis.resource.TrafficPolicySpec.Oidc
+	(*TrafficPolicySpec_BasicAuthentication)(nil),               // 183: taegis.resource.TrafficPolicySpec.BasicAuthentication
+	(*TrafficPolicySpec_APIKey)(nil),                            // 184: taegis.resource.TrafficPolicySpec.APIKey
+	(*TrafficPolicySpec_TransformationPolicy)(nil),              // 185: taegis.resource.TrafficPolicySpec.TransformationPolicy
+	(*TrafficPolicySpec_HeaderTransformation)(nil),              // 186: taegis.resource.TrafficPolicySpec.HeaderTransformation
+	(*TrafficPolicySpec_BodyTransformation)(nil),                // 187: taegis.resource.TrafficPolicySpec.BodyTransformation
+	(*TrafficPolicySpec_CSRF)(nil),                              // 188: taegis.resource.TrafficPolicySpec.CSRF
+	(*TrafficPolicySpec_ExtProc)(nil),                           // 189: taegis.resource.TrafficPolicySpec.ExtProc
+	(*TrafficPolicySpec_HostRewrite)(nil),                       // 190: taegis.resource.TrafficPolicySpec.HostRewrite
+	(*TrafficPolicySpec_Buffer)(nil),                            // 191: taegis.resource.TrafficPolicySpec.Buffer
+	(*TrafficPolicySpec_Compression)(nil),                       // 192: taegis.resource.TrafficPolicySpec.Compression
+	(*TrafficPolicySpec_RemoteRateLimit_Descriptor)(nil),        // 193: taegis.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor
+	(*TrafficPolicySpec_RemoteRateLimit_Entry)(nil),             // 194: taegis.resource.TrafficPolicySpec.RemoteRateLimit.Entry
+	(*TrafficPolicySpec_ConcurrencyLimit_Rule)(nil),             // 195: taegis.resource.TrafficPolicySpec.ConcurrencyLimit.Rule
+	(*TrafficPolicySpec_LocalRateLimit_Rule)(nil),               // 196: taegis.resource.TrafficPolicySpec.LocalRateLimit.Rule
+	(*TrafficPolicySpec_ExternalAuth_BodyOptions)(nil),          // 197: taegis.resource.TrafficPolicySpec.ExternalAuth.BodyOptions
+	(*TrafficPolicySpec_ExternalAuth_Cache)(nil),                // 198: taegis.resource.TrafficPolicySpec.ExternalAuth.Cache
+	(*TrafficPolicySpec_ExternalAuth_GRPCProtocol)(nil),         // 199: taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol
+	(*TrafficPolicySpec_ExternalAuth_HTTPProtocol)(nil),         // 200: taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol
+	nil,                                     // 201: taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.ContextEntry
+	nil,                                     // 202: taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.MetadataEntry
+	nil,                                     // 203: taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.AddRequestHeadersEntry
+	nil,                                     // 204: taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.MetadataEntry
+	(*TrafficPolicySpec_JWT_MCP)(nil),       // 205: taegis.resource.TrafficPolicySpec.JWT.MCP
+	(*TrafficPolicySpec_Oidc_Endpoint)(nil), // 206: taegis.resource.TrafficPolicySpec.Oidc.Endpoint
+	nil,                                     // 207: taegis.resource.TrafficPolicySpec.Oidc.AuthorizationParamsEntry
+	(*TrafficPolicySpec_APIKey_User)(nil),   // 208: taegis.resource.TrafficPolicySpec.APIKey.User
+	(*TrafficPolicySpec_TransformationPolicy_Transform)(nil), // 209: taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform
+	nil, // 210: taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.MetadataEntry
+	nil, // 211: taegis.resource.TrafficPolicySpec.ExtProc.RequestAttributesEntry
+	nil, // 212: taegis.resource.TrafficPolicySpec.ExtProc.ResponseAttributesEntry
+	(*TrafficPolicySpec_ExtProc_NamespacedMetadataContext)(nil), // 213: taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext
+	(*TrafficPolicySpec_ExtProc_ProcessingOptions)(nil),         // 214: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions
+	nil, // 215: taegis.resource.TrafficPolicySpec.ExtProc.MetadataContextEntry
+	nil, // 216: taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.ContextEntry
+	(*TrafficPolicySpec_Buffer_BufferBody)(nil),                // 217: taegis.resource.TrafficPolicySpec.Buffer.BufferBody
+	(*TrafficPolicySpec_Compression_ResponseCompression)(nil),  // 218: taegis.resource.TrafficPolicySpec.Compression.ResponseCompression
+	(*TrafficPolicySpec_Compression_RequestDecompression)(nil), // 219: taegis.resource.TrafficPolicySpec.Compression.RequestDecompression
+	(*TrafficPolicySpec_Compression_Response)(nil),             // 220: taegis.resource.TrafficPolicySpec.Compression.Response
+	(*TrafficPolicySpec_Compression_Request)(nil),              // 221: taegis.resource.TrafficPolicySpec.Compression.Request
+	(*BackendPolicySpec_Ai)(nil),                               // 222: taegis.resource.BackendPolicySpec.Ai
+	(*BackendPolicySpec_A2A)(nil),                              // 223: taegis.resource.BackendPolicySpec.A2a
+	(*BackendPolicySpec_InferenceRouting)(nil),                 // 224: taegis.resource.BackendPolicySpec.InferenceRouting
+	(*BackendPolicySpec_SessionAffinity)(nil),                  // 225: taegis.resource.BackendPolicySpec.SessionAffinity
+	(*BackendPolicySpec_Eviction)(nil),                         // 226: taegis.resource.BackendPolicySpec.Eviction
+	(*BackendPolicySpec_Health)(nil),                           // 227: taegis.resource.BackendPolicySpec.Health
+	(*BackendPolicySpec_BackendTLS)(nil),                       // 228: taegis.resource.BackendPolicySpec.BackendTLS
+	(*BackendPolicySpec_BackendHTTP)(nil),                      // 229: taegis.resource.BackendPolicySpec.BackendHTTP
+	(*BackendPolicySpec_BackendTunnel)(nil),                    // 230: taegis.resource.BackendPolicySpec.BackendTunnel
+	(*BackendPolicySpec_BackendTCP)(nil),                       // 231: taegis.resource.BackendPolicySpec.BackendTCP
+	(*BackendPolicySpec_McpAuthorization)(nil),                 // 232: taegis.resource.BackendPolicySpec.McpAuthorization
+	(*BackendPolicySpec_McpAuthentication)(nil),                // 233: taegis.resource.BackendPolicySpec.McpAuthentication
+	(*BackendPolicySpec_McpGuardrails)(nil),                    // 234: taegis.resource.BackendPolicySpec.McpGuardrails
+	(*BackendPolicySpec_Ai_Message)(nil),                       // 235: taegis.resource.BackendPolicySpec.Ai.Message
+	(*BackendPolicySpec_Ai_PromptEnrichment)(nil),              // 236: taegis.resource.BackendPolicySpec.Ai.PromptEnrichment
+	(*BackendPolicySpec_Ai_RegexRule)(nil),                     // 237: taegis.resource.BackendPolicySpec.Ai.RegexRule
+	(*BackendPolicySpec_Ai_RegexRules)(nil),                    // 238: taegis.resource.BackendPolicySpec.Ai.RegexRules
+	(*BackendPolicySpec_Ai_Webhook)(nil),                       // 239: taegis.resource.BackendPolicySpec.Ai.Webhook
+	(*BackendPolicySpec_Ai_Moderation)(nil),                    // 240: taegis.resource.BackendPolicySpec.Ai.Moderation
+	(*BackendPolicySpec_Ai_BedrockGuardrails)(nil),             // 241: taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails
+	(*BackendPolicySpec_Ai_GoogleModelArmor)(nil),              // 242: taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor
+	(*BackendPolicySpec_Ai_AzureContentSafety)(nil),            // 243: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety
+	(*BackendPolicySpec_Ai_RequestRejection)(nil),              // 244: taegis.resource.BackendPolicySpec.Ai.RequestRejection
+	(*BackendPolicySpec_Ai_ResponseGuard)(nil),                 // 245: taegis.resource.BackendPolicySpec.Ai.ResponseGuard
+	(*BackendPolicySpec_Ai_RequestGuard)(nil),                  // 246: taegis.resource.BackendPolicySpec.Ai.RequestGuard
+	(*BackendPolicySpec_Ai_PromptGuard)(nil),                   // 247: taegis.resource.BackendPolicySpec.Ai.PromptGuard
+	(*BackendPolicySpec_Ai_PromptCaching)(nil),                 // 248: taegis.resource.BackendPolicySpec.Ai.PromptCaching
+	nil, // 249: taegis.resource.BackendPolicySpec.Ai.DefaultsEntry
+	nil, // 250: taegis.resource.BackendPolicySpec.Ai.OverridesEntry
+	nil, // 251: taegis.resource.BackendPolicySpec.Ai.TransformationsEntry
+	nil, // 252: taegis.resource.BackendPolicySpec.Ai.FinalTransformationsEntry
+	nil, // 253: taegis.resource.BackendPolicySpec.Ai.ModelAliasesEntry
+	nil, // 254: taegis.resource.BackendPolicySpec.Ai.RoutesEntry
+	nil, // 255: taegis.resource.BackendPolicySpec.Ai.Webhook.HeadersEntry
+	(*BackendPolicySpec_Ai_AzureContentSafety_AnalyzeText)(nil),                    // 256: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText
+	(*BackendPolicySpec_Ai_AzureContentSafety_DetectJailbreak)(nil),                // 257: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.DetectJailbreak
+	(*BackendPolicySpec_Ai_AzureContentSafety_AnalyzeText_CategoryThresholds)(nil), // 258: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.CategoryThresholds
+	(*BackendPolicySpec_McpAuthentication_ResourceMetadata)(nil),                   // 259: taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata
+	nil, // 260: taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntry
+	(*BackendPolicySpec_McpGuardrails_Remote)(nil),     // 261: taegis.resource.BackendPolicySpec.McpGuardrails.Remote
+	(*BackendPolicySpec_McpGuardrails_Expression)(nil), // 262: taegis.resource.BackendPolicySpec.McpGuardrails.Expression
+	(*BackendPolicySpec_McpGuardrails_Processor)(nil),  // 263: taegis.resource.BackendPolicySpec.McpGuardrails.Processor
+	nil,                                            // 264: taegis.resource.BackendPolicySpec.McpGuardrails.Remote.MetadataEntry
+	nil,                                            // 265: taegis.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntry
+	(*AIBackend_HostOverride)(nil),                 // 266: taegis.resource.AIBackend.HostOverride
+	(*AIBackend_OpenAI)(nil),                       // 267: taegis.resource.AIBackend.OpenAI
+	(*AIBackend_Copilot)(nil),                      // 268: taegis.resource.AIBackend.Copilot
+	(*AIBackend_Databricks)(nil),                   // 269: taegis.resource.AIBackend.Databricks
+	(*AIBackend_Gemini)(nil),                       // 270: taegis.resource.AIBackend.Gemini
+	(*AIBackend_Vertex)(nil),                       // 271: taegis.resource.AIBackend.Vertex
+	(*AIBackend_Anthropic)(nil),                    // 272: taegis.resource.AIBackend.Anthropic
+	(*AIBackend_Bedrock)(nil),                      // 273: taegis.resource.AIBackend.Bedrock
+	(*AIBackend_AzureOpenAI)(nil),                  // 274: taegis.resource.AIBackend.AzureOpenAI
+	(*AIBackend_Azure)(nil),                        // 275: taegis.resource.AIBackend.Azure
+	(*AIBackend_ProviderFormatConfig)(nil),         // 276: taegis.resource.AIBackend.ProviderFormatConfig
+	(*AIBackend_Custom)(nil),                       // 277: taegis.resource.AIBackend.Custom
+	(*AIBackend_Provider)(nil),                     // 278: taegis.resource.AIBackend.Provider
+	(*AIBackend_ProviderGroup)(nil),                // 279: taegis.resource.AIBackend.ProviderGroup
+	(*AIBackend_OpenAI_Moderation)(nil),            // 280: taegis.resource.AIBackend.OpenAI.Moderation
+	(*AIBackend_OpenAI_ModerationPolicy)(nil),      // 281: taegis.resource.AIBackend.OpenAI.ModerationPolicy
+	(*AIBackend_OpenAI_ModerationConfig)(nil),      // 282: taegis.resource.AIBackend.OpenAI.ModerationConfig
+	(*BackendReference_Service)(nil),               // 283: taegis.resource.BackendReference.Service
+	(*BackendReference_Inline)(nil),                // 284: taegis.resource.BackendReference.Inline
+	(*OAuthClientAuth_PrivateKeyJwt)(nil),          // 285: taegis.resource.OAuthClientAuth.PrivateKeyJwt
+	(*OAuthTokenExchange_TokenSpec)(nil),           // 286: taegis.resource.OAuthTokenExchange.TokenSpec
+	(*OAuthTokenExchange_ActorToken)(nil),          // 287: taegis.resource.OAuthTokenExchange.ActorToken
+	nil,                                            // 288: taegis.resource.OAuthTokenExchange.AdditionalParamsEntry
+	(*OAuthTokenExchange_TokenCache)(nil),          // 289: taegis.resource.OAuthTokenExchange.TokenCache
+	(*OAuthTokenExchange_TokenCache_InMemory)(nil), // 290: taegis.resource.OAuthTokenExchange.TokenCache.InMemory
+	nil,                                                // 291: taegis.resource.OAuthClientCredentials.AdditionalParamsEntry
+	(*CrossAppAccessAuth_ScopeOverride)(nil),           // 292: taegis.resource.CrossAppAccessAuth.ScopeOverride
+	(*CrossAppAccessAuth_Endpoint)(nil),                // 293: taegis.resource.CrossAppAccessAuth.Endpoint
+	(*CrossAppAccessAuth_SubjectToken)(nil),            // 294: taegis.resource.CrossAppAccessAuth.SubjectToken
+	(*ModelRoute_Match)(nil),                           // 295: taegis.resource.ModelRoute.Match
+	(*ModelRoute_VirtualModel)(nil),                    // 296: taegis.resource.ModelRoute.VirtualModel
+	(*ModelRoute_ConcreteModel)(nil),                   // 297: taegis.resource.ModelRoute.ConcreteModel
+	(*ModelRoute_VirtualModel_Weighted)(nil),           // 298: taegis.resource.ModelRoute.VirtualModel.Weighted
+	(*ModelRoute_VirtualModel_Conditional)(nil),        // 299: taegis.resource.ModelRoute.VirtualModel.Conditional
+	(*ModelRoute_VirtualModel_Failover)(nil),           // 300: taegis.resource.ModelRoute.VirtualModel.Failover
+	(*ModelRoute_VirtualModel_Callout)(nil),            // 301: taegis.resource.ModelRoute.VirtualModel.Callout
+	(*ModelRoute_VirtualModel_Weighted_Target)(nil),    // 302: taegis.resource.ModelRoute.VirtualModel.Weighted.Target
+	(*ModelRoute_VirtualModel_Conditional_Target)(nil), // 303: taegis.resource.ModelRoute.VirtualModel.Conditional.Target
+	nil,                                    // 304: taegis.resource.ModelRoute.VirtualModel.Callout.HeadersEntry
+	nil,                                    // 305: taegis.resource.ModelRoute.VirtualModel.Callout.TransformationEntry
 	(*workloadapi.Workload)(nil),           // 306: istio.workload.Workload
 	(*workloadapi.Service)(nil),            // 307: istio.workload.Service
 	(*workloadapi.NamespacedHostname)(nil), // 308: istio.workload.NamespacedHostname
@@ -22466,470 +22466,470 @@ var file_resource_proto_goTypes = []any{
 	(*structpb.Struct)(nil),                // 311: google.protobuf.Struct
 }
 var file_resource_proto_depIdxs = []int32{
-	65,  // 0: agentgateway.dev.resource.Resource.bind:type_name -> agentgateway.dev.resource.Bind
-	70,  // 1: agentgateway.dev.resource.Resource.listener:type_name -> agentgateway.dev.resource.Listener
-	71,  // 2: agentgateway.dev.resource.Resource.route:type_name -> agentgateway.dev.resource.Route
-	78,  // 3: agentgateway.dev.resource.Resource.backend:type_name -> agentgateway.dev.resource.Backend
-	77,  // 4: agentgateway.dev.resource.Resource.policy:type_name -> agentgateway.dev.resource.Policy
-	73,  // 5: agentgateway.dev.resource.Resource.tcp_route:type_name -> agentgateway.dev.resource.TCPRoute
-	306, // 6: agentgateway.dev.resource.Resource.workload:type_name -> istio.workload.Workload
-	307, // 7: agentgateway.dev.resource.Resource.service:type_name -> istio.workload.Service
-	72,  // 8: agentgateway.dev.resource.Resource.route_group:type_name -> agentgateway.dev.resource.RouteGroup
-	138, // 9: agentgateway.dev.resource.Resource.model_route:type_name -> agentgateway.dev.resource.ModelRoute
-	74,  // 10: agentgateway.dev.resource.Resource.udp_route:type_name -> agentgateway.dev.resource.UDPRoute
-	2,   // 11: agentgateway.dev.resource.Bind.protocol:type_name -> agentgateway.dev.resource.Bind.Protocol
-	3,   // 12: agentgateway.dev.resource.Bind.tunnel_protocol:type_name -> agentgateway.dev.resource.Bind.TunnelProtocol
-	4,   // 13: agentgateway.dev.resource.Bind.mode:type_name -> agentgateway.dev.resource.Bind.Mode
-	68,  // 14: agentgateway.dev.resource.ListenerName.listener_set:type_name -> agentgateway.dev.resource.ResourceName
-	67,  // 15: agentgateway.dev.resource.Listener.name:type_name -> agentgateway.dev.resource.ListenerName
-	0,   // 16: agentgateway.dev.resource.Listener.protocol:type_name -> agentgateway.dev.resource.Protocol
-	81,  // 17: agentgateway.dev.resource.Listener.tls:type_name -> agentgateway.dev.resource.TLSConfig
-	122, // 18: agentgateway.dev.resource.Listener.traffic_policies:type_name -> agentgateway.dev.resource.TrafficPolicySpec
-	308, // 19: agentgateway.dev.resource.Route.service_key:type_name -> istio.workload.NamespacedHostname
-	66,  // 20: agentgateway.dev.resource.Route.name:type_name -> agentgateway.dev.resource.RouteName
-	104, // 21: agentgateway.dev.resource.Route.matches:type_name -> agentgateway.dev.resource.RouteMatch
-	117, // 22: agentgateway.dev.resource.Route.backends:type_name -> agentgateway.dev.resource.RouteBackend
-	122, // 23: agentgateway.dev.resource.Route.traffic_policies:type_name -> agentgateway.dev.resource.TrafficPolicySpec
-	308, // 24: agentgateway.dev.resource.TCPRoute.service_key:type_name -> istio.workload.NamespacedHostname
-	66,  // 25: agentgateway.dev.resource.TCPRoute.name:type_name -> agentgateway.dev.resource.RouteName
-	117, // 26: agentgateway.dev.resource.TCPRoute.backends:type_name -> agentgateway.dev.resource.RouteBackend
-	66,  // 27: agentgateway.dev.resource.UDPRoute.name:type_name -> agentgateway.dev.resource.RouteName
-	117, // 28: agentgateway.dev.resource.UDPRoute.backends:type_name -> agentgateway.dev.resource.RouteBackend
-	76,  // 29: agentgateway.dev.resource.ConditionalPolicies.policies:type_name -> agentgateway.dev.resource.ConditionalPolicy
-	122, // 30: agentgateway.dev.resource.ConditionalPolicy.traffic:type_name -> agentgateway.dev.resource.TrafficPolicySpec
-	69,  // 31: agentgateway.dev.resource.Policy.name:type_name -> agentgateway.dev.resource.TypedResourceName
-	118, // 32: agentgateway.dev.resource.Policy.target:type_name -> agentgateway.dev.resource.PolicyTarget
-	5,   // 33: agentgateway.dev.resource.Policy.inheritance:type_name -> agentgateway.dev.resource.Policy.Inheritance
-	122, // 34: agentgateway.dev.resource.Policy.traffic:type_name -> agentgateway.dev.resource.TrafficPolicySpec
-	123, // 35: agentgateway.dev.resource.Policy.backend:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	120, // 36: agentgateway.dev.resource.Policy.frontend:type_name -> agentgateway.dev.resource.FrontendPolicySpec
-	75,  // 37: agentgateway.dev.resource.Policy.conditional:type_name -> agentgateway.dev.resource.ConditionalPolicies
-	68,  // 38: agentgateway.dev.resource.Backend.name:type_name -> agentgateway.dev.resource.ResourceName
-	124, // 39: agentgateway.dev.resource.Backend.static:type_name -> agentgateway.dev.resource.StaticBackend
-	128, // 40: agentgateway.dev.resource.Backend.ai:type_name -> agentgateway.dev.resource.AIBackend
-	129, // 41: agentgateway.dev.resource.Backend.mcp:type_name -> agentgateway.dev.resource.MCPBackend
-	125, // 42: agentgateway.dev.resource.Backend.dynamic:type_name -> agentgateway.dev.resource.DynamicForwardProxy
-	126, // 43: agentgateway.dev.resource.Backend.aws:type_name -> agentgateway.dev.resource.AwsBackend
-	80,  // 44: agentgateway.dev.resource.Backend.guardrail:type_name -> agentgateway.dev.resource.GuardrailBackend
-	79,  // 45: agentgateway.dev.resource.Backend.model_router:type_name -> agentgateway.dev.resource.ModelRouterBackend
-	123, // 46: agentgateway.dev.resource.Backend.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	139, // 47: agentgateway.dev.resource.GuardrailBackend.bedrock:type_name -> agentgateway.dev.resource.GuardrailBackend.Bedrock
-	140, // 48: agentgateway.dev.resource.GuardrailBackend.google_model_armor:type_name -> agentgateway.dev.resource.GuardrailBackend.GoogleModelArmor
-	141, // 49: agentgateway.dev.resource.GuardrailBackend.azure_content_safety:type_name -> agentgateway.dev.resource.GuardrailBackend.AzureContentSafety
-	142, // 50: agentgateway.dev.resource.GuardrailBackend.openai_moderation:type_name -> agentgateway.dev.resource.GuardrailBackend.OpenAIModeration
-	9,   // 51: agentgateway.dev.resource.TLSConfig.cipher_suites:type_name -> agentgateway.dev.resource.TLSConfig.CipherSuite
-	7,   // 52: agentgateway.dev.resource.TLSConfig.min_version:type_name -> agentgateway.dev.resource.TLSConfig.TLSVersion
-	7,   // 53: agentgateway.dev.resource.TLSConfig.max_version:type_name -> agentgateway.dev.resource.TLSConfig.TLSVersion
-	8,   // 54: agentgateway.dev.resource.TLSConfig.mtls_mode:type_name -> agentgateway.dev.resource.TLSConfig.MTLSMode
-	10,  // 55: agentgateway.dev.resource.TLSConfig.key_exchange_groups:type_name -> agentgateway.dev.resource.TLSConfig.KeyExchangeGroup
-	6,   // 56: agentgateway.dev.resource.TLSConfig.certificate_source:type_name -> agentgateway.dev.resource.TLSConfig.CertificateSource
-	309, // 57: agentgateway.dev.resource.Timeout.request:type_name -> google.protobuf.Duration
-	309, // 58: agentgateway.dev.resource.Timeout.backend_request:type_name -> google.protobuf.Duration
-	309, // 59: agentgateway.dev.resource.Timeout.response_idle:type_name -> google.protobuf.Duration
-	309, // 60: agentgateway.dev.resource.Retry.backoff:type_name -> google.protobuf.Duration
-	88,  // 61: agentgateway.dev.resource.BackendAuthPolicy.passthrough:type_name -> agentgateway.dev.resource.Passthrough
-	89,  // 62: agentgateway.dev.resource.BackendAuthPolicy.key:type_name -> agentgateway.dev.resource.Key
-	91,  // 63: agentgateway.dev.resource.BackendAuthPolicy.gcp:type_name -> agentgateway.dev.resource.Gcp
-	92,  // 64: agentgateway.dev.resource.BackendAuthPolicy.aws:type_name -> agentgateway.dev.resource.Aws
-	93,  // 65: agentgateway.dev.resource.BackendAuthPolicy.azure:type_name -> agentgateway.dev.resource.Azure
-	135, // 66: agentgateway.dev.resource.BackendAuthPolicy.oauth_token_exchange:type_name -> agentgateway.dev.resource.OAuthTokenExchange
-	137, // 67: agentgateway.dev.resource.BackendAuthPolicy.cross_app_access:type_name -> agentgateway.dev.resource.CrossAppAccessAuth
-	90,  // 68: agentgateway.dev.resource.BackendAuthPolicy.jwt_sign:type_name -> agentgateway.dev.resource.JwtSign
-	136, // 69: agentgateway.dev.resource.BackendAuthPolicy.oauth_client_credentials:type_name -> agentgateway.dev.resource.OAuthClientCredentials
-	86,  // 70: agentgateway.dev.resource.BackendAuthPolicy.credentials:type_name -> agentgateway.dev.resource.BackendAuthCredential
-	87,  // 71: agentgateway.dev.resource.BackendAuthCredential.location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	91,  // 72: agentgateway.dev.resource.BackendAuthCredential.gcp:type_name -> agentgateway.dev.resource.Gcp
-	143, // 73: agentgateway.dev.resource.AuthorizationLocation.header:type_name -> agentgateway.dev.resource.AuthorizationLocation.Header
-	144, // 74: agentgateway.dev.resource.AuthorizationLocation.query_parameter:type_name -> agentgateway.dev.resource.AuthorizationLocation.QueryParameter
-	145, // 75: agentgateway.dev.resource.AuthorizationLocation.cookie:type_name -> agentgateway.dev.resource.AuthorizationLocation.Cookie
-	87,  // 76: agentgateway.dev.resource.Passthrough.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	87,  // 77: agentgateway.dev.resource.Key.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	1,   // 78: agentgateway.dev.resource.JwtSign.alg:type_name -> agentgateway.dev.resource.JwtSigningAlg
-	146, // 79: agentgateway.dev.resource.JwtSign.claims:type_name -> agentgateway.dev.resource.JwtSign.ClaimsEntry
-	309, // 80: agentgateway.dev.resource.JwtSign.ttl:type_name -> google.protobuf.Duration
-	87,  // 81: agentgateway.dev.resource.JwtSign.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	147, // 82: agentgateway.dev.resource.JwtSign.claim_expressions:type_name -> agentgateway.dev.resource.JwtSign.ClaimExpressionsEntry
-	148, // 83: agentgateway.dev.resource.Gcp.access_token:type_name -> agentgateway.dev.resource.Gcp.AccessToken
-	149, // 84: agentgateway.dev.resource.Gcp.id_token:type_name -> agentgateway.dev.resource.Gcp.IdToken
-	94,  // 85: agentgateway.dev.resource.Aws.explicit_config:type_name -> agentgateway.dev.resource.AwsExplicitConfig
-	95,  // 86: agentgateway.dev.resource.Aws.implicit:type_name -> agentgateway.dev.resource.AwsImplicit
-	96,  // 87: agentgateway.dev.resource.Aws.assume_role:type_name -> agentgateway.dev.resource.AwsAssumeRole
-	98,  // 88: agentgateway.dev.resource.Azure.explicit_config:type_name -> agentgateway.dev.resource.AzureExplicitConfig
-	102, // 89: agentgateway.dev.resource.Azure.developer_implicit:type_name -> agentgateway.dev.resource.AzureDeveloperImplicit
-	103, // 90: agentgateway.dev.resource.Azure.implicit:type_name -> agentgateway.dev.resource.AzureImplicit
-	97,  // 91: agentgateway.dev.resource.AwsAssumeRole.tags:type_name -> agentgateway.dev.resource.AwsSessionTag
-	99,  // 92: agentgateway.dev.resource.AzureExplicitConfig.client_secret:type_name -> agentgateway.dev.resource.AzureClientSecret
-	100, // 93: agentgateway.dev.resource.AzureExplicitConfig.managed_identity_credential:type_name -> agentgateway.dev.resource.AzureManagedIdentityCredential
-	101, // 94: agentgateway.dev.resource.AzureExplicitConfig.workload_identity_credential:type_name -> agentgateway.dev.resource.AzureWorkloadIdentityCredential
-	150, // 95: agentgateway.dev.resource.AzureManagedIdentityCredential.user_assigned_identity:type_name -> agentgateway.dev.resource.AzureManagedIdentityCredential.UserAssignedIdentity
-	105, // 96: agentgateway.dev.resource.RouteMatch.path:type_name -> agentgateway.dev.resource.PathMatch
-	108, // 97: agentgateway.dev.resource.RouteMatch.headers:type_name -> agentgateway.dev.resource.HeaderMatch
-	107, // 98: agentgateway.dev.resource.RouteMatch.method:type_name -> agentgateway.dev.resource.MethodMatch
-	106, // 99: agentgateway.dev.resource.RouteMatch.query_params:type_name -> agentgateway.dev.resource.QueryMatch
-	309, // 100: agentgateway.dev.resource.CORS.max_age:type_name -> google.protobuf.Duration
-	111, // 101: agentgateway.dev.resource.DirectResponse.headers:type_name -> agentgateway.dev.resource.ExpressionHeader
-	116, // 102: agentgateway.dev.resource.HeaderModifier.add:type_name -> agentgateway.dev.resource.Header
-	116, // 103: agentgateway.dev.resource.HeaderModifier.set:type_name -> agentgateway.dev.resource.Header
-	151, // 104: agentgateway.dev.resource.RequestMirrors.mirrors:type_name -> agentgateway.dev.resource.RequestMirrors.Mirror
-	132, // 105: agentgateway.dev.resource.RouteBackend.backend:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 106: agentgateway.dev.resource.RouteBackend.backend_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	154, // 107: agentgateway.dev.resource.PolicyTarget.gateway:type_name -> agentgateway.dev.resource.PolicyTarget.GatewayTarget
-	155, // 108: agentgateway.dev.resource.PolicyTarget.route:type_name -> agentgateway.dev.resource.PolicyTarget.RouteTarget
-	153, // 109: agentgateway.dev.resource.PolicyTarget.backend:type_name -> agentgateway.dev.resource.PolicyTarget.BackendTarget
-	152, // 110: agentgateway.dev.resource.PolicyTarget.service:type_name -> agentgateway.dev.resource.PolicyTarget.ServiceTarget
-	156, // 111: agentgateway.dev.resource.PolicyTarget.listener_set:type_name -> agentgateway.dev.resource.PolicyTarget.ListenerSetTarget
-	309, // 112: agentgateway.dev.resource.KeepaliveConfig.time:type_name -> google.protobuf.Duration
-	309, // 113: agentgateway.dev.resource.KeepaliveConfig.interval:type_name -> google.protobuf.Duration
-	159, // 114: agentgateway.dev.resource.FrontendPolicySpec.tcp:type_name -> agentgateway.dev.resource.FrontendPolicySpec.TCP
-	158, // 115: agentgateway.dev.resource.FrontendPolicySpec.tls:type_name -> agentgateway.dev.resource.FrontendPolicySpec.TLS
-	157, // 116: agentgateway.dev.resource.FrontendPolicySpec.http:type_name -> agentgateway.dev.resource.FrontendPolicySpec.HTTP
-	161, // 117: agentgateway.dev.resource.FrontendPolicySpec.logging:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging
-	163, // 118: agentgateway.dev.resource.FrontendPolicySpec.tracing:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Tracing
-	160, // 119: agentgateway.dev.resource.FrontendPolicySpec.network_authorization:type_name -> agentgateway.dev.resource.FrontendPolicySpec.NetworkAuthorization
-	165, // 120: agentgateway.dev.resource.FrontendPolicySpec.proxy_protocol:type_name -> agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol
-	167, // 121: agentgateway.dev.resource.FrontendPolicySpec.metrics:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Metrics
-	166, // 122: agentgateway.dev.resource.FrontendPolicySpec.connect:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Connect
-	19,  // 123: agentgateway.dev.resource.TrafficPolicySpec.phase:type_name -> agentgateway.dev.resource.TrafficPolicySpec.PolicyPhase
-	82,  // 124: agentgateway.dev.resource.TrafficPolicySpec.timeout:type_name -> agentgateway.dev.resource.Timeout
-	83,  // 125: agentgateway.dev.resource.TrafficPolicySpec.retry:type_name -> agentgateway.dev.resource.Retry
-	177, // 126: agentgateway.dev.resource.TrafficPolicySpec.local_rate_limit:type_name -> agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit
-	178, // 127: agentgateway.dev.resource.TrafficPolicySpec.ext_authz:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth
-	179, // 128: agentgateway.dev.resource.TrafficPolicySpec.authorization:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RBAC
-	181, // 129: agentgateway.dev.resource.TrafficPolicySpec.jwt:type_name -> agentgateway.dev.resource.TrafficPolicySpec.JWT
-	185, // 130: agentgateway.dev.resource.TrafficPolicySpec.transformation:type_name -> agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy
-	175, // 131: agentgateway.dev.resource.TrafficPolicySpec.remote_rate_limit:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit
-	188, // 132: agentgateway.dev.resource.TrafficPolicySpec.csrf:type_name -> agentgateway.dev.resource.TrafficPolicySpec.CSRF
-	189, // 133: agentgateway.dev.resource.TrafficPolicySpec.ext_proc:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc
-	112, // 134: agentgateway.dev.resource.TrafficPolicySpec.request_header_modifier:type_name -> agentgateway.dev.resource.HeaderModifier
-	112, // 135: agentgateway.dev.resource.TrafficPolicySpec.response_header_modifier:type_name -> agentgateway.dev.resource.HeaderModifier
-	114, // 136: agentgateway.dev.resource.TrafficPolicySpec.request_redirect:type_name -> agentgateway.dev.resource.RequestRedirect
-	115, // 137: agentgateway.dev.resource.TrafficPolicySpec.url_rewrite:type_name -> agentgateway.dev.resource.UrlRewrite
-	113, // 138: agentgateway.dev.resource.TrafficPolicySpec.request_mirror:type_name -> agentgateway.dev.resource.RequestMirrors
-	110, // 139: agentgateway.dev.resource.TrafficPolicySpec.direct_response:type_name -> agentgateway.dev.resource.DirectResponse
-	109, // 140: agentgateway.dev.resource.TrafficPolicySpec.cors:type_name -> agentgateway.dev.resource.CORS
-	183, // 141: agentgateway.dev.resource.TrafficPolicySpec.basic_auth:type_name -> agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication
-	184, // 142: agentgateway.dev.resource.TrafficPolicySpec.api_key_auth:type_name -> agentgateway.dev.resource.TrafficPolicySpec.APIKey
-	190, // 143: agentgateway.dev.resource.TrafficPolicySpec.host_rewrite:type_name -> agentgateway.dev.resource.TrafficPolicySpec.HostRewrite
-	191, // 144: agentgateway.dev.resource.TrafficPolicySpec.buffer:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Buffer
-	84,  // 145: agentgateway.dev.resource.TrafficPolicySpec.delay:type_name -> agentgateway.dev.resource.Delay
-	192, // 146: agentgateway.dev.resource.TrafficPolicySpec.compression:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression
-	176, // 147: agentgateway.dev.resource.TrafficPolicySpec.concurrency_limit:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimit
-	182, // 148: agentgateway.dev.resource.TrafficPolicySpec.oidc:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Oidc
-	223, // 149: agentgateway.dev.resource.BackendPolicySpec.a2a:type_name -> agentgateway.dev.resource.BackendPolicySpec.A2a
-	224, // 150: agentgateway.dev.resource.BackendPolicySpec.inference_routing:type_name -> agentgateway.dev.resource.BackendPolicySpec.InferenceRouting
-	228, // 151: agentgateway.dev.resource.BackendPolicySpec.backend_tls:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendTLS
-	85,  // 152: agentgateway.dev.resource.BackendPolicySpec.auth:type_name -> agentgateway.dev.resource.BackendAuthPolicy
-	232, // 153: agentgateway.dev.resource.BackendPolicySpec.mcp_authorization:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthorization
-	233, // 154: agentgateway.dev.resource.BackendPolicySpec.mcp_authentication:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication
-	222, // 155: agentgateway.dev.resource.BackendPolicySpec.ai:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai
-	112, // 156: agentgateway.dev.resource.BackendPolicySpec.request_header_modifier:type_name -> agentgateway.dev.resource.HeaderModifier
-	112, // 157: agentgateway.dev.resource.BackendPolicySpec.response_header_modifier:type_name -> agentgateway.dev.resource.HeaderModifier
-	114, // 158: agentgateway.dev.resource.BackendPolicySpec.request_redirect:type_name -> agentgateway.dev.resource.RequestRedirect
-	113, // 159: agentgateway.dev.resource.BackendPolicySpec.request_mirror:type_name -> agentgateway.dev.resource.RequestMirrors
-	229, // 160: agentgateway.dev.resource.BackendPolicySpec.backend_http:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendHTTP
-	231, // 161: agentgateway.dev.resource.BackendPolicySpec.backend_tcp:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendTCP
-	185, // 162: agentgateway.dev.resource.BackendPolicySpec.transformation:type_name -> agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy
-	227, // 163: agentgateway.dev.resource.BackendPolicySpec.health:type_name -> agentgateway.dev.resource.BackendPolicySpec.Health
-	230, // 164: agentgateway.dev.resource.BackendPolicySpec.backend_tunnel:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendTunnel
-	178, // 165: agentgateway.dev.resource.BackendPolicySpec.ext_authz:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth
-	234, // 166: agentgateway.dev.resource.BackendPolicySpec.mcp_guardrails:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails
-	179, // 167: agentgateway.dev.resource.BackendPolicySpec.authorization:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RBAC
-	225, // 168: agentgateway.dev.resource.BackendPolicySpec.session_affinity:type_name -> agentgateway.dev.resource.BackendPolicySpec.SessionAffinity
-	115, // 169: agentgateway.dev.resource.BackendPolicySpec.url_rewrite:type_name -> agentgateway.dev.resource.UrlRewrite
-	83,  // 170: agentgateway.dev.resource.BackendPolicySpec.retry:type_name -> agentgateway.dev.resource.Retry
-	127, // 171: agentgateway.dev.resource.AwsBackend.agent_core:type_name -> agentgateway.dev.resource.AwsAgentCoreBackend
-	279, // 172: agentgateway.dev.resource.AIBackend.provider_groups:type_name -> agentgateway.dev.resource.AIBackend.ProviderGroup
-	130, // 173: agentgateway.dev.resource.MCPBackend.targets:type_name -> agentgateway.dev.resource.MCPTarget
-	56,  // 174: agentgateway.dev.resource.MCPBackend.stateful_mode:type_name -> agentgateway.dev.resource.MCPBackend.StatefulMode
-	57,  // 175: agentgateway.dev.resource.MCPBackend.prefix_mode:type_name -> agentgateway.dev.resource.MCPBackend.PrefixMode
-	58,  // 176: agentgateway.dev.resource.MCPBackend.failure_mode:type_name -> agentgateway.dev.resource.MCPBackend.FailureMode
-	309, // 177: agentgateway.dev.resource.MCPBackend.sse_keep_alive:type_name -> google.protobuf.Duration
-	132, // 178: agentgateway.dev.resource.MCPTarget.backend:type_name -> agentgateway.dev.resource.BackendReference
-	59,  // 179: agentgateway.dev.resource.MCPTarget.protocol:type_name -> agentgateway.dev.resource.MCPTarget.Protocol
-	131, // 180: agentgateway.dev.resource.MCPTarget.list_cache:type_name -> agentgateway.dev.resource.MCPListCache
-	309, // 181: agentgateway.dev.resource.MCPListCache.ttl:type_name -> google.protobuf.Duration
-	283, // 182: agentgateway.dev.resource.BackendReference.service:type_name -> agentgateway.dev.resource.BackendReference.Service
-	284, // 183: agentgateway.dev.resource.BackendReference.inline:type_name -> agentgateway.dev.resource.BackendReference.Inline
-	60,  // 184: agentgateway.dev.resource.OAuthClientAuth.method:type_name -> agentgateway.dev.resource.OAuthClientAuth.Method
-	285, // 185: agentgateway.dev.resource.OAuthClientAuth.private_key_jwt:type_name -> agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt
-	132, // 186: agentgateway.dev.resource.OAuthTokenExchange.token_endpoint:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 187: agentgateway.dev.resource.OAuthTokenExchange.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	62,  // 188: agentgateway.dev.resource.OAuthTokenExchange.grant_type:type_name -> agentgateway.dev.resource.OAuthTokenExchange.GrantType
-	286, // 189: agentgateway.dev.resource.OAuthTokenExchange.subject_token:type_name -> agentgateway.dev.resource.OAuthTokenExchange.TokenSpec
-	287, // 190: agentgateway.dev.resource.OAuthTokenExchange.actor_token:type_name -> agentgateway.dev.resource.OAuthTokenExchange.ActorToken
-	288, // 191: agentgateway.dev.resource.OAuthTokenExchange.additional_params:type_name -> agentgateway.dev.resource.OAuthTokenExchange.AdditionalParamsEntry
-	134, // 192: agentgateway.dev.resource.OAuthTokenExchange.client_auth:type_name -> agentgateway.dev.resource.OAuthClientAuth
-	87,  // 193: agentgateway.dev.resource.OAuthTokenExchange.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	289, // 194: agentgateway.dev.resource.OAuthTokenExchange.cache:type_name -> agentgateway.dev.resource.OAuthTokenExchange.TokenCache
-	132, // 195: agentgateway.dev.resource.OAuthClientCredentials.token_endpoint:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 196: agentgateway.dev.resource.OAuthClientCredentials.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	134, // 197: agentgateway.dev.resource.OAuthClientCredentials.client_auth:type_name -> agentgateway.dev.resource.OAuthClientAuth
-	291, // 198: agentgateway.dev.resource.OAuthClientCredentials.additional_params:type_name -> agentgateway.dev.resource.OAuthClientCredentials.AdditionalParamsEntry
-	87,  // 199: agentgateway.dev.resource.OAuthClientCredentials.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	289, // 200: agentgateway.dev.resource.OAuthClientCredentials.cache:type_name -> agentgateway.dev.resource.OAuthTokenExchange.TokenCache
-	293, // 201: agentgateway.dev.resource.CrossAppAccessAuth.identity_provider:type_name -> agentgateway.dev.resource.CrossAppAccessAuth.Endpoint
-	293, // 202: agentgateway.dev.resource.CrossAppAccessAuth.resource_authorization_server:type_name -> agentgateway.dev.resource.CrossAppAccessAuth.Endpoint
-	289, // 203: agentgateway.dev.resource.CrossAppAccessAuth.cache:type_name -> agentgateway.dev.resource.OAuthTokenExchange.TokenCache
-	294, // 204: agentgateway.dev.resource.CrossAppAccessAuth.subject_token:type_name -> agentgateway.dev.resource.CrossAppAccessAuth.SubjectToken
-	292, // 205: agentgateway.dev.resource.CrossAppAccessAuth.access_token_scopes:type_name -> agentgateway.dev.resource.CrossAppAccessAuth.ScopeOverride
-	295, // 206: agentgateway.dev.resource.ModelRoute.match:type_name -> agentgateway.dev.resource.ModelRoute.Match
-	296, // 207: agentgateway.dev.resource.ModelRoute.virtual_model:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel
-	297, // 208: agentgateway.dev.resource.ModelRoute.concrete_model:type_name -> agentgateway.dev.resource.ModelRoute.ConcreteModel
-	222, // 209: agentgateway.dev.resource.ModelRoute.ai_policy:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai
-	179, // 210: agentgateway.dev.resource.ModelRoute.authorization:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RBAC
-	310, // 211: agentgateway.dev.resource.JwtSign.ClaimsEntry.value:type_name -> google.protobuf.Value
-	132, // 212: agentgateway.dev.resource.RequestMirrors.Mirror.backend:type_name -> agentgateway.dev.resource.BackendReference
-	309, // 213: agentgateway.dev.resource.FrontendPolicySpec.HTTP.http1_idle_timeout:type_name -> google.protobuf.Duration
-	309, // 214: agentgateway.dev.resource.FrontendPolicySpec.HTTP.http2_keepalive_interval:type_name -> google.protobuf.Duration
-	309, // 215: agentgateway.dev.resource.FrontendPolicySpec.HTTP.http2_keepalive_timeout:type_name -> google.protobuf.Duration
-	309, // 216: agentgateway.dev.resource.FrontendPolicySpec.HTTP.max_connection_duration:type_name -> google.protobuf.Duration
-	11,  // 217: agentgateway.dev.resource.FrontendPolicySpec.HTTP.http1_header_case:type_name -> agentgateway.dev.resource.FrontendPolicySpec.HTTP.HTTPHeaderCase
-	12,  // 218: agentgateway.dev.resource.FrontendPolicySpec.HTTP.normalize:type_name -> agentgateway.dev.resource.FrontendPolicySpec.HTTP.Normalize
-	309, // 219: agentgateway.dev.resource.FrontendPolicySpec.TLS.handshake_timeout:type_name -> google.protobuf.Duration
-	133, // 220: agentgateway.dev.resource.FrontendPolicySpec.TLS.alpn:type_name -> agentgateway.dev.resource.Alpn
-	9,   // 221: agentgateway.dev.resource.FrontendPolicySpec.TLS.cipher_suites:type_name -> agentgateway.dev.resource.TLSConfig.CipherSuite
-	7,   // 222: agentgateway.dev.resource.FrontendPolicySpec.TLS.min_version:type_name -> agentgateway.dev.resource.TLSConfig.TLSVersion
-	7,   // 223: agentgateway.dev.resource.FrontendPolicySpec.TLS.max_version:type_name -> agentgateway.dev.resource.TLSConfig.TLSVersion
-	10,  // 224: agentgateway.dev.resource.FrontendPolicySpec.TLS.key_exchange_groups:type_name -> agentgateway.dev.resource.TLSConfig.KeyExchangeGroup
-	119, // 225: agentgateway.dev.resource.FrontendPolicySpec.TCP.keepalives:type_name -> agentgateway.dev.resource.KeepaliveConfig
-	169, // 226: agentgateway.dev.resource.FrontendPolicySpec.Logging.fields:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging.Fields
-	170, // 227: agentgateway.dev.resource.FrontendPolicySpec.Logging.otlp_access_log:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog
-	13,  // 228: agentgateway.dev.resource.FrontendPolicySpec.Logging.preset:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging.Preset
-	171, // 229: agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.batch:type_name -> agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.Batch
-	172, // 230: agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.queue:type_name -> agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.Queue
-	132, // 231: agentgateway.dev.resource.FrontendPolicySpec.Tracing.provider_backend:type_name -> agentgateway.dev.resource.BackendReference
-	164, // 232: agentgateway.dev.resource.FrontendPolicySpec.Tracing.attributes:type_name -> agentgateway.dev.resource.FrontendPolicySpec.TracingAttribute
-	164, // 233: agentgateway.dev.resource.FrontendPolicySpec.Tracing.resources:type_name -> agentgateway.dev.resource.FrontendPolicySpec.TracingAttribute
-	123, // 234: agentgateway.dev.resource.FrontendPolicySpec.Tracing.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	15,  // 235: agentgateway.dev.resource.FrontendPolicySpec.Tracing.protocol:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Tracing.Protocol
-	162, // 236: agentgateway.dev.resource.FrontendPolicySpec.Tracing.export:type_name -> agentgateway.dev.resource.FrontendPolicySpec.OtlpExport
-	16,  // 237: agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.version:type_name -> agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.Version
-	17,  // 238: agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.mode:type_name -> agentgateway.dev.resource.FrontendPolicySpec.ProxyProtocol.Mode
-	18,  // 239: agentgateway.dev.resource.FrontendPolicySpec.Connect.mode:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Connect.Mode
-	174, // 240: agentgateway.dev.resource.FrontendPolicySpec.Metrics.fields:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Metrics.Fields
-	168, // 241: agentgateway.dev.resource.FrontendPolicySpec.Logging.Fields.add:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging.Field
-	132, // 242: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.provider_backend:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 243: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	14,  // 244: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.protocol:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.Protocol
-	169, // 245: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.fields:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Logging.Fields
-	162, // 246: agentgateway.dev.resource.FrontendPolicySpec.Logging.OtlpAccessLog.export:type_name -> agentgateway.dev.resource.FrontendPolicySpec.OtlpExport
-	309, // 247: agentgateway.dev.resource.FrontendPolicySpec.OtlpExport.Batch.interval:type_name -> google.protobuf.Duration
-	173, // 248: agentgateway.dev.resource.FrontendPolicySpec.Metrics.Fields.add:type_name -> agentgateway.dev.resource.FrontendPolicySpec.Metrics.Field
-	193, // 249: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.descriptors:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor
-	132, // 250: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.target:type_name -> agentgateway.dev.resource.BackendReference
-	21,  // 251: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.failure_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.FailureMode
-	123, // 252: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	195, // 253: agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimit.rules:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ConcurrencyLimit.Rule
-	309, // 254: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.fill_interval:type_name -> google.protobuf.Duration
-	22,  // 255: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.type:type_name -> agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Type
-	196, // 256: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.rules:type_name -> agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Rule
-	132, // 257: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.target:type_name -> agentgateway.dev.resource.BackendReference
-	199, // 258: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.grpc:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol
-	200, // 259: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.http:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol
-	23,  // 260: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.failure_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.FailureMode
-	197, // 261: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.include_request_body:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.BodyOptions
-	198, // 262: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.cache:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.Cache
-	123, // 263: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	121, // 264: agentgateway.dev.resource.TrafficPolicySpec.JWTProvider.jwt_validation_options:type_name -> agentgateway.dev.resource.JWTValidationOptions
-	24,  // 265: agentgateway.dev.resource.TrafficPolicySpec.JWT.mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.JWT.Mode
-	180, // 266: agentgateway.dev.resource.TrafficPolicySpec.JWT.providers:type_name -> agentgateway.dev.resource.TrafficPolicySpec.JWTProvider
-	205, // 267: agentgateway.dev.resource.TrafficPolicySpec.JWT.mcp:type_name -> agentgateway.dev.resource.TrafficPolicySpec.JWT.MCP
-	87,  // 268: agentgateway.dev.resource.TrafficPolicySpec.JWT.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	25,  // 269: agentgateway.dev.resource.TrafficPolicySpec.Oidc.token_endpoint_auth:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Oidc.TokenEndpointAuth
-	309, // 270: agentgateway.dev.resource.TrafficPolicySpec.Oidc.session_ttl:type_name -> google.protobuf.Duration
-	206, // 271: agentgateway.dev.resource.TrafficPolicySpec.Oidc.login:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Oidc.Endpoint
-	206, // 272: agentgateway.dev.resource.TrafficPolicySpec.Oidc.logout:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Oidc.Endpoint
-	26,  // 273: agentgateway.dev.resource.TrafficPolicySpec.Oidc.credentials:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Oidc.Credentials
-	207, // 274: agentgateway.dev.resource.TrafficPolicySpec.Oidc.authorization_params:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Oidc.AuthorizationParamsEntry
-	134, // 275: agentgateway.dev.resource.TrafficPolicySpec.Oidc.client_auth:type_name -> agentgateway.dev.resource.OAuthClientAuth
-	27,  // 276: agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication.mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication.Mode
-	87,  // 277: agentgateway.dev.resource.TrafficPolicySpec.BasicAuthentication.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	208, // 278: agentgateway.dev.resource.TrafficPolicySpec.APIKey.api_keys:type_name -> agentgateway.dev.resource.TrafficPolicySpec.APIKey.User
-	28,  // 279: agentgateway.dev.resource.TrafficPolicySpec.APIKey.mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.APIKey.Mode
-	87,  // 280: agentgateway.dev.resource.TrafficPolicySpec.APIKey.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	209, // 281: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.request:type_name -> agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform
-	209, // 282: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.response:type_name -> agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform
-	132, // 283: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.target:type_name -> agentgateway.dev.resource.BackendReference
-	29,  // 284: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.failure_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.FailureMode
-	211, // 285: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.request_attributes:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.RequestAttributesEntry
-	212, // 286: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.response_attributes:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ResponseAttributesEntry
-	215, // 287: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.metadata_context:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.MetadataContextEntry
-	214, // 288: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.processing_options:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions
-	123, // 289: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	32,  // 290: agentgateway.dev.resource.TrafficPolicySpec.HostRewrite.mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.HostRewrite.Mode
-	217, // 291: agentgateway.dev.resource.TrafficPolicySpec.Buffer.request:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Buffer.BufferBody
-	217, // 292: agentgateway.dev.resource.TrafficPolicySpec.Buffer.response:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Buffer.BufferBody
-	220, // 293: agentgateway.dev.resource.TrafficPolicySpec.Compression.response:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression.Response
-	221, // 294: agentgateway.dev.resource.TrafficPolicySpec.Compression.request:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression.Request
-	194, // 295: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor.entries:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Entry
-	20,  // 296: agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor.type:type_name -> agentgateway.dev.resource.TrafficPolicySpec.RemoteRateLimit.Type
-	309, // 297: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Rule.fill_interval:type_name -> google.protobuf.Duration
-	22,  // 298: agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Rule.type:type_name -> agentgateway.dev.resource.TrafficPolicySpec.LocalRateLimit.Type
-	201, // 299: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.context:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.ContextEntry
-	202, // 300: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.metadata:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.MetadataEntry
-	203, // 301: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.add_request_headers:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.AddRequestHeadersEntry
-	204, // 302: agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.metadata:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.MetadataEntry
-	47,  // 303: agentgateway.dev.resource.TrafficPolicySpec.JWT.MCP.provider:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.McpIDP
-	259, // 304: agentgateway.dev.resource.TrafficPolicySpec.JWT.MCP.resource_metadata:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata
-	311, // 305: agentgateway.dev.resource.TrafficPolicySpec.APIKey.User.metadata:type_name -> google.protobuf.Struct
-	186, // 306: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.set:type_name -> agentgateway.dev.resource.TrafficPolicySpec.HeaderTransformation
-	186, // 307: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.add:type_name -> agentgateway.dev.resource.TrafficPolicySpec.HeaderTransformation
-	187, // 308: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.body:type_name -> agentgateway.dev.resource.TrafficPolicySpec.BodyTransformation
-	210, // 309: agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.metadata:type_name -> agentgateway.dev.resource.TrafficPolicySpec.TransformationPolicy.Transform.MetadataEntry
-	216, // 310: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.context:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.ContextEntry
-	30,  // 311: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.request_body_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.BodySendMode
-	30,  // 312: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.response_body_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.BodySendMode
-	31,  // 313: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.request_header_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
-	31,  // 314: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.response_header_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
-	31,  // 315: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.request_trailer_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
-	31,  // 316: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.response_trailer_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
-	213, // 317: agentgateway.dev.resource.TrafficPolicySpec.ExtProc.MetadataContextEntry.value:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext
-	33,  // 318: agentgateway.dev.resource.TrafficPolicySpec.Buffer.BufferBody.failure_mode:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Buffer.FailureMode
-	34,  // 319: agentgateway.dev.resource.TrafficPolicySpec.Compression.ResponseCompression.algorithms:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression.Algorithm
-	34,  // 320: agentgateway.dev.resource.TrafficPolicySpec.Compression.RequestDecompression.algorithms:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression.Algorithm
-	218, // 321: agentgateway.dev.resource.TrafficPolicySpec.Compression.Response.compress:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression.ResponseCompression
-	219, // 322: agentgateway.dev.resource.TrafficPolicySpec.Compression.Request.decompress:type_name -> agentgateway.dev.resource.TrafficPolicySpec.Compression.RequestDecompression
-	247, // 323: agentgateway.dev.resource.BackendPolicySpec.Ai.prompt_guard:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard
-	249, // 324: agentgateway.dev.resource.BackendPolicySpec.Ai.defaults:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntry
-	250, // 325: agentgateway.dev.resource.BackendPolicySpec.Ai.overrides:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.OverridesEntry
-	251, // 326: agentgateway.dev.resource.BackendPolicySpec.Ai.transformations:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.TransformationsEntry
-	252, // 327: agentgateway.dev.resource.BackendPolicySpec.Ai.final_transformations:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.FinalTransformationsEntry
-	236, // 328: agentgateway.dev.resource.BackendPolicySpec.Ai.prompts:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.PromptEnrichment
-	253, // 329: agentgateway.dev.resource.BackendPolicySpec.Ai.model_aliases:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.ModelAliasesEntry
-	248, // 330: agentgateway.dev.resource.BackendPolicySpec.Ai.prompt_caching:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.PromptCaching
-	254, // 331: agentgateway.dev.resource.BackendPolicySpec.Ai.routes:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RoutesEntry
-	132, // 332: agentgateway.dev.resource.BackendPolicySpec.InferenceRouting.endpoint_picker:type_name -> agentgateway.dev.resource.BackendReference
-	42,  // 333: agentgateway.dev.resource.BackendPolicySpec.InferenceRouting.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.InferenceRouting.FailureMode
-	309, // 334: agentgateway.dev.resource.BackendPolicySpec.Eviction.duration:type_name -> google.protobuf.Duration
-	226, // 335: agentgateway.dev.resource.BackendPolicySpec.Health.eviction:type_name -> agentgateway.dev.resource.BackendPolicySpec.Eviction
-	43,  // 336: agentgateway.dev.resource.BackendPolicySpec.BackendTLS.verification:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendTLS.VerificationMode
-	133, // 337: agentgateway.dev.resource.BackendPolicySpec.BackendTLS.alpn:type_name -> agentgateway.dev.resource.Alpn
-	10,  // 338: agentgateway.dev.resource.BackendPolicySpec.BackendTLS.key_exchange_groups:type_name -> agentgateway.dev.resource.TLSConfig.KeyExchangeGroup
-	44,  // 339: agentgateway.dev.resource.BackendPolicySpec.BackendTLS.certificate_source:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendTLS.CertificateSource
-	45,  // 340: agentgateway.dev.resource.BackendPolicySpec.BackendHTTP.version:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendHTTP.HttpVersion
-	309, // 341: agentgateway.dev.resource.BackendPolicySpec.BackendHTTP.request_timeout:type_name -> google.protobuf.Duration
-	309, // 342: agentgateway.dev.resource.BackendPolicySpec.BackendHTTP.max_connection_duration:type_name -> google.protobuf.Duration
-	132, // 343: agentgateway.dev.resource.BackendPolicySpec.BackendTunnel.proxy:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 344: agentgateway.dev.resource.BackendPolicySpec.BackendTunnel.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	46,  // 345: agentgateway.dev.resource.BackendPolicySpec.BackendTunnel.mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.BackendTunnel.Mode
-	119, // 346: agentgateway.dev.resource.BackendPolicySpec.BackendTCP.keepalive:type_name -> agentgateway.dev.resource.KeepaliveConfig
-	309, // 347: agentgateway.dev.resource.BackendPolicySpec.BackendTCP.connect_timeout:type_name -> google.protobuf.Duration
-	47,  // 348: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.provider:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.McpIDP
-	259, // 349: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.resource_metadata:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata
-	48,  // 350: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.Mode
-	121, // 351: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.jwt_validation_options:type_name -> agentgateway.dev.resource.JWTValidationOptions
-	87,  // 352: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.authorization_location:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	263, // 353: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.processors:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor
-	235, // 354: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptEnrichment.append:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Message
-	235, // 355: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptEnrichment.prepend:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Message
-	35,  // 356: agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRule.builtin:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.BuiltinRegexRule
-	36,  // 357: agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRules.action:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.ActionKind
-	237, // 358: agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRules.rules:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRule
-	132, // 359: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.backend:type_name -> agentgateway.dev.resource.BackendReference
-	255, // 360: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.headers:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.HeadersEntry
-	108, // 361: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.forward_header_matches:type_name -> agentgateway.dev.resource.HeaderMatch
-	40,  // 362: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureMode
-	37,  // 363: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.action:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditAction
-	123, // 364: agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	123, // 365: agentgateway.dev.resource.BackendPolicySpec.Ai.Moderation.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	132, // 366: agentgateway.dev.resource.BackendPolicySpec.Ai.Moderation.backend_ref:type_name -> agentgateway.dev.resource.BackendReference
-	37,  // 367: agentgateway.dev.resource.BackendPolicySpec.Ai.Moderation.action:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditAction
-	40,  // 368: agentgateway.dev.resource.BackendPolicySpec.Ai.Moderation.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureMode
-	123, // 369: agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	132, // 370: agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails.backend_ref:type_name -> agentgateway.dev.resource.BackendReference
-	37,  // 371: agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails.action:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditAction
-	40,  // 372: agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureMode
-	123, // 373: agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	132, // 374: agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor.backend_ref:type_name -> agentgateway.dev.resource.BackendReference
-	37,  // 375: agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor.action:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditAction
-	40,  // 376: agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureMode
-	123, // 377: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	132, // 378: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.backend_ref:type_name -> agentgateway.dev.resource.BackendReference
-	37,  // 379: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.action:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RejectAuditAction
-	256, // 380: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.analyze_text:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText
-	257, // 381: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.detect_jailbreak:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.DetectJailbreak
-	40,  // 382: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook.FailureMode
-	112, // 383: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestRejection.headers:type_name -> agentgateway.dev.resource.HeaderModifier
-	244, // 384: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.rejection:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RequestRejection
-	238, // 385: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.regex:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRules
-	239, // 386: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.webhook:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook
-	242, // 387: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.google_model_armor:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor
-	241, // 388: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.bedrock_guardrails:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails
-	243, // 389: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.azure_content_safety:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety
-	38,  // 390: agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard.scope:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.ContentScope
-	244, // 391: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.rejection:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RequestRejection
-	238, // 392: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.regex:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RegexRules
-	239, // 393: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.webhook:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Webhook
-	240, // 394: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.openai_moderation:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.Moderation
-	242, // 395: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.google_model_armor:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.GoogleModelArmor
-	241, // 396: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.bedrock_guardrails:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.BedrockGuardrails
-	243, // 397: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.azure_content_safety:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety
-	38,  // 398: agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard.scope:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.ContentScope
-	246, // 399: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard.request:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RequestGuard
-	245, // 400: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard.response:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.ResponseGuard
-	41,  // 401: agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard.streaming:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuard.Streaming
-	39,  // 402: agentgateway.dev.resource.BackendPolicySpec.Ai.RoutesEntry.value:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.RouteType
-	258, // 403: agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.category_thresholds:type_name -> agentgateway.dev.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.CategoryThresholds
-	260, // 404: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.extra:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntry
-	310, // 405: agentgateway.dev.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntry.value:type_name -> google.protobuf.Value
-	132, // 406: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.target:type_name -> agentgateway.dev.resource.BackendReference
-	50,  // 407: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.failure_mode:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.FailureMode
-	264, // 408: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.metadata:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.MetadataEntry
-	123, // 409: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	261, // 410: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.remote:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Remote
-	262, // 411: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.expression:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Expression
-	265, // 412: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.methods:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntry
-	49,  // 413: agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntry.value:type_name -> agentgateway.dev.resource.BackendPolicySpec.McpGuardrails.Phase
-	280, // 414: agentgateway.dev.resource.AIBackend.OpenAI.moderation:type_name -> agentgateway.dev.resource.AIBackend.OpenAI.Moderation
-	51,  // 415: agentgateway.dev.resource.AIBackend.Bedrock.endpoint_preference:type_name -> agentgateway.dev.resource.AIBackend.BedrockEndpointPreference
-	52,  // 416: agentgateway.dev.resource.AIBackend.Azure.resource_type:type_name -> agentgateway.dev.resource.AIBackend.AzureResourceType
-	53,  // 417: agentgateway.dev.resource.AIBackend.ProviderFormatConfig.format:type_name -> agentgateway.dev.resource.AIBackend.ProviderFormat
-	276, // 418: agentgateway.dev.resource.AIBackend.Custom.formats:type_name -> agentgateway.dev.resource.AIBackend.ProviderFormatConfig
-	266, // 419: agentgateway.dev.resource.AIBackend.Provider.host_override:type_name -> agentgateway.dev.resource.AIBackend.HostOverride
-	132, // 420: agentgateway.dev.resource.AIBackend.Provider.provider_backend:type_name -> agentgateway.dev.resource.BackendReference
-	267, // 421: agentgateway.dev.resource.AIBackend.Provider.openai:type_name -> agentgateway.dev.resource.AIBackend.OpenAI
-	270, // 422: agentgateway.dev.resource.AIBackend.Provider.gemini:type_name -> agentgateway.dev.resource.AIBackend.Gemini
-	271, // 423: agentgateway.dev.resource.AIBackend.Provider.vertex:type_name -> agentgateway.dev.resource.AIBackend.Vertex
-	272, // 424: agentgateway.dev.resource.AIBackend.Provider.anthropic:type_name -> agentgateway.dev.resource.AIBackend.Anthropic
-	273, // 425: agentgateway.dev.resource.AIBackend.Provider.bedrock:type_name -> agentgateway.dev.resource.AIBackend.Bedrock
-	274, // 426: agentgateway.dev.resource.AIBackend.Provider.azureopenai:type_name -> agentgateway.dev.resource.AIBackend.AzureOpenAI
-	275, // 427: agentgateway.dev.resource.AIBackend.Provider.azure:type_name -> agentgateway.dev.resource.AIBackend.Azure
-	277, // 428: agentgateway.dev.resource.AIBackend.Provider.custom:type_name -> agentgateway.dev.resource.AIBackend.Custom
-	54,  // 429: agentgateway.dev.resource.AIBackend.Provider.provider_preset:type_name -> agentgateway.dev.resource.AIBackend.ProviderPreset
-	268, // 430: agentgateway.dev.resource.AIBackend.Provider.copilot:type_name -> agentgateway.dev.resource.AIBackend.Copilot
-	269, // 431: agentgateway.dev.resource.AIBackend.Provider.databricks:type_name -> agentgateway.dev.resource.AIBackend.Databricks
-	123, // 432: agentgateway.dev.resource.AIBackend.Provider.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	278, // 433: agentgateway.dev.resource.AIBackend.ProviderGroup.providers:type_name -> agentgateway.dev.resource.AIBackend.Provider
-	281, // 434: agentgateway.dev.resource.AIBackend.OpenAI.Moderation.policy:type_name -> agentgateway.dev.resource.AIBackend.OpenAI.ModerationPolicy
-	282, // 435: agentgateway.dev.resource.AIBackend.OpenAI.ModerationPolicy.input:type_name -> agentgateway.dev.resource.AIBackend.OpenAI.ModerationConfig
-	282, // 436: agentgateway.dev.resource.AIBackend.OpenAI.ModerationPolicy.output:type_name -> agentgateway.dev.resource.AIBackend.OpenAI.ModerationConfig
-	55,  // 437: agentgateway.dev.resource.AIBackend.OpenAI.ModerationConfig.mode:type_name -> agentgateway.dev.resource.AIBackend.OpenAI.ModerationMode
-	1,   // 438: agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt.alg:type_name -> agentgateway.dev.resource.JwtSigningAlg
-	61,  // 439: agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt.certificate_header:type_name -> agentgateway.dev.resource.OAuthClientAuth.PrivateKeyJwt.CertificateHeader
-	87,  // 440: agentgateway.dev.resource.OAuthTokenExchange.TokenSpec.source:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	87,  // 441: agentgateway.dev.resource.OAuthTokenExchange.ActorToken.source:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	290, // 442: agentgateway.dev.resource.OAuthTokenExchange.TokenCache.in_memory:type_name -> agentgateway.dev.resource.OAuthTokenExchange.TokenCache.InMemory
-	309, // 443: agentgateway.dev.resource.OAuthTokenExchange.TokenCache.InMemory.default_ttl:type_name -> google.protobuf.Duration
-	132, // 444: agentgateway.dev.resource.CrossAppAccessAuth.Endpoint.token_endpoint:type_name -> agentgateway.dev.resource.BackendReference
-	134, // 445: agentgateway.dev.resource.CrossAppAccessAuth.Endpoint.client_auth:type_name -> agentgateway.dev.resource.OAuthClientAuth
-	123, // 446: agentgateway.dev.resource.CrossAppAccessAuth.Endpoint.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	87,  // 447: agentgateway.dev.resource.CrossAppAccessAuth.SubjectToken.source:type_name -> agentgateway.dev.resource.AuthorizationLocation
-	298, // 448: agentgateway.dev.resource.ModelRoute.VirtualModel.weighted:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Weighted
-	299, // 449: agentgateway.dev.resource.ModelRoute.VirtualModel.conditional:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Conditional
-	300, // 450: agentgateway.dev.resource.ModelRoute.VirtualModel.failover:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Failover
-	301, // 451: agentgateway.dev.resource.ModelRoute.VirtualModel.callout:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Callout
-	63,  // 452: agentgateway.dev.resource.ModelRoute.ConcreteModel.model_visibility:type_name -> agentgateway.dev.resource.ModelRoute.ConcreteModel.ModelVisibility
-	132, // 453: agentgateway.dev.resource.ModelRoute.ConcreteModel.backend:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 454: agentgateway.dev.resource.ModelRoute.ConcreteModel.backend_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	278, // 455: agentgateway.dev.resource.ModelRoute.ConcreteModel.discovery_provider_config:type_name -> agentgateway.dev.resource.AIBackend.Provider
-	302, // 456: agentgateway.dev.resource.ModelRoute.VirtualModel.Weighted.targets:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Weighted.Target
-	303, // 457: agentgateway.dev.resource.ModelRoute.VirtualModel.Conditional.targets:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Conditional.Target
-	132, // 458: agentgateway.dev.resource.ModelRoute.VirtualModel.Failover.backend:type_name -> agentgateway.dev.resource.BackendReference
-	132, // 459: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.target:type_name -> agentgateway.dev.resource.BackendReference
-	123, // 460: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.inline_policies:type_name -> agentgateway.dev.resource.BackendPolicySpec
-	304, // 461: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.headers:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.HeadersEntry
-	305, // 462: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.transformation:type_name -> agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.TransformationEntry
-	198, // 463: agentgateway.dev.resource.ModelRoute.VirtualModel.Callout.cache:type_name -> agentgateway.dev.resource.TrafficPolicySpec.ExternalAuth.Cache
+	65,  // 0: taegis.resource.Resource.bind:type_name -> taegis.resource.Bind
+	70,  // 1: taegis.resource.Resource.listener:type_name -> taegis.resource.Listener
+	71,  // 2: taegis.resource.Resource.route:type_name -> taegis.resource.Route
+	78,  // 3: taegis.resource.Resource.backend:type_name -> taegis.resource.Backend
+	77,  // 4: taegis.resource.Resource.policy:type_name -> taegis.resource.Policy
+	73,  // 5: taegis.resource.Resource.tcp_route:type_name -> taegis.resource.TCPRoute
+	306, // 6: taegis.resource.Resource.workload:type_name -> istio.workload.Workload
+	307, // 7: taegis.resource.Resource.service:type_name -> istio.workload.Service
+	72,  // 8: taegis.resource.Resource.route_group:type_name -> taegis.resource.RouteGroup
+	138, // 9: taegis.resource.Resource.model_route:type_name -> taegis.resource.ModelRoute
+	74,  // 10: taegis.resource.Resource.udp_route:type_name -> taegis.resource.UDPRoute
+	2,   // 11: taegis.resource.Bind.protocol:type_name -> taegis.resource.Bind.Protocol
+	3,   // 12: taegis.resource.Bind.tunnel_protocol:type_name -> taegis.resource.Bind.TunnelProtocol
+	4,   // 13: taegis.resource.Bind.mode:type_name -> taegis.resource.Bind.Mode
+	68,  // 14: taegis.resource.ListenerName.listener_set:type_name -> taegis.resource.ResourceName
+	67,  // 15: taegis.resource.Listener.name:type_name -> taegis.resource.ListenerName
+	0,   // 16: taegis.resource.Listener.protocol:type_name -> taegis.resource.Protocol
+	81,  // 17: taegis.resource.Listener.tls:type_name -> taegis.resource.TLSConfig
+	122, // 18: taegis.resource.Listener.traffic_policies:type_name -> taegis.resource.TrafficPolicySpec
+	308, // 19: taegis.resource.Route.service_key:type_name -> istio.workload.NamespacedHostname
+	66,  // 20: taegis.resource.Route.name:type_name -> taegis.resource.RouteName
+	104, // 21: taegis.resource.Route.matches:type_name -> taegis.resource.RouteMatch
+	117, // 22: taegis.resource.Route.backends:type_name -> taegis.resource.RouteBackend
+	122, // 23: taegis.resource.Route.traffic_policies:type_name -> taegis.resource.TrafficPolicySpec
+	308, // 24: taegis.resource.TCPRoute.service_key:type_name -> istio.workload.NamespacedHostname
+	66,  // 25: taegis.resource.TCPRoute.name:type_name -> taegis.resource.RouteName
+	117, // 26: taegis.resource.TCPRoute.backends:type_name -> taegis.resource.RouteBackend
+	66,  // 27: taegis.resource.UDPRoute.name:type_name -> taegis.resource.RouteName
+	117, // 28: taegis.resource.UDPRoute.backends:type_name -> taegis.resource.RouteBackend
+	76,  // 29: taegis.resource.ConditionalPolicies.policies:type_name -> taegis.resource.ConditionalPolicy
+	122, // 30: taegis.resource.ConditionalPolicy.traffic:type_name -> taegis.resource.TrafficPolicySpec
+	69,  // 31: taegis.resource.Policy.name:type_name -> taegis.resource.TypedResourceName
+	118, // 32: taegis.resource.Policy.target:type_name -> taegis.resource.PolicyTarget
+	5,   // 33: taegis.resource.Policy.inheritance:type_name -> taegis.resource.Policy.Inheritance
+	122, // 34: taegis.resource.Policy.traffic:type_name -> taegis.resource.TrafficPolicySpec
+	123, // 35: taegis.resource.Policy.backend:type_name -> taegis.resource.BackendPolicySpec
+	120, // 36: taegis.resource.Policy.frontend:type_name -> taegis.resource.FrontendPolicySpec
+	75,  // 37: taegis.resource.Policy.conditional:type_name -> taegis.resource.ConditionalPolicies
+	68,  // 38: taegis.resource.Backend.name:type_name -> taegis.resource.ResourceName
+	124, // 39: taegis.resource.Backend.static:type_name -> taegis.resource.StaticBackend
+	128, // 40: taegis.resource.Backend.ai:type_name -> taegis.resource.AIBackend
+	129, // 41: taegis.resource.Backend.mcp:type_name -> taegis.resource.MCPBackend
+	125, // 42: taegis.resource.Backend.dynamic:type_name -> taegis.resource.DynamicForwardProxy
+	126, // 43: taegis.resource.Backend.aws:type_name -> taegis.resource.AwsBackend
+	80,  // 44: taegis.resource.Backend.guardrail:type_name -> taegis.resource.GuardrailBackend
+	79,  // 45: taegis.resource.Backend.model_router:type_name -> taegis.resource.ModelRouterBackend
+	123, // 46: taegis.resource.Backend.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	139, // 47: taegis.resource.GuardrailBackend.bedrock:type_name -> taegis.resource.GuardrailBackend.Bedrock
+	140, // 48: taegis.resource.GuardrailBackend.google_model_armor:type_name -> taegis.resource.GuardrailBackend.GoogleModelArmor
+	141, // 49: taegis.resource.GuardrailBackend.azure_content_safety:type_name -> taegis.resource.GuardrailBackend.AzureContentSafety
+	142, // 50: taegis.resource.GuardrailBackend.openai_moderation:type_name -> taegis.resource.GuardrailBackend.OpenAIModeration
+	9,   // 51: taegis.resource.TLSConfig.cipher_suites:type_name -> taegis.resource.TLSConfig.CipherSuite
+	7,   // 52: taegis.resource.TLSConfig.min_version:type_name -> taegis.resource.TLSConfig.TLSVersion
+	7,   // 53: taegis.resource.TLSConfig.max_version:type_name -> taegis.resource.TLSConfig.TLSVersion
+	8,   // 54: taegis.resource.TLSConfig.mtls_mode:type_name -> taegis.resource.TLSConfig.MTLSMode
+	10,  // 55: taegis.resource.TLSConfig.key_exchange_groups:type_name -> taegis.resource.TLSConfig.KeyExchangeGroup
+	6,   // 56: taegis.resource.TLSConfig.certificate_source:type_name -> taegis.resource.TLSConfig.CertificateSource
+	309, // 57: taegis.resource.Timeout.request:type_name -> google.protobuf.Duration
+	309, // 58: taegis.resource.Timeout.backend_request:type_name -> google.protobuf.Duration
+	309, // 59: taegis.resource.Timeout.response_idle:type_name -> google.protobuf.Duration
+	309, // 60: taegis.resource.Retry.backoff:type_name -> google.protobuf.Duration
+	88,  // 61: taegis.resource.BackendAuthPolicy.passthrough:type_name -> taegis.resource.Passthrough
+	89,  // 62: taegis.resource.BackendAuthPolicy.key:type_name -> taegis.resource.Key
+	91,  // 63: taegis.resource.BackendAuthPolicy.gcp:type_name -> taegis.resource.Gcp
+	92,  // 64: taegis.resource.BackendAuthPolicy.aws:type_name -> taegis.resource.Aws
+	93,  // 65: taegis.resource.BackendAuthPolicy.azure:type_name -> taegis.resource.Azure
+	135, // 66: taegis.resource.BackendAuthPolicy.oauth_token_exchange:type_name -> taegis.resource.OAuthTokenExchange
+	137, // 67: taegis.resource.BackendAuthPolicy.cross_app_access:type_name -> taegis.resource.CrossAppAccessAuth
+	90,  // 68: taegis.resource.BackendAuthPolicy.jwt_sign:type_name -> taegis.resource.JwtSign
+	136, // 69: taegis.resource.BackendAuthPolicy.oauth_client_credentials:type_name -> taegis.resource.OAuthClientCredentials
+	86,  // 70: taegis.resource.BackendAuthPolicy.credentials:type_name -> taegis.resource.BackendAuthCredential
+	87,  // 71: taegis.resource.BackendAuthCredential.location:type_name -> taegis.resource.AuthorizationLocation
+	91,  // 72: taegis.resource.BackendAuthCredential.gcp:type_name -> taegis.resource.Gcp
+	143, // 73: taegis.resource.AuthorizationLocation.header:type_name -> taegis.resource.AuthorizationLocation.Header
+	144, // 74: taegis.resource.AuthorizationLocation.query_parameter:type_name -> taegis.resource.AuthorizationLocation.QueryParameter
+	145, // 75: taegis.resource.AuthorizationLocation.cookie:type_name -> taegis.resource.AuthorizationLocation.Cookie
+	87,  // 76: taegis.resource.Passthrough.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	87,  // 77: taegis.resource.Key.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	1,   // 78: taegis.resource.JwtSign.alg:type_name -> taegis.resource.JwtSigningAlg
+	146, // 79: taegis.resource.JwtSign.claims:type_name -> taegis.resource.JwtSign.ClaimsEntry
+	309, // 80: taegis.resource.JwtSign.ttl:type_name -> google.protobuf.Duration
+	87,  // 81: taegis.resource.JwtSign.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	147, // 82: taegis.resource.JwtSign.claim_expressions:type_name -> taegis.resource.JwtSign.ClaimExpressionsEntry
+	148, // 83: taegis.resource.Gcp.access_token:type_name -> taegis.resource.Gcp.AccessToken
+	149, // 84: taegis.resource.Gcp.id_token:type_name -> taegis.resource.Gcp.IdToken
+	94,  // 85: taegis.resource.Aws.explicit_config:type_name -> taegis.resource.AwsExplicitConfig
+	95,  // 86: taegis.resource.Aws.implicit:type_name -> taegis.resource.AwsImplicit
+	96,  // 87: taegis.resource.Aws.assume_role:type_name -> taegis.resource.AwsAssumeRole
+	98,  // 88: taegis.resource.Azure.explicit_config:type_name -> taegis.resource.AzureExplicitConfig
+	102, // 89: taegis.resource.Azure.developer_implicit:type_name -> taegis.resource.AzureDeveloperImplicit
+	103, // 90: taegis.resource.Azure.implicit:type_name -> taegis.resource.AzureImplicit
+	97,  // 91: taegis.resource.AwsAssumeRole.tags:type_name -> taegis.resource.AwsSessionTag
+	99,  // 92: taegis.resource.AzureExplicitConfig.client_secret:type_name -> taegis.resource.AzureClientSecret
+	100, // 93: taegis.resource.AzureExplicitConfig.managed_identity_credential:type_name -> taegis.resource.AzureManagedIdentityCredential
+	101, // 94: taegis.resource.AzureExplicitConfig.workload_identity_credential:type_name -> taegis.resource.AzureWorkloadIdentityCredential
+	150, // 95: taegis.resource.AzureManagedIdentityCredential.user_assigned_identity:type_name -> taegis.resource.AzureManagedIdentityCredential.UserAssignedIdentity
+	105, // 96: taegis.resource.RouteMatch.path:type_name -> taegis.resource.PathMatch
+	108, // 97: taegis.resource.RouteMatch.headers:type_name -> taegis.resource.HeaderMatch
+	107, // 98: taegis.resource.RouteMatch.method:type_name -> taegis.resource.MethodMatch
+	106, // 99: taegis.resource.RouteMatch.query_params:type_name -> taegis.resource.QueryMatch
+	309, // 100: taegis.resource.CORS.max_age:type_name -> google.protobuf.Duration
+	111, // 101: taegis.resource.DirectResponse.headers:type_name -> taegis.resource.ExpressionHeader
+	116, // 102: taegis.resource.HeaderModifier.add:type_name -> taegis.resource.Header
+	116, // 103: taegis.resource.HeaderModifier.set:type_name -> taegis.resource.Header
+	151, // 104: taegis.resource.RequestMirrors.mirrors:type_name -> taegis.resource.RequestMirrors.Mirror
+	132, // 105: taegis.resource.RouteBackend.backend:type_name -> taegis.resource.BackendReference
+	123, // 106: taegis.resource.RouteBackend.backend_policies:type_name -> taegis.resource.BackendPolicySpec
+	154, // 107: taegis.resource.PolicyTarget.gateway:type_name -> taegis.resource.PolicyTarget.GatewayTarget
+	155, // 108: taegis.resource.PolicyTarget.route:type_name -> taegis.resource.PolicyTarget.RouteTarget
+	153, // 109: taegis.resource.PolicyTarget.backend:type_name -> taegis.resource.PolicyTarget.BackendTarget
+	152, // 110: taegis.resource.PolicyTarget.service:type_name -> taegis.resource.PolicyTarget.ServiceTarget
+	156, // 111: taegis.resource.PolicyTarget.listener_set:type_name -> taegis.resource.PolicyTarget.ListenerSetTarget
+	309, // 112: taegis.resource.KeepaliveConfig.time:type_name -> google.protobuf.Duration
+	309, // 113: taegis.resource.KeepaliveConfig.interval:type_name -> google.protobuf.Duration
+	159, // 114: taegis.resource.FrontendPolicySpec.tcp:type_name -> taegis.resource.FrontendPolicySpec.TCP
+	158, // 115: taegis.resource.FrontendPolicySpec.tls:type_name -> taegis.resource.FrontendPolicySpec.TLS
+	157, // 116: taegis.resource.FrontendPolicySpec.http:type_name -> taegis.resource.FrontendPolicySpec.HTTP
+	161, // 117: taegis.resource.FrontendPolicySpec.logging:type_name -> taegis.resource.FrontendPolicySpec.Logging
+	163, // 118: taegis.resource.FrontendPolicySpec.tracing:type_name -> taegis.resource.FrontendPolicySpec.Tracing
+	160, // 119: taegis.resource.FrontendPolicySpec.network_authorization:type_name -> taegis.resource.FrontendPolicySpec.NetworkAuthorization
+	165, // 120: taegis.resource.FrontendPolicySpec.proxy_protocol:type_name -> taegis.resource.FrontendPolicySpec.ProxyProtocol
+	167, // 121: taegis.resource.FrontendPolicySpec.metrics:type_name -> taegis.resource.FrontendPolicySpec.Metrics
+	166, // 122: taegis.resource.FrontendPolicySpec.connect:type_name -> taegis.resource.FrontendPolicySpec.Connect
+	19,  // 123: taegis.resource.TrafficPolicySpec.phase:type_name -> taegis.resource.TrafficPolicySpec.PolicyPhase
+	82,  // 124: taegis.resource.TrafficPolicySpec.timeout:type_name -> taegis.resource.Timeout
+	83,  // 125: taegis.resource.TrafficPolicySpec.retry:type_name -> taegis.resource.Retry
+	177, // 126: taegis.resource.TrafficPolicySpec.local_rate_limit:type_name -> taegis.resource.TrafficPolicySpec.LocalRateLimit
+	178, // 127: taegis.resource.TrafficPolicySpec.ext_authz:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth
+	179, // 128: taegis.resource.TrafficPolicySpec.authorization:type_name -> taegis.resource.TrafficPolicySpec.RBAC
+	181, // 129: taegis.resource.TrafficPolicySpec.jwt:type_name -> taegis.resource.TrafficPolicySpec.JWT
+	185, // 130: taegis.resource.TrafficPolicySpec.transformation:type_name -> taegis.resource.TrafficPolicySpec.TransformationPolicy
+	175, // 131: taegis.resource.TrafficPolicySpec.remote_rate_limit:type_name -> taegis.resource.TrafficPolicySpec.RemoteRateLimit
+	188, // 132: taegis.resource.TrafficPolicySpec.csrf:type_name -> taegis.resource.TrafficPolicySpec.CSRF
+	189, // 133: taegis.resource.TrafficPolicySpec.ext_proc:type_name -> taegis.resource.TrafficPolicySpec.ExtProc
+	112, // 134: taegis.resource.TrafficPolicySpec.request_header_modifier:type_name -> taegis.resource.HeaderModifier
+	112, // 135: taegis.resource.TrafficPolicySpec.response_header_modifier:type_name -> taegis.resource.HeaderModifier
+	114, // 136: taegis.resource.TrafficPolicySpec.request_redirect:type_name -> taegis.resource.RequestRedirect
+	115, // 137: taegis.resource.TrafficPolicySpec.url_rewrite:type_name -> taegis.resource.UrlRewrite
+	113, // 138: taegis.resource.TrafficPolicySpec.request_mirror:type_name -> taegis.resource.RequestMirrors
+	110, // 139: taegis.resource.TrafficPolicySpec.direct_response:type_name -> taegis.resource.DirectResponse
+	109, // 140: taegis.resource.TrafficPolicySpec.cors:type_name -> taegis.resource.CORS
+	183, // 141: taegis.resource.TrafficPolicySpec.basic_auth:type_name -> taegis.resource.TrafficPolicySpec.BasicAuthentication
+	184, // 142: taegis.resource.TrafficPolicySpec.api_key_auth:type_name -> taegis.resource.TrafficPolicySpec.APIKey
+	190, // 143: taegis.resource.TrafficPolicySpec.host_rewrite:type_name -> taegis.resource.TrafficPolicySpec.HostRewrite
+	191, // 144: taegis.resource.TrafficPolicySpec.buffer:type_name -> taegis.resource.TrafficPolicySpec.Buffer
+	84,  // 145: taegis.resource.TrafficPolicySpec.delay:type_name -> taegis.resource.Delay
+	192, // 146: taegis.resource.TrafficPolicySpec.compression:type_name -> taegis.resource.TrafficPolicySpec.Compression
+	176, // 147: taegis.resource.TrafficPolicySpec.concurrency_limit:type_name -> taegis.resource.TrafficPolicySpec.ConcurrencyLimit
+	182, // 148: taegis.resource.TrafficPolicySpec.oidc:type_name -> taegis.resource.TrafficPolicySpec.Oidc
+	223, // 149: taegis.resource.BackendPolicySpec.a2a:type_name -> taegis.resource.BackendPolicySpec.A2a
+	224, // 150: taegis.resource.BackendPolicySpec.inference_routing:type_name -> taegis.resource.BackendPolicySpec.InferenceRouting
+	228, // 151: taegis.resource.BackendPolicySpec.backend_tls:type_name -> taegis.resource.BackendPolicySpec.BackendTLS
+	85,  // 152: taegis.resource.BackendPolicySpec.auth:type_name -> taegis.resource.BackendAuthPolicy
+	232, // 153: taegis.resource.BackendPolicySpec.mcp_authorization:type_name -> taegis.resource.BackendPolicySpec.McpAuthorization
+	233, // 154: taegis.resource.BackendPolicySpec.mcp_authentication:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication
+	222, // 155: taegis.resource.BackendPolicySpec.ai:type_name -> taegis.resource.BackendPolicySpec.Ai
+	112, // 156: taegis.resource.BackendPolicySpec.request_header_modifier:type_name -> taegis.resource.HeaderModifier
+	112, // 157: taegis.resource.BackendPolicySpec.response_header_modifier:type_name -> taegis.resource.HeaderModifier
+	114, // 158: taegis.resource.BackendPolicySpec.request_redirect:type_name -> taegis.resource.RequestRedirect
+	113, // 159: taegis.resource.BackendPolicySpec.request_mirror:type_name -> taegis.resource.RequestMirrors
+	229, // 160: taegis.resource.BackendPolicySpec.backend_http:type_name -> taegis.resource.BackendPolicySpec.BackendHTTP
+	231, // 161: taegis.resource.BackendPolicySpec.backend_tcp:type_name -> taegis.resource.BackendPolicySpec.BackendTCP
+	185, // 162: taegis.resource.BackendPolicySpec.transformation:type_name -> taegis.resource.TrafficPolicySpec.TransformationPolicy
+	227, // 163: taegis.resource.BackendPolicySpec.health:type_name -> taegis.resource.BackendPolicySpec.Health
+	230, // 164: taegis.resource.BackendPolicySpec.backend_tunnel:type_name -> taegis.resource.BackendPolicySpec.BackendTunnel
+	178, // 165: taegis.resource.BackendPolicySpec.ext_authz:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth
+	234, // 166: taegis.resource.BackendPolicySpec.mcp_guardrails:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails
+	179, // 167: taegis.resource.BackendPolicySpec.authorization:type_name -> taegis.resource.TrafficPolicySpec.RBAC
+	225, // 168: taegis.resource.BackendPolicySpec.session_affinity:type_name -> taegis.resource.BackendPolicySpec.SessionAffinity
+	115, // 169: taegis.resource.BackendPolicySpec.url_rewrite:type_name -> taegis.resource.UrlRewrite
+	83,  // 170: taegis.resource.BackendPolicySpec.retry:type_name -> taegis.resource.Retry
+	127, // 171: taegis.resource.AwsBackend.agent_core:type_name -> taegis.resource.AwsAgentCoreBackend
+	279, // 172: taegis.resource.AIBackend.provider_groups:type_name -> taegis.resource.AIBackend.ProviderGroup
+	130, // 173: taegis.resource.MCPBackend.targets:type_name -> taegis.resource.MCPTarget
+	56,  // 174: taegis.resource.MCPBackend.stateful_mode:type_name -> taegis.resource.MCPBackend.StatefulMode
+	57,  // 175: taegis.resource.MCPBackend.prefix_mode:type_name -> taegis.resource.MCPBackend.PrefixMode
+	58,  // 176: taegis.resource.MCPBackend.failure_mode:type_name -> taegis.resource.MCPBackend.FailureMode
+	309, // 177: taegis.resource.MCPBackend.sse_keep_alive:type_name -> google.protobuf.Duration
+	132, // 178: taegis.resource.MCPTarget.backend:type_name -> taegis.resource.BackendReference
+	59,  // 179: taegis.resource.MCPTarget.protocol:type_name -> taegis.resource.MCPTarget.Protocol
+	131, // 180: taegis.resource.MCPTarget.list_cache:type_name -> taegis.resource.MCPListCache
+	309, // 181: taegis.resource.MCPListCache.ttl:type_name -> google.protobuf.Duration
+	283, // 182: taegis.resource.BackendReference.service:type_name -> taegis.resource.BackendReference.Service
+	284, // 183: taegis.resource.BackendReference.inline:type_name -> taegis.resource.BackendReference.Inline
+	60,  // 184: taegis.resource.OAuthClientAuth.method:type_name -> taegis.resource.OAuthClientAuth.Method
+	285, // 185: taegis.resource.OAuthClientAuth.private_key_jwt:type_name -> taegis.resource.OAuthClientAuth.PrivateKeyJwt
+	132, // 186: taegis.resource.OAuthTokenExchange.token_endpoint:type_name -> taegis.resource.BackendReference
+	123, // 187: taegis.resource.OAuthTokenExchange.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	62,  // 188: taegis.resource.OAuthTokenExchange.grant_type:type_name -> taegis.resource.OAuthTokenExchange.GrantType
+	286, // 189: taegis.resource.OAuthTokenExchange.subject_token:type_name -> taegis.resource.OAuthTokenExchange.TokenSpec
+	287, // 190: taegis.resource.OAuthTokenExchange.actor_token:type_name -> taegis.resource.OAuthTokenExchange.ActorToken
+	288, // 191: taegis.resource.OAuthTokenExchange.additional_params:type_name -> taegis.resource.OAuthTokenExchange.AdditionalParamsEntry
+	134, // 192: taegis.resource.OAuthTokenExchange.client_auth:type_name -> taegis.resource.OAuthClientAuth
+	87,  // 193: taegis.resource.OAuthTokenExchange.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	289, // 194: taegis.resource.OAuthTokenExchange.cache:type_name -> taegis.resource.OAuthTokenExchange.TokenCache
+	132, // 195: taegis.resource.OAuthClientCredentials.token_endpoint:type_name -> taegis.resource.BackendReference
+	123, // 196: taegis.resource.OAuthClientCredentials.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	134, // 197: taegis.resource.OAuthClientCredentials.client_auth:type_name -> taegis.resource.OAuthClientAuth
+	291, // 198: taegis.resource.OAuthClientCredentials.additional_params:type_name -> taegis.resource.OAuthClientCredentials.AdditionalParamsEntry
+	87,  // 199: taegis.resource.OAuthClientCredentials.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	289, // 200: taegis.resource.OAuthClientCredentials.cache:type_name -> taegis.resource.OAuthTokenExchange.TokenCache
+	293, // 201: taegis.resource.CrossAppAccessAuth.identity_provider:type_name -> taegis.resource.CrossAppAccessAuth.Endpoint
+	293, // 202: taegis.resource.CrossAppAccessAuth.resource_authorization_server:type_name -> taegis.resource.CrossAppAccessAuth.Endpoint
+	289, // 203: taegis.resource.CrossAppAccessAuth.cache:type_name -> taegis.resource.OAuthTokenExchange.TokenCache
+	294, // 204: taegis.resource.CrossAppAccessAuth.subject_token:type_name -> taegis.resource.CrossAppAccessAuth.SubjectToken
+	292, // 205: taegis.resource.CrossAppAccessAuth.access_token_scopes:type_name -> taegis.resource.CrossAppAccessAuth.ScopeOverride
+	295, // 206: taegis.resource.ModelRoute.match:type_name -> taegis.resource.ModelRoute.Match
+	296, // 207: taegis.resource.ModelRoute.virtual_model:type_name -> taegis.resource.ModelRoute.VirtualModel
+	297, // 208: taegis.resource.ModelRoute.concrete_model:type_name -> taegis.resource.ModelRoute.ConcreteModel
+	222, // 209: taegis.resource.ModelRoute.ai_policy:type_name -> taegis.resource.BackendPolicySpec.Ai
+	179, // 210: taegis.resource.ModelRoute.authorization:type_name -> taegis.resource.TrafficPolicySpec.RBAC
+	310, // 211: taegis.resource.JwtSign.ClaimsEntry.value:type_name -> google.protobuf.Value
+	132, // 212: taegis.resource.RequestMirrors.Mirror.backend:type_name -> taegis.resource.BackendReference
+	309, // 213: taegis.resource.FrontendPolicySpec.HTTP.http1_idle_timeout:type_name -> google.protobuf.Duration
+	309, // 214: taegis.resource.FrontendPolicySpec.HTTP.http2_keepalive_interval:type_name -> google.protobuf.Duration
+	309, // 215: taegis.resource.FrontendPolicySpec.HTTP.http2_keepalive_timeout:type_name -> google.protobuf.Duration
+	309, // 216: taegis.resource.FrontendPolicySpec.HTTP.max_connection_duration:type_name -> google.protobuf.Duration
+	11,  // 217: taegis.resource.FrontendPolicySpec.HTTP.http1_header_case:type_name -> taegis.resource.FrontendPolicySpec.HTTP.HTTPHeaderCase
+	12,  // 218: taegis.resource.FrontendPolicySpec.HTTP.normalize:type_name -> taegis.resource.FrontendPolicySpec.HTTP.Normalize
+	309, // 219: taegis.resource.FrontendPolicySpec.TLS.handshake_timeout:type_name -> google.protobuf.Duration
+	133, // 220: taegis.resource.FrontendPolicySpec.TLS.alpn:type_name -> taegis.resource.Alpn
+	9,   // 221: taegis.resource.FrontendPolicySpec.TLS.cipher_suites:type_name -> taegis.resource.TLSConfig.CipherSuite
+	7,   // 222: taegis.resource.FrontendPolicySpec.TLS.min_version:type_name -> taegis.resource.TLSConfig.TLSVersion
+	7,   // 223: taegis.resource.FrontendPolicySpec.TLS.max_version:type_name -> taegis.resource.TLSConfig.TLSVersion
+	10,  // 224: taegis.resource.FrontendPolicySpec.TLS.key_exchange_groups:type_name -> taegis.resource.TLSConfig.KeyExchangeGroup
+	119, // 225: taegis.resource.FrontendPolicySpec.TCP.keepalives:type_name -> taegis.resource.KeepaliveConfig
+	169, // 226: taegis.resource.FrontendPolicySpec.Logging.fields:type_name -> taegis.resource.FrontendPolicySpec.Logging.Fields
+	170, // 227: taegis.resource.FrontendPolicySpec.Logging.otlp_access_log:type_name -> taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog
+	13,  // 228: taegis.resource.FrontendPolicySpec.Logging.preset:type_name -> taegis.resource.FrontendPolicySpec.Logging.Preset
+	171, // 229: taegis.resource.FrontendPolicySpec.OtlpExport.batch:type_name -> taegis.resource.FrontendPolicySpec.OtlpExport.Batch
+	172, // 230: taegis.resource.FrontendPolicySpec.OtlpExport.queue:type_name -> taegis.resource.FrontendPolicySpec.OtlpExport.Queue
+	132, // 231: taegis.resource.FrontendPolicySpec.Tracing.provider_backend:type_name -> taegis.resource.BackendReference
+	164, // 232: taegis.resource.FrontendPolicySpec.Tracing.attributes:type_name -> taegis.resource.FrontendPolicySpec.TracingAttribute
+	164, // 233: taegis.resource.FrontendPolicySpec.Tracing.resources:type_name -> taegis.resource.FrontendPolicySpec.TracingAttribute
+	123, // 234: taegis.resource.FrontendPolicySpec.Tracing.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	15,  // 235: taegis.resource.FrontendPolicySpec.Tracing.protocol:type_name -> taegis.resource.FrontendPolicySpec.Tracing.Protocol
+	162, // 236: taegis.resource.FrontendPolicySpec.Tracing.export:type_name -> taegis.resource.FrontendPolicySpec.OtlpExport
+	16,  // 237: taegis.resource.FrontendPolicySpec.ProxyProtocol.version:type_name -> taegis.resource.FrontendPolicySpec.ProxyProtocol.Version
+	17,  // 238: taegis.resource.FrontendPolicySpec.ProxyProtocol.mode:type_name -> taegis.resource.FrontendPolicySpec.ProxyProtocol.Mode
+	18,  // 239: taegis.resource.FrontendPolicySpec.Connect.mode:type_name -> taegis.resource.FrontendPolicySpec.Connect.Mode
+	174, // 240: taegis.resource.FrontendPolicySpec.Metrics.fields:type_name -> taegis.resource.FrontendPolicySpec.Metrics.Fields
+	168, // 241: taegis.resource.FrontendPolicySpec.Logging.Fields.add:type_name -> taegis.resource.FrontendPolicySpec.Logging.Field
+	132, // 242: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.provider_backend:type_name -> taegis.resource.BackendReference
+	123, // 243: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	14,  // 244: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.protocol:type_name -> taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.Protocol
+	169, // 245: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.fields:type_name -> taegis.resource.FrontendPolicySpec.Logging.Fields
+	162, // 246: taegis.resource.FrontendPolicySpec.Logging.OtlpAccessLog.export:type_name -> taegis.resource.FrontendPolicySpec.OtlpExport
+	309, // 247: taegis.resource.FrontendPolicySpec.OtlpExport.Batch.interval:type_name -> google.protobuf.Duration
+	173, // 248: taegis.resource.FrontendPolicySpec.Metrics.Fields.add:type_name -> taegis.resource.FrontendPolicySpec.Metrics.Field
+	193, // 249: taegis.resource.TrafficPolicySpec.RemoteRateLimit.descriptors:type_name -> taegis.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor
+	132, // 250: taegis.resource.TrafficPolicySpec.RemoteRateLimit.target:type_name -> taegis.resource.BackendReference
+	21,  // 251: taegis.resource.TrafficPolicySpec.RemoteRateLimit.failure_mode:type_name -> taegis.resource.TrafficPolicySpec.RemoteRateLimit.FailureMode
+	123, // 252: taegis.resource.TrafficPolicySpec.RemoteRateLimit.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	195, // 253: taegis.resource.TrafficPolicySpec.ConcurrencyLimit.rules:type_name -> taegis.resource.TrafficPolicySpec.ConcurrencyLimit.Rule
+	309, // 254: taegis.resource.TrafficPolicySpec.LocalRateLimit.fill_interval:type_name -> google.protobuf.Duration
+	22,  // 255: taegis.resource.TrafficPolicySpec.LocalRateLimit.type:type_name -> taegis.resource.TrafficPolicySpec.LocalRateLimit.Type
+	196, // 256: taegis.resource.TrafficPolicySpec.LocalRateLimit.rules:type_name -> taegis.resource.TrafficPolicySpec.LocalRateLimit.Rule
+	132, // 257: taegis.resource.TrafficPolicySpec.ExternalAuth.target:type_name -> taegis.resource.BackendReference
+	199, // 258: taegis.resource.TrafficPolicySpec.ExternalAuth.grpc:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol
+	200, // 259: taegis.resource.TrafficPolicySpec.ExternalAuth.http:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol
+	23,  // 260: taegis.resource.TrafficPolicySpec.ExternalAuth.failure_mode:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.FailureMode
+	197, // 261: taegis.resource.TrafficPolicySpec.ExternalAuth.include_request_body:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.BodyOptions
+	198, // 262: taegis.resource.TrafficPolicySpec.ExternalAuth.cache:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.Cache
+	123, // 263: taegis.resource.TrafficPolicySpec.ExternalAuth.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	121, // 264: taegis.resource.TrafficPolicySpec.JWTProvider.jwt_validation_options:type_name -> taegis.resource.JWTValidationOptions
+	24,  // 265: taegis.resource.TrafficPolicySpec.JWT.mode:type_name -> taegis.resource.TrafficPolicySpec.JWT.Mode
+	180, // 266: taegis.resource.TrafficPolicySpec.JWT.providers:type_name -> taegis.resource.TrafficPolicySpec.JWTProvider
+	205, // 267: taegis.resource.TrafficPolicySpec.JWT.mcp:type_name -> taegis.resource.TrafficPolicySpec.JWT.MCP
+	87,  // 268: taegis.resource.TrafficPolicySpec.JWT.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	25,  // 269: taegis.resource.TrafficPolicySpec.Oidc.token_endpoint_auth:type_name -> taegis.resource.TrafficPolicySpec.Oidc.TokenEndpointAuth
+	309, // 270: taegis.resource.TrafficPolicySpec.Oidc.session_ttl:type_name -> google.protobuf.Duration
+	206, // 271: taegis.resource.TrafficPolicySpec.Oidc.login:type_name -> taegis.resource.TrafficPolicySpec.Oidc.Endpoint
+	206, // 272: taegis.resource.TrafficPolicySpec.Oidc.logout:type_name -> taegis.resource.TrafficPolicySpec.Oidc.Endpoint
+	26,  // 273: taegis.resource.TrafficPolicySpec.Oidc.credentials:type_name -> taegis.resource.TrafficPolicySpec.Oidc.Credentials
+	207, // 274: taegis.resource.TrafficPolicySpec.Oidc.authorization_params:type_name -> taegis.resource.TrafficPolicySpec.Oidc.AuthorizationParamsEntry
+	134, // 275: taegis.resource.TrafficPolicySpec.Oidc.client_auth:type_name -> taegis.resource.OAuthClientAuth
+	27,  // 276: taegis.resource.TrafficPolicySpec.BasicAuthentication.mode:type_name -> taegis.resource.TrafficPolicySpec.BasicAuthentication.Mode
+	87,  // 277: taegis.resource.TrafficPolicySpec.BasicAuthentication.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	208, // 278: taegis.resource.TrafficPolicySpec.APIKey.api_keys:type_name -> taegis.resource.TrafficPolicySpec.APIKey.User
+	28,  // 279: taegis.resource.TrafficPolicySpec.APIKey.mode:type_name -> taegis.resource.TrafficPolicySpec.APIKey.Mode
+	87,  // 280: taegis.resource.TrafficPolicySpec.APIKey.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	209, // 281: taegis.resource.TrafficPolicySpec.TransformationPolicy.request:type_name -> taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform
+	209, // 282: taegis.resource.TrafficPolicySpec.TransformationPolicy.response:type_name -> taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform
+	132, // 283: taegis.resource.TrafficPolicySpec.ExtProc.target:type_name -> taegis.resource.BackendReference
+	29,  // 284: taegis.resource.TrafficPolicySpec.ExtProc.failure_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.FailureMode
+	211, // 285: taegis.resource.TrafficPolicySpec.ExtProc.request_attributes:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.RequestAttributesEntry
+	212, // 286: taegis.resource.TrafficPolicySpec.ExtProc.response_attributes:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.ResponseAttributesEntry
+	215, // 287: taegis.resource.TrafficPolicySpec.ExtProc.metadata_context:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.MetadataContextEntry
+	214, // 288: taegis.resource.TrafficPolicySpec.ExtProc.processing_options:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions
+	123, // 289: taegis.resource.TrafficPolicySpec.ExtProc.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	32,  // 290: taegis.resource.TrafficPolicySpec.HostRewrite.mode:type_name -> taegis.resource.TrafficPolicySpec.HostRewrite.Mode
+	217, // 291: taegis.resource.TrafficPolicySpec.Buffer.request:type_name -> taegis.resource.TrafficPolicySpec.Buffer.BufferBody
+	217, // 292: taegis.resource.TrafficPolicySpec.Buffer.response:type_name -> taegis.resource.TrafficPolicySpec.Buffer.BufferBody
+	220, // 293: taegis.resource.TrafficPolicySpec.Compression.response:type_name -> taegis.resource.TrafficPolicySpec.Compression.Response
+	221, // 294: taegis.resource.TrafficPolicySpec.Compression.request:type_name -> taegis.resource.TrafficPolicySpec.Compression.Request
+	194, // 295: taegis.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor.entries:type_name -> taegis.resource.TrafficPolicySpec.RemoteRateLimit.Entry
+	20,  // 296: taegis.resource.TrafficPolicySpec.RemoteRateLimit.Descriptor.type:type_name -> taegis.resource.TrafficPolicySpec.RemoteRateLimit.Type
+	309, // 297: taegis.resource.TrafficPolicySpec.LocalRateLimit.Rule.fill_interval:type_name -> google.protobuf.Duration
+	22,  // 298: taegis.resource.TrafficPolicySpec.LocalRateLimit.Rule.type:type_name -> taegis.resource.TrafficPolicySpec.LocalRateLimit.Type
+	201, // 299: taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.context:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.ContextEntry
+	202, // 300: taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.metadata:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.GRPCProtocol.MetadataEntry
+	203, // 301: taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.add_request_headers:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.AddRequestHeadersEntry
+	204, // 302: taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.metadata:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.HTTPProtocol.MetadataEntry
+	47,  // 303: taegis.resource.TrafficPolicySpec.JWT.MCP.provider:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication.McpIDP
+	259, // 304: taegis.resource.TrafficPolicySpec.JWT.MCP.resource_metadata:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata
+	311, // 305: taegis.resource.TrafficPolicySpec.APIKey.User.metadata:type_name -> google.protobuf.Struct
+	186, // 306: taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.set:type_name -> taegis.resource.TrafficPolicySpec.HeaderTransformation
+	186, // 307: taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.add:type_name -> taegis.resource.TrafficPolicySpec.HeaderTransformation
+	187, // 308: taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.body:type_name -> taegis.resource.TrafficPolicySpec.BodyTransformation
+	210, // 309: taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.metadata:type_name -> taegis.resource.TrafficPolicySpec.TransformationPolicy.Transform.MetadataEntry
+	216, // 310: taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.context:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext.ContextEntry
+	30,  // 311: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.request_body_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.BodySendMode
+	30,  // 312: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.response_body_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.BodySendMode
+	31,  // 313: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.request_header_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
+	31,  // 314: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.response_header_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
+	31,  // 315: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.request_trailer_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
+	31,  // 316: taegis.resource.TrafficPolicySpec.ExtProc.ProcessingOptions.response_trailer_mode:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.HeaderTrailerSendMode
+	213, // 317: taegis.resource.TrafficPolicySpec.ExtProc.MetadataContextEntry.value:type_name -> taegis.resource.TrafficPolicySpec.ExtProc.NamespacedMetadataContext
+	33,  // 318: taegis.resource.TrafficPolicySpec.Buffer.BufferBody.failure_mode:type_name -> taegis.resource.TrafficPolicySpec.Buffer.FailureMode
+	34,  // 319: taegis.resource.TrafficPolicySpec.Compression.ResponseCompression.algorithms:type_name -> taegis.resource.TrafficPolicySpec.Compression.Algorithm
+	34,  // 320: taegis.resource.TrafficPolicySpec.Compression.RequestDecompression.algorithms:type_name -> taegis.resource.TrafficPolicySpec.Compression.Algorithm
+	218, // 321: taegis.resource.TrafficPolicySpec.Compression.Response.compress:type_name -> taegis.resource.TrafficPolicySpec.Compression.ResponseCompression
+	219, // 322: taegis.resource.TrafficPolicySpec.Compression.Request.decompress:type_name -> taegis.resource.TrafficPolicySpec.Compression.RequestDecompression
+	247, // 323: taegis.resource.BackendPolicySpec.Ai.prompt_guard:type_name -> taegis.resource.BackendPolicySpec.Ai.PromptGuard
+	249, // 324: taegis.resource.BackendPolicySpec.Ai.defaults:type_name -> taegis.resource.BackendPolicySpec.Ai.DefaultsEntry
+	250, // 325: taegis.resource.BackendPolicySpec.Ai.overrides:type_name -> taegis.resource.BackendPolicySpec.Ai.OverridesEntry
+	251, // 326: taegis.resource.BackendPolicySpec.Ai.transformations:type_name -> taegis.resource.BackendPolicySpec.Ai.TransformationsEntry
+	252, // 327: taegis.resource.BackendPolicySpec.Ai.final_transformations:type_name -> taegis.resource.BackendPolicySpec.Ai.FinalTransformationsEntry
+	236, // 328: taegis.resource.BackendPolicySpec.Ai.prompts:type_name -> taegis.resource.BackendPolicySpec.Ai.PromptEnrichment
+	253, // 329: taegis.resource.BackendPolicySpec.Ai.model_aliases:type_name -> taegis.resource.BackendPolicySpec.Ai.ModelAliasesEntry
+	248, // 330: taegis.resource.BackendPolicySpec.Ai.prompt_caching:type_name -> taegis.resource.BackendPolicySpec.Ai.PromptCaching
+	254, // 331: taegis.resource.BackendPolicySpec.Ai.routes:type_name -> taegis.resource.BackendPolicySpec.Ai.RoutesEntry
+	132, // 332: taegis.resource.BackendPolicySpec.InferenceRouting.endpoint_picker:type_name -> taegis.resource.BackendReference
+	42,  // 333: taegis.resource.BackendPolicySpec.InferenceRouting.failure_mode:type_name -> taegis.resource.BackendPolicySpec.InferenceRouting.FailureMode
+	309, // 334: taegis.resource.BackendPolicySpec.Eviction.duration:type_name -> google.protobuf.Duration
+	226, // 335: taegis.resource.BackendPolicySpec.Health.eviction:type_name -> taegis.resource.BackendPolicySpec.Eviction
+	43,  // 336: taegis.resource.BackendPolicySpec.BackendTLS.verification:type_name -> taegis.resource.BackendPolicySpec.BackendTLS.VerificationMode
+	133, // 337: taegis.resource.BackendPolicySpec.BackendTLS.alpn:type_name -> taegis.resource.Alpn
+	10,  // 338: taegis.resource.BackendPolicySpec.BackendTLS.key_exchange_groups:type_name -> taegis.resource.TLSConfig.KeyExchangeGroup
+	44,  // 339: taegis.resource.BackendPolicySpec.BackendTLS.certificate_source:type_name -> taegis.resource.BackendPolicySpec.BackendTLS.CertificateSource
+	45,  // 340: taegis.resource.BackendPolicySpec.BackendHTTP.version:type_name -> taegis.resource.BackendPolicySpec.BackendHTTP.HttpVersion
+	309, // 341: taegis.resource.BackendPolicySpec.BackendHTTP.request_timeout:type_name -> google.protobuf.Duration
+	309, // 342: taegis.resource.BackendPolicySpec.BackendHTTP.max_connection_duration:type_name -> google.protobuf.Duration
+	132, // 343: taegis.resource.BackendPolicySpec.BackendTunnel.proxy:type_name -> taegis.resource.BackendReference
+	123, // 344: taegis.resource.BackendPolicySpec.BackendTunnel.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	46,  // 345: taegis.resource.BackendPolicySpec.BackendTunnel.mode:type_name -> taegis.resource.BackendPolicySpec.BackendTunnel.Mode
+	119, // 346: taegis.resource.BackendPolicySpec.BackendTCP.keepalive:type_name -> taegis.resource.KeepaliveConfig
+	309, // 347: taegis.resource.BackendPolicySpec.BackendTCP.connect_timeout:type_name -> google.protobuf.Duration
+	47,  // 348: taegis.resource.BackendPolicySpec.McpAuthentication.provider:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication.McpIDP
+	259, // 349: taegis.resource.BackendPolicySpec.McpAuthentication.resource_metadata:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata
+	48,  // 350: taegis.resource.BackendPolicySpec.McpAuthentication.mode:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication.Mode
+	121, // 351: taegis.resource.BackendPolicySpec.McpAuthentication.jwt_validation_options:type_name -> taegis.resource.JWTValidationOptions
+	87,  // 352: taegis.resource.BackendPolicySpec.McpAuthentication.authorization_location:type_name -> taegis.resource.AuthorizationLocation
+	263, // 353: taegis.resource.BackendPolicySpec.McpGuardrails.processors:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.Processor
+	235, // 354: taegis.resource.BackendPolicySpec.Ai.PromptEnrichment.append:type_name -> taegis.resource.BackendPolicySpec.Ai.Message
+	235, // 355: taegis.resource.BackendPolicySpec.Ai.PromptEnrichment.prepend:type_name -> taegis.resource.BackendPolicySpec.Ai.Message
+	35,  // 356: taegis.resource.BackendPolicySpec.Ai.RegexRule.builtin:type_name -> taegis.resource.BackendPolicySpec.Ai.BuiltinRegexRule
+	36,  // 357: taegis.resource.BackendPolicySpec.Ai.RegexRules.action:type_name -> taegis.resource.BackendPolicySpec.Ai.ActionKind
+	237, // 358: taegis.resource.BackendPolicySpec.Ai.RegexRules.rules:type_name -> taegis.resource.BackendPolicySpec.Ai.RegexRule
+	132, // 359: taegis.resource.BackendPolicySpec.Ai.Webhook.backend:type_name -> taegis.resource.BackendReference
+	255, // 360: taegis.resource.BackendPolicySpec.Ai.Webhook.headers:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook.HeadersEntry
+	108, // 361: taegis.resource.BackendPolicySpec.Ai.Webhook.forward_header_matches:type_name -> taegis.resource.HeaderMatch
+	40,  // 362: taegis.resource.BackendPolicySpec.Ai.Webhook.failure_mode:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook.FailureMode
+	37,  // 363: taegis.resource.BackendPolicySpec.Ai.Webhook.action:type_name -> taegis.resource.BackendPolicySpec.Ai.RejectAuditAction
+	123, // 364: taegis.resource.BackendPolicySpec.Ai.Webhook.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	123, // 365: taegis.resource.BackendPolicySpec.Ai.Moderation.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	132, // 366: taegis.resource.BackendPolicySpec.Ai.Moderation.backend_ref:type_name -> taegis.resource.BackendReference
+	37,  // 367: taegis.resource.BackendPolicySpec.Ai.Moderation.action:type_name -> taegis.resource.BackendPolicySpec.Ai.RejectAuditAction
+	40,  // 368: taegis.resource.BackendPolicySpec.Ai.Moderation.failure_mode:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook.FailureMode
+	123, // 369: taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	132, // 370: taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails.backend_ref:type_name -> taegis.resource.BackendReference
+	37,  // 371: taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails.action:type_name -> taegis.resource.BackendPolicySpec.Ai.RejectAuditAction
+	40,  // 372: taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails.failure_mode:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook.FailureMode
+	123, // 373: taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	132, // 374: taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor.backend_ref:type_name -> taegis.resource.BackendReference
+	37,  // 375: taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor.action:type_name -> taegis.resource.BackendPolicySpec.Ai.RejectAuditAction
+	40,  // 376: taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor.failure_mode:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook.FailureMode
+	123, // 377: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	132, // 378: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.backend_ref:type_name -> taegis.resource.BackendReference
+	37,  // 379: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.action:type_name -> taegis.resource.BackendPolicySpec.Ai.RejectAuditAction
+	256, // 380: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.analyze_text:type_name -> taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText
+	257, // 381: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.detect_jailbreak:type_name -> taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.DetectJailbreak
+	40,  // 382: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.failure_mode:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook.FailureMode
+	112, // 383: taegis.resource.BackendPolicySpec.Ai.RequestRejection.headers:type_name -> taegis.resource.HeaderModifier
+	244, // 384: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.rejection:type_name -> taegis.resource.BackendPolicySpec.Ai.RequestRejection
+	238, // 385: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.regex:type_name -> taegis.resource.BackendPolicySpec.Ai.RegexRules
+	239, // 386: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.webhook:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook
+	242, // 387: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.google_model_armor:type_name -> taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor
+	241, // 388: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.bedrock_guardrails:type_name -> taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails
+	243, // 389: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.azure_content_safety:type_name -> taegis.resource.BackendPolicySpec.Ai.AzureContentSafety
+	38,  // 390: taegis.resource.BackendPolicySpec.Ai.ResponseGuard.scope:type_name -> taegis.resource.BackendPolicySpec.Ai.ContentScope
+	244, // 391: taegis.resource.BackendPolicySpec.Ai.RequestGuard.rejection:type_name -> taegis.resource.BackendPolicySpec.Ai.RequestRejection
+	238, // 392: taegis.resource.BackendPolicySpec.Ai.RequestGuard.regex:type_name -> taegis.resource.BackendPolicySpec.Ai.RegexRules
+	239, // 393: taegis.resource.BackendPolicySpec.Ai.RequestGuard.webhook:type_name -> taegis.resource.BackendPolicySpec.Ai.Webhook
+	240, // 394: taegis.resource.BackendPolicySpec.Ai.RequestGuard.openai_moderation:type_name -> taegis.resource.BackendPolicySpec.Ai.Moderation
+	242, // 395: taegis.resource.BackendPolicySpec.Ai.RequestGuard.google_model_armor:type_name -> taegis.resource.BackendPolicySpec.Ai.GoogleModelArmor
+	241, // 396: taegis.resource.BackendPolicySpec.Ai.RequestGuard.bedrock_guardrails:type_name -> taegis.resource.BackendPolicySpec.Ai.BedrockGuardrails
+	243, // 397: taegis.resource.BackendPolicySpec.Ai.RequestGuard.azure_content_safety:type_name -> taegis.resource.BackendPolicySpec.Ai.AzureContentSafety
+	38,  // 398: taegis.resource.BackendPolicySpec.Ai.RequestGuard.scope:type_name -> taegis.resource.BackendPolicySpec.Ai.ContentScope
+	246, // 399: taegis.resource.BackendPolicySpec.Ai.PromptGuard.request:type_name -> taegis.resource.BackendPolicySpec.Ai.RequestGuard
+	245, // 400: taegis.resource.BackendPolicySpec.Ai.PromptGuard.response:type_name -> taegis.resource.BackendPolicySpec.Ai.ResponseGuard
+	41,  // 401: taegis.resource.BackendPolicySpec.Ai.PromptGuard.streaming:type_name -> taegis.resource.BackendPolicySpec.Ai.PromptGuard.Streaming
+	39,  // 402: taegis.resource.BackendPolicySpec.Ai.RoutesEntry.value:type_name -> taegis.resource.BackendPolicySpec.Ai.RouteType
+	258, // 403: taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.category_thresholds:type_name -> taegis.resource.BackendPolicySpec.Ai.AzureContentSafety.AnalyzeText.CategoryThresholds
+	260, // 404: taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.extra:type_name -> taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntry
+	310, // 405: taegis.resource.BackendPolicySpec.McpAuthentication.ResourceMetadata.ExtraEntry.value:type_name -> google.protobuf.Value
+	132, // 406: taegis.resource.BackendPolicySpec.McpGuardrails.Remote.target:type_name -> taegis.resource.BackendReference
+	50,  // 407: taegis.resource.BackendPolicySpec.McpGuardrails.Remote.failure_mode:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.FailureMode
+	264, // 408: taegis.resource.BackendPolicySpec.McpGuardrails.Remote.metadata:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.Remote.MetadataEntry
+	123, // 409: taegis.resource.BackendPolicySpec.McpGuardrails.Remote.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	261, // 410: taegis.resource.BackendPolicySpec.McpGuardrails.Processor.remote:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.Remote
+	262, // 411: taegis.resource.BackendPolicySpec.McpGuardrails.Processor.expression:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.Expression
+	265, // 412: taegis.resource.BackendPolicySpec.McpGuardrails.Processor.methods:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntry
+	49,  // 413: taegis.resource.BackendPolicySpec.McpGuardrails.Processor.MethodsEntry.value:type_name -> taegis.resource.BackendPolicySpec.McpGuardrails.Phase
+	280, // 414: taegis.resource.AIBackend.OpenAI.moderation:type_name -> taegis.resource.AIBackend.OpenAI.Moderation
+	51,  // 415: taegis.resource.AIBackend.Bedrock.endpoint_preference:type_name -> taegis.resource.AIBackend.BedrockEndpointPreference
+	52,  // 416: taegis.resource.AIBackend.Azure.resource_type:type_name -> taegis.resource.AIBackend.AzureResourceType
+	53,  // 417: taegis.resource.AIBackend.ProviderFormatConfig.format:type_name -> taegis.resource.AIBackend.ProviderFormat
+	276, // 418: taegis.resource.AIBackend.Custom.formats:type_name -> taegis.resource.AIBackend.ProviderFormatConfig
+	266, // 419: taegis.resource.AIBackend.Provider.host_override:type_name -> taegis.resource.AIBackend.HostOverride
+	132, // 420: taegis.resource.AIBackend.Provider.provider_backend:type_name -> taegis.resource.BackendReference
+	267, // 421: taegis.resource.AIBackend.Provider.openai:type_name -> taegis.resource.AIBackend.OpenAI
+	270, // 422: taegis.resource.AIBackend.Provider.gemini:type_name -> taegis.resource.AIBackend.Gemini
+	271, // 423: taegis.resource.AIBackend.Provider.vertex:type_name -> taegis.resource.AIBackend.Vertex
+	272, // 424: taegis.resource.AIBackend.Provider.anthropic:type_name -> taegis.resource.AIBackend.Anthropic
+	273, // 425: taegis.resource.AIBackend.Provider.bedrock:type_name -> taegis.resource.AIBackend.Bedrock
+	274, // 426: taegis.resource.AIBackend.Provider.azureopenai:type_name -> taegis.resource.AIBackend.AzureOpenAI
+	275, // 427: taegis.resource.AIBackend.Provider.azure:type_name -> taegis.resource.AIBackend.Azure
+	277, // 428: taegis.resource.AIBackend.Provider.custom:type_name -> taegis.resource.AIBackend.Custom
+	54,  // 429: taegis.resource.AIBackend.Provider.provider_preset:type_name -> taegis.resource.AIBackend.ProviderPreset
+	268, // 430: taegis.resource.AIBackend.Provider.copilot:type_name -> taegis.resource.AIBackend.Copilot
+	269, // 431: taegis.resource.AIBackend.Provider.databricks:type_name -> taegis.resource.AIBackend.Databricks
+	123, // 432: taegis.resource.AIBackend.Provider.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	278, // 433: taegis.resource.AIBackend.ProviderGroup.providers:type_name -> taegis.resource.AIBackend.Provider
+	281, // 434: taegis.resource.AIBackend.OpenAI.Moderation.policy:type_name -> taegis.resource.AIBackend.OpenAI.ModerationPolicy
+	282, // 435: taegis.resource.AIBackend.OpenAI.ModerationPolicy.input:type_name -> taegis.resource.AIBackend.OpenAI.ModerationConfig
+	282, // 436: taegis.resource.AIBackend.OpenAI.ModerationPolicy.output:type_name -> taegis.resource.AIBackend.OpenAI.ModerationConfig
+	55,  // 437: taegis.resource.AIBackend.OpenAI.ModerationConfig.mode:type_name -> taegis.resource.AIBackend.OpenAI.ModerationMode
+	1,   // 438: taegis.resource.OAuthClientAuth.PrivateKeyJwt.alg:type_name -> taegis.resource.JwtSigningAlg
+	61,  // 439: taegis.resource.OAuthClientAuth.PrivateKeyJwt.certificate_header:type_name -> taegis.resource.OAuthClientAuth.PrivateKeyJwt.CertificateHeader
+	87,  // 440: taegis.resource.OAuthTokenExchange.TokenSpec.source:type_name -> taegis.resource.AuthorizationLocation
+	87,  // 441: taegis.resource.OAuthTokenExchange.ActorToken.source:type_name -> taegis.resource.AuthorizationLocation
+	290, // 442: taegis.resource.OAuthTokenExchange.TokenCache.in_memory:type_name -> taegis.resource.OAuthTokenExchange.TokenCache.InMemory
+	309, // 443: taegis.resource.OAuthTokenExchange.TokenCache.InMemory.default_ttl:type_name -> google.protobuf.Duration
+	132, // 444: taegis.resource.CrossAppAccessAuth.Endpoint.token_endpoint:type_name -> taegis.resource.BackendReference
+	134, // 445: taegis.resource.CrossAppAccessAuth.Endpoint.client_auth:type_name -> taegis.resource.OAuthClientAuth
+	123, // 446: taegis.resource.CrossAppAccessAuth.Endpoint.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	87,  // 447: taegis.resource.CrossAppAccessAuth.SubjectToken.source:type_name -> taegis.resource.AuthorizationLocation
+	298, // 448: taegis.resource.ModelRoute.VirtualModel.weighted:type_name -> taegis.resource.ModelRoute.VirtualModel.Weighted
+	299, // 449: taegis.resource.ModelRoute.VirtualModel.conditional:type_name -> taegis.resource.ModelRoute.VirtualModel.Conditional
+	300, // 450: taegis.resource.ModelRoute.VirtualModel.failover:type_name -> taegis.resource.ModelRoute.VirtualModel.Failover
+	301, // 451: taegis.resource.ModelRoute.VirtualModel.callout:type_name -> taegis.resource.ModelRoute.VirtualModel.Callout
+	63,  // 452: taegis.resource.ModelRoute.ConcreteModel.model_visibility:type_name -> taegis.resource.ModelRoute.ConcreteModel.ModelVisibility
+	132, // 453: taegis.resource.ModelRoute.ConcreteModel.backend:type_name -> taegis.resource.BackendReference
+	123, // 454: taegis.resource.ModelRoute.ConcreteModel.backend_policies:type_name -> taegis.resource.BackendPolicySpec
+	278, // 455: taegis.resource.ModelRoute.ConcreteModel.discovery_provider_config:type_name -> taegis.resource.AIBackend.Provider
+	302, // 456: taegis.resource.ModelRoute.VirtualModel.Weighted.targets:type_name -> taegis.resource.ModelRoute.VirtualModel.Weighted.Target
+	303, // 457: taegis.resource.ModelRoute.VirtualModel.Conditional.targets:type_name -> taegis.resource.ModelRoute.VirtualModel.Conditional.Target
+	132, // 458: taegis.resource.ModelRoute.VirtualModel.Failover.backend:type_name -> taegis.resource.BackendReference
+	132, // 459: taegis.resource.ModelRoute.VirtualModel.Callout.target:type_name -> taegis.resource.BackendReference
+	123, // 460: taegis.resource.ModelRoute.VirtualModel.Callout.inline_policies:type_name -> taegis.resource.BackendPolicySpec
+	304, // 461: taegis.resource.ModelRoute.VirtualModel.Callout.headers:type_name -> taegis.resource.ModelRoute.VirtualModel.Callout.HeadersEntry
+	305, // 462: taegis.resource.ModelRoute.VirtualModel.Callout.transformation:type_name -> taegis.resource.ModelRoute.VirtualModel.Callout.TransformationEntry
+	198, // 463: taegis.resource.ModelRoute.VirtualModel.Callout.cache:type_name -> taegis.resource.TrafficPolicySpec.ExternalAuth.Cache
 	464, // [464:464] is the sub-list for method output_type
 	464, // [464:464] is the sub-list for method input_type
 	464, // [464:464] is the sub-list for extension type_name

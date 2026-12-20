@@ -1,6 +1,6 @@
 _err: exactly one of the fields
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-multiple-providers
 spec:
@@ -10,8 +10,8 @@ spec:
       openai: {}
 ---
 _err: exactly one of the fields
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-group-multiple-providers
 spec:
@@ -23,8 +23,8 @@ spec:
         openai: {}
 ---
 _err: at least 1 chars long
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-empty-model
 spec:
@@ -34,8 +34,8 @@ spec:
         model: ""
 ---
 _err: may not be more than 256 bytes
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: copilot-overlong-model
 spec:
@@ -45,8 +45,8 @@ spec:
         model: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ---
 _err: deploymentName is required for this apiVersion
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: azure-invalid-deployment-name
 spec:
@@ -57,8 +57,8 @@ spec:
         endpoint: test
 ---
 _err: unknown fields
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: prompt-guard-auxiliary-oauth-token-exchange
 spec:
@@ -75,8 +75,8 @@ spec:
                 oauthTokenExchange: {}
 ---
 _err: AI policies require AI
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: ai-pol-without-ai
 spec:
@@ -90,8 +90,8 @@ spec:
           value: 1
 ---
 _err: MCP policies require MCP
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-pol-without-mcp
 spec:
@@ -106,8 +106,8 @@ spec:
           - 'true'
 ---
 _err: unknown fields
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-static-target-authentication
 spec:
@@ -128,8 +128,8 @@ spec:
                 jwksPath: /.well-known/jwks.json
 ---
 _err: path and pathPrefix are mutually exclusive
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: path-and-pathprefix
 spec:
@@ -140,8 +140,8 @@ spec:
       pathPrefix: /custom
 ---
 _err: pathPrefix requires host to be set
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: pathprefix-without-host
 spec:
@@ -151,8 +151,8 @@ spec:
       pathPrefix: /custom
 ---
 _err: both host and port must be set together
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: host-without-port
 spec:
@@ -162,8 +162,8 @@ spec:
       host: example.com
 ---
 _err: exactly one of the fields in [host backendRef] must be set
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend-ref-missing-port
 spec:
@@ -177,8 +177,8 @@ spec:
         port: 8080
 ---
 _err: exactly one of the fields in [host backendRef] must be set
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend-ref-no-target
 spec:
@@ -189,8 +189,8 @@ spec:
         port: 8080
 ---
 _err: mcp target policies may not be used with backendRef
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend-ref-with-policies
 spec:
@@ -205,8 +205,8 @@ spec:
           tls: {}
 ---
 _err: Required value
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-missing-formats
 spec:
@@ -218,8 +218,8 @@ spec:
           port: 8080
 ---
 _err: should have at least 1 items
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-empty-formats
 spec:
@@ -232,8 +232,8 @@ spec:
         formats: []
 ---
 _err: Unsupported value
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-unsupported-format
 spec:
@@ -247,8 +247,8 @@ spec:
         - type: Detect
 ---
 _err: path, pathPrefix, and custom format paths are mutually exclusive
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-path-and-format-path
 spec:
@@ -264,8 +264,8 @@ spec:
       path: /v1/messages
 ---
 _err: path, pathPrefix, and custom format paths are mutually exclusive
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-pathprefix-and-format-path
 spec:
@@ -280,8 +280,8 @@ spec:
       pathPrefix: /custom
 ---
 _err: path must start with /
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-format-path-missing-slash
 spec:
@@ -296,8 +296,8 @@ spec:
           path: api/messages
 ---
 _err: custom providers must specify exactly one of backendRef or host and port
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-missing-target
 spec:
@@ -308,8 +308,8 @@ spec:
         - type: Completions
 ---
 _err: custom providers must specify exactly one of backendRef or host and port
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-backendref-and-host-port
 spec:
@@ -325,8 +325,8 @@ spec:
       port: 443
 ---
 _err: custom provider backendRef may target only Service or InferencePool
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-unsupported-backendref-kind
 spec:
@@ -334,16 +334,16 @@ spec:
     provider:
       custom:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: other-backend
         formats:
         - type: Completions
 
 ---
 _err: Must have port for Service reference
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: custom-provider-default-service-missing-port
 spec:
@@ -356,8 +356,8 @@ spec:
         - type: Completions
 ---
 _err: Bedrock guardrails cannot be used with MantlePreferred or MantleOnly
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock-backend-mantlepreferred-guardrail
 spec:
@@ -370,8 +370,8 @@ spec:
           version: "1"
 ---
 _err: Bedrock guardrails cannot be used with MantlePreferred or MantleOnly
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock-group-mantleonly-guardrail
 spec:
@@ -386,8 +386,8 @@ spec:
             version: "1"
 ---
 _err: mcp target condition requires at least two targets unless the target uses selector
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-single-static-target-condition
 spec:
@@ -400,8 +400,8 @@ spec:
       condition: 'jwt.sub == "admin"'
 ---
 _err: maxEntries in body should be greater than or equal to 0
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: oauth-token-cache-negative-max-entries
 spec:
@@ -412,8 +412,8 @@ spec:
     auth:
       oauthTokenExchange:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: token-endpoint
         path: /token
         cache:

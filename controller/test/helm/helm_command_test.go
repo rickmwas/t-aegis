@@ -16,6 +16,17 @@ var helmPath = sync.OnceValues(func() (string, error) {
 	_, filename, _, _ := runtime.Caller(0)
 	repoRoot := filepath.Clean(filepath.Join(filepath.Dir(filename), "..", "..", ".."))
 	path := filepath.Join(repoRoot, "tools", "helm")
+	if runtime.GOOS == "windows" {
+		toolsDir := filepath.Join(repoRoot, "tools")
+		binOut, err := exec.Command("go", "-C", toolsDir, "tool", "-n", "helm.sh/helm/v4/cmd/helm").CombinedOutput()
+		if err != nil {
+			return "", fmt.Errorf("%w: %s", err, binOut)
+		}
+		path = filepath.Clean(string(binOut[:len(binOut)-1]))
+		if path[len(path)-1] == '\r' {
+			path = path[:len(path)-1]
+		}
+	}
 	if out, err := exec.Command(path, "version").CombinedOutput(); err != nil {
 		return "", fmt.Errorf("%w: %s", err, out)
 	}

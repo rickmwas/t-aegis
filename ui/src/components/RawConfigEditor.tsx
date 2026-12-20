@@ -51,7 +51,7 @@ export function RawConfigEditor({ lineEnding, onChange, onSave, value }: RawConf
 		const run = ++validationRun.current;
 		validateEditorText(value, model, monaco).then(markers => {
 			if (run !== validationRun.current) return;
-			monaco.editor.setModelMarkers(model, 'agentgateway-config', markers);
+			monaco.editor.setModelMarkers(model, 't-aegis-config', markers);
 		});
 	}, [value]);
 
@@ -68,7 +68,7 @@ export function RawConfigEditor({ lineEnding, onChange, onSave, value }: RawConf
 		if (model) {
 			applyLineEnding(model, monaco, lineEndingRef.current);
 			void validateEditorText(value, model, monaco).then(markers => {
-				monaco.editor.setModelMarkers(model, 'agentgateway-config', markers);
+				monaco.editor.setModelMarkers(model, 't-aegis-config', markers);
 			});
 		}
 	}

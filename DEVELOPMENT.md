@@ -95,7 +95,7 @@ Both applications are rebuilt and both image sets are captured on every run.
 The runner uses one browser worker to limit memory pressure. Disposable source
 copies are removed when the command finishes; reports remain available to review.
 Deleting `results.local` removes reports without clearing installed dependencies.
-Use `docker volume ls --filter name=agentgateway-ui-visual-` to find retained
+Use `docker volume ls --filter name=t-aegis-ui-visual-` to find retained
 volumes, and `docker volume rm` with selected names to reclaim that storage when
 no comparison is running. For Podman, use `podman` in both commands.
 
@@ -119,7 +119,7 @@ make build
 Run the agentgateway binary:
 
 ```bash
-./target/release/agentgateway
+./target/release/t-aegis
 ```
 Open your browser and navigate to `http://localhost:15000/ui` to see the agentgateway UI.
 

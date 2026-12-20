@@ -46,8 +46,8 @@ spec:
     - name: reviews
       port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: listenerset-route-policy
   namespace: default
@@ -70,7 +70,7 @@ output:
     policy:
       key: traffic/default/listenerset-route-policy:timeout:default/listenerset-route
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: listenerset-route-policy
         namespace: default
       target:
@@ -82,8 +82,8 @@ output:
         timeout:
           request: 5s
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: listenerset-route-policy
     namespace: default
@@ -106,4 +106,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -105,7 +105,7 @@ func splitStandaloneImage(t *testing.T, image string) (string, string, string) {
 	require.NotEqual(t, -1, lastSlash, "AGW_STANDALONE_IMAGE must include a registry and repository")
 
 	lastColon := strings.LastIndex(image, ":")
-	require.Greater(t, lastColon, lastSlash, "AGW_STANDALONE_IMAGE must include a tag, for example cr.agentgateway.dev/agentgateway:v0.1.0")
+	require.Greater(t, lastColon, lastSlash, "AGW_STANDALONE_IMAGE must include a tag, for example ghcr.io/rickmwas/agentgateway:v0.1.0")
 
 	name := image[:lastColon]
 	tag := image[lastColon+1:]

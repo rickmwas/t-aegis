@@ -11,9 +11,9 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
 )
 
 func oauthTestPolicyCtx(t *testing.T, secrets ...*corev1.Secret) PolicyCtx {
@@ -46,38 +46,38 @@ func oauthTestPolicyCtxWithBackend(
 
 func oauthTokenEndpointRef() gwv1.BackendObjectReference {
 	return gwv1.BackendObjectReference{
-		Group: new(gwv1.Group("agentgateway.dev")),
-		Kind:  new(gwv1.Kind("AgentgatewayBackend")),
+		Group: new(gwv1.Group("taegis.dev")),
+		Kind:  new(gwv1.Kind("TaegisBackend")),
 		Name:  "token-endpoint",
 	}
 }
 
-func oauthTokenEndpoint() agentgateway.PolicyBackendEndpoint {
+func oauthTokenEndpoint() taegis.PolicyBackendEndpoint {
 	ref := oauthTokenEndpointRef()
-	return agentgateway.PolicyBackendEndpoint{BackendRef: &ref}
+	return taegis.PolicyBackendEndpoint{BackendRef: &ref}
 }
 
-func crossAppAccessEndpoint(name string) agentgateway.CrossAppAccessEndpoint {
+func crossAppAccessEndpoint(name string) taegis.CrossAppAccessEndpoint {
 	ref := gwv1.BackendObjectReference{
-		Group: new(gwv1.Group("agentgateway.dev")),
-		Kind:  new(gwv1.Kind("AgentgatewayBackend")),
+		Group: new(gwv1.Group("taegis.dev")),
+		Kind:  new(gwv1.Kind("TaegisBackend")),
 		Name:  gwv1.ObjectName(name),
 	}
-	return agentgateway.CrossAppAccessEndpoint{
+	return taegis.CrossAppAccessEndpoint{
 		BackendRef: &ref,
-		ClientAuth: agentgateway.OAuthClientAuth{
+		ClientAuth: taegis.OAuthClientAuth{
 			ClientID: "gateway",
-			Method:   new(agentgateway.OAuthClientAuthMethodClientSecretPost),
+			Method:   new(taegis.OAuthClientAuthMethodClientSecretPost),
 		},
 	}
 }
 
 func TestOAuthTokenExchangeTokenEndpointIsReferencedBackend(t *testing.T) {
-	policy := &agentgateway.AgentgatewayPolicy{
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			Backend: &agentgateway.BackendFull{
-				Auth: &agentgateway.BackendAuth{
-					OAuthTokenExchange: &agentgateway.OAuthTokenExchange{
+	policy := &taegis.TaegisPolicy{
+		Spec: taegis.TaegisPolicySpec{
+			Backend: &taegis.BackendFull{
+				Auth: &taegis.BackendAuth{
+					OAuthTokenExchange: &taegis.OAuthTokenExchange{
 						PolicyBackendEndpoint: oauthTokenEndpoint(),
 					},
 				},
@@ -91,18 +91,18 @@ func TestOAuthTokenExchangeTokenEndpointIsReferencedBackend(t *testing.T) {
 	}
 	ref := refs[0]
 	if ref.Name != "token-endpoint" ||
-		ref.Group == nil || *ref.Group != "agentgateway.dev" ||
-		ref.Kind == nil || *ref.Kind != "AgentgatewayBackend" {
-		t.Fatalf("referenced backend ref = %+v, want token endpoint AgentgatewayBackend", ref)
+		ref.Group == nil || *ref.Group != "taegis.dev" ||
+		ref.Kind == nil || *ref.Kind != "TaegisBackend" {
+		t.Fatalf("referenced backend ref = %+v, want token endpoint TaegisBackend", ref)
 	}
 }
 
 func TestCrossAppAccessTokenEndpointsAreReferencedBackends(t *testing.T) {
-	policy := &agentgateway.AgentgatewayPolicy{
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			Backend: &agentgateway.BackendFull{
-				Auth: &agentgateway.BackendAuth{
-					CrossAppAccess: &agentgateway.CrossAppAccessAuth{
+	policy := &taegis.TaegisPolicy{
+		Spec: taegis.TaegisPolicySpec{
+			Backend: &taegis.BackendFull{
+				Auth: &taegis.BackendAuth{
+					CrossAppAccess: &taegis.CrossAppAccessAuth{
 						IdentityProvider:            crossAppAccessEndpoint("idp"),
 						ResourceAuthorizationServer: crossAppAccessEndpoint("resource-as"),
 						Audience:                    "https://resource.example.com",
@@ -124,7 +124,7 @@ func TestCrossAppAccessTokenEndpointsAreReferencedBackends(t *testing.T) {
 func TestBuildOAuthTokenExchangeResolvesTokenEndpointWhenNil(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 
-	oauth, err := BuildOAuthTokenExchange(ctx, &agentgateway.OAuthTokenExchange{
+	oauth, err := BuildOAuthTokenExchange(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
 	}, "default", nil)
 	if err != nil {
@@ -138,8 +138,8 @@ func TestBuildOAuthTokenExchangeResolvesTokenEndpointWhenNil(t *testing.T) {
 func TestBuildOAuthTokenExchangeURL(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 
-	oauth, err := BuildOAuthTokenExchange(ctx, &agentgateway.OAuthTokenExchange{
-		URL: new(agentgateway.LongString("https://auth.example.com:9443/oauth/token")),
+	oauth, err := BuildOAuthTokenExchange(ctx, &taegis.OAuthTokenExchange{
+		URL: new(taegis.LongString("https://auth.example.com:9443/oauth/token")),
 	}, "default", nil)
 	if err != nil {
 		t.Fatalf("BuildOAuthTokenExchange() error = %v, want nil", err)
@@ -166,14 +166,14 @@ func TestBuildCrossAppAccess(t *testing.T) {
 	})
 	resourcePath := "/resource/token"
 
-	crossAppAccess, err := BuildCrossAppAccess(ctx, &agentgateway.CrossAppAccessAuth{
-		IdentityProvider: agentgateway.CrossAppAccessEndpoint{
-			PolicyBackendEndpoint: agentgateway.PolicyBackendEndpoint{
-				URL: new(agentgateway.LongString("https://idp.example.com/idp/token")),
+	crossAppAccess, err := BuildCrossAppAccess(ctx, &taegis.CrossAppAccessAuth{
+		IdentityProvider: taegis.CrossAppAccessEndpoint{
+			PolicyBackendEndpoint: taegis.PolicyBackendEndpoint{
+				URL: new(taegis.LongString("https://idp.example.com/idp/token")),
 			},
 			ClientAuth: crossAppAccessEndpoint("idp").ClientAuth,
 		},
-		ResourceAuthorizationServer: agentgateway.CrossAppAccessEndpoint{
+		ResourceAuthorizationServer: taegis.CrossAppAccessEndpoint{
 			PolicyBackendEndpoint: crossAppAccessEndpoint("resource-as").PolicyBackendEndpoint,
 			Path:                  &resourcePath,
 			ClientAuth:            crossAppAccessEndpoint("resource-as").ClientAuth,
@@ -181,11 +181,11 @@ func TestBuildCrossAppAccess(t *testing.T) {
 		Audience:  "https://resource.example.com",
 		Resources: []string{"https://api.example.com"},
 		Scopes:    []string{"read", "write"},
-		SubjectToken: &agentgateway.CrossAppAccessSubjectToken{
-			Source: &agentgateway.AuthorizationExtractionLocation{
-				Expression: new(agentgateway.CELExpression("jwt.the_id_token")),
+		SubjectToken: &taegis.CrossAppAccessSubjectToken{
+			Source: &taegis.AuthorizationExtractionLocation{
+				Expression: new(taegis.CELExpression("jwt.the_id_token")),
 			},
-			TokenType: new(agentgateway.OAuthTokenTypeAccessToken),
+			TokenType: new(taegis.OAuthTokenTypeAccessToken),
 		},
 	}, "default")
 	if err != nil {
@@ -227,11 +227,11 @@ func TestBuildCrossAppAccess(t *testing.T) {
 func TestBuildCrossAppAccessSubjectTokenTypes(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 	tests := []struct {
-		tokenType agentgateway.OAuthTokenType
+		tokenType taegis.OAuthTokenType
 		want      string
 	}{
 		{
-			tokenType: agentgateway.OAuthTokenTypeAccessToken,
+			tokenType: taegis.OAuthTokenTypeAccessToken,
 			want:      "urn:ietf:params:oauth:token-type:access_token",
 		},
 		{
@@ -242,11 +242,11 @@ func TestBuildCrossAppAccessSubjectTokenTypes(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(string(tt.tokenType), func(t *testing.T) {
-			got, err := BuildCrossAppAccess(ctx, &agentgateway.CrossAppAccessAuth{
+			got, err := BuildCrossAppAccess(ctx, &taegis.CrossAppAccessAuth{
 				IdentityProvider:            crossAppAccessEndpoint("idp"),
 				ResourceAuthorizationServer: crossAppAccessEndpoint("resource-as"),
 				Audience:                    "https://resource.example.com",
-				SubjectToken: &agentgateway.CrossAppAccessSubjectToken{
+				SubjectToken: &taegis.CrossAppAccessSubjectToken{
 					TokenType: new(tt.tokenType),
 				},
 			}, "default")
@@ -278,7 +278,7 @@ func TestBuildCrossAppAccessPreservesAccessTokenScopePresence(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := BuildCrossAppAccess(ctx, &agentgateway.CrossAppAccessAuth{
+			got, err := BuildCrossAppAccess(ctx, &taegis.CrossAppAccessAuth{
 				IdentityProvider:            crossAppAccessEndpoint("idp"),
 				ResourceAuthorizationServer: crossAppAccessEndpoint("resource-as"),
 				Audience:                    "https://resource.example.com",
@@ -302,19 +302,19 @@ func TestBuildCrossAppAccessRejectsInvalidConfig(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 	path := "token"
 
-	crossAppAccess, err := BuildCrossAppAccess(ctx, &agentgateway.CrossAppAccessAuth{
-		IdentityProvider: agentgateway.CrossAppAccessEndpoint{
+	crossAppAccess, err := BuildCrossAppAccess(ctx, &taegis.CrossAppAccessAuth{
+		IdentityProvider: taegis.CrossAppAccessEndpoint{
 			PolicyBackendEndpoint: oauthTokenEndpoint(),
 			Path:                  &path,
-			ClientAuth: agentgateway.OAuthClientAuth{
+			ClientAuth: taegis.OAuthClientAuth{
 				ClientID: "gateway",
-				Method:   new(agentgateway.OAuthClientAuthMethodClientSecretPost),
+				Method:   new(taegis.OAuthClientAuthMethodClientSecretPost),
 			},
 		},
 		ResourceAuthorizationServer: crossAppAccessEndpoint("resource-as"),
-		SubjectToken: &agentgateway.CrossAppAccessSubjectToken{
-			Source: &agentgateway.AuthorizationExtractionLocation{
-				Expression: new(agentgateway.CELExpression("((")),
+		SubjectToken: &taegis.CrossAppAccessSubjectToken{
+			Source: &taegis.AuthorizationExtractionLocation{
+				Expression: new(taegis.CELExpression("((")),
 			},
 		},
 	}, "default")
@@ -360,10 +360,10 @@ func TestBuildOAuthTokenExchangeSuppliedTokenEndpointPreservesValidationErrors(t
 		},
 	}
 
-	oauth, err := BuildOAuthTokenExchange(ctx, &agentgateway.OAuthTokenExchange{
-		SubjectToken: &agentgateway.OAuthTokenSpec{
-			Source: &agentgateway.AuthorizationExtractionLocation{
-				Expression: new(agentgateway.CELExpression("((")),
+	oauth, err := BuildOAuthTokenExchange(ctx, &taegis.OAuthTokenExchange{
+		SubjectToken: &taegis.OAuthTokenSpec{
+			Source: &taegis.AuthorizationExtractionLocation{
+				Expression: new(taegis.CELExpression("((")),
 			},
 		},
 	}, "default", tokenEndpoint)
@@ -388,11 +388,11 @@ func TestBuildOAuthTokenExchangeSuppliedTokenEndpointPreservesValidationErrors(t
 func TestOAuthTokenExchangeClientAuthPublicClientRequiresPost(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 
-	policy, err := buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	policy, err := buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
-		ClientAuth: &agentgateway.OAuthClientAuth{
+		ClientAuth: &taegis.OAuthClientAuth{
 			ClientID: "public-client",
-			Method:   new(agentgateway.OAuthClientAuthMethodClientSecretPost),
+			Method:   new(taegis.OAuthClientAuthMethodClientSecretPost),
 		},
 	}, "default")
 	if err != nil {
@@ -406,9 +406,9 @@ func TestOAuthTokenExchangeClientAuthPublicClientRequiresPost(t *testing.T) {
 		t.Fatalf("client secret = %q, want nil", clientAuth.GetClientSecret())
 	}
 
-	_, err = buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	_, err = buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
-		ClientAuth: &agentgateway.OAuthClientAuth{
+		ClientAuth: &taegis.OAuthClientAuth{
 			ClientID: "public-client",
 		},
 	}, "default")
@@ -426,11 +426,11 @@ func TestOAuthTokenExchangeClientAuthMissingSecretKeySetsTranslationError(t *tes
 		},
 	})
 
-	policy, err := buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	policy, err := buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
-		ClientAuth: &agentgateway.OAuthClientAuth{
+		ClientAuth: &taegis.OAuthClientAuth{
 			ClientID: "gateway",
-			SecretRef: &agentgateway.LocalSecretKeyRef{
+			SecretRef: &taegis.LocalSecretKeyRef{
 				Name: "oauth-client",
 			},
 		},
@@ -455,20 +455,20 @@ func TestOAuthTokenExchangeClientAuthPrivateKeyJWT(t *testing.T) {
 		},
 	})
 
-	policy, err := buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	policy, err := buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
-		ClientAuth: &agentgateway.OAuthClientAuth{
+		ClientAuth: &taegis.OAuthClientAuth{
 			ClientID: "gateway",
-			Method:   new(agentgateway.OAuthClientAuthMethodPrivateKeyJWT),
-			PrivateKeyJWT: &agentgateway.OAuthPrivateKeyJWT{
-				SigningKeyRef: agentgateway.LocalSecretKeyRef{
+			Method:   new(taegis.OAuthClientAuthMethodPrivateKeyJWT),
+			PrivateKeyJWT: &taegis.OAuthPrivateKeyJWT{
+				SigningKeyRef: taegis.LocalSecretKeyRef{
 					Name: "oauth-signing-key",
 				},
-				CertificateRef: &agentgateway.LocalSecretKeyRef{
+				CertificateRef: &taegis.LocalSecretKeyRef{
 					Name: "oauth-signing-key",
 				},
-				CertificateHeader: new(agentgateway.OAuthPrivateKeyJWTCertificateHeaderX5TS256),
-				Alg:               new(agentgateway.JwtSigningAlgPS256),
+				CertificateHeader: new(taegis.OAuthPrivateKeyJWTCertificateHeaderX5TS256),
+				Alg:               new(taegis.JwtSigningAlgPS256),
 				KeyID:             new("kid-1"),
 				AssertionAudience: new("https://issuer.example.com/oauth/token"),
 			},
@@ -510,7 +510,7 @@ func TestOAuthTokenExchangeClientAuthPrivateKeyJWT(t *testing.T) {
 }
 
 func TestOAuthPrivateKeyJWTUnknownSigningAlgDefaultsToUnspecified(t *testing.T) {
-	unknown := agentgateway.JwtSigningAlg("HS256")
+	unknown := taegis.JwtSigningAlg("HS256")
 	got := translateJWTSigningAlg(&unknown)
 	if got != api.JwtSigningAlg_JWT_SIGNING_ALG_UNSPECIFIED {
 		t.Fatalf("translateJWTSigningAlg(%q) = %v, want JWT_SIGNING_ALG_UNSPECIFIED", unknown, got)
@@ -521,26 +521,26 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 	tests := []struct {
 		name string
-		auth agentgateway.OAuthTokenExchange
+		auth taegis.OAuthTokenExchange
 		want string
 	}{
 		{
 			name: "id-jag",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				RequestedTokenType:    new(agentgateway.OAuthTokenTypeIDJAG),
+				RequestedTokenType:    new(taegis.OAuthTokenTypeIDJAG),
 			},
 			want: "IdJag is only supported by crossAppAccess",
 		},
 		{
 			name: "jwt-bearer-actor-token",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				GrantType:             new(agentgateway.OAuthGrantTypeJwtBearer),
-				ActorToken: &agentgateway.OAuthActorToken{
-					Source: agentgateway.AuthorizationExtractionLocation{
-						AuthorizationLocationFields: agentgateway.AuthorizationLocationFields{
-							Header: &agentgateway.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
+				GrantType:             new(taegis.OAuthGrantTypeJwtBearer),
+				ActorToken: &taegis.OAuthActorToken{
+					Source: taegis.AuthorizationExtractionLocation{
+						AuthorizationLocationFields: taegis.AuthorizationLocationFields{
+							Header: &taegis.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
 						},
 					},
 				},
@@ -549,36 +549,36 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 		},
 		{
 			name: "jwt-bearer-requested-token-type",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				GrantType:             new(agentgateway.OAuthGrantTypeJwtBearer),
-				RequestedTokenType:    new(agentgateway.OAuthTokenTypeAccessToken),
+				GrantType:             new(taegis.OAuthGrantTypeJwtBearer),
+				RequestedTokenType:    new(taegis.OAuthTokenTypeAccessToken),
 			},
 			want: "requestedTokenType is only valid with TokenExchange",
 		},
 		{
 			name: "may-act-without-jwt-actor",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				ActorToken: &agentgateway.OAuthActorToken{
-					Source: agentgateway.AuthorizationExtractionLocation{
-						AuthorizationLocationFields: agentgateway.AuthorizationLocationFields{
-							Header: &agentgateway.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
+				ActorToken: &taegis.OAuthActorToken{
+					Source: taegis.AuthorizationExtractionLocation{
+						AuthorizationLocationFields: taegis.AuthorizationLocationFields{
+							Header: &taegis.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
 						},
 					},
-					TokenType: new(agentgateway.OAuthTokenTypeAccessToken),
-					MayAct:    new(agentgateway.OAuthMayActValidationModeRequired),
+					TokenType: new(taegis.OAuthTokenTypeAccessToken),
+					MayAct:    new(taegis.OAuthMayActValidationModeRequired),
 				},
 			},
 			want: "mayAct Required requires tokenType Jwt",
 		},
 		{
 			name: "invalid-subject-source-cel",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				SubjectToken: &agentgateway.OAuthTokenSpec{
-					Source: &agentgateway.AuthorizationExtractionLocation{
-						Expression: new(agentgateway.CELExpression("((")),
+				SubjectToken: &taegis.OAuthTokenSpec{
+					Source: &taegis.AuthorizationExtractionLocation{
+						Expression: new(taegis.CELExpression("((")),
 					},
 				},
 			},
@@ -586,11 +586,11 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 		},
 		{
 			name: "invalid-actor-source-cel",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				ActorToken: &agentgateway.OAuthActorToken{
-					Source: agentgateway.AuthorizationExtractionLocation{
-						Expression: new(agentgateway.CELExpression("((")),
+				ActorToken: &taegis.OAuthActorToken{
+					Source: taegis.AuthorizationExtractionLocation{
+						Expression: new(taegis.CELExpression("((")),
 					},
 				},
 			},
@@ -598,9 +598,9 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 		},
 		{
 			name: "reserved-additional-param",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				AdditionalParams: map[string]agentgateway.CELExpression{
+				AdditionalParams: map[string]taegis.CELExpression{
 					"scope": "request.path",
 				},
 			},
@@ -608,12 +608,12 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 		},
 		{
 			name: "private-key-jwt-without-method",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				ClientAuth: &agentgateway.OAuthClientAuth{
+				ClientAuth: &taegis.OAuthClientAuth{
 					ClientID: "gateway",
-					PrivateKeyJWT: &agentgateway.OAuthPrivateKeyJWT{
-						SigningKeyRef: agentgateway.LocalSecretKeyRef{
+					PrivateKeyJWT: &taegis.OAuthPrivateKeyJWT{
+						SigningKeyRef: taegis.LocalSecretKeyRef{
 							Name: "missing",
 						},
 						AssertionAudience: new("https://issuer.example.com/oauth/token"),
@@ -624,25 +624,25 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 		},
 		{
 			name: "private-key-jwt-method-without-settings",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				ClientAuth: &agentgateway.OAuthClientAuth{
+				ClientAuth: &taegis.OAuthClientAuth{
 					ClientID: "gateway",
-					Method:   new(agentgateway.OAuthClientAuthMethodPrivateKeyJWT),
+					Method:   new(taegis.OAuthClientAuthMethodPrivateKeyJWT),
 				},
 			},
 			want: "method PrivateKeyJwt requires privateKeyJwt settings",
 		},
 		{
 			name: "private-key-jwt-certificate-without-header",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				ClientAuth: &agentgateway.OAuthClientAuth{
+				ClientAuth: &taegis.OAuthClientAuth{
 					ClientID: "gateway",
-					Method:   new(agentgateway.OAuthClientAuthMethodPrivateKeyJWT),
-					PrivateKeyJWT: &agentgateway.OAuthPrivateKeyJWT{
-						SigningKeyRef:     agentgateway.LocalSecretKeyRef{Name: "missing"},
-						CertificateRef:    &agentgateway.LocalSecretKeyRef{Name: "missing"},
+					Method:   new(taegis.OAuthClientAuthMethodPrivateKeyJWT),
+					PrivateKeyJWT: &taegis.OAuthPrivateKeyJWT{
+						SigningKeyRef:     taegis.LocalSecretKeyRef{Name: "missing"},
+						CertificateRef:    &taegis.LocalSecretKeyRef{Name: "missing"},
 						AssertionAudience: new("https://issuer.example.com/oauth/token"),
 					},
 				},
@@ -651,14 +651,14 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 		},
 		{
 			name: "private-key-jwt-header-without-certificate",
-			auth: agentgateway.OAuthTokenExchange{
+			auth: taegis.OAuthTokenExchange{
 				PolicyBackendEndpoint: oauthTokenEndpoint(),
-				ClientAuth: &agentgateway.OAuthClientAuth{
+				ClientAuth: &taegis.OAuthClientAuth{
 					ClientID: "gateway",
-					Method:   new(agentgateway.OAuthClientAuthMethodPrivateKeyJWT),
-					PrivateKeyJWT: &agentgateway.OAuthPrivateKeyJWT{
-						SigningKeyRef:     agentgateway.LocalSecretKeyRef{Name: "missing"},
-						CertificateHeader: new(agentgateway.OAuthPrivateKeyJWTCertificateHeaderX5C),
+					Method:   new(taegis.OAuthClientAuthMethodPrivateKeyJWT),
+					PrivateKeyJWT: &taegis.OAuthPrivateKeyJWT{
+						SigningKeyRef:     taegis.LocalSecretKeyRef{Name: "missing"},
+						CertificateHeader: new(taegis.OAuthPrivateKeyJWTCertificateHeaderX5C),
 						AssertionAudience: new("https://issuer.example.com/oauth/token"),
 					},
 				},
@@ -679,30 +679,30 @@ func TestOAuthTokenExchangeRejectsUnsupportedConfigurations(t *testing.T) {
 
 func TestTranslateBackendAuthSetsTranslationError(t *testing.T) {
 	missingSigningKey := crossAppAccessEndpoint("idp")
-	missingSigningKey.ClientAuth = agentgateway.OAuthClientAuth{
+	missingSigningKey.ClientAuth = taegis.OAuthClientAuth{
 		ClientID: "gateway",
-		Method:   new(agentgateway.OAuthClientAuthMethodPrivateKeyJWT),
-		PrivateKeyJWT: &agentgateway.OAuthPrivateKeyJWT{
-			SigningKeyRef:     agentgateway.LocalSecretKeyRef{Name: "idp-signing-key"},
+		Method:   new(taegis.OAuthClientAuthMethodPrivateKeyJWT),
+		PrivateKeyJWT: &taegis.OAuthPrivateKeyJWT{
+			SigningKeyRef:     taegis.LocalSecretKeyRef{Name: "idp-signing-key"},
 			AssertionAudience: new("https://idp.example.com/oauth/token"),
 		},
 	}
 
 	tests := []struct {
 		name    string
-		auth    agentgateway.BackendAuth
+		auth    taegis.BackendAuth
 		wantErr string
 		got     func(*api.BackendAuthPolicy) proto.Message
 		want    func(error) proto.Message
 	}{
 		{
 			name: "oauthTokenExchange",
-			auth: agentgateway.BackendAuth{
-				OAuthTokenExchange: &agentgateway.OAuthTokenExchange{
+			auth: taegis.BackendAuth{
+				OAuthTokenExchange: &taegis.OAuthTokenExchange{
 					PolicyBackendEndpoint: oauthTokenEndpoint(),
-					SubjectToken: &agentgateway.OAuthTokenSpec{
-						Source: &agentgateway.AuthorizationExtractionLocation{
-							Expression: new(agentgateway.CELExpression("((")),
+					SubjectToken: &taegis.OAuthTokenSpec{
+						Source: &taegis.AuthorizationExtractionLocation{
+							Expression: new(taegis.CELExpression("((")),
 						},
 					},
 				},
@@ -715,8 +715,8 @@ func TestTranslateBackendAuthSetsTranslationError(t *testing.T) {
 		},
 		{
 			name: "crossAppAccess",
-			auth: agentgateway.BackendAuth{
-				CrossAppAccess: &agentgateway.CrossAppAccessAuth{
+			auth: taegis.BackendAuth{
+				CrossAppAccess: &taegis.CrossAppAccessAuth{
 					IdentityProvider:            missingSigningKey,
 					ResourceAuthorizationServer: crossAppAccessEndpoint("resource-as"),
 					Audience:                    "https://resource.example.com",
@@ -732,11 +732,11 @@ func TestTranslateBackendAuthSetsTranslationError(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			policy := &agentgateway.AgentgatewayPolicy{
+			policy := &taegis.TaegisPolicy{
 				Namespace: "default",
 				Name:      tt.name,
-				Spec: agentgateway.AgentgatewayPolicySpec{
-					Backend: &agentgateway.BackendFull{Auth: &tt.auth},
+				Spec: taegis.TaegisPolicySpec{
+					Backend: &taegis.BackendFull{Auth: &tt.auth},
 				},
 			}
 
@@ -760,11 +760,11 @@ func TestOAuthTokenExchangeEnumDefaulting(t *testing.T) {
 		},
 	})
 
-	policy, err := buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	policy, err := buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
-		ClientAuth: &agentgateway.OAuthClientAuth{
+		ClientAuth: &taegis.OAuthClientAuth{
 			ClientID: "gateway",
-			SecretRef: &agentgateway.LocalSecretKeyRef{
+			SecretRef: &taegis.LocalSecretKeyRef{
 				Name: "oauth-client",
 			},
 		},
@@ -786,24 +786,24 @@ func TestOAuthTokenExchangeTokenTypeTranslation(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 
 	path := "/oauth/token"
-	policy, err := buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	policy, err := buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
 		Path:                  &path,
-		SubjectToken: &agentgateway.OAuthTokenSpec{
-			TokenType: new(agentgateway.OAuthTokenTypeAccessToken),
+		SubjectToken: &taegis.OAuthTokenSpec{
+			TokenType: new(taegis.OAuthTokenTypeAccessToken),
 		},
-		ActorToken: &agentgateway.OAuthActorToken{
-			Source: agentgateway.AuthorizationExtractionLocation{
-				AuthorizationLocationFields: agentgateway.AuthorizationLocationFields{
-					Header: &agentgateway.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
+		ActorToken: &taegis.OAuthActorToken{
+			Source: taegis.AuthorizationExtractionLocation{
+				AuthorizationLocationFields: taegis.AuthorizationLocationFields{
+					Header: &taegis.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
 				},
 			},
-			TokenType: new(agentgateway.OAuthTokenTypeJWT),
-			MayAct:    new(agentgateway.OAuthMayActValidationModeRequired),
+			TokenType: new(taegis.OAuthTokenTypeJWT),
+			MayAct:    new(taegis.OAuthMayActValidationModeRequired),
 		},
-		RequestedTokenType: new(agentgateway.OAuthTokenTypeIDToken),
-		Location: &agentgateway.AuthorizationLocation{
-			Header: &agentgateway.AuthorizationHeaderLocation{Name: "X-Exchanged-Token"},
+		RequestedTokenType: new(taegis.OAuthTokenTypeIDToken),
+		Location: &taegis.AuthorizationLocation{
+			Header: &taegis.AuthorizationHeaderLocation{Name: "X-Exchanged-Token"},
 		},
 	}, "default")
 	if err != nil {
@@ -835,11 +835,11 @@ func TestOAuthTokenExchangeCustomSubjectTokenTypeTranslation(t *testing.T) {
 	ctx := oauthTestPolicyCtx(t)
 
 	path := "/oauth/token"
-	customTokenType := agentgateway.OAuthTokenType("urn:company:domain:human")
-	policy, err := buildOAuthTokenExchangePolicy(ctx, &agentgateway.OAuthTokenExchange{
+	customTokenType := taegis.OAuthTokenType("urn:company:domain:human")
+	policy, err := buildOAuthTokenExchangePolicy(ctx, &taegis.OAuthTokenExchange{
 		PolicyBackendEndpoint: oauthTokenEndpoint(),
 		Path:                  &path,
-		SubjectToken: &agentgateway.OAuthTokenSpec{
+		SubjectToken: &taegis.OAuthTokenSpec{
 			TokenType: new(customTokenType),
 		},
 	}, "default")
@@ -856,70 +856,70 @@ func TestOAuthTokenExchangeCustomSubjectTokenTypeTranslation(t *testing.T) {
 func TestOAuthTokenExchangeRejectsInvalidCustomTokenTypes(t *testing.T) {
 	tests := []struct {
 		name      string
-		buildAuth func(agentgateway.OAuthTokenType) *agentgateway.OAuthTokenExchange
-		tokenType agentgateway.OAuthTokenType
+		buildAuth func(taegis.OAuthTokenType) *taegis.OAuthTokenExchange
+		tokenType taegis.OAuthTokenType
 		wantErr   string
 	}{
 		{
 			name: "subject typo",
-			buildAuth: func(tokenType agentgateway.OAuthTokenType) *agentgateway.OAuthTokenExchange {
-				return &agentgateway.OAuthTokenExchange{
+			buildAuth: func(tokenType taegis.OAuthTokenType) *taegis.OAuthTokenExchange {
+				return &taegis.OAuthTokenExchange{
 					PolicyBackendEndpoint: oauthTokenEndpoint(),
-					SubjectToken: &agentgateway.OAuthTokenSpec{
+					SubjectToken: &taegis.OAuthTokenSpec{
 						TokenType: new(tokenType),
 					},
 				}
 			},
-			tokenType: agentgateway.OAuthTokenType("JWt"),
+			tokenType: taegis.OAuthTokenType("JWt"),
 			wantErr:   "oauth subjectToken tokenType",
 		},
 		{
 			name: "subject fragment",
-			buildAuth: func(tokenType agentgateway.OAuthTokenType) *agentgateway.OAuthTokenExchange {
-				return &agentgateway.OAuthTokenExchange{
+			buildAuth: func(tokenType taegis.OAuthTokenType) *taegis.OAuthTokenExchange {
+				return &taegis.OAuthTokenExchange{
 					PolicyBackendEndpoint: oauthTokenEndpoint(),
-					SubjectToken: &agentgateway.OAuthTokenSpec{
+					SubjectToken: &taegis.OAuthTokenSpec{
 						TokenType: new(tokenType),
 					},
 				}
 			},
-			tokenType: agentgateway.OAuthTokenType("https://tokens.example/custom#fragment"),
+			tokenType: taegis.OAuthTokenType("https://tokens.example/custom#fragment"),
 			wantErr:   "without a fragment",
 		},
 		{
 			name: "actor typo",
-			buildAuth: func(tokenType agentgateway.OAuthTokenType) *agentgateway.OAuthTokenExchange {
-				return &agentgateway.OAuthTokenExchange{
+			buildAuth: func(tokenType taegis.OAuthTokenType) *taegis.OAuthTokenExchange {
+				return &taegis.OAuthTokenExchange{
 					PolicyBackendEndpoint: oauthTokenEndpoint(),
-					ActorToken: &agentgateway.OAuthActorToken{
-						Source: agentgateway.AuthorizationExtractionLocation{
-							AuthorizationLocationFields: agentgateway.AuthorizationLocationFields{
-								Header: &agentgateway.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
+					ActorToken: &taegis.OAuthActorToken{
+						Source: taegis.AuthorizationExtractionLocation{
+							AuthorizationLocationFields: taegis.AuthorizationLocationFields{
+								Header: &taegis.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
 							},
 						},
 						TokenType: new(tokenType),
 					},
 				}
 			},
-			tokenType: agentgateway.OAuthTokenType("JWt"),
+			tokenType: taegis.OAuthTokenType("JWt"),
 			wantErr:   "oauth actorToken tokenType",
 		},
 		{
 			name: "actor fragment",
-			buildAuth: func(tokenType agentgateway.OAuthTokenType) *agentgateway.OAuthTokenExchange {
-				return &agentgateway.OAuthTokenExchange{
+			buildAuth: func(tokenType taegis.OAuthTokenType) *taegis.OAuthTokenExchange {
+				return &taegis.OAuthTokenExchange{
 					PolicyBackendEndpoint: oauthTokenEndpoint(),
-					ActorToken: &agentgateway.OAuthActorToken{
-						Source: agentgateway.AuthorizationExtractionLocation{
-							AuthorizationLocationFields: agentgateway.AuthorizationLocationFields{
-								Header: &agentgateway.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
+					ActorToken: &taegis.OAuthActorToken{
+						Source: taegis.AuthorizationExtractionLocation{
+							AuthorizationLocationFields: taegis.AuthorizationLocationFields{
+								Header: &taegis.AuthorizationHeaderLocation{Name: "X-Actor-Token"},
 							},
 						},
 						TokenType: new(tokenType),
 					},
 				}
 			},
-			tokenType: agentgateway.OAuthTokenType("https://tokens.example/custom#fragment"),
+			tokenType: taegis.OAuthTokenType("https://tokens.example/custom#fragment"),
 			wantErr:   "without a fragment",
 		},
 	}

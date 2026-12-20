@@ -15,22 +15,22 @@ import (
 	"k8s.io/client-go/rest"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer"
-	agentgatewaybackend "github.com/agentgateway/agentgateway/controller/pkg/syncer/backend"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/namespaces"
-	"github.com/agentgateway/agentgateway/controller/pkg/version"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer"
+	taegisbackend "github.com/rickmwas/t-aegis/controller/pkg/syncer/backend"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/namespaces"
+	"github.com/rickmwas/t-aegis/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type SetupOpts struct {
@@ -169,7 +169,7 @@ func Plugins(agw *agwplugins.AgwCollections, resolver remotehttp.Resolver, jwksL
 		agwplugins.NewInferencePlugin(agw),
 		agwplugins.NewA2APlugin(agw),
 		agwplugins.NewBackendTLSPlugin(agw),
-		agentgatewaybackend.NewBackendPlugin(agw, resolver, jwksLookup, credentialResolver),
+		taegisbackend.NewBackendPlugin(agw, resolver, jwksLookup, credentialResolver),
 	}
 }
 
@@ -220,7 +220,7 @@ func (c *ControllerBuilder) Build() (*syncer.Syncer, error) {
 		Client:            c.cfg.Client,
 		Mgr:               c.mgr,
 		AgwControllerName: c.cfg.AgwControllerName,
-		ImageDefaults: &agentgateway.Image{
+		ImageDefaults: &taegis.Image{
 			Registry:   &globalSettings.ProxyImageRegistry,
 			Repository: &globalSettings.ProxyImageRepository,
 			Tag:        defaultTag,
@@ -276,7 +276,7 @@ func GetDefaultClassInfo(
 	// Only enable agentgateway gateway class if it's enabled in the settings
 	logger.Info("enabling agentgateway gateway class")
 	classInfos[agwClassName] = &deployer.GatewayClassInfo{
-		Description:       "Specialized class for agentgateway.",
+		Description:       "Specialized class for taegis.",
 		Labels:            map[string]string{},
 		Annotations:       map[string]string{},
 		ControllerName:    agwControllerName,
@@ -300,10 +300,10 @@ func applyGatewayClassParametersRef(info *deployer.GatewayClassInfo, className s
 	}
 
 	// Set default Group and Kind if not provided
-	// Use AgentgatewayParametersGVK for agentgateway class, GatewayParametersGVK for others
+	// Use TaegisParametersGVK for agentgateway class, GatewayParametersGVK for others
 	paramsRef := *ref
 	if paramsRef.Group == "" || paramsRef.Kind == "" {
-		defaultGVK := wellknown.AgentgatewayParametersGVK
+		defaultGVK := wellknown.TaegisParametersGVK
 		if paramsRef.Group == "" {
 			paramsRef.Group = gwv1.Group(defaultGVK.Group)
 		}

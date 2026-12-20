@@ -13,15 +13,15 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/gateway-api/pkg/consts"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned"
-	"github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned/fake"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/schemes"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned"
+	"github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned/fake"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/schemes"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 var _ apiclient.Client = (*cli)(nil)
@@ -100,9 +100,9 @@ func filterObjects(objects ...common.KubeObject) (istio []common.KubeObject, kgw
 	for _, obj := range objects {
 		switch obj.(type) {
 		case
-			*agentgateway.AgentgatewayPolicy,
-			*agentgateway.AgentgatewayBackend,
-			*agentgateway.AgentgatewayParameters:
+			*taegis.TaegisPolicy,
+			*taegis.TaegisBackend,
+			*taegis.TaegisParameters:
 			kgw = append(kgw, obj)
 		default:
 			istio = append(istio, obj)

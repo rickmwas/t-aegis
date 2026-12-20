@@ -7,8 +7,8 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
 )
 
 // SingularLLMProviderSubBackendName is the name of the sub-backend for singular LLM providers.

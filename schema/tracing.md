@@ -6,22 +6,6 @@ Attributes on the request span with `otelAttributeNames: latest`. An attribute i
 
 | Attribute | Legacy name | Condition |
 | --- | --- | --- |
-| `agentgateway.group` | — | — |
-| `agentgateway.session` | — | — |
-| `agentgateway.user` | — | — |
-| `agw.connection.id` | `connection.id` | Debug logging is enabled for the `request` target. |
-| `agw.endpoint` | `endpoint` | — |
-| `agw.gateway` | `gateway` | — |
-| `agw.inferencepool.selected_endpoint` | `inferencepool.selected_endpoint` | — |
-| `agw.jwt.sub` | `jwt.sub` | — |
-| `agw.listener` | `listener` | — |
-| `agw.protocol` | `protocol` | — |
-| `agw.reason` | `reason` | — |
-| `agw.request.id` | `request.id` | Debug logging is enabled for the `request` target. |
-| `agw.retry.attempt` | `retry.attempt` | — |
-| `agw.route` | `route` | — |
-| `agw.route_rule` | `route_rule` | — |
-| `agw.src.identity` | `src.identity` | — |
 | `client.address` | — | — |
 | `error.type` | — | — |
 | `http.request.method` | — | — |
@@ -31,6 +15,22 @@ Attributes on the request span with `otelAttributeNames: latest`. An attribute i
 | `rpc.system.name` | — | — |
 | `server.address` | — | — |
 | `server.port` | — | — |
+| `taegis.connection.id` | `connection.id` | Debug logging is enabled for the `request` target. |
+| `taegis.endpoint` | `endpoint` | — |
+| `taegis.gateway` | `gateway` | — |
+| `taegis.group` | — | — |
+| `taegis.inferencepool.selected_endpoint` | `inferencepool.selected_endpoint` | — |
+| `taegis.jwt.sub` | `jwt.sub` | — |
+| `taegis.listener` | `listener` | — |
+| `taegis.protocol` | `protocol` | — |
+| `taegis.reason` | `reason` | — |
+| `taegis.request.id` | `request.id` | Debug logging is enabled for the `request` target. |
+| `taegis.retry.attempt` | `retry.attempt` | — |
+| `taegis.route` | `route` | — |
+| `taegis.route_rule` | `route_rule` | — |
+| `taegis.session` | — | — |
+| `taegis.src.identity` | `src.identity` | — |
+| `taegis.user` | — | — |
 | `url.path` | — | — |
 | `url.query` | — | — |
 | `url.scheme` | — | — |
@@ -39,23 +39,6 @@ Attributes on the request span with `otelAttributeNames: latest`. An attribute i
 
 | Attribute | Legacy name | Condition |
 | --- | --- | --- |
-| `agw.ai.guardrails` | — | — |
-| `agw.ai.original_model` | — | — |
-| `agw.ai.time_per_output_token` | — | — |
-| `agw.ai.time_to_first_token` | — | — |
-| `agw.ai.usage.audio_seconds` | `gen_ai.usage.audio_seconds` | — |
-| `agw.ai.usage.cost.audio_duration` | — | — |
-| `agw.ai.usage.cost.cache_read` | — | — |
-| `agw.ai.usage.cost.cache_write` | — | — |
-| `agw.ai.usage.cost.cache_write_details.12h` | — | — |
-| `agw.ai.usage.cost.cache_write_details.1h` | — | — |
-| `agw.ai.usage.cost.input` | — | — |
-| `agw.ai.usage.cost.input_audio` | — | — |
-| `agw.ai.usage.cost.output` | — | — |
-| `agw.ai.usage.cost.output_audio` | — | — |
-| `agw.ai.usage.cost.pages` | — | — |
-| `agw.ai.usage.cost.reasoning` | — | — |
-| `agw.ai.usage.cost.total` | — | — |
 | `gen_ai.embeddings.dimension.count` | — | — |
 | `gen_ai.operation.name` | — | — |
 | `gen_ai.provider.name` | — | — |
@@ -78,20 +61,37 @@ Attributes on the request span with `otelAttributeNames: latest`. An attribute i
 | `gen_ai.usage.input_tokens` | — | — |
 | `gen_ai.usage.output_tokens` | — | — |
 | `gen_ai.usage.reasoning.output_tokens` | `gen_ai.usage.reasoning_tokens` | — |
+| `taegis.ai.guardrails` | — | — |
+| `taegis.ai.original_model` | — | — |
+| `taegis.ai.time_per_output_token` | — | — |
+| `taegis.ai.time_to_first_token` | — | — |
+| `taegis.ai.usage.audio_seconds` | `gen_ai.usage.audio_seconds` | — |
+| `taegis.ai.usage.cost.audio_duration` | — | — |
+| `taegis.ai.usage.cost.cache_read` | — | — |
+| `taegis.ai.usage.cost.cache_write` | — | — |
+| `taegis.ai.usage.cost.cache_write_details.12h` | — | — |
+| `taegis.ai.usage.cost.cache_write_details.1h` | — | — |
+| `taegis.ai.usage.cost.input` | — | — |
+| `taegis.ai.usage.cost.input_audio` | — | — |
+| `taegis.ai.usage.cost.output` | — | — |
+| `taegis.ai.usage.cost.output_audio` | — | — |
+| `taegis.ai.usage.cost.pages` | — | — |
+| `taegis.ai.usage.cost.reasoning` | — | — |
+| `taegis.ai.usage.cost.total` | — | — |
 
 ## MCP
 
 | Attribute | Legacy name | Condition |
 | --- | --- | --- |
-| `agw.mcp.error.code` | `mcp.error.code` | — |
-| `agw.mcp.error.message` | `mcp.error.message` | — |
-| `agw.mcp.resource.type` | `mcp.resource.type` | — |
-| `agw.mcp.target` | `mcp.target` | — |
 | `gen_ai.prompt.name` | — | — |
 | `gen_ai.tool.name` | — | — |
 | `mcp.method.name` | — | — |
 | `mcp.resource.uri` | — | — |
 | `mcp.session.id` | — | — |
+| `taegis.mcp.error.code` | `mcp.error.code` | — |
+| `taegis.mcp.error.message` | `mcp.error.message` | — |
+| `taegis.mcp.resource.type` | `mcp.resource.type` | — |
+| `taegis.mcp.target` | `mcp.target` | — |
 
 ## A2A
 
@@ -99,10 +99,10 @@ Attributes on the request span with `otelAttributeNames: latest`. An attribute i
 | --- | --- | --- |
 | `a2a.method.name` | `a2a.method` | — |
 | `a2a.task.state` | — | — |
-| `agw.a2a.response.error_code` | `a2a.response.error_code` | — |
-| `agw.a2a.response.outcome` | `a2a.response.outcome` | — |
-| `agw.a2a.result.kind` | `a2a.result.kind` | — |
 | `gen_ai.conversation.id` | `a2a.context.id` | — |
+| `taegis.a2a.response.error_code` | `a2a.response.error_code` | — |
+| `taegis.a2a.response.outcome` | `a2a.response.outcome` | — |
+| `taegis.a2a.result.kind` | `a2a.result.kind` | — |
 
 ## Substrate
 

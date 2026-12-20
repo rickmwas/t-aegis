@@ -50,30 +50,26 @@ pub mod istio {
 
 #[allow(warnings)]
 #[allow(clippy::derive_partial_eq_without_eq)]
-mod agentgateway_internal {
-	pub mod dev {
-		pub mod resource {
-			tonic::include_proto!("agentgateway.dev.resource");
-		}
+mod taegis_internal {
+	pub mod resource {
+		tonic::include_proto!("taegis.resource");
 	}
 }
 
-pub mod agentgateway {
-	pub mod dev {
-		pub mod resource {
-			pub use crate::agentgateway_internal::dev::resource::*;
-		}
+pub mod taegis {
+	pub mod resource {
+		pub use crate::taegis_internal::resource::*;
 	}
 }
 
 pub mod agent {
-	pub use crate::agentgateway::dev::resource::*;
+	pub use crate::taegis::resource::*;
 }
 
 #[allow(warnings)]
 #[allow(clippy::derive_partial_eq_without_eq)]
 pub mod ext_mcp {
-	tonic::include_proto!("agentgateway.dev.ext_mcp");
+	tonic::include_proto!("taegis.ext_mcp");
 }
 
 pub mod workload {

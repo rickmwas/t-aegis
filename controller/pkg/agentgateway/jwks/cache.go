@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 // JwksCache stores fetched JWKS keysets by request key.

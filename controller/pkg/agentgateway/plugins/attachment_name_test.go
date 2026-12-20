@@ -3,8 +3,8 @@ package plugins
 import (
 	"testing"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
 )
 
 // TestAttachmentNameGatewayPortListenerNoCollision guards against a numeric listener

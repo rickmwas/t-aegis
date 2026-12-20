@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: be
   namespace: default
@@ -11,11 +11,11 @@ spec:
     tunnel:
       backendRef:
         name: policy-be
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: policy-be
   namespace: default
@@ -24,16 +24,16 @@ spec:
     host: policy.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: default
 spec:
   targetRefs:
-  - kind: AgentgatewayBackend
+  - kind: TaegisBackend
     name: policy-be
-    group: agentgateway.dev
+    group: t-aegis.terraseptsolutions.com
   backend:
     tls:
       mtlsCertificateRef:
@@ -50,7 +50,7 @@ output:
         backendTls: {}
       key: default/agw:tls:default/policy-be
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -58,8 +58,8 @@ output:
           name: policy-be
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw
     namespace: default
@@ -82,4 +82,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

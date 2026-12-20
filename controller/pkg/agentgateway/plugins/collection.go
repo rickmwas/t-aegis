@@ -19,15 +19,15 @@ import (
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	kgwversioned "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned"
-	"github.com/agentgateway/agentgateway/controller/pkg/meshconfig"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/collections"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	krtpkg "github.com/agentgateway/agentgateway/controller/pkg/utils/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	kgwversioned "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned"
+	"github.com/rickmwas/t-aegis/controller/pkg/meshconfig"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/collections"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	krtpkg "github.com/rickmwas/t-aegis/controller/pkg/utils/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type AgwCollections struct {
@@ -80,11 +80,11 @@ type AgwCollections struct {
 	InferencePoolsByNamespace krt.Index[string, *inf.InferencePool]
 
 	// agentgateway resources
-	Backends             krt.Collection[*agentgateway.AgentgatewayBackend]
-	BackendsByNamespace  krt.Index[string, *agentgateway.AgentgatewayBackend]
-	Models               krt.Collection[*agentgateway.AgentgatewayModel]
-	ModelsByNamespace    krt.Index[string, *agentgateway.AgentgatewayModel]
-	AgentgatewayPolicies krt.Collection[*agentgateway.AgentgatewayPolicy]
+	Backends             krt.Collection[*taegis.TaegisBackend]
+	BackendsByNamespace  krt.Index[string, *taegis.TaegisBackend]
+	Models               krt.Collection[*taegis.TaegisModel]
+	ModelsByNamespace    krt.Index[string, *taegis.TaegisModel]
+	TaegisPolicies krt.Collection[*taegis.TaegisPolicy]
 
 	// ModelSources are additional model APIs, keyed by kind.
 	ModelSources map[schema.GroupKind]ModelSource
@@ -237,9 +237,9 @@ func NewAgwCollections(
 		InferencePools: krt.NewDisabledCollection[*inf.InferencePool](krtOptions.ToOptions("disable/inferencepools")...),
 
 		// agentgateway-specific CRDs
-		AgentgatewayPolicies: krt.NewFilteredInformer[*agentgateway.AgentgatewayPolicy](client, filter, krtOptions.ToOptions("informer/AgentgatewayPolicies")...),
-		Backends:             krt.NewFilteredInformer[*agentgateway.AgentgatewayBackend](client, filter, krtOptions.ToOptions("informer/AgentgatewayBackends")...),
-		Models:               krt.NewFilteredInformer[*agentgateway.AgentgatewayModel](client, filter, krtOptions.ToOptions("informer/AgentgatewayModels")...),
+		TaegisPolicies: krt.NewFilteredInformer[*taegis.TaegisPolicy](client, filter, krtOptions.ToOptions("informer/TaegisPolicies")...),
+		Backends:             krt.NewFilteredInformer[*taegis.TaegisBackend](client, filter, krtOptions.ToOptions("informer/TaegisBackends")...),
+		Models:               krt.NewFilteredInformer[*taegis.TaegisModel](client, filter, krtOptions.ToOptions("informer/TaegisModels")...),
 	}
 
 	if settings.EnableInferExt {
@@ -273,9 +273,9 @@ func (c *AgwCollections) HasSynced() bool {
 }
 
 // ModelKinds returns the route kinds a listener may opt into for models.
-// AgentgatewayModel is always first.
+// TaegisModel is always first.
 func (c *AgwCollections) ModelKinds() []schema.GroupVersionKind {
-	kinds := []schema.GroupVersionKind{wellknown.AgentgatewayModelGVK}
+	kinds := []schema.GroupVersionKind{wellknown.TaegisModelGVK}
 	for _, source := range c.ModelSources {
 		kinds = append(kinds, source.GVK)
 	}

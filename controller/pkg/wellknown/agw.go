@@ -7,18 +7,18 @@ import (
 	istiogvk "istio.io/istio/pkg/config/schema/gvk"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	agwv1alpha1 "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	agwv1alpha1 "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 var (
-	AgentgatewayBackendGVK    = buildAgwGvk("AgentgatewayBackend")
-	AgentgatewayModelGVK      = buildAgwGvk("AgentgatewayModel")
-	AgentgatewayParametersGVK = buildAgwGvk("AgentgatewayParameters")
-	AgentgatewayPolicyGVK     = buildAgwGvk("AgentgatewayPolicy")
-	AgentgatewayBackendGVR    = AgentgatewayBackendGVK.GroupVersion().WithResource("agentgatewaybackends")
-	AgentgatewayModelGVR      = AgentgatewayModelGVK.GroupVersion().WithResource("agentgatewaymodels")
-	AgentgatewayParametersGVR = AgentgatewayParametersGVK.GroupVersion().WithResource("agentgatewayparameters")
-	AgentgatewayPolicyGVR     = AgentgatewayPolicyGVK.GroupVersion().WithResource("agentgatewaypolicies")
+	TaegisBackendGVK    = buildAgwGvk("TaegisBackend")
+	TaegisModelGVK      = buildAgwGvk("TaegisModel")
+	TaegisParametersGVK = buildAgwGvk("TaegisParameters")
+	TaegisPolicyGVK     = buildAgwGvk("TaegisPolicy")
+	TaegisBackendGVR    = TaegisBackendGVK.GroupVersion().WithResource("taegisbackends")
+	TaegisModelGVR      = TaegisModelGVK.GroupVersion().WithResource("taegismodels")
+	TaegisParametersGVR = TaegisParametersGVK.GroupVersion().WithResource("taegisparameters")
+	TaegisPolicyGVR     = TaegisPolicyGVK.GroupVersion().WithResource("taegispolicies")
 )
 
 func buildAgwGvk(kind string) schema.GroupVersionKind {
@@ -48,14 +48,14 @@ func GVKToGVR(gvk schema.GroupVersionKind) (schema.GroupVersionResource, error) 
 		return DeploymentGVK.GroupVersion().WithResource("deployments"), nil
 	case DaemonSetGVK:
 		return DaemonSetGVK.GroupVersion().WithResource("daemonsets"), nil
-	case AgentgatewayParametersGVK:
-		return AgentgatewayParametersGVR, nil
-	case AgentgatewayPolicyGVK:
-		return AgentgatewayPolicyGVR, nil
-	case AgentgatewayBackendGVK:
-		return AgentgatewayBackendGVR, nil
-	case AgentgatewayModelGVK:
-		return AgentgatewayModelGVR, nil
+	case TaegisParametersGVK:
+		return TaegisParametersGVR, nil
+	case TaegisPolicyGVK:
+		return TaegisPolicyGVR, nil
+	case TaegisBackendGVK:
+		return TaegisBackendGVR, nil
+	case TaegisModelGVK:
+		return TaegisModelGVR, nil
 	default:
 		return schema.GroupVersionResource{}, fmt.Errorf("unknown GVK: %v", gvk)
 	}

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: workload-kind-deployment
   namespace: agentgateway-base
@@ -13,8 +13,8 @@ spec:
     spec:
       minAvailable: 1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: workload-kind-daemonset
   namespace: agentgateway-base
@@ -50,8 +50,8 @@ spec:
   gatewayClassName: agentgateway
   infrastructure:
     parametersRef:
-      group: agentgateway.dev
-      kind: AgentgatewayParameters
+      group: t-aegis.terraseptsolutions.com
+      kind: TaegisParameters
       name: workload-kind-deployment
   listeners:
   - protocol: HTTP

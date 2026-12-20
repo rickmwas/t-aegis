@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 func TestPlanConfigMapSyncKeepsCanonicalConfigMap(t *testing.T) {

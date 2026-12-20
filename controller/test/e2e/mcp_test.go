@@ -16,10 +16,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
-	"github.com/agentgateway/agentgateway/controller/test/testutils/testjwt"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/testutils/testjwt"
 )
 
 func TestMCP(tt *testing.T) {

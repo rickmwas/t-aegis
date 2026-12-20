@@ -20,8 +20,8 @@ import (
 	"k8s.io/streaming/pkg/httpstream"
 	gatewayapiclient "sigs.k8s.io/gateway-api/pkg/client/clientset/versioned"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	agentgatewayclient "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	agentgatewayclient "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned"
 )
 
 const defaultLocalAddress = "localhost"

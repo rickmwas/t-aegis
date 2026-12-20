@@ -11,9 +11,9 @@ import (
 	istiolog "istio.io/istio/pkg/log"
 	"k8s.io/apimachinery/pkg/types"
 
-	e2e "github.com/agentgateway/agentgateway/controller/test/e2e"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	e2e "github.com/rickmwas/t-aegis/controller/test/e2e"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 var (

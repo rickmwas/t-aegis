@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc
   namespace: default
@@ -53,7 +53,7 @@ output:
     policy:
       key: traffic/default/oidc:oidc:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: oidc
         namespace: default
       target:
@@ -83,8 +83,8 @@ output:
           tokenEndpoint: https://idp.example.com/token
           tokenEndpointAuth: CLIENT_SECRET_POST
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: oidc
     namespace: default
@@ -107,4 +107,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

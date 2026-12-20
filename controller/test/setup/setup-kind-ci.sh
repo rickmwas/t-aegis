@@ -289,8 +289,8 @@ function step_push_proxy_to_local_registry() {
 }
 
 function step_deploy_helm() {
-	helm upgrade -i --create-namespace --namespace agentgateway-system agentgateway-crds ./controller/install/helm/agentgateway-crds/
-	helm upgrade -i --namespace agentgateway-system agentgateway ./controller/install/helm/agentgateway  \
+	helm upgrade -i --create-namespace --namespace agentgateway-system agentgateway-crds ./controller/install/helm/t-aegis-crds/
+	helm upgrade -i --namespace agentgateway-system agentgateway ./controller/install/helm/t-aegis  \
 	  --wait --timeout=5m \
 	  --set image.registry=localhost:5000 \
 	  --set-string image.tag="${TAG}"\

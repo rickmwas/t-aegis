@@ -1,8 +1,8 @@
 package trace
 
 import (
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	proxytrace "github.com/agentgateway/agentgateway/controller/pkg/cli/proxy/trace"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	proxytrace "github.com/rickmwas/t-aegis/controller/pkg/cli/proxy/trace"
 )
 
 func Command() flag.Command {

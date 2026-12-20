@@ -10,8 +10,8 @@ spec:
       protocol: HTTP
       port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tcp-keepalive-policy
   namespace: default
@@ -44,7 +44,7 @@ output:
           maxConnections: 10
       key: frontend/default/tcp-keepalive-policy:frontend-tcp:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: tcp-keepalive-policy
         namespace: default
       target:
@@ -52,8 +52,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: tcp-keepalive-policy
     namespace: default
@@ -76,4 +76,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

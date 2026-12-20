@@ -7,7 +7,7 @@ edition.workspace = true
 [dependencies]
 agent-core.workspace = true
 agent-xds.workspace = true
-agentgateway = {workspace = true, features = ["schema"]}
+taegis = {workspace = true, features = ["schema"]}
 anyhow.workspace = true
 cel.workspace = true
 fs-err.workspace = true

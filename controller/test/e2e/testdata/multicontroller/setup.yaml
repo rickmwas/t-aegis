@@ -3,7 +3,7 @@ kind: Namespace
 metadata:
   name: agentgateway-secondary-workload
   labels:
-    e2e.agentgateway.dev/controller: secondary
+    e2e.t-aegis.terraseptsolutions.com/controller: secondary
 ---
 apiVersion: v1
 kind: Namespace

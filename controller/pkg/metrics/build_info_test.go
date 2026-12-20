@@ -4,9 +4,9 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics"
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics/metricstest"
-	"github.com/agentgateway/agentgateway/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics/metricstest"
+	"github.com/rickmwas/t-aegis/controller/pkg/version"
 )
 
 func TestBuildInfoMetric(t *testing.T) {

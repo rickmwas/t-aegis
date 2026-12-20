@@ -4,7 +4,7 @@ metadata:
   name: test-gateway
   namespace: default
   annotations:
-    agentgateway.dev/internal-ports: "9999"
+    t-aegis.terraseptsolutions.com/internal-ports: "9999"
 spec:
   gatewayClassName: agentgateway
   listeners:
@@ -45,7 +45,7 @@ status:
     attachedListenerSets: 0
     conditions:
     - lastTransitionTime: fake
-      message: 'invalid agentgateway.dev/internal-ports annotation: port 9999 is not
+      message: 'invalid t-aegis.terraseptsolutions.com/internal-ports annotation: port 9999 is not
         defined by any listener on this resource'
       reason: Invalid
       status: "False"

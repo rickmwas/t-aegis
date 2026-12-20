@@ -3,8 +3,8 @@
 package runtime
 
 import (
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/envutils"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/envutils"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 // Context contains the set of properties that are defined at runtime by whoever is invoking tests.

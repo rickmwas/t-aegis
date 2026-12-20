@@ -9,12 +9,12 @@ import (
 	"k8s.io/client-go/tools/record"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient/fake"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient/fake"
 )
 
 var (
 	testGateway      = types.NamespacedName{Name: "test-gw", Namespace: "default"}
-	testTypeURL      = "type.googleapis.com/agentgateway.dev.resource.Resource"
+	testTypeURL      = "type.googleapis.com/taegis.resource.Resource"
 	testErrorMessage = "test error"
 	testNackEvent    = NackEvent{
 		Gateway:   testGateway,

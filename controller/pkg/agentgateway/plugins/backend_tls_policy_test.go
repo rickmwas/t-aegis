@@ -16,8 +16,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestTranslateBackendTLSCAReference(t *testing.T) {
@@ -26,7 +26,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		ref       agentgateway.LocalCACertificateRef
+		ref       taegis.LocalCACertificateRef
 		configMap *corev1.ConfigMap
 		secret    *corev1.Secret
 		wantRoot  []byte
@@ -34,7 +34,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 	}{
 		{
 			name: "secret wins same-name collision",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": string(configMapCA),
 			}},
@@ -47,7 +47,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "explicit configmap",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": string(configMapCA),
 			}},
@@ -58,7 +58,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "omitted kind defaults to configmap",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": string(configMapCA),
 			}},
@@ -69,7 +69,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "missing selected secret does not fall back",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": string(configMapCA),
 			}},
@@ -77,7 +77,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "missing selected configmap does not fall back",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
 			secret: &corev1.Secret{Name: "ca", Namespace: "default", Data: map[string][]byte{
 				"ca.crt": secretCA,
 			}},
@@ -85,13 +85,13 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name:    "secret missing ca key",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			secret:  &corev1.Secret{Name: "ca", Namespace: "default"},
 			wantErr: `missing key "ca.crt"`,
 		},
 		{
 			name: "secret has invalid pem",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			secret: &corev1.Secret{Name: "ca", Namespace: "default", Data: map[string][]byte{
 				"ca.crt": []byte("not pem"),
 			}},
@@ -99,7 +99,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "configmap has invalid pem",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": "not pem",
 			}},
@@ -107,7 +107,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "custom key in ConfigMap",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap", Key: "corporate-roots.pem"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap", Key: "corporate-roots.pem"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt":              "not pem",
 				"corporate-roots.pem": string(configMapCA),
@@ -116,7 +116,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "custom key in Secret",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret", Key: "corporate-roots.pem"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret", Key: "corporate-roots.pem"},
 			secret: &corev1.Secret{Name: "ca", Namespace: "default", Data: map[string][]byte{
 				"ca.crt":              []byte("not pem"),
 				"corporate-roots.pem": secretCA,
@@ -125,7 +125,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "explicit ca.crt key matches the default",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap", Key: "ca.crt"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap", Key: "ca.crt"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": string(configMapCA),
 			}},
@@ -133,7 +133,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name: "missing custom key",
-			ref:  agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap", Key: "absent.pem"},
+			ref:  taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap", Key: "absent.pem"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: "default", Data: map[string]string{
 				"ca.crt": string(configMapCA),
 			}},
@@ -141,7 +141,7 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 		},
 		{
 			name:    "unsupported kind",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Service"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Service"},
 			wantErr: "unsupported CA certificate reference kind",
 		},
 	}
@@ -149,8 +149,8 @@ func TestTranslateBackendTLSCAReference(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ctx := backendTLSContext(t, tt.configMap, tt.secret)
-			policies, err := TranslateInlineBackendPolicy(ctx, "default", &agentgateway.BackendFull{
-				TLS: &agentgateway.BackendTLS{CACertificateRefs: []agentgateway.LocalCACertificateRef{tt.ref}},
+			policies, err := TranslateInlineBackendPolicy(ctx, "default", &taegis.BackendFull{
+				TLS: &taegis.BackendTLS{CACertificateRefs: []taegis.LocalCACertificateRef{tt.ref}},
 			})
 
 			if tt.wantErr != "" {
@@ -182,21 +182,21 @@ func TestTranslateBackendTLSCAErrorUpdatesPolicyStatus(t *testing.T) {
 		Name: "agentgateway",
 		Spec: gwv1.GatewayClassSpec{ControllerName: gwv1.GatewayController(collections.ControllerName)},
 	}}, krt.WithName("plugins/backendTLSStatusGatewayClasses"))
-	policy := &agentgateway.AgentgatewayPolicy{
+	policy := &taegis.TaegisPolicy{
 		Name: "policy", Namespace: "default", Generation: 1,
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 				Group: wellknown.GatewayGroup,
 				Kind:  wellknown.GatewayKind,
 				Name:  "gateway",
 			}},
-			Backend: &agentgateway.BackendFull{
-				TLS: &agentgateway.BackendTLS{CACertificateRefs: []agentgateway.LocalCACertificateRef{{Name: "missing", Kind: "Secret"}}}},
+			Backend: &taegis.BackendFull{
+				TLS: &taegis.BackendTLS{CACertificateRefs: []taegis.LocalCACertificateRef{{Name: "missing", Kind: "Secret"}}}},
 		},
 	}
 
 	references := BuildReferenceIndex(nil, nil, DefaultReferenceTypes(collections))
-	status, translated := TranslateAgentgatewayPolicy(krt.TestingDummyContext{}, policy, collections, references, nil, nil, nil, nil)
+	status, translated := TranslateTaegisPolicy(krt.TestingDummyContext{}, policy, collections, references, nil, nil, nil, nil)
 	if len(translated) != 1 {
 		t.Fatalf("translated policies = %d, want 1", len(translated))
 	}
@@ -204,7 +204,7 @@ func TestTranslateBackendTLSCAErrorUpdatesPolicyStatus(t *testing.T) {
 		t.Fatalf("status ancestors = %#v, want one ancestor with conditions", status.Ancestors)
 	}
 	condition := status.Ancestors[0].Conditions[0]
-	if condition.Type != agentgateway.PolicyConditionAccepted || condition.Status != metav1.ConditionTrue || condition.Reason != agentgateway.PolicyReasonPartiallyValid {
+	if condition.Type != taegis.PolicyConditionAccepted || condition.Status != metav1.ConditionTrue || condition.Reason != taegis.PolicyReasonPartiallyValid {
 		t.Fatalf("accepted condition = %#v, want partially valid", condition)
 	}
 	if !strings.Contains(condition.Message, "Secret default/missing not found") {
@@ -225,7 +225,7 @@ func backendTLSContext(t *testing.T, configMap *corev1.ConfigMap, secret *corev1
 	collections := &AgwCollections{
 		ConfigMaps:     krt.NewStaticCollection[*corev1.ConfigMap](nil, configMaps, krt.WithName("plugins/backendTLSConfigMaps")),
 		Secrets:        krt.NewStaticCollection[*corev1.Secret](nil, secrets, krt.WithName("plugins/backendTLSSecrets")),
-		ControllerName: "agentgateway.dev/controller",
+		ControllerName: "taegis.dev/controller",
 	}
 	return PolicyCtx{Krt: krt.TestingDummyContext{}, Collections: collections}
 }

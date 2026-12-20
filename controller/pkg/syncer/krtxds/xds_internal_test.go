@@ -9,11 +9,11 @@ import (
 	"google.golang.org/grpc/status"
 	"istio.io/istio/pilot/pkg/model"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics/metricstest"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics/metricstest"
 )
 
 func TestDiagnosticFeedback(t *testing.T) {
-	const typeURL = "type.googleapis.com/agentgateway.dev.resource.Resource"
+	const typeURL = "type.googleapis.com/taegis.resource.Resource"
 	for _, tt := range []struct {
 		name         string
 		message      string

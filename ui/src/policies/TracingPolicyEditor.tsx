@@ -178,7 +178,7 @@ export function TracingPolicyEditor(props: {
 					tooltip={props.help.field<TracingConfig>('TracingConfig', 'resources')}
 					values={resources}
 					keyPlaceholder="service.name"
-					valuePlaceholder={'"agentgateway"'}
+					valuePlaceholder={'"t-aegis"'}
 					valueKind="cel"
 					quickKeys={['service.name', 'deployment.environment']}
 					onChange={setResources}

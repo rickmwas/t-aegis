@@ -9,7 +9,7 @@ import (
 )
 
 func TestMergeAncestorsSummarizesWhenOwnedAncestorFitsInFirst16(t *testing.T) {
-	const controllerName = "agentgateway.dev/controller"
+	const controllerName = "t-aegis.terraseptsolutions.com/controller"
 
 	var incoming []gwv1.PolicyAncestorStatus
 	for i := range 17 {
@@ -36,7 +36,7 @@ func TestMergeAncestorsSummarizesWhenOwnedAncestorFitsInFirst16(t *testing.T) {
 	if got[15].ControllerName != gwv1.GatewayController(controllerName) {
 		t.Fatalf("expected summary controller %q, got %q", controllerName, got[15].ControllerName)
 	}
-	if got[15].AncestorRef.Group == nil || *got[15].AncestorRef.Group != gwv1.Group("agentgateway.dev") {
+	if got[15].AncestorRef.Group == nil || *got[15].AncestorRef.Group != gwv1.Group("t-aegis.terraseptsolutions.com") {
 		t.Fatalf("expected summary group agentgateway.dev, got %#v", got[15].AncestorRef.Group)
 	}
 	if len(got[15].Conditions) != 1 {
@@ -59,7 +59,7 @@ func TestMergeAncestorsSummarizesWhenOwnedAncestorFitsInFirst16(t *testing.T) {
 }
 
 func TestMergeAncestorsTruncatesWhenNoOwnedAncestorFitsInFirst16(t *testing.T) {
-	const controllerName = "agentgateway.dev/controller"
+	const controllerName = "t-aegis.terraseptsolutions.com/controller"
 
 	var incoming []gwv1.PolicyAncestorStatus
 	for i := range 17 {
@@ -92,9 +92,9 @@ func TestMergeAncestorsTruncatesWhenNoOwnedAncestorFitsInFirst16(t *testing.T) {
 // the one the translator builds without a kind. The match must still succeed or every translation recreates
 // the conditions with a fresh lastTransitionTime and rewrites the object forever.
 func TestSetAncestorStatusMatchesDefaultedKind(t *testing.T) {
-	const controllerName = "agentgateway.dev/controller"
+	const controllerName = "t-aegis.terraseptsolutions.com/controller"
 	computed := gwv1.ParentReference{
-		Group: new(gwv1.Group("agentgateway.dev")),
+		Group: new(gwv1.Group("t-aegis.terraseptsolutions.com")),
 		Name:  "StatusSummary",
 	}
 	stored := computed

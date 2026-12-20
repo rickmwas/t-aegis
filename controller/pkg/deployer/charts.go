@@ -10,10 +10,10 @@ import (
 	"github.com/Masterminds/sprig/v3"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/version"
 )
 
-//go:embed agentgateway-proxy/templates/*
+//go:embed t-aegis-proxy/templates/*
 var proxyTemplateFS embed.FS
 
 func LoadAgentgatewayChart() (*template.Template, error) {
@@ -40,7 +40,7 @@ func LoadAgentgatewayChart() (*template.Template, error) {
 		err := yaml.Unmarshal([]byte(value), &result)
 		return result, err
 	}
-	return t.Funcs(funcs).ParseFS(proxyTemplateFS, "agentgateway-proxy/templates/*")
+	return t.Funcs(funcs).ParseFS(proxyTemplateFS, "t-aegis-proxy/templates/*")
 }
 
 func (d *Deployer) RenderManifest(ns, name string, vals map[string]any) ([]byte, error) {
@@ -56,7 +56,7 @@ func (d *Deployer) RenderManifest(ns, name string, vals map[string]any) ([]byte,
 			return nil, fmt.Errorf("failed to render %s for %s/%s: %w", file, ns, name, err)
 		}
 		if body := strings.TrimSpace(doc.String()); body != "" {
-			fmt.Fprintf(&manifest, "---\n# Source: agentgateway/templates/%s\n%s\n\n", file, body)
+			fmt.Fprintf(&manifest, "---\n# Source: t-aegis/templates/%s\n%s\n\n", file, body)
 		}
 	}
 	return []byte(manifest.String()), nil

@@ -16,16 +16,16 @@ import (
 	"k8s.io/client-go/tools/cache"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer/strategicpatch"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer/strategicpatch"
 )
 
 // Inputs is the set of options used to configure gateway/inference pool deployment.
 type Inputs struct {
-	ImageDefaults              *agentgateway.Image
+	ImageDefaults              *taegis.Image
 	ControlPlane               ControlPlaneInfo
 	NoListenersDummyPort       uint16
 	AgwCollections             *agwplugins.AgwCollections
@@ -57,7 +57,7 @@ const (
 func NewGatewayParameters(cli apiclient.Client, inputs *Inputs) *GatewayParameters {
 	gp := &GatewayParameters{
 		inputs:                 inputs,
-		agwHelmValuesGenerator: newAgentgatewayParametersHelmValuesGenerator(cli, inputs),
+		agwHelmValuesGenerator: newTaegisParametersHelmValuesGenerator(cli, inputs),
 	}
 
 	return gp
@@ -82,9 +82,9 @@ func (gp *GatewayParameters) WithSessionKeyGenerator(generator func() (string, e
 	return gp
 }
 
-// GetAgentgatewayParametersClient returns the AgentgatewayParameters client if Agentgateway is enabled, nil otherwise.
+// GetTaegisParametersClient returns the TaegisParameters client if Agentgateway is enabled, nil otherwise.
 // This allows the reconciler to reuse the same client for watching changes.
-func (gp *GatewayParameters) GetAgentgatewayParametersClient() kclient.Client[*agentgateway.AgentgatewayParameters] {
+func (gp *GatewayParameters) GetTaegisParametersClient() kclient.Client[*taegis.TaegisParameters] {
 	if gp.agwHelmValuesGenerator != nil {
 		return gp.agwHelmValuesGenerator.agwParamClient
 	}
@@ -113,7 +113,7 @@ func (gp *GatewayParameters) GetCacheSyncHandlers() []cache.InformerSynced {
 }
 
 // PostProcessObjects implements deployer.ObjectPostProcessor.
-// It applies GatewayParameters or AgentgatewayParameters overlays to the rendered objects.
+// It applies GatewayParameters or TaegisParameters overlays to the rendered objects.
 // When both GatewayClass and Gateway have parameters, the overlays
 // are applied in order: GatewayClass first, then Gateway on top.
 func (gp *GatewayParameters) PostProcessObjects(ctx context.Context, obj common.KubeObject, rendered []common.KubeObject) ([]common.KubeObject, error) {
@@ -151,7 +151,7 @@ func (gp *GatewayParameters) PostProcessObjects(ctx context.Context, obj common.
 		}
 		resolved, err := gp.agwHelmValuesGenerator.GetResolvedParametersForGateway(gw)
 		if err != nil {
-			return nil, fmt.Errorf("failed to resolve AgentgatewayParameters for Gateway %s/%s: %w", gw.GetNamespace(), gw.GetName(), err)
+			return nil, fmt.Errorf("failed to resolve TaegisParameters for Gateway %s/%s: %w", gw.GetNamespace(), gw.GetName(), err)
 		}
 		if err := resolved.validateWorkloadOverlays(); err != nil {
 			return nil, err

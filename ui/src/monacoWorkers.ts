@@ -27,7 +27,7 @@ loader.config({ monaco: localMonaco });
 configureConfigMonacoWorkers();
 
 // Editor themes on the app's surface colours (styles.css --surface / --surface-2 / --line).
-localMonaco.editor.defineTheme('agw-light', {
+localMonaco.editor.defineTheme('taegis-light', {
 	base: 'vs',
 	inherit: true,
 	rules: [],
@@ -40,7 +40,7 @@ localMonaco.editor.defineTheme('agw-light', {
 		'editorWidget.border': '#e5e7eb'
 	}
 });
-localMonaco.editor.defineTheme('agw-dark', {
+localMonaco.editor.defineTheme('taegis-dark', {
 	base: 'vs-dark',
 	inherit: true,
 	rules: [],
@@ -54,4 +54,4 @@ localMonaco.editor.defineTheme('agw-dark', {
 	}
 });
 
-export const monacoTheme = (mode: 'light' | 'dark') => (mode === 'dark' ? 'agw-dark' : 'agw-light');
+export const monacoTheme = (mode: 'light' | 'dark') => (mode === 'dark' ? 'taegis-dark' : 'taegis-light');

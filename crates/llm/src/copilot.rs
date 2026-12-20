@@ -31,7 +31,7 @@ impl Provider {
 		);
 		headers.insert(
 			"editor-version",
-			HeaderValue::from_static(concat!("agentgateway/", env!("CARGO_PKG_VERSION"))),
+			HeaderValue::from_static(concat!("t-aegis/", env!("CARGO_PKG_VERSION"))),
 		);
 		headers.insert(
 			"openai-intent",

@@ -40,7 +40,7 @@ export default defineConfig(({ command, mode }) => ({
 			mode === 'development'
 				? {
 						'^/(mcp|v1/chat/completions)([/?]|$)': {
-							target: process.env.VITE_AGENTGATEWAY_PLAYGROUND ?? 'http://localhost:4000',
+							target: process.env.VITE_TAEGIS_PLAYGROUND ?? 'http://localhost:4000',
 							changeOrigin: true
 						}
 					}

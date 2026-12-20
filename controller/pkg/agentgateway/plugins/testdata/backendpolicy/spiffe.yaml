@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw-spiffe
   namespace: default
@@ -36,7 +36,7 @@ output:
           - spiffe://example.org/ns/default/sa/upstream
       key: default/agw-spiffe:tls:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw-spiffe
         namespace: default
       target:
@@ -45,8 +45,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw-spiffe
     namespace: default
@@ -69,4 +69,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

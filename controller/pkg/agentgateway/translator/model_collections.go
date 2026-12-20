@@ -18,38 +18,38 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwir "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwir "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func AgwModelCollection(
 	queue *status.StatusCollections,
-	models krt.Collection[*agentgateway.AgentgatewayModel],
+	models krt.Collection[*taegis.TaegisModel],
 	inputs RouteContextInputs,
 	krtopts krtutil.KrtOptions,
 ) (krt.Collection[agwir.AgwResource], krt.Collection[*plugins.RouteAttachment], krt.Collection[*utils.AncestorBackend]) {
-	modelStatus, modelResources := krt.NewStatusManyCollection(models, func(krtctx krt.HandlerContext, obj *agentgateway.AgentgatewayModel) (*agentgateway.AgentgatewayModelStatus, []agwir.AgwResource) {
+	modelStatus, modelResources := krt.NewStatusManyCollection(models, func(krtctx krt.HandlerContext, obj *taegis.TaegisModel) (*taegis.TaegisModelStatus, []agwir.AgwResource) {
 		return TranslateModel(inputs.WithCtx(krtctx), obj)
-	}, krtopts.ToOptions("translator/AgentgatewayModels")...)
+	}, krtopts.ToOptions("translator/TaegisModels")...)
 	status.RegisterStatus(queue, modelStatus, GetStatus)
 
-	attachments, ancestors := ModelReferences(inputs, models, wellknown.AgentgatewayModelGVK, krtopts)
+	attachments, ancestors := ModelReferences(inputs, models, wellknown.TaegisModelGVK, krtopts)
 	return modelResources, attachments, ancestors
 }
 
 // TranslateModel translates a model into its resources and status. Other model
-// APIs may convert their objects to AgentgatewayModels, with their own GVK set,
+// APIs may convert their objects to TaegisModels, with their own GVK set,
 // and translate them here.
-func TranslateModel(ctx RouteContext, obj *agentgateway.AgentgatewayModel) (*agentgateway.AgentgatewayModelStatus, []agwir.AgwResource) {
+func TranslateModel(ctx RouteContext, obj *taegis.TaegisModel) (*taegis.TaegisModelStatus, []agwir.AgwResource) {
 	rm := reports.NewReportMap()
 	rep := reports.NewReporter(&rm)
 	routeReporter := rep.Route(obj)
@@ -59,29 +59,29 @@ func TranslateModel(ctx RouteContext, obj *agentgateway.AgentgatewayModel) (*age
 
 	status := rm.BuildRouteStatusWithParentRefDefaulting(context.Background(), obj, ctx.ControllerName, true)
 	if status == nil {
-		return &agentgateway.AgentgatewayModelStatus{}, resources
+		return &taegis.TaegisModelStatus{}, resources
 	}
-	return &agentgateway.AgentgatewayModelStatus{Parents: status.Parents}, resources
+	return &taegis.TaegisModelStatus{Parents: status.Parents}, resources
 }
 
 // ModelReferences returns the listener attachments and ancestor backends of models of the given kind.
 func ModelReferences(
 	inputs RouteContextInputs,
-	models krt.Collection[*agentgateway.AgentgatewayModel],
+	models krt.Collection[*taegis.TaegisModel],
 	gvk schema.GroupVersionKind,
 	krtopts krtutil.KrtOptions,
 ) (krt.Collection[*plugins.RouteAttachment], krt.Collection[*utils.AncestorBackend]) {
 	attachments := gatewayRouteAttachmentCollection(inputs, models, gvk, krtopts)
-	ancestors := krt.NewManyCollection(models, func(krtctx krt.HandlerContext, obj *agentgateway.AgentgatewayModel) []*utils.AncestorBackend {
+	ancestors := krt.NewManyCollection(models, func(krtctx krt.HandlerContext, obj *taegis.TaegisModel) []*utils.AncestorBackend {
 		return extractModelAncestorBackends(inputs.WithCtx(krtctx), obj)
 	}, krtopts.ToOptions("translator/ModelAncestorBackends")...)
 	return attachments, ancestors
 }
 
-// extractModelAncestorBackends mirrors extractAncestorBackends for AgentgatewayModels.
+// extractModelAncestorBackends mirrors extractAncestorBackends for TaegisModels.
 // It includes provider and inline-policy backends from the model, its concrete
 // failover targets, and its callout backend.
-func extractModelAncestorBackends(ctx RouteContext, model *agentgateway.AgentgatewayModel) []*utils.AncestorBackend {
+func extractModelAncestorBackends(ctx RouteContext, model *taegis.TaegisModel) []*utils.AncestorBackend {
 	source := utils.TypedNamespacedName{
 		Namespace: model.Namespace,
 		Name:      model.Name,
@@ -99,7 +99,7 @@ func extractModelAncestorBackends(ctx RouteContext, model *agentgateway.Agentgat
 
 	// Collect all reachable backends (deduplicated).
 	backends := sets.Set[utils.TypedNamespacedName]{}
-	collectBackendRef := func(owner *agentgateway.AgentgatewayModel, ref gwv1.BackendObjectReference) {
+	collectBackendRef := func(owner *taegis.TaegisModel, ref gwv1.BackendObjectReference) {
 		namespace := owner.Namespace
 		groupKind := NormalizeReference(ref.Group, ref.Kind, wellknown.ServiceGVK.GroupKind())
 		if !ancestorBackendAllowed(ctx, modelGVK(owner), namespace, groupKind, ref.Namespace, ref.Name) {
@@ -111,7 +111,7 @@ func extractModelAncestorBackends(ctx RouteContext, model *agentgateway.Agentgat
 			Kind:      groupKind.Kind,
 		})
 	}
-	collectConcreteModelBackends := func(concrete *agentgateway.AgentgatewayModel) {
+	collectConcreteModelBackends := func(concrete *taegis.TaegisModel) {
 		if custom := concrete.Spec.Custom; custom != nil && custom.BackendRef != nil {
 			backends.Insert(backendRefToTypedNamespacedName(concrete.Namespace, custom.BackendRef))
 		}
@@ -173,7 +173,7 @@ func extractModelAncestorBackends(ctx RouteContext, model *agentgateway.Agentgat
 
 // backendRefToTypedNamespacedName converts a LocalBackendObjectReference to a TypedNamespacedName.
 // backendRef can only target Service or InferencePool (CEL constraint); Kind defaults to Service.
-func backendRefToTypedNamespacedName(namespace string, ref *agentgateway.LocalBackendObjectReference) utils.TypedNamespacedName {
+func backendRefToTypedNamespacedName(namespace string, ref *taegis.LocalBackendObjectReference) utils.TypedNamespacedName {
 	kind := wellknown.ServiceKind
 	if ref.Kind != nil {
 		kind = *ref.Kind
@@ -188,7 +188,7 @@ func backendRefToTypedNamespacedName(namespace string, ref *agentgateway.LocalBa
 // extractModelParentReferenceInfo resolves an HTTPRoute parent to that route's
 // Gateway listeners. The referenced HTTPRoute rule supplies normal routing and
 // policy behavior; models populate its generated LLM router backend.
-func extractModelParentReferenceInfo(ctx RouteContext, model *agentgateway.AgentgatewayModel) []RouteParentReference {
+func extractModelParentReferenceInfo(ctx RouteContext, model *taegis.TaegisModel) []RouteParentReference {
 	parents := extractParentReferenceInfo(ctx, model)
 	cloned := false
 	for _, ref := range model.Spec.ParentRefs {
@@ -365,7 +365,7 @@ func modelRouterBackendKey(namespace, route, rule string) string {
 
 func translateModelForParents(
 	ctx RouteContext,
-	model *agentgateway.AgentgatewayModel,
+	model *taegis.TaegisModel,
 	parentRefs []RouteParentReference,
 	routeReporter reporter.RouteReporter,
 ) []agwir.AgwResource {
@@ -395,7 +395,7 @@ func translateModelForParents(
 		if a := agg[parentStatusKey(parent)]; a != nil {
 			a.anyAllowed = true
 		}
-		parentResources, err := convertAgentgatewayModel(ctx, model, parent)
+		parentResources, err := convertTaegisModel(ctx, model, parent)
 		// Keep safe partial virtual-model output while still reporting target errors through
 		// the model's status.
 		for _, resource := range parentResources {
@@ -463,7 +463,7 @@ func parentStatusKey(parent RouteParentReference) string {
 		ptr.OrEmpty(parent.OriginalReference.SectionName), ptr.OrEmpty(parent.OriginalReference.Port))
 }
 
-func convertAgentgatewayModel(ctx RouteContext, model *agentgateway.AgentgatewayModel, parent RouteParentReference) ([]*api.Resource, error) {
+func convertTaegisModel(ctx RouteContext, model *taegis.TaegisModel, parent RouteParentReference) ([]*api.Resource, error) {
 	key := modelRouteKey(model, parent)
 	created := max(model.CreationTimestamp.Unix(), 0)
 	route := &api.ModelRoute{
@@ -507,13 +507,13 @@ func convertAgentgatewayModel(ctx RouteContext, model *agentgateway.Agentgateway
 		}
 		provider := strings.ToLower(string(*model.Spec.Provider))
 		switch *model.Spec.Provider {
-		case agentgateway.ModelProviderGemini:
+		case taegis.ModelProviderGemini:
 			provider = "gcp.gemini"
-		case agentgateway.ModelProviderVertexAI:
+		case taegis.ModelProviderVertexAI:
 			provider = "gcp.vertex_ai"
-		case agentgateway.ModelProviderBedrock:
+		case taegis.ModelProviderBedrock:
 			provider = "aws.bedrock"
-		case agentgateway.ModelProviderCustom:
+		case taegis.ModelProviderCustom:
 			if model.Spec.Custom.ProviderOverride != nil {
 				provider = *model.Spec.Custom.ProviderOverride
 			}
@@ -536,7 +536,7 @@ func convertAgentgatewayModel(ctx RouteContext, model *agentgateway.Agentgateway
 	return resources, conversionErr
 }
 
-func translateVirtualModel(ctx RouteContext, model *agentgateway.AgentgatewayModel, parent RouteParentReference) (*api.ModelRoute_VirtualModel, []*api.Resource, error) {
+func translateVirtualModel(ctx RouteContext, model *taegis.TaegisModel, parent RouteParentReference) (*api.ModelRoute_VirtualModel, []*api.Resource, error) {
 	vm := model.Spec.VirtualModel
 	switch {
 	case vm.Weighted != nil:
@@ -617,7 +617,7 @@ func translateVirtualModel(ctx RouteContext, model *agentgateway.AgentgatewayMod
 	}
 }
 
-func modelConcreteBackend(ctx RouteContext, model *agentgateway.AgentgatewayModel, parent RouteParentReference, selectedModel *string) (*api.Backend, error) {
+func modelConcreteBackend(ctx RouteContext, model *taegis.TaegisModel, parent RouteParentReference, selectedModel *string) (*api.Backend, error) {
 	provider, err := translateModelLLMProvider(ctx, model, utils.SingularLLMProviderSubBackendName, selectedModel)
 	if err != nil {
 		return nil, err
@@ -633,7 +633,7 @@ func modelConcreteBackend(ctx RouteContext, model *agentgateway.AgentgatewayMode
 	}, nil
 }
 
-func modelFailoverBackend(ctx RouteContext, model *agentgateway.AgentgatewayModel, parent RouteParentReference) (*api.Backend, error) {
+func modelFailoverBackend(ctx RouteContext, model *taegis.TaegisModel, parent RouteParentReference) (*api.Backend, error) {
 	groups := map[int32][]*api.AIBackend_Provider{}
 	var errs []error
 	for _, target := range model.Spec.VirtualModel.Failover.Targets {
@@ -678,9 +678,9 @@ func modelFailoverBackend(ctx RouteContext, model *agentgateway.AgentgatewayMode
 // that return an error so the ancestry index and generated failover backend stay consistent.
 func translateFailoverTarget(
 	ctx RouteContext,
-	model *agentgateway.AgentgatewayModel,
-	target agentgateway.FailoverModelTarget,
-) (*agentgateway.AgentgatewayModel, *api.AIBackend_Provider, error) {
+	model *taegis.TaegisModel,
+	target taegis.FailoverModelTarget,
+) (*taegis.TaegisModel, *api.AIBackend_Provider, error) {
 	namespace := model.Namespace
 	refModel, modelName, err := resolveModelTarget(ctx, model, target.ModelTargetReference)
 	if err != nil {
@@ -690,9 +690,9 @@ func translateFailoverTarget(
 		return nil, nil, fmt.Errorf("failover target %s/%s is not a concrete provider model", namespace, target.ModelRef.Name)
 	}
 	// Failover embeds the target's provider. Other model kinds may translate beyond
-	// the AgentgatewayModel spec, so AgentgatewayModels only fail over to their own kind.
-	if modelGVK(model) == wellknown.AgentgatewayModelGVK && modelGVK(refModel) != wellknown.AgentgatewayModelGVK {
-		return nil, nil, fmt.Errorf("failover target %s/%s is a %s; an AgentgatewayModel may only fail over to AgentgatewayModels", namespace, target.ModelRef.Name, modelGVK(refModel).Kind)
+	// the TaegisModel spec, so TaegisModels only fail over to their own kind.
+	if modelGVK(model) == wellknown.TaegisModelGVK && modelGVK(refModel) != wellknown.TaegisModelGVK {
+		return nil, nil, fmt.Errorf("failover target %s/%s is a %s; an TaegisModel may only fail over to TaegisModels", namespace, target.ModelRef.Name, modelGVK(refModel).Kind)
 	}
 	provider, err := translateModelLLMProvider(ctx, refModel, modelIdentityPrefix(refModel)+string(target.ModelRef.Name), new(modelName))
 	if err != nil {
@@ -721,7 +721,7 @@ func translateFailoverTarget(
 
 // translateModelLLMProvider translates the provider of a concrete model. Its inline
 // policies are translated as that model, which owns their references and grants.
-func translateModelLLMProvider(ctx RouteContext, owner *agentgateway.AgentgatewayModel, providerName string, selectedModel *string) (*api.AIBackend_Provider, error) {
+func translateModelLLMProvider(ctx RouteContext, owner *taegis.TaegisModel, providerName string, selectedModel *string) (*api.AIBackend_Provider, error) {
 	model := &owner.Spec
 	if err := validateModelBaseURL(model); err != nil {
 		return nil, err
@@ -776,7 +776,7 @@ func translateModelLLMProvider(ctx RouteContext, owner *agentgateway.Agentgatewa
 		provider.Provider = &api.AIBackend_Provider_Copilot{Copilot: &api.AIBackend_Copilot{Model: providerModel(selectedModel, llm.Copilot.Model)}}
 	case llm.Azure != nil:
 		resourceType := api.AIBackend_OPEN_AI
-		if llm.Azure.ResourceType == agentgateway.AzureResourceTypeFoundry {
+		if llm.Azure.ResourceType == taegis.AzureResourceTypeFoundry {
 			resourceType = api.AIBackend_FOUNDRY
 		}
 		provider.Provider = &api.AIBackend_Provider_Azure{Azure: &api.AIBackend_Azure{
@@ -837,20 +837,20 @@ func translateModelLLMProvider(ctx RouteContext, owner *agentgateway.Agentgatewa
 	return provider, nil
 }
 
-func TranslateBedrockEndpointPreference(preference agentgateway.BedrockEndpointPreference) api.AIBackend_BedrockEndpointPreference {
+func TranslateBedrockEndpointPreference(preference taegis.BedrockEndpointPreference) api.AIBackend_BedrockEndpointPreference {
 	switch preference {
-	case agentgateway.BedrockEndpointPreferenceMantlePreferred:
+	case taegis.BedrockEndpointPreferenceMantlePreferred:
 		return api.AIBackend_BEDROCK_ENDPOINT_PREFERENCE_MANTLE_PREFERRED
-	case agentgateway.BedrockEndpointPreferenceMantleOnly:
+	case taegis.BedrockEndpointPreferenceMantleOnly:
 		return api.AIBackend_BEDROCK_ENDPOINT_PREFERENCE_MANTLE_ONLY
-	case agentgateway.BedrockEndpointPreferenceRuntimeOnly:
+	case taegis.BedrockEndpointPreferenceRuntimeOnly:
 		return api.AIBackend_BEDROCK_ENDPOINT_PREFERENCE_RUNTIME_ONLY
 	default:
 		return api.AIBackend_BEDROCK_ENDPOINT_PREFERENCE_RUNTIME_PREFERRED
 	}
 }
 
-func translateModelPolicies(ctx RouteContext, model *agentgateway.AgentgatewayModel) ([]*api.BackendPolicySpec, error) {
+func translateModelPolicies(ctx RouteContext, model *taegis.TaegisModel) ([]*api.BackendPolicySpec, error) {
 	policies := model.Spec.Policies
 	if policies == nil {
 		return nil, nil
@@ -871,28 +871,28 @@ func translateModelPolicies(ctx RouteContext, model *agentgateway.AgentgatewayMo
 	return translated, nil
 }
 
-func modelBackendPolicy(policies *agentgateway.ModelPolicies) *agentgateway.BackendFull {
+func modelBackendPolicy(policies *taegis.ModelPolicies) *taegis.BackendFull {
 	if policies == nil {
 		return nil
 	}
-	backend := &agentgateway.BackendFull{}
+	backend := &taegis.BackendFull{}
 	backend.BackendSimple.Auth = policies.Auth.BackendAuth()
 	backend.BackendSimple.TLS = policies.TLS
 	backend.BackendSimple.Tunnel = policies.Tunnel
 	backend.Health = policies.Health
 	if policies.PromptGuard != nil {
-		backend.AI = &agentgateway.BackendAI{PromptGuard: policies.PromptGuard}
+		backend.AI = &taegis.BackendAI{PromptGuard: policies.PromptGuard}
 	}
 	return backend
 }
 
-func translateModelRouteAIPolicy(ctx RouteContext, model *agentgateway.AgentgatewayModel) (*api.BackendPolicySpec_Ai, error) {
+func translateModelRouteAIPolicy(ctx RouteContext, model *taegis.TaegisModel) (*api.BackendPolicySpec_Ai, error) {
 	policies := model.Spec.Policies
 	if policies == nil || (len(policies.Transformations) == 0 && len(policies.FinalTransformations) == 0) {
 		return nil, nil
 	}
 	translated, err := translateInlineModelBackendPolicy(ctx, model,
-		&agentgateway.BackendFull{AI: &agentgateway.BackendAI{
+		&taegis.BackendFull{AI: &taegis.BackendAI{
 			Transformations:      policies.Transformations,
 			FinalTransformations: policies.FinalTransformations,
 		}})
@@ -905,13 +905,13 @@ func translateModelRouteAIPolicy(ctx RouteContext, model *agentgateway.Agentgate
 	return translated[0].GetAi(), nil
 }
 
-func translateInlineModelBackendPolicy(ctx RouteContext, model *agentgateway.AgentgatewayModel, backend *agentgateway.BackendFull) ([]*api.BackendPolicySpec, error) {
+func translateInlineModelBackendPolicy(ctx RouteContext, model *taegis.TaegisModel, backend *taegis.BackendFull) ([]*api.BackendPolicySpec, error) {
 	return plugins.TranslateInlineBackendPolicy(modelPolicyCtx(ctx, model), model.Namespace, backend)
 }
 
 // modelPolicyCtx translates policies as the given model, the grant source for
 // their references.
-func modelPolicyCtx(ctx RouteContext, model *agentgateway.AgentgatewayModel) plugins.PolicyCtx {
+func modelPolicyCtx(ctx RouteContext, model *taegis.TaegisModel) plugins.PolicyCtx {
 	return plugins.PolicyCtx{
 		Krt:                ctx.Krt,
 		Collections:        ctx.Collections,
@@ -922,57 +922,57 @@ func modelPolicyCtx(ctx RouteContext, model *agentgateway.AgentgatewayModel) plu
 	}
 }
 
-func modelLLMProvider(model *agentgateway.AgentgatewayModelSpec) (*agentgateway.LLMProvider, error) {
+func modelLLMProvider(model *taegis.TaegisModelSpec) (*taegis.LLMProvider, error) {
 	if model.Provider == nil {
 		return nil, nil
 	}
-	provider := &agentgateway.LLMProvider{}
+	provider := &taegis.LLMProvider{}
 	switch *model.Provider {
-	case agentgateway.ModelProviderOpenAI:
-		provider.OpenAI = &agentgateway.OpenAIConfig{}
-	case agentgateway.ModelProviderCopilot:
-		provider.Copilot = &agentgateway.CopilotConfig{}
-	case agentgateway.ModelProviderAzure:
+	case taegis.ModelProviderOpenAI:
+		provider.OpenAI = &taegis.OpenAIConfig{}
+	case taegis.ModelProviderCopilot:
+		provider.Copilot = &taegis.CopilotConfig{}
+	case taegis.ModelProviderAzure:
 		if model.Azure == nil {
 			return nil, fmt.Errorf("azure provider requires azure configuration")
 		}
-		provider.Azure = &agentgateway.AzureConfig{AzureSettings: *model.Azure}
-	case agentgateway.ModelProviderDatabricks:
+		provider.Azure = &taegis.AzureConfig{AzureSettings: *model.Azure}
+	case taegis.ModelProviderDatabricks:
 		if model.Databricks == nil {
 			return nil, fmt.Errorf("databricks provider requires databricks configuration")
 		}
-		provider.Databricks = &agentgateway.DatabricksConfig{DatabricksSettings: *model.Databricks}
-	case agentgateway.ModelProviderAnthropic:
-		provider.Anthropic = &agentgateway.AnthropicConfig{}
-	case agentgateway.ModelProviderGemini:
-		provider.Gemini = &agentgateway.GeminiConfig{}
-	case agentgateway.ModelProviderVertexAI:
+		provider.Databricks = &taegis.DatabricksConfig{DatabricksSettings: *model.Databricks}
+	case taegis.ModelProviderAnthropic:
+		provider.Anthropic = &taegis.AnthropicConfig{}
+	case taegis.ModelProviderGemini:
+		provider.Gemini = &taegis.GeminiConfig{}
+	case taegis.ModelProviderVertexAI:
 		if model.VertexAI == nil {
 			return nil, fmt.Errorf("vertexai provider requires vertexai configuration")
 		}
-		provider.VertexAI = &agentgateway.VertexAIConfig{VertexAISettings: *model.VertexAI}
-	case agentgateway.ModelProviderBedrock:
+		provider.VertexAI = &taegis.VertexAIConfig{VertexAISettings: *model.VertexAI}
+	case taegis.ModelProviderBedrock:
 		if model.Bedrock == nil {
 			return nil, fmt.Errorf("bedrock provider requires bedrock configuration")
 		}
-		provider.Bedrock = &agentgateway.BedrockConfig{BedrockSettings: *model.Bedrock}
-	case agentgateway.ModelProviderCustom:
+		provider.Bedrock = &taegis.BedrockConfig{BedrockSettings: *model.Bedrock}
+	case taegis.ModelProviderCustom:
 		if model.Custom == nil {
 			return nil, fmt.Errorf("custom provider requires custom configuration")
 		}
-		provider.Custom = &agentgateway.CustomProvider{CustomProviderSettings: *model.Custom}
+		provider.Custom = &taegis.CustomProvider{CustomProviderSettings: *model.Custom}
 	default:
 		return nil, fmt.Errorf("unsupported model provider %q", *model.Provider)
 	}
 	return provider, nil
 }
 
-func validateModelBaseURL(model *agentgateway.AgentgatewayModelSpec) error {
+func validateModelBaseURL(model *taegis.TaegisModelSpec) error {
 	var baseURL string
 	if model.BaseURL != nil {
 		baseURL = *model.BaseURL
 	}
-	if model.Provider != nil && *model.Provider == agentgateway.ModelProviderOllama && baseURL == "" {
+	if model.Provider != nil && *model.Provider == taegis.ModelProviderOllama && baseURL == "" {
 		return fmt.Errorf("ollama requires baseURL")
 	}
 	if baseURL == "" {
@@ -1008,43 +1008,43 @@ func validateModelBaseURL(model *agentgateway.AgentgatewayModelSpec) error {
 	return nil
 }
 
-func modelProviderPreset(provider agentgateway.ModelProvider) (api.AIBackend_ProviderPreset, bool) {
+func modelProviderPreset(provider taegis.ModelProvider) (api.AIBackend_ProviderPreset, bool) {
 	switch provider {
-	case agentgateway.ModelProviderCohere:
+	case taegis.ModelProviderCohere:
 		return api.AIBackend_PROVIDER_PRESET_COHERE, true
-	case agentgateway.ModelProviderOllama:
+	case taegis.ModelProviderOllama:
 		return api.AIBackend_PROVIDER_PRESET_OLLAMA, true
-	case agentgateway.ModelProviderBaseten:
+	case taegis.ModelProviderBaseten:
 		return api.AIBackend_PROVIDER_PRESET_BASETEN, true
-	case agentgateway.ModelProviderCerebras:
+	case taegis.ModelProviderCerebras:
 		return api.AIBackend_PROVIDER_PRESET_CEREBRAS, true
-	case agentgateway.ModelProviderDeepinfra:
+	case taegis.ModelProviderDeepinfra:
 		return api.AIBackend_PROVIDER_PRESET_DEEPINFRA, true
-	case agentgateway.ModelProviderDeepseek:
+	case taegis.ModelProviderDeepseek:
 		return api.AIBackend_PROVIDER_PRESET_DEEPSEEK, true
-	case agentgateway.ModelProviderGroq:
+	case taegis.ModelProviderGroq:
 		return api.AIBackend_PROVIDER_PRESET_GROQ, true
-	case agentgateway.ModelProviderHuggingface:
+	case taegis.ModelProviderHuggingface:
 		return api.AIBackend_PROVIDER_PRESET_HUGGINGFACE, true
-	case agentgateway.ModelProviderMistral:
+	case taegis.ModelProviderMistral:
 		return api.AIBackend_PROVIDER_PRESET_MISTRAL, true
-	case agentgateway.ModelProviderOpenrouter:
+	case taegis.ModelProviderOpenrouter:
 		return api.AIBackend_PROVIDER_PRESET_OPENROUTER, true
-	case agentgateway.ModelProviderTogetherAI:
+	case taegis.ModelProviderTogetherAI:
 		return api.AIBackend_PROVIDER_PRESET_TOGETHERAI, true
-	case agentgateway.ModelProviderXAI:
+	case taegis.ModelProviderXAI:
 		return api.AIBackend_PROVIDER_PRESET_XAI, true
-	case agentgateway.ModelProviderFireworks:
+	case taegis.ModelProviderFireworks:
 		return api.AIBackend_PROVIDER_PRESET_FIREWORKS, true
-	case agentgateway.ModelProviderMeta:
+	case taegis.ModelProviderMeta:
 		return api.AIBackend_PROVIDER_PRESET_META, true
-	case agentgateway.ModelProviderPerplexity:
+	case taegis.ModelProviderPerplexity:
 		return api.AIBackend_PROVIDER_PRESET_PERPLEXITY, true
-	case agentgateway.ModelProviderTypesafe:
+	case taegis.ModelProviderTypesafe:
 		return api.AIBackend_PROVIDER_PRESET_TYPESAFE, true
-	case agentgateway.ModelProviderNebius:
+	case taegis.ModelProviderNebius:
 		return api.AIBackend_PROVIDER_PRESET_NEBIUS, true
-	case agentgateway.ModelProviderCoreWeave:
+	case taegis.ModelProviderCoreWeave:
 		return api.AIBackend_PROVIDER_PRESET_COREWEAVE, true
 	default:
 		return api.AIBackend_PROVIDER_PRESET_UNSPECIFIED, false
@@ -1053,7 +1053,7 @@ func modelProviderPreset(provider agentgateway.ModelProvider) (api.AIBackend_Pro
 
 // resolveVirtualModelTarget resolves a virtual model target to the model name it requests and,
 // for a concrete model, the key of that model's route on parent.
-func resolveVirtualModelTarget(ctx RouteContext, model *agentgateway.AgentgatewayModel, parent RouteParentReference, target agentgateway.ModelTargetReference) (string, *string, error) {
+func resolveVirtualModelTarget(ctx RouteContext, model *taegis.TaegisModel, parent RouteParentReference, target taegis.ModelTargetReference) (string, *string, error) {
 	ref, modelName, err := resolveModelTarget(ctx, model, target)
 	if err != nil {
 		return "", nil, err
@@ -1069,7 +1069,7 @@ func resolveVirtualModelTarget(ctx RouteContext, model *agentgateway.Agentgatewa
 }
 
 // concreteModelRouteKey returns the key of a route model emits into the same model table as parent.
-func concreteModelRouteKey(ctx RouteContext, model *agentgateway.AgentgatewayModel, parent RouteParentReference) (string, bool) {
+func concreteModelRouteKey(ctx RouteContext, model *taegis.TaegisModel, parent RouteParentReference) (string, bool) {
 	for _, modelParent := range extractModelParentReferenceInfo(ctx, model) {
 		if modelParent.DeniedReason != nil ||
 			modelParent.ModelRouterKey != parent.ModelRouterKey ||
@@ -1097,7 +1097,7 @@ func modelNameMatches(pattern, model string) bool {
 	return pattern == model
 }
 
-func unresolvedModelTargetName(target agentgateway.ModelTargetReference) string {
+func unresolvedModelTargetName(target taegis.ModelTargetReference) string {
 	if target.Model != nil {
 		return *target.Model
 	}
@@ -1106,7 +1106,7 @@ func unresolvedModelTargetName(target agentgateway.ModelTargetReference) string 
 
 // resolveModelTarget resolves a virtual model target in the referring model's
 // namespace. Without group and kind, it selects a model of the referring model's own kind.
-func resolveModelTarget(ctx RouteContext, model *agentgateway.AgentgatewayModel, target agentgateway.ModelTargetReference) (*agentgateway.AgentgatewayModel, string, error) {
+func resolveModelTarget(ctx RouteContext, model *taegis.TaegisModel, target taegis.ModelTargetReference) (*taegis.TaegisModel, string, error) {
 	namespace := model.Namespace
 	kind := modelGVK(model).GroupKind()
 	if target.ModelRef.Kind != nil {
@@ -1157,21 +1157,21 @@ func stringPtr[T ~string](v *T) *string {
 	return new(string(*v))
 }
 
-func effectiveModelName(model *agentgateway.AgentgatewayModel) string {
+func effectiveModelName(model *taegis.TaegisModel) string {
 	if model.Spec.Match != nil && model.Spec.Match.Model != nil {
 		return *model.Spec.Match.Model
 	}
 	return model.Name
 }
 
-func translateModelVisibility(visibility agentgateway.ModelVisibility) api.ModelRoute_ConcreteModel_ModelVisibility {
-	if visibility == agentgateway.ModelVisibilityInternal {
+func translateModelVisibility(visibility taegis.ModelVisibility) api.ModelRoute_ConcreteModel_ModelVisibility {
+	if visibility == taegis.ModelVisibilityInternal {
 		return api.ModelRoute_ConcreteModel_INTERNAL
 	}
 	return api.ModelRoute_ConcreteModel_PUBLIC
 }
 
-func modelRouteKey(model *agentgateway.AgentgatewayModel, parent RouteParentReference) string {
+func modelRouteKey(model *taegis.TaegisModel, parent RouteParentReference) string {
 	key := modelIdentityPrefix(model) + config.NamespacedName(model).String() + modelRouteKeySuffix(parent)
 	if parent.ParentKey.Kind == wellknown.HTTPRouteKind {
 		// An HTTPRoute rule may attach to multiple listeners on the same Gateway.
@@ -1181,7 +1181,7 @@ func modelRouteKey(model *agentgateway.AgentgatewayModel, parent RouteParentRefe
 	return key
 }
 
-func modelBackendKey(model *agentgateway.AgentgatewayModel, parent RouteParentReference, target string) string {
+func modelBackendKey(model *taegis.TaegisModel, parent RouteParentReference, target string) string {
 	return utils.InternalBackendKey(model.Namespace, model.Name, modelIdentityPrefix(model)+target+modelRouteKeySuffix(parent))
 }
 
@@ -1211,19 +1211,19 @@ func (ctx RouteContext) modelSource(kind schema.GroupKind) (plugins.ModelSource,
 
 func (ctx RouteContext) isModelKind(kind schema.GroupKind) bool {
 	_, contributed := ctx.modelSource(kind)
-	return kind == wellknown.AgentgatewayModelGVK.GroupKind() || contributed
+	return kind == wellknown.TaegisModelGVK.GroupKind() || contributed
 }
 
 // modelCollection returns the models of the given kind.
-func modelCollection(ctx RouteContext, kind schema.GroupKind) (krt.Collection[*agentgateway.AgentgatewayModel], bool) {
-	if kind == wellknown.AgentgatewayModelGVK.GroupKind() {
+func modelCollection(ctx RouteContext, kind schema.GroupKind) (krt.Collection[*taegis.TaegisModel], bool) {
+	if kind == wellknown.TaegisModelGVK.GroupKind() {
 		return ctx.Models, true
 	}
 	source, ok := ctx.modelSource(kind)
 	return source.Models, ok
 }
 
-func allModels(ctx RouteContext) []*agentgateway.AgentgatewayModel {
+func allModels(ctx RouteContext) []*taegis.TaegisModel {
 	models := krt.Fetch(ctx.Krt, ctx.Models)
 	if ctx.Collections != nil {
 		for _, source := range ctx.Collections.ModelSources {
@@ -1235,17 +1235,17 @@ func allModels(ctx RouteContext) []*agentgateway.AgentgatewayModel {
 
 // modelGVK preserves the identity of an adapted model, including informer objects
 // whose native TypeMeta was empty before projection.
-func modelGVK(model *agentgateway.AgentgatewayModel) schema.GroupVersionKind {
+func modelGVK(model *taegis.TaegisModel) schema.GroupVersionKind {
 	if gvk := model.GroupVersionKind(); !gvk.Empty() {
 		return gvk
 	}
-	return wellknown.AgentgatewayModelGVK
+	return wellknown.TaegisModelGVK
 }
 
 // modelIdentityPrefix keeps generated keys distinct without changing public names.
-func modelIdentityPrefix(model *agentgateway.AgentgatewayModel) string {
+func modelIdentityPrefix(model *taegis.TaegisModel) string {
 	gvk := modelGVK(model)
-	if gvk == wellknown.AgentgatewayModelGVK {
+	if gvk == wellknown.TaegisModelGVK {
 		return ""
 	}
 	return fmt.Sprintf("%s/%s/", gvk.Group, gvk.Kind)

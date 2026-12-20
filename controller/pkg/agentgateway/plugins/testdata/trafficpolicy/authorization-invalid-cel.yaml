@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: authorization-invalid-cel
   namespace: default
@@ -24,7 +24,7 @@ output:
     policy:
       key: traffic/default/authorization-invalid-cel:rbac:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: authorization-invalid-cel
         namespace: default
       target:
@@ -36,8 +36,8 @@ output:
           allow:
           - foolen_{{request.path}}
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: authorization-invalid-cel
     namespace: default
@@ -60,4 +60,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

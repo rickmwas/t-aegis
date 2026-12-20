@@ -72,7 +72,7 @@ export function BasicAuthPolicyEditor(props: {
 				value={htpasswd}
 				onChange={setHtpasswd}
 				placeholder={'alice:$2y$05$...\nbob:$apr1$...'}
-				filePlaceholder="/etc/agentgateway/htpasswd"
+				filePlaceholder="/etc/t-aegis/htpasswd"
 				multiline
 				missing={!users}
 			/>

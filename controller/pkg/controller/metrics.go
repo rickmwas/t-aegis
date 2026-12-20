@@ -1,7 +1,7 @@
 package controller
 
 import (
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics"
 )
 
 const (

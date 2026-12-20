@@ -1,0 +1,59 @@
+# T-Aegis Self-Hosted Docker Compose
+#
+# Default usage (embedded SQLite WAL persistence in ./taegis-data):
+#   docker compose up -d
+#
+# Optional PostgreSQL persistence profile:
+#   docker compose --profile postgres up -d
+
+services:
+  t-aegis:
+    image: ghcr.io/rickmwas/t-aegis:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: t-aegis
+    restart: unless-stopped
+    ports:
+      # Gateway traffic + local Operator UI (/ui/) bound strictly to host loopback by default.
+      # Change 127.0.0.1:4000:4000 to 0.0.0.0:4000:4000 ONLY after configuring authentication
+      # on ui.policies.requireAuthentication and your traffic routes.
+      - "127.0.0.1:4000:4000"
+      # Dedicated Admin API port — keep bound strictly to 127.0.0.1.
+      - "127.0.0.1:15000:15000"
+      # Prometheus metrics (/metrics) & readiness (/healthz/ready) — loopback by default.
+      - "127.0.0.1:15020:15020"
+      - "127.0.0.1:15021:15021"
+    volumes:
+      - taegis_config:/config
+    environment:
+      - RUST_LOG=${RUST_LOG:-info}
+      - ADMIN_ADDR=0.0.0.0:15000
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: t-aegis-postgres
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-taegis}
+      POSTGRES_USER: ${POSTGRES_USER:-taegis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - taegis_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-taegis} -d $${POSTGRES_DB:-taegis}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  taegis_config:
+  taegis_pgdata:

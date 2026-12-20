@@ -18,8 +18,8 @@ kind: Namespace
 metadata:
   name: team2-root
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: svc1
   namespace: team1
@@ -28,8 +28,8 @@ spec:
     host: backend.agentgateway-base.svc.cluster.local
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: svc2
   namespace: team2

@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics"
 )
 
 // HistogramMetricOutput is a struct to hold histogram metric output values.

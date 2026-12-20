@@ -37,8 +37,8 @@ spec:
       namespaces:
         from: All
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ls-section-policy
   namespace: default
@@ -62,7 +62,7 @@ output:
     policy:
       key: traffic/default/ls-section-policy:timeout:default/my-listenerset/extra
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: ls-section-policy
         namespace: default
       target:
@@ -74,8 +74,8 @@ output:
         timeout:
           request: 15s
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: ls-section-policy
     namespace: default
@@ -98,4 +98,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

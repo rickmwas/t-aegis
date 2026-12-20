@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: concurrency-limit
   namespace: default
@@ -27,7 +27,7 @@ output:
     policy:
       key: traffic/default/concurrency-limit:concurrency:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: concurrency-limit
         namespace: default
       target:
@@ -43,8 +43,8 @@ output:
           - key: jwt.sub + "/" + llm.requestModel
             limit: 2
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: concurrency-limit
     namespace: default
@@ -67,4 +67,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

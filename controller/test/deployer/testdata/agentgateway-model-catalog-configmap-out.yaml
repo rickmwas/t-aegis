@@ -132,7 +132,7 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: spec.serviceAccountName
-        image: cr.agentgateway.dev/agentgateway:99.99.99
+        image: ghcr.io/rickmwas/agentgateway:99.99.99
         name: agentgateway
         ports:
         - containerPort: 15020
@@ -177,10 +177,10 @@ spec:
         - mountPath: /etc/agentgateway/model-catalog/my-model-costs
           name: model-catalog-my-model-costs
           readOnly: true
-        - mountPath: /var/run/secrets/agentgateway/session-key
+        - mountPath: /var/run/secrets/t-aegis/session-key
           name: session-key
           readOnly: true
-        - mountPath: /var/run/secrets/agentgateway/oidc-cookie-key
+        - mountPath: /var/run/secrets/t-aegis/oidc-cookie-key
           name: oidc-cookie-key
           readOnly: true
       securityContext:
@@ -199,7 +199,7 @@ spec:
         projected:
           sources:
           - serviceAccountToken:
-              audience: agentgateway
+              audience: t-aegis
               expirationSeconds: 43200
               path: xds-token
       - emptyDir: {}

@@ -13,10 +13,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // Status message constants
@@ -340,7 +340,7 @@ func (r *ReportMap) BuildRouteStatusWithParentRefDefaulting(
 		if len(parentRefs) == 0 {
 			parentRefs = append(parentRefs, routeReport.parentRefs()...)
 		}
-	case *agentgateway.AgentgatewayModel:
+	case *taegis.TaegisModel:
 		existingStatus = gwv1.RouteStatus{Parents: route.Status.Parents}
 		parentRefs = append(parentRefs, route.Spec.ParentRefs...)
 		if len(parentRefs) == 0 {
@@ -499,7 +499,7 @@ func setInvalidGatewayParametersCondition(gwReport *GatewayReport, gw *gwv1.Gate
 	// resolves the reference and reports exact missing/unsupported parameter
 	// errors; here we just avoid marking clearly compatible parameter kinds as
 	// invalid before the deployer has reconciled.
-	if strings.Contains(string(ref.Kind), "AgentgatewayParameters") {
+	if strings.Contains(string(ref.Kind), "TaegisParameters") {
 		return
 	}
 	gwReport.SetCondition(reporter.GatewayCondition{

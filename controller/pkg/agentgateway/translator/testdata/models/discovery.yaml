@@ -11,13 +11,13 @@ spec:
     protocol: HTTP
     allowedRoutes:
       kinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel
       namespaces:
         from: Same
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: catalog
   namespace: default
@@ -29,8 +29,8 @@ spec:
     model: "*"
   provider: Gemini
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: custom
   namespace: default
@@ -157,8 +157,8 @@ output:
       match:
         model: groq/*
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: catalog
     namespace: default
@@ -167,7 +167,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -176,15 +176,15 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
         name: virtual-models
         namespace: default
         sectionName: llm
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: custom
     namespace: default
@@ -193,7 +193,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -202,7 +202,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -253,5 +253,5 @@ status:
         type: ResolvedRefs
       name: llm
       supportedKinds:
-      - group: agentgateway.dev
-        kind: AgentgatewayModel
+      - group: t-aegis.terraseptsolutions.com
+        kind: TaegisModel

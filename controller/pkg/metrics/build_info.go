@@ -5,7 +5,7 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/version"
 )
 
 func init() {

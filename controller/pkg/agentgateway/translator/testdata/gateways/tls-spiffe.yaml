@@ -12,7 +12,7 @@ spec:
       tls:
         mode: Terminate
         options:
-          agentgateway.dev/tls-certificate-source: SPIFFE
+          t-aegis.terraseptsolutions.com/tls-certificate-source: SPIFFE
 
 ---
 # Output

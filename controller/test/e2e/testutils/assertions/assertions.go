@@ -17,9 +17,9 @@ import (
 	inf "sigs.k8s.io/gateway-api-inference-extension/api/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/cluster"
-	"github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/cluster"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 const agentgatewayLabelSelector = "app.kubernetes.io/name=agentgateway"
@@ -121,14 +121,14 @@ func EventuallyGRPCRouteCondition(t Test, routeName string, routeNamespace strin
 	})
 }
 
-func EventuallyAgentgatewayModelCondition(t Test, modelName string, modelNamespace string, cond gwv1.RouteConditionType, expect metav1.ConditionStatus) {
+func EventuallyTaegisModelCondition(t Test, modelName string, modelNamespace string, cond gwv1.RouteConditionType, expect metav1.ConditionStatus) {
 	t.Helper()
 	retry.UntilSuccessOrFail(t, func() error {
-		model := &agentgateway.AgentgatewayModel{}
+		model := &taegis.TaegisModel{}
 		if err := t.E2EClusterContext().ControllerClient.Get(t.E2EContext(), ktypes.NamespacedName{Name: modelName, Namespace: modelNamespace}, model); err != nil {
-			return fmt.Errorf("failed to get AgentgatewayModel %s/%s: %w", modelNamespace, modelName, err)
+			return fmt.Errorf("failed to get TaegisModel %s/%s: %w", modelNamespace, modelName, err)
 		}
-		return expectMatch(extractParentConditions(model.Status.Parents), matchers.HaveAnyParentCondition(string(cond), expect), "AgentgatewayModel %s/%s parent condition %s=%s", modelNamespace, modelName, cond, expect)
+		return expectMatch(extractParentConditions(model.Status.Parents), matchers.HaveAnyParentCondition(string(cond), expect), "TaegisModel %s/%s parent condition %s=%s", modelNamespace, modelName, cond, expect)
 	})
 }
 
@@ -145,7 +145,7 @@ func EventuallyInferencePoolCondition(t Test, poolName string, poolNamespace str
 
 func EventuallyAgwBackendCondition(t AGWTest, name string, namespace string, condition string, expect metav1.ConditionStatus) {
 	t.Helper()
-	gvk := t.AgentgatewayBackendGVK()
+	gvk := t.TaegisBackendGVK()
 	retry.UntilSuccessOrFail(t, func() error {
 		backend := &unstructured.Unstructured{}
 		backend.SetGroupVersionKind(gvk)
@@ -160,7 +160,7 @@ func EventuallyAgwBackendCondition(t AGWTest, name string, namespace string, con
 		if !found {
 			return fmt.Errorf("%s %s/%s status is not set", gvk.Kind, namespace, name)
 		}
-		var backendStatus agentgateway.AgentgatewayBackendStatus
+		var backendStatus taegis.TaegisBackendStatus
 		if err := runtime.DefaultUnstructuredConverter.FromUnstructured(status, &backendStatus); err != nil {
 			return fmt.Errorf("failed to decode %s %s/%s status: %w", gvk.Kind, namespace, name, err)
 		}
@@ -170,7 +170,7 @@ func EventuallyAgwBackendCondition(t AGWTest, name string, namespace string, con
 
 func EventuallyAgwPolicyCondition(t AGWTest, name string, namespace string, condType string, expect metav1.ConditionStatus) {
 	t.Helper()
-	gvk := t.AgentgatewayPolicyGVK()
+	gvk := t.TaegisPolicyGVK()
 	EventuallyAgwPolicyStatus(t, name, namespace, func(status gwv1.PolicyStatus) error {
 		return expectMatch(extractAgwPolicyAncestorConditions(status.Ancestors), matchers.HaveAnyAncestorCondition(condType, expect), "%s %s/%s ancestor condition %s=%s", gvk.Kind, namespace, name, condType, expect)
 	})
@@ -178,7 +178,7 @@ func EventuallyAgwPolicyCondition(t AGWTest, name string, namespace string, cond
 
 func EventuallyAgwPolicyStatus(t AGWTest, name string, namespace string, validate func(gwv1.PolicyStatus) error) {
 	t.Helper()
-	gvk := t.AgentgatewayPolicyGVK()
+	gvk := t.TaegisPolicyGVK()
 	retry.UntilSuccessOrFail(t, func() error {
 		policy := &unstructured.Unstructured{}
 		policy.SetGroupVersionKind(gvk)

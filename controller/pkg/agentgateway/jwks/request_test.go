@@ -9,11 +9,11 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestResolveEndpoint(t *testing.T) {
@@ -30,8 +30,8 @@ func TestResolveEndpoint(t *testing.T) {
 	backendRemote := remoteProvider(
 		"org-one/keys",
 		gwv1.BackendObjectReference{
-			Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-			Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+			Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+			Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 			Name:  gwv1.ObjectName("dummy-idp"),
 			Port:  new(gwv1.PortNumber(8443)),
 		},
@@ -40,7 +40,7 @@ func TestResolveEndpoint(t *testing.T) {
 	tests := []struct {
 		name                string
 		inputs              []any
-		remoteProvider      agentgateway.RemoteJWKS
+		remoteProvider      taegis.RemoteJWKS
 		disableAutoResolver bool
 		expectedError       string
 		expectedURL         string
@@ -57,10 +57,10 @@ func TestResolveEndpoint(t *testing.T) {
 			inputs: []any{
 				gatewayJWTPolicy(serviceRemote),
 				testCAConfigMap(),
-				attachedBackendPolicy(gwv1.Group(""), gwv1.Kind("Service"), "dummy-idp", &agentgateway.BackendTLS{
-					CACertificateRefs: []agentgateway.LocalCACertificateRef{{Name: "ca"}},
-					Sni:               new(agentgateway.SNI("test.testns")),
-					AlpnProtocols:     new([]agentgateway.TinyString{"test1", "test2"}),
+				attachedBackendPolicy(gwv1.Group(""), gwv1.Kind("Service"), "dummy-idp", &taegis.BackendTLS{
+					CACertificateRefs: []taegis.LocalCACertificateRef{{Name: "ca"}},
+					Sni:               new(taegis.SNI("test.testns")),
+					AlpnProtocols:     new([]taegis.TinyString{"test1", "test2"}),
 				}),
 			},
 			remoteProvider: serviceRemote,
@@ -78,13 +78,13 @@ func TestResolveEndpoint(t *testing.T) {
 				staticBackend("dummy-idp", "dummy-idp.default", 8443, nil),
 				testCAConfigMap(),
 				attachedBackendPolicy(
-					gwv1.Group(wellknown.AgentgatewayBackendGVK.Group),
-					gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind),
+					gwv1.Group(wellknown.TaegisBackendGVK.Group),
+					gwv1.Kind(wellknown.TaegisBackendGVK.Kind),
 					"dummy-idp",
-					&agentgateway.BackendTLS{
-						CACertificateRefs: []agentgateway.LocalCACertificateRef{{Name: "ca"}},
-						Sni:               new(agentgateway.SNI("test.testns")),
-						AlpnProtocols:     new([]agentgateway.TinyString{"test1", "test2"}),
+					&taegis.BackendTLS{
+						CACertificateRefs: []taegis.LocalCACertificateRef{{Name: "ca"}},
+						Sni:               new(taegis.SNI("test.testns")),
+						AlpnProtocols:     new([]taegis.TinyString{"test1", "test2"}),
 					},
 				),
 			},
@@ -102,18 +102,18 @@ func TestResolveEndpoint(t *testing.T) {
 				gatewayJWTPolicy(backendRemote),
 			},
 			remoteProvider: backendRemote,
-			expectedError:  "backend default/dummy-idp not found, referenced by AgentgatewayPolicy default/gw-policy",
+			expectedError:  "backend default/dummy-idp not found, referenced by TaegisPolicy default/gw-policy",
 		},
 		{
 			name: "returns resolver error for non-static backend",
 			inputs: []any{
 				gatewayJWTPolicy(backendRemote),
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "dummy-idp", Namespace: "default",
 				},
 			},
 			remoteProvider: backendRemote,
-			expectedError:  "only static backends are supported; backend: default/dummy-idp, referenced by AgentgatewayPolicy default/gw-policy",
+			expectedError:  "only static backends are supported; backend: default/dummy-idp, referenced by TaegisPolicy default/gw-policy",
 		},
 	}
 
@@ -150,21 +150,21 @@ func TestResolveEndpoint(t *testing.T) {
 	}
 }
 
-func gatewayJWTPolicy(remote agentgateway.RemoteJWKS) *agentgateway.AgentgatewayPolicy {
-	return &agentgateway.AgentgatewayPolicy{
+func gatewayJWTPolicy(remote taegis.RemoteJWKS) *taegis.TaegisPolicy {
+	return &taegis.TaegisPolicy{
 		Name: "gw-policy", Namespace: "default",
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 				Group: gwv1.Group(gwv1.GroupVersion.Group),
 				Kind:  gwv1.Kind("Gateway"),
 				Name:  gwv1.ObjectName("super-gateway"),
 			}},
-			Traffic: &agentgateway.Traffic{
-				JWTAuthentication: &agentgateway.JWTAuthentication{
-					Mode: agentgateway.JWTAuthenticationModeStrict,
-					Providers: []agentgateway.JWTProvider{{
-						Issuer: "https://agentgateway.dev",
-						JWKS:   agentgateway.JWKS{Remote: &remote},
+			Traffic: &taegis.Traffic{
+				JWTAuthentication: &taegis.JWTAuthentication{
+					Mode: taegis.JWTAuthenticationModeStrict,
+					Providers: []taegis.JWTProvider{{
+						Issuer: "https://taegis.dev",
+						JWKS:   taegis.JWKS{Remote: &remote},
 					}},
 				},
 			},
@@ -172,40 +172,40 @@ func gatewayJWTPolicy(remote agentgateway.RemoteJWKS) *agentgateway.Agentgateway
 	}
 }
 
-func attachedBackendPolicy(group gwv1.Group, kind gwv1.Kind, name string, tlsPolicy *agentgateway.BackendTLS) *agentgateway.AgentgatewayPolicy {
-	return &agentgateway.AgentgatewayPolicy{
+func attachedBackendPolicy(group gwv1.Group, kind gwv1.Kind, name string, tlsPolicy *taegis.BackendTLS) *taegis.TaegisPolicy {
+	return &taegis.TaegisPolicy{
 		Name: "idp-policy", Namespace: "default",
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 				Group: group,
 				Kind:  kind,
 				Name:  gwv1.ObjectName(name),
 			}},
-			Backend: &agentgateway.BackendFull{
+			Backend: &taegis.BackendFull{
 				TLS: tlsPolicy,
 			},
 		},
 	}
 }
 
-func staticBackend(name, host string, port int32, tlsPolicy *agentgateway.BackendTLS) *agentgateway.AgentgatewayBackend {
-	return &agentgateway.AgentgatewayBackend{
+func staticBackend(name, host string, port int32, tlsPolicy *taegis.BackendTLS) *taegis.TaegisBackend {
+	return &taegis.TaegisBackend{
 		Name: name, Namespace: "default",
-		Spec: agentgateway.AgentgatewayBackendSpec{
-			Static: &agentgateway.StaticBackend{
+		Spec: taegis.TaegisBackendSpec{
+			Static: &taegis.StaticBackend{
 				Host: host,
 				Port: port,
 			},
-			Policies: &agentgateway.BackendFull{
+			Policies: &taegis.BackendFull{
 				TLS: tlsPolicy,
 			},
 		},
 	}
 }
 
-func remoteProvider(path string, backendRef gwv1.BackendObjectReference) agentgateway.RemoteJWKS {
+func remoteProvider(path string, backendRef gwv1.BackendObjectReference) taegis.RemoteJWKS {
 	jwksPath := path
-	return agentgateway.RemoteJWKS{
+	return taegis.RemoteJWKS{
 		JwksPath:   &jwksPath,
 		BackendRef: &backendRef,
 	}

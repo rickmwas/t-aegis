@@ -1072,7 +1072,7 @@ function DatabricksCredentials(props: {
 							hint="An OAuth secret generated for the service principal."
 							value={clientSecret}
 							missing={!clientSecret.value.trim()}
-							filePlaceholder="/etc/agentgateway/databricks-secret"
+							filePlaceholder="/etc/t-aegis/databricks-secret"
 							onChange={secret => setServicePrincipal({ clientSecret: secret })}
 						/>
 					</div>

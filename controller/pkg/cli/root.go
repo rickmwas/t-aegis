@@ -5,24 +5,24 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/bugreport"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/catalog"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/config"
-	controllercmd "github.com/agentgateway/agentgateway/controller/pkg/cli/controller"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/costs"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/migrate"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/profile"
-	proxycmd "github.com/agentgateway/agentgateway/controller/pkg/cli/proxy"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/standalone"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/trace"
-	cliversion "github.com/agentgateway/agentgateway/controller/pkg/cli/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/bugreport"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/catalog"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/config"
+	controllercmd "github.com/rickmwas/t-aegis/controller/pkg/cli/controller"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/costs"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/migrate"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/profile"
+	proxycmd "github.com/rickmwas/t-aegis/controller/pkg/cli/proxy"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/standalone"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/trace"
+	cliversion "github.com/rickmwas/t-aegis/controller/pkg/cli/version"
 )
 
 func NewRootCmd() *cobra.Command {
 	rootCmd := &cobra.Command{
-		Use:   "agctl",
-		Short: "agctl controls and inspects Agentgateway resources",
+		Use:   "taegisctl",
+		Short: "taegisctl controls and inspects T-Aegis resources",
 	}
 
 	flag.AttachGlobalFlags(rootCmd)

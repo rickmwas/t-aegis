@@ -241,7 +241,7 @@ export function AzureIdentityFields(props: {
 								onChange={event => patch({ identity: event.target.value })}
 								placeholder={
 									draft.identityKind === 'resourceId'
-										? '/subscriptions/.../userAssignedIdentities/agentgateway'
+										? '/subscriptions/.../userAssignedIdentities/t-aegis'
 										: '00000000-0000-0000-0000-000000000000'
 								}
 							/>

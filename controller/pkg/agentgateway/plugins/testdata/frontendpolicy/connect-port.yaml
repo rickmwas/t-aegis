@@ -10,8 +10,8 @@ spec:
       protocol: HTTP
       port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: connect-port-policy
   namespace: default
@@ -38,7 +38,7 @@ output:
           mode: ROUTE
       key: frontend/default/connect-port-policy:frontend-connect:default/test/port=8080
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: connect-port-policy
         namespace: default
       target:
@@ -47,8 +47,8 @@ output:
           namespace: default
           port: 8080
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: connect-port-policy
     namespace: default
@@ -71,4 +71,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

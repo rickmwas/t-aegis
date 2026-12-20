@@ -15,8 +15,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
 )
 
 func TestBackendTLSPolicyAndStatus(tt *testing.T) {
@@ -38,7 +38,7 @@ func TestBackendTLSPolicyAndStatus(tt *testing.T) {
 	t.Send("foo.com", base.Expect(http.StatusMovedPermanently))
 
 	assertBackendTLSPolicyStatus(t, backendTLSPolicy, metav1.Condition{
-		Type:               agentgateway.PolicyConditionAccepted,
+		Type:               taegis.PolicyConditionAccepted,
 		Status:             metav1.ConditionTrue,
 		Reason:             string(gwv1.PolicyReasonAccepted),
 		ObservedGeneration: backendTLSPolicy.Generation,

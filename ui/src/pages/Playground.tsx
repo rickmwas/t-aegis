@@ -329,7 +329,7 @@ export function PlaygroundPage() {
 	async function loadMcpTools() {
 		let sessionId = await initializeMcpSession(
 			derivedMcpBaseUrl,
-			'agentgateway-ui-llm-playground',
+			't-aegis-ui-llm-playground',
 			mcpSessionId,
 			mcpAuth
 		);
@@ -672,7 +672,7 @@ export function PlaygroundPage() {
 										data-1p-ignore="true"
 										data-lpignore="true"
 										data-form-type="other"
-										name="agw-playground-raw-api-key"
+										name="taegis-playground-raw-api-key"
 										spellCheck={false}
 										onChange={event => setApiKey(event.target.value)}
 										placeholder="Optional Bearer token"
@@ -1106,7 +1106,7 @@ async function executeToolCalls(
 	const executions: ToolExecution[] = [];
 	let activeSessionId =
 		sessionId ||
-		(await initializeMcpSession(baseUrl, 'agentgateway-ui-llm-playground', sessionId, mcpAuth));
+		(await initializeMcpSession(baseUrl, 't-aegis-ui-llm-playground', sessionId, mcpAuth));
 	setSessionId(activeSessionId);
 	for (const call of calls) {
 		const functionName = call.function?.name ?? '';

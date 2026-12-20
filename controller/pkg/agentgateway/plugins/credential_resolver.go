@@ -1,6 +1,6 @@
 package plugins
 
-import "github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
+import "github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
 
 // CredentialResolverFactory builds the complete credential resolver chain for
 // policy translation.

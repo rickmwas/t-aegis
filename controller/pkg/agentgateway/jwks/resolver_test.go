@@ -10,12 +10,12 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestResolverURLWithPolicyBackendGrants(t *testing.T) {
@@ -32,8 +32,8 @@ func TestResolverURLWithPolicyBackendGrants(t *testing.T) {
 					Kind: kind, Namespace: "demo", Name: "demo-jwt",
 				},
 				DefaultNamespace: "demo",
-				Remote: agentgateway.RemoteJWKS{
-					PolicyBackendEndpoint: agentgateway.PolicyBackendEndpoint{URL: new(url)},
+				Remote: taegis.RemoteJWKS{
+					PolicyBackendEndpoint: taegis.PolicyBackendEndpoint{URL: new(url)},
 				},
 			}
 			resolved, err := resolver.ResolveOwner(krt.TestingDummyContext{}, owner)
@@ -97,7 +97,7 @@ func TestResolverBackendRefGrant(t *testing.T) {
 			ownerKind:    jwks.OwnerKindPolicy,
 			ownerNS:      sourceNS,
 			refNamespace: &targetNamespace,
-			grant:        referenceGrant(targetNS, wellknown.AgentgatewayPolicyGVK.GroupKind(), sourceNS, &targetName),
+			grant:        referenceGrant(targetNS, wellknown.TaegisPolicyGVK.GroupKind(), sourceNS, &targetName),
 		},
 		{
 			name:         "matching backend grant uses backend source kind",
@@ -105,7 +105,7 @@ func TestResolverBackendRefGrant(t *testing.T) {
 			ownerKind:    jwks.OwnerKindBackend,
 			ownerNS:      sourceNS,
 			refNamespace: &targetNamespace,
-			grant:        referenceGrant(targetNS, wellknown.AgentgatewayBackendGVK.GroupKind(), sourceNS, nil),
+			grant:        referenceGrant(targetNS, wellknown.TaegisBackendGVK.GroupKind(), sourceNS, nil),
 		},
 		{
 			name:         "grant for a different target is rejected",
@@ -113,7 +113,7 @@ func TestResolverBackendRefGrant(t *testing.T) {
 			ownerKind:    jwks.OwnerKindPolicy,
 			ownerNS:      sourceNS,
 			refNamespace: &targetNamespace,
-			grant:        referenceGrant(targetNS, wellknown.AgentgatewayPolicyGVK.GroupKind(), sourceNS, &otherName),
+			grant:        referenceGrant(targetNS, wellknown.TaegisPolicyGVK.GroupKind(), sourceNS, &otherName),
 			wantErr:      true,
 		},
 	}
@@ -141,9 +141,9 @@ func TestResolverBackendRefGrant(t *testing.T) {
 					Name:      "owner",
 				},
 				DefaultNamespace: tt.ownerNS,
-				Remote: agentgateway.RemoteJWKS{
-					JwksPath: new(agentgateway.LongString("keys")),
-					PolicyBackendEndpoint: agentgateway.PolicyBackendEndpoint{
+				Remote: taegis.RemoteJWKS{
+					JwksPath: new(taegis.LongString("keys")),
+					PolicyBackendEndpoint: taegis.PolicyBackendEndpoint{
 						BackendRef: &gwv1.BackendObjectReference{
 							Name:      targetName,
 							Namespace: tt.refNamespace,

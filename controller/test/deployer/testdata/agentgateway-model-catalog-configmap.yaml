@@ -3,10 +3,10 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: my-agwp
   namespace: default
@@ -26,8 +26,8 @@ spec:
   gatewayClassName: agentgateway
   infrastructure:
     parametersRef:
-      group: agentgateway.dev
-      kind: AgentgatewayParameters
+      group: t-aegis.terraseptsolutions.com
+      kind: TaegisParameters
       name: my-agwp
   listeners:
     - protocol: HTTP

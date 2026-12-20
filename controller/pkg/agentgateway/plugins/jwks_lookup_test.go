@@ -5,7 +5,7 @@ import (
 
 	"istio.io/istio/pkg/kube/krt"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
 )
 
 func TestResolveJWKSInlineForOwnerErrorsWhenJWKSLookupIsNil(t *testing.T) {

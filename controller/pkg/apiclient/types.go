@@ -18,8 +18,8 @@ import (
 	"k8s.io/apimachinery/pkg/watch"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	agwv1alpha1 "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	agwv1alpha1 "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // RegisterTypes registers all the types used by our API Client.
@@ -39,55 +39,55 @@ var RegisterTypes = sync.OnceFunc(func() {
 		},
 	)
 	kubeclient.Register(
-		wellknown.AgentgatewayModelGVR,
-		wellknown.AgentgatewayModelGVK,
+		wellknown.TaegisModelGVR,
+		wellknown.TaegisModelGVK,
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (runtime.Object, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayModels(namespace).List(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisModels(namespace).List(ctx, o)
 		},
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (watch.Interface, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayModels(namespace).Watch(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisModels(namespace).Watch(ctx, o)
 		},
-		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.AgentgatewayModel] {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayModels(namespace)
+		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.TaegisModel] {
+			return c.(Client).Kgateway().TaegisTaegis().TaegisModels(namespace)
 		},
 	)
 	kubeclient.Register(
-		wellknown.AgentgatewayPolicyGVR,
-		wellknown.AgentgatewayPolicyGVK,
+		wellknown.TaegisPolicyGVR,
+		wellknown.TaegisPolicyGVK,
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (runtime.Object, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayPolicies(namespace).List(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisPolicies(namespace).List(ctx, o)
 		},
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (watch.Interface, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayPolicies(namespace).Watch(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisPolicies(namespace).Watch(ctx, o)
 		},
-		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.AgentgatewayPolicy] {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayPolicies(namespace)
+		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.TaegisPolicy] {
+			return c.(Client).Kgateway().TaegisTaegis().TaegisPolicies(namespace)
 		},
 	)
 	kubeclient.Register(
-		wellknown.AgentgatewayBackendGVR,
-		wellknown.AgentgatewayBackendGVK,
+		wellknown.TaegisBackendGVR,
+		wellknown.TaegisBackendGVK,
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (runtime.Object, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayBackends(namespace).List(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisBackends(namespace).List(ctx, o)
 		},
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (watch.Interface, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayBackends(namespace).Watch(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisBackends(namespace).Watch(ctx, o)
 		},
-		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.AgentgatewayBackend] {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayBackends(namespace)
+		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.TaegisBackend] {
+			return c.(Client).Kgateway().TaegisTaegis().TaegisBackends(namespace)
 		},
 	)
 	kubeclient.Register(
-		wellknown.AgentgatewayParametersGVR,
-		wellknown.AgentgatewayParametersGVK,
+		wellknown.TaegisParametersGVR,
+		wellknown.TaegisParametersGVK,
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (runtime.Object, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayParameters(namespace).List(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisParameters(namespace).List(ctx, o)
 		},
 		func(ctx context.Context, c kubeclient.ClientGetter, namespace string, o metav1.ListOptions) (watch.Interface, error) {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayParameters(namespace).Watch(ctx, o)
+			return c.(Client).Kgateway().TaegisTaegis().TaegisParameters(namespace).Watch(ctx, o)
 		},
-		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.AgentgatewayParameters] {
-			return c.(Client).Kgateway().AgentgatewayAgentgateway().AgentgatewayParameters(namespace)
+		func(c kubeclient.ClientGetter, namespace string) kubetypes.WriteAPI[*agwv1alpha1.TaegisParameters] {
+			return c.(Client).Kgateway().TaegisTaegis().TaegisParameters(namespace)
 		},
 	)
 	kubeclient.Register(

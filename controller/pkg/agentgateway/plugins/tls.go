@@ -8,7 +8,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/client-go/util/cert"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/cacert"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/cacert"
 )
 
 var (

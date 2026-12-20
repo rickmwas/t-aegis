@@ -8,7 +8,7 @@ import (
 	"github.com/cespare/xxhash/v2"
 	lru "github.com/hashicorp/golang-lru/v2"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/cacert"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/cacert"
 )
 
 // tlsValidationCacheCapacity bounds cache memory while allowing up to 1024

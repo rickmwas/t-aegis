@@ -14,9 +14,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/annotations"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/annotations"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type TargetRefIndexKey struct {
@@ -192,7 +192,7 @@ type GatewayForDeployer struct {
 	UDPPorts smallset.Set[int32]
 	// InternalPorts are ports whose bind is internal (routing-only). They are excluded
 	// from the generated Service and container ports. Derived from the winning listener's
-	// agentgateway.dev/internal-ports annotation.
+	// t-aegis.terraseptsolutions.com/internal-ports annotation.
 	InternalPorts smallset.Set[int32]
 	// MeshTrustDomain changes should trigger reconciliation
 	// this field isn't read outside of Equals for a trigger

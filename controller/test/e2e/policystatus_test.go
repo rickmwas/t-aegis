@@ -13,8 +13,8 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
 )
 
 func TestAgwPolicyClearStaleStatus(tt *testing.T) {
@@ -56,9 +56,9 @@ func addAncestorStatus(t base.Test, policyName, policyNamespace, gwName, control
 			ControllerName: gwv1.GatewayController(controllerName),
 			Conditions: []metav1.Condition{
 				{
-					Type:               agentgateway.PolicyConditionAccepted,
+					Type:               taegis.PolicyConditionAccepted,
 					Status:             metav1.ConditionTrue,
-					Reason:             agentgateway.PolicyReasonValid,
+					Reason:             taegis.PolicyReasonValid,
 					Message:            "Accepted by fake controller",
 					LastTransitionTime: metav1.Now(),
 				},
@@ -100,7 +100,7 @@ func assertAncestorStatuses(t base.Test, ancestorName string, expectedController
 
 func getAgwPolicyStatus(t base.Test, name, namespace string) (*unstructured.Unstructured, gwv1.PolicyStatus, error) {
 	t.Helper()
-	gvk := t.AgentgatewayPolicyGVK()
+	gvk := t.TaegisPolicyGVK()
 	policy := &unstructured.Unstructured{}
 	policy.SetGroupVersionKind(gvk)
 	if err := t.TestInstallation.ClusterContext.ControllerClient.Get(

@@ -3,7 +3,7 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   description: Specialized class for agentgateway.
 ---
 # Revisioned Istio mesh config. The control plane is configured (via Settings) for revision "1-30",

@@ -24,8 +24,8 @@ spec:
   rules:
   - name: openai-failover
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: openai-failover
     matches:
     - path:
@@ -36,8 +36,8 @@ spec:
         name: x-test-failover
         value: "1"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: model-header-transformation
   namespace: default
@@ -55,8 +55,8 @@ spec:
           - name: x-model-swapped
             value: 'string(default(llm.responseModel, "")==default(llm.requestModel, ""))'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: openai-failover
   namespace: default
@@ -81,15 +81,15 @@ spec:
     auth:
       key: openai-key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: openai-failover-eviction
   namespace: default
 spec:
   targetRefs:
-  - group: agentgateway.dev
-    kind: AgentgatewayBackend
+  - group: t-aegis.terraseptsolutions.com
+    kind: TaegisBackend
     name: openai-failover
   backend:
     health:

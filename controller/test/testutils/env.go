@@ -4,7 +4,7 @@ import (
 	"flag"
 	"os"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/envutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/envutils"
 )
 
 const (

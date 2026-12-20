@@ -9,19 +9,19 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	krtpkg "github.com/agentgateway/agentgateway/controller/pkg/utils/krtutil"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	krtpkg "github.com/rickmwas/t-aegis/controller/pkg/utils/krtutil"
 )
 
 type Selector interface {
-	// BestMatchingBackendTLSAgentgatewayPolicy returns the highest precedence AgentgatewayPolicy that targets the given
+	// BestMatchingBackendTLSTaegisPolicy returns the highest precedence TaegisPolicy that targets the given
 	// resource and sets backend.tls. Backend policies merge per field, so a policy that does not set
 	// backend.tls never hides one that does.
-	BestMatchingBackendTLSAgentgatewayPolicy(
+	BestMatchingBackendTLSTaegisPolicy(
 		krtctx krt.HandlerContext,
 		namespace, group, kind, name string,
 		exactSections []string,
-	) *agentgateway.AgentgatewayPolicy
+	) *taegis.TaegisPolicy
 	BestMatchingBackendTLSPolicy(
 		krtctx krt.HandlerContext,
 		namespace, group, kind, name string,
@@ -64,14 +64,14 @@ type sectionMatcher struct {
 }
 
 type defaultSelector struct {
-	agentgatewayPolicies krt.Collection[*agentgateway.AgentgatewayPolicy]
+	agentgatewayPolicies krt.Collection[*taegis.TaegisPolicy]
 	backendTLSPolicies   krt.Collection[*gwv1.BackendTLSPolicy]
-	policiesByTargetRef  krt.Index[policyTargetRefKey, *agentgateway.AgentgatewayPolicy]
+	policiesByTargetRef  krt.Index[policyTargetRefKey, *taegis.TaegisPolicy]
 	backendTLSByTarget   krt.Index[backendTLSPolicyTargetRefKey, *gwv1.BackendTLSPolicy]
 }
 
 func NewSelector(
-	agentgatewayPolicies krt.Collection[*agentgateway.AgentgatewayPolicy],
+	agentgatewayPolicies krt.Collection[*taegis.TaegisPolicy],
 	backendTLSPolicies krt.Collection[*gwv1.BackendTLSPolicy],
 ) Selector {
 	return &defaultSelector{
@@ -100,11 +100,11 @@ func HasHigherPriority(a, b metav1.Object) bool {
 	return a.GetName() < b.GetName()
 }
 
-func (s *defaultSelector) BestMatchingBackendTLSAgentgatewayPolicy(
+func (s *defaultSelector) BestMatchingBackendTLSTaegisPolicy(
 	krtctx krt.HandlerContext,
 	namespace, group, kind, name string,
 	exactSections []string,
-) *agentgateway.AgentgatewayPolicy {
+) *taegis.TaegisPolicy {
 	candidates := krt.Fetch(
 		krtctx,
 		s.agentgatewayPolicies,
@@ -115,7 +115,7 @@ func (s *defaultSelector) BestMatchingBackendTLSAgentgatewayPolicy(
 			Namespace: namespace,
 		}),
 	)
-	return bestMatchingBackendTLSAgentgatewayPolicy(candidates, group, kind, name, newSectionMatcher(exactSections))
+	return bestMatchingBackendTLSTaegisPolicy(candidates, group, kind, name, newSectionMatcher(exactSections))
 }
 
 func (s *defaultSelector) BestMatchingBackendTLSPolicy(
@@ -137,9 +137,9 @@ func (s *defaultSelector) BestMatchingBackendTLSPolicy(
 }
 
 func newPolicyTargetRefIndex(
-	agentgatewayPolicies krt.Collection[*agentgateway.AgentgatewayPolicy],
-) krt.Index[policyTargetRefKey, *agentgateway.AgentgatewayPolicy] {
-	return krtpkg.UnnamedIndex(agentgatewayPolicies, func(in *agentgateway.AgentgatewayPolicy) []policyTargetRefKey {
+	agentgatewayPolicies krt.Collection[*taegis.TaegisPolicy],
+) krt.Index[policyTargetRefKey, *taegis.TaegisPolicy] {
+	return krtpkg.UnnamedIndex(agentgatewayPolicies, func(in *taegis.TaegisPolicy) []policyTargetRefKey {
 		keys := make([]policyTargetRefKey, 0, len(in.Spec.TargetRefs))
 		for _, ref := range in.Spec.TargetRefs {
 			keys = append(keys, policyTargetRefKey{
@@ -184,13 +184,13 @@ func (m sectionMatcher) Match(sectionName *gwv1.SectionName) sectionMatchRank {
 	return sectionNoMatch
 }
 
-func bestMatchingBackendTLSAgentgatewayPolicy(
-	candidates []*agentgateway.AgentgatewayPolicy,
+func bestMatchingBackendTLSTaegisPolicy(
+	candidates []*taegis.TaegisPolicy,
 	group, kind, name string,
 	matcher sectionMatcher,
-) *agentgateway.AgentgatewayPolicy {
+) *taegis.TaegisPolicy {
 	var (
-		selected *agentgateway.AgentgatewayPolicy
+		selected *taegis.TaegisPolicy
 		bestRank sectionMatchRank
 	)
 	for _, candidate := range candidates {
@@ -232,7 +232,7 @@ func bestMatchingBackendTLSPolicy(
 }
 
 func bestMatchingPolicyTargetRank(
-	targetRefs []agentgateway.LocalPolicyTargetReferenceWithSectionName,
+	targetRefs []taegis.LocalPolicyTargetReferenceWithSectionName,
 	group, kind, name string,
 	matcher sectionMatcher,
 ) sectionMatchRank {

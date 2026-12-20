@@ -1,5 +1,5 @@
 [package]
-name = "agentgateway-fuzz"
+name = "taegis-fuzz"
 version = "0.0.0"
 publish = false
 edition = "2024"
@@ -11,7 +11,7 @@ cargo-fuzz = true
 members = ["."]
 
 [features]
-agw = ["dep:agentgateway", "dep:tokio"]
+agw = ["dep:taegis", "dep:tokio"]
 
 [patch.crates-io]
 schemars = { git = "https://github.com/howardjohn/schemars", rev = "f3e45a59786debf49e67d6bd6d8dcffc004d39ff" }
@@ -22,7 +22,7 @@ async-openai = { git = "https://github.com/howardjohn/async-openai", rev = "fd85
 yaml-serde-edit = { git = "https://github.com/howardjohn/yaml-serde-edit", rev = "683e137f6760f47bb0db3d124c211433a4819f54" }
 
 [dependencies]
-agentgateway = { path = "../crates/agentgateway", default-features = false, features = ["crypto-aws-lc"], optional = true }
+taegis = { path = "../crates/taegis", default-features = false, features = ["crypto-aws-lc"], optional = true }
 agent-llm = { path = "../crates/llm" }
 agent-celx = { path = "../crates/celx" }
 cel = { path = "../crates/cel-fork/cel" }

@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: defaults
   namespace: default
@@ -62,7 +62,7 @@ output:
                 status: 200
       key: backend/default/defaults:ai:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: defaults
         namespace: default
       target:
@@ -81,7 +81,7 @@ output:
             duration: 5s
       key: default/defaults:health:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: defaults
         namespace: default
       target:
@@ -90,8 +90,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: defaults
     namespace: default
@@ -114,4 +114,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

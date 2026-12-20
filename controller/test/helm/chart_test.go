@@ -134,12 +134,12 @@ func TestUnsafeAdminBindAddress(t *testing.T) {
 		{name: "default"},
 		{
 			name:    "IPv4 wildcard",
-			setArgs: []string{"--set-string", "controller.extraEnv.AGW_UNSAFE_ADMIN_BIND_ADDRESS=0.0.0.0"},
+			setArgs: []string{"--set-string", "controller.extraEnv.TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS=0.0.0.0"},
 			address: "0.0.0.0",
 		},
 		{
 			name:    "IPv6 wildcard",
-			setArgs: []string{"--set-string", "controller.extraEnv.AGW_UNSAFE_ADMIN_BIND_ADDRESS=::"},
+			setArgs: []string{"--set-string", "controller.extraEnv.TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS=::"},
 			address: "::",
 		},
 	} {
@@ -149,9 +149,9 @@ func TestUnsafeAdminBindAddress(t *testing.T) {
 			output, err := helmCommand(t, args...).CombinedOutput()
 			require.NoError(t, err, "%s", output)
 			if tc.address == "" {
-				require.NotContains(t, string(output), "AGW_UNSAFE_ADMIN_BIND_ADDRESS")
+				require.NotContains(t, string(output), "TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS")
 			} else {
-				require.Contains(t, string(output), "- name: AGW_UNSAFE_ADMIN_BIND_ADDRESS\n              value: \""+tc.address+"\"")
+				require.Contains(t, string(output), "- name: TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS\n              value: \""+tc.address+"\"")
 			}
 		})
 	}

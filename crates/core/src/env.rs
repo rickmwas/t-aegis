@@ -30,7 +30,7 @@ impl Env {
 		let gateway = read_or_default("GATEWAY", "");
 		let role = format!("{pod_namespace}~{gateway}");
 		let node_id = format!(
-			"agentgateway~{}~{pod_name}.{pod_namespace}~{pod_namespace}.svc.cluster.local",
+			"taegis~{}~{pod_name}.{pod_namespace}~{pod_namespace}.svc.cluster.local",
 			instance_ip.as_deref().unwrap_or(DEFAULT_INSTANCE_IP)
 		);
 

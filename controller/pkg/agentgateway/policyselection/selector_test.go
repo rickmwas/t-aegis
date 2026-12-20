@@ -7,7 +7,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 func TestSectionMatcher(t *testing.T) {
@@ -18,38 +18,38 @@ func TestSectionMatcher(t *testing.T) {
 	require.Equal(t, sectionNoMatch, matcher.Match(new(gwv1.SectionName("http"))))
 }
 
-func TestBestMatchingBackendTLSAgentgatewayPolicy(t *testing.T) {
-	older := &agentgateway.AgentgatewayPolicy{
+func TestBestMatchingBackendTLSTaegisPolicy(t *testing.T) {
+	older := &taegis.TaegisPolicy{
 		Name:              "older-whole",
 		Namespace:         "default",
 		CreationTimestamp: metav1.Unix(10, 0),
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 				Group: gwv1.Group(""),
 				Kind:  gwv1.Kind("Service"),
 				Name:  gwv1.ObjectName("oauth2"),
 			}},
-			Backend: &agentgateway.BackendFull{TLS: &agentgateway.BackendTLS{}},
+			Backend: &taegis.BackendFull{TLS: &taegis.BackendTLS{}},
 		},
 	}
-	newerExact := &agentgateway.AgentgatewayPolicy{
+	newerExact := &taegis.TaegisPolicy{
 		Name:              "newer-exact",
 		Namespace:         "default",
 		CreationTimestamp: metav1.Unix(20, 0),
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 				Group:       gwv1.Group(""),
 				Kind:        gwv1.Kind("Service"),
 				Name:        gwv1.ObjectName("oauth2"),
 				SectionName: new(gwv1.SectionName("https")),
 			}},
-			Backend: &agentgateway.BackendFull{TLS: &agentgateway.BackendTLS{}},
+			Backend: &taegis.BackendFull{TLS: &taegis.BackendTLS{}},
 		},
 	}
 	matcher := newSectionMatcher([]string{"https"})
 
-	selected := bestMatchingBackendTLSAgentgatewayPolicy(
-		[]*agentgateway.AgentgatewayPolicy{older, newerExact},
+	selected := bestMatchingBackendTLSTaegisPolicy(
+		[]*taegis.TaegisPolicy{older, newerExact},
 		"",
 		"Service",
 		"oauth2",
@@ -60,8 +60,8 @@ func TestBestMatchingBackendTLSAgentgatewayPolicy(t *testing.T) {
 	olderExact := older.DeepCopy()
 	olderExact.Name = "older-exact"
 	olderExact.Spec.TargetRefs[0].SectionName = new(gwv1.SectionName("https"))
-	selected = bestMatchingBackendTLSAgentgatewayPolicy(
-		[]*agentgateway.AgentgatewayPolicy{olderExact, newerExact},
+	selected = bestMatchingBackendTLSTaegisPolicy(
+		[]*taegis.TaegisPolicy{olderExact, newerExact},
 		"",
 		"Service",
 		"oauth2",

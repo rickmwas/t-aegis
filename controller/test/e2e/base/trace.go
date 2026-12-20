@@ -7,7 +7,7 @@ import (
 
 	"istio.io/istio/pkg/test"
 
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 func traceEnabled() bool {

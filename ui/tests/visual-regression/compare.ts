@@ -167,7 +167,7 @@ function runContainer(root: string, run: string, output: string, timings: Record
 		: [];
 	const nodeVersion = readFileSync(join(run, 'current/ui/.nvmrc'), 'utf8').trim();
 	const pkg = JSON.parse(readFileSync(join(run, 'current/ui/package.json'), 'utf8'));
-	const state = `agentgateway-ui-visual-${createHash('sha256')
+	const state = `taegis-ui-visual-${createHash('sha256')
 		.update(JSON.stringify([root, renderer, nodeVersion, pkg.packageManager]))
 		.digest('hex')
 		.slice(0, 16)}`;

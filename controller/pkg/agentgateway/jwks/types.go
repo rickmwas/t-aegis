@@ -9,7 +9,7 @@ import (
 
 	apiequality "k8s.io/apimachinery/pkg/api/equality"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 // DocumentKind is the type of a fetched remote document. The zero value is a JWKS, so documents

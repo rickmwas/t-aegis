@@ -20,7 +20,7 @@ import (
 	utilyaml "k8s.io/apimachinery/pkg/util/yaml"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var AllCRDs = []schema.GroupVersionResource{
@@ -46,13 +46,13 @@ var AllCRDs = []schema.GroupVersionResource{
 	gvr.WorkloadEntry,
 	gvr.AuthorizationPolicy,
 	// agentgateway api
-	wellknown.AgentgatewayBackendGVR,
-	wellknown.AgentgatewayParametersGVR,
-	wellknown.AgentgatewayPolicyGVR,
+	wellknown.TaegisBackendGVR,
+	wellknown.TaegisParametersGVR,
+	wellknown.TaegisPolicyGVR,
 }
 
 const (
-	AgwCRDPath = "install/helm/agentgateway-crds/files/crds"
+	AgwCRDPath = "install/helm/t-aegis-crds/files/crds"
 )
 
 // GetStructuralSchemasForAgentgatewayCRDChart returns a map of GroupVersionKind to Structural schemas

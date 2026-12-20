@@ -8,7 +8,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/annotations"
+	"github.com/rickmwas/t-aegis/controller/api/annotations"
 )
 
 func gw(annotation string, ports ...gwv1.PortNumber) *gwv1.Gateway {

@@ -19,8 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ExtMcp_CheckRequest_FullMethodName  = "/agentgateway.dev.ext_mcp.ExtMcp/CheckRequest"
-	ExtMcp_CheckResponse_FullMethodName = "/agentgateway.dev.ext_mcp.ExtMcp/CheckResponse"
+	ExtMcp_CheckRequest_FullMethodName  = "/taegis.ext_mcp.ExtMcp/CheckRequest"
+	ExtMcp_CheckResponse_FullMethodName = "/taegis.ext_mcp.ExtMcp/CheckResponse"
 )
 
 // ExtMcpClient is the client API for ExtMcp service.
@@ -150,7 +150,7 @@ func _ExtMcp_CheckResponse_Handler(srv interface{}, ctx context.Context, dec fun
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ExtMcp_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "agentgateway.dev.ext_mcp.ExtMcp",
+	ServiceName: "taegis.ext_mcp.ExtMcp",
 	HandlerType: (*ExtMcpServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

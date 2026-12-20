@@ -1,6 +1,6 @@
 package root
 
-import "github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/embedded"
+import "github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/embedded"
 
 // +kubebuilder:validation:AtLeastOneFieldSet
 type Wrapper struct {

@@ -10,7 +10,7 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
 )
 
 type recordingGrantChecker struct {

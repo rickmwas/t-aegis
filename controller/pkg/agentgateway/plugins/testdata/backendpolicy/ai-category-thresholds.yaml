@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ai-category-thresholds
   namespace: default
@@ -50,7 +50,7 @@ output:
                       secret: test-content-safety-key
       key: backend/default/ai-category-thresholds:ai:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: ai-category-thresholds
         namespace: default
       target:
@@ -59,8 +59,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: ai-category-thresholds
     namespace: default
@@ -83,4 +83,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

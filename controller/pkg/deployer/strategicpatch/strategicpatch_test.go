@@ -13,8 +13,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/utils/ptr"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
 )
 
 func TestOverlayApplier_ApplyOverlays_NilParams(t *testing.T) {
@@ -33,11 +33,11 @@ func TestOverlayApplier_ApplyOverlays_NilParams(t *testing.T) {
 }
 
 func TestOverlayApplier_ApplyOverlays_MetadataLabels(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Deployment: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Deployment: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{
 							"custom-label": "custom-value",
 						},
@@ -67,11 +67,11 @@ func TestOverlayApplier_ApplyOverlays_MetadataLabels(t *testing.T) {
 }
 
 func TestOverlayApplier_ApplyOverlays_MetadataAnnotations(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Service: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Service: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Annotations: map[string]string{
 							"custom-annotation": "custom-value",
 						},
@@ -114,10 +114,10 @@ func TestOverlayApplier_ApplyOverlays_DeploymentSpec(t *testing.T) {
 		}
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Deployment: &agentgateway.KubernetesResourceOverlay{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Deployment: &taegis.KubernetesResourceOverlay{
 					Spec: &apiextensionsv1.JSON{Raw: specPatch},
 				},
 			},
@@ -136,7 +136,7 @@ func TestOverlayApplier_ApplyOverlays_DeploymentSpec(t *testing.T) {
 					Containers: []corev1.Container{
 						{
 							Name:  "agent-gateway",
-							Image: "cr.agentgateway.dev/agentgateway:latest",
+							Image: "cr.taegis.dev/agentgateway:latest",
 						},
 					},
 				},
@@ -150,7 +150,7 @@ func TestOverlayApplier_ApplyOverlays_DeploymentSpec(t *testing.T) {
 
 	result := objs[0].(*appsv1.Deployment)
 	assert.Equal(t, int32(3), *result.Spec.Replicas)
-	assert.Equal(t, "cr.agentgateway.dev/agentgateway:latest", result.Spec.Template.Spec.Containers[0].Image)
+	assert.Equal(t, "cr.taegis.dev/agentgateway:latest", result.Spec.Template.Spec.Containers[0].Image)
 	assert.NotNil(t, result.Spec.Template.Spec.Containers[0].Resources.Limits)
 	assert.Equal(t, "512Mi", result.Spec.Template.Spec.Containers[0].Resources.Limits.Memory().String())
 }
@@ -161,10 +161,10 @@ func TestOverlayApplier_ApplyOverlays_RejectsUnboundedQuantity(t *testing.T) {
 		`{"template": {"spec": {"volumes": [{"name": "tmp", "emptyDir": {"SizeLimit": "1e2147483639"}}]}}}`,
 		`{"template": {"spec": {"initContainers": [{"name": "init", "resources": {"requests": {"memory": 1e300}}}]}}}`,
 	} {
-		params := &agentgateway.AgentgatewayParameters{
-			Spec: agentgateway.AgentgatewayParametersSpec{
-				AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-					Deployment: &agentgateway.KubernetesResourceOverlay{
+		params := &taegis.TaegisParameters{
+			Spec: taegis.TaegisParametersSpec{
+				TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+					Deployment: &taegis.KubernetesResourceOverlay{
 						Spec: &apiextensionsv1.JSON{Raw: []byte(specPatch)},
 					},
 				},
@@ -191,10 +191,10 @@ func TestOverlayApplier_ApplyOverlays_DaemonSetSpec(t *testing.T) {
 		}
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				DaemonSet: &agentgateway.KubernetesResourceOverlay{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				DaemonSet: &taegis.KubernetesResourceOverlay{
 					Spec: &apiextensionsv1.JSON{Raw: specPatch},
 				},
 			},
@@ -224,10 +224,10 @@ func TestOverlayApplier_ApplyOverlays_DaemonSetSpec(t *testing.T) {
 }
 
 func TestOverlayApplier_RejectsHPADaemonSetWorkload(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				HorizontalPodAutoscaler: &agentgateway.KubernetesResourceOverlay{},
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				HorizontalPodAutoscaler: &taegis.KubernetesResourceOverlay{},
 			},
 		},
 	}
@@ -258,10 +258,10 @@ func TestOverlayApplier_ApplyOverlays_DeleteContainerWithPatchDirective(t *testi
 		}
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Deployment: &agentgateway.KubernetesResourceOverlay{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Deployment: &taegis.KubernetesResourceOverlay{
 					Spec: &apiextensionsv1.JSON{Raw: specPatch},
 				},
 			},
@@ -279,7 +279,7 @@ func TestOverlayApplier_ApplyOverlays_DeleteContainerWithPatchDirective(t *testi
 					Containers: []corev1.Container{
 						{
 							Name:  "agent-gateway",
-							Image: "cr.agentgateway.dev/agentgateway:latest",
+							Image: "cr.taegis.dev/agentgateway:latest",
 						},
 						{
 							Name:  "sidecar",
@@ -305,10 +305,10 @@ func TestOverlayApplier_ApplyOverlays_ServiceSpec(t *testing.T) {
 		"type": "NodePort"
 	}`)
 
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Service: &agentgateway.KubernetesResourceOverlay{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Service: &taegis.KubernetesResourceOverlay{
 					Spec: &apiextensionsv1.JSON{Raw: specPatch},
 				},
 			},
@@ -334,21 +334,21 @@ func TestOverlayApplier_ApplyOverlays_ServiceSpec(t *testing.T) {
 }
 
 func TestOverlayApplier_ApplyOverlays_MultipleObjects(t *testing.T) {
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Deployment: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Deployment: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"app": "modified"},
 					},
 				},
-				Service: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+				Service: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"svc": "modified"},
 					},
 				},
-				ServiceAccount: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+				ServiceAccount: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{"sa": "modified"},
 					},
 				},
@@ -399,11 +399,11 @@ func TestOverlayApplier_ApplyOverlays_MultipleObjects(t *testing.T) {
 func TestLayeredOverlayApplier_MergesPodDisruptionBudgetOverlays(t *testing.T) {
 	classMinAvailable := []byte(`{"minAvailable": 1}`)
 	gatewayMinAvailable := []byte(`{"minAvailable": 2}`)
-	classParams := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				PodDisruptionBudget: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	classParams := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				PodDisruptionBudget: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{
 							"class-label": "class-value",
 							"shared":      "class",
@@ -414,11 +414,11 @@ func TestLayeredOverlayApplier_MergesPodDisruptionBudgetOverlays(t *testing.T) {
 			},
 		},
 	}
-	gatewayParams := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				PodDisruptionBudget: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	gatewayParams := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				PodDisruptionBudget: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{
 							"gateway-label": "gateway-value",
 							"shared":        "gateway",
@@ -447,11 +447,11 @@ func TestLayeredOverlayApplier_MergesPodDisruptionBudgetOverlays(t *testing.T) {
 func TestLayeredOverlayApplier_MergesHorizontalPodAutoscalerOverlays(t *testing.T) {
 	classSpec := []byte(`{"minReplicas": 2, "maxReplicas": 5}`)
 	gatewaySpec := []byte(`{"maxReplicas": 7}`)
-	classParams := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				HorizontalPodAutoscaler: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	classParams := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				HorizontalPodAutoscaler: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{
 							"class-label": "class-value",
 							"shared":      "class",
@@ -462,11 +462,11 @@ func TestLayeredOverlayApplier_MergesHorizontalPodAutoscalerOverlays(t *testing.
 			},
 		},
 	}
-	gatewayParams := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				HorizontalPodAutoscaler: &agentgateway.KubernetesResourceOverlay{
-					Metadata: &agentgateway.ObjectMetadata{
+	gatewayParams := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				HorizontalPodAutoscaler: &taegis.KubernetesResourceOverlay{
+					Metadata: &taegis.ObjectMetadata{
 						Labels: map[string]string{
 							"gateway-label": "gateway-value",
 							"shared":        "gateway",
@@ -504,13 +504,13 @@ func TestLayeredOverlayApplier_PodDisruptionBudgetUsesFinalWorkloadSelector(t *t
 			}
 		}
 	}`)
-	params := &agentgateway.AgentgatewayParameters{
-		Spec: agentgateway.AgentgatewayParametersSpec{
-			AgentgatewayParametersOverlays: agentgateway.AgentgatewayParametersOverlays{
-				Deployment: &agentgateway.KubernetesResourceOverlay{
+	params := &taegis.TaegisParameters{
+		Spec: taegis.TaegisParametersSpec{
+			TaegisParametersOverlays: taegis.TaegisParametersOverlays{
+				Deployment: &taegis.KubernetesResourceOverlay{
 					Spec: &apiextensionsv1.JSON{Raw: selectorPatch},
 				},
-				PodDisruptionBudget: &agentgateway.KubernetesResourceOverlay{},
+				PodDisruptionBudget: &taegis.KubernetesResourceOverlay{},
 			},
 		},
 	}
@@ -559,8 +559,8 @@ func TestCreatePodDisruptionBudget_InheritsDeploymentLabels(t *testing.T) {
 
 func TestPodDisruptionBudget_OverlayLabelsMergeOnTop(t *testing.T) {
 	dep := deploymentWithLabels(gatewayLabels)
-	overlay := &agentgateway.KubernetesResourceOverlay{
-		Metadata: &agentgateway.ObjectMetadata{
+	overlay := &taegis.KubernetesResourceOverlay{
+		Metadata: &taegis.ObjectMetadata{
 			Labels: map[string]string{"extra": "label"},
 		},
 	}
@@ -605,8 +605,8 @@ func TestCreateHorizontalPodAutoscaler_InheritsDeploymentLabels(t *testing.T) {
 
 func TestHorizontalPodAutoscaler_OverlayLabelsMergeOnTop(t *testing.T) {
 	dep := deploymentWithLabels(gatewayLabels)
-	overlay := &agentgateway.KubernetesResourceOverlay{
-		Metadata: &agentgateway.ObjectMetadata{
+	overlay := &taegis.KubernetesResourceOverlay{
+		Metadata: &taegis.ObjectMetadata{
 			Labels: map[string]string{"extra": "label"},
 		},
 	}
@@ -635,8 +635,8 @@ func TestCreateVerticalPodAutoscaler_InheritsDeploymentLabels(t *testing.T) {
 
 func TestVerticalPodAutoscaler_OverlayLabelsMergeOnTop(t *testing.T) {
 	dep := deploymentWithLabels(gatewayLabels)
-	overlay := &agentgateway.KubernetesResourceOverlay{
-		Metadata: &agentgateway.ObjectMetadata{
+	overlay := &taegis.KubernetesResourceOverlay{
+		Metadata: &taegis.ObjectMetadata{
 			Labels: map[string]string{"extra": "label"},
 		},
 	}
@@ -655,8 +655,8 @@ func TestVerticalPodAutoscaler_OverlayLabelsMergeOnTop(t *testing.T) {
 
 func TestCreatePodDisruptionBudget_ClonesDeploymentLabels(t *testing.T) {
 	dep := deploymentWithLabels(gatewayLabels)
-	overlay := &agentgateway.KubernetesResourceOverlay{
-		Metadata: &agentgateway.ObjectMetadata{
+	overlay := &taegis.KubernetesResourceOverlay{
+		Metadata: &taegis.ObjectMetadata{
 			Labels: map[string]string{"extra": "label"},
 		},
 	}

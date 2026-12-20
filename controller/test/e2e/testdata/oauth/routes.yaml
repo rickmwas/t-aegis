@@ -133,8 +133,8 @@ spec:
     - name: oauth-jwt-subject-backend
       port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: oauth-dummy-idp
   namespace: agentgateway-base
@@ -146,8 +146,8 @@ spec:
     host: dummy-idp.default
     port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: cross-app-access
   namespace: agentgateway-base
@@ -161,8 +161,8 @@ spec:
       crossAppAccess:
         identityProvider:
           backendRef:
-            group: agentgateway.dev
-            kind: AgentgatewayBackend
+            group: t-aegis.terraseptsolutions.com
+            kind: TaegisBackend
             name: oauth-dummy-idp
             port: 8443
           path: /token-exchange
@@ -171,8 +171,8 @@ spec:
             method: ClientSecretPost
         resourceAuthorizationServer:
           backendRef:
-            group: agentgateway.dev
-            kind: AgentgatewayBackend
+            group: t-aegis.terraseptsolutions.com
+            kind: TaegisBackend
             name: oauth-dummy-idp
             port: 8443
           path: /token-exchange
@@ -188,8 +188,8 @@ spec:
           inMemory:
             maxEntries: 0
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oauth-jwt-subject-auth
   namespace: agentgateway-base
@@ -202,18 +202,18 @@ spec:
     jwtAuthentication:
       mode: Strict
       providers:
-      - issuer: https://agentgateway.dev
+      - issuer: https://t-aegis.terraseptsolutions.com
         jwks:
           remote:
             jwksPath: org-one/keys
             backendRef:
-              group: agentgateway.dev
-              kind: AgentgatewayBackend
+              group: t-aegis.terraseptsolutions.com
+              kind: TaegisBackend
               name: oauth-dummy-idp
               port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oauth-jwt-subject
   namespace: agentgateway-base
@@ -226,8 +226,8 @@ spec:
     auth:
       oauthTokenExchange:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: oauth-dummy-idp
           port: 8443
         path: /token-exchange
@@ -243,8 +243,8 @@ spec:
           inMemory:
             maxEntries: 0
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oauth-token-exchange
   namespace: agentgateway-base
@@ -257,8 +257,8 @@ spec:
     auth:
       oauthTokenExchange:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: oauth-dummy-idp
           port: 8443
         path: /token-exchange
@@ -284,8 +284,8 @@ spec:
           inMemory:
             maxEntries: 0
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: invalid-oauth-token-exchange
   namespace: agentgateway-base
@@ -298,8 +298,8 @@ spec:
     auth:
       oauthTokenExchange:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: oauth-dummy-idp
           port: 8443
         path: /token-exchange
@@ -309,8 +309,8 @@ spec:
           inMemory:
             maxEntries: 0
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oauth-jwt-bearer
   namespace: agentgateway-base
@@ -323,8 +323,8 @@ spec:
     auth:
       oauthTokenExchange:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: oauth-dummy-idp
           port: 8443
         path: /token-exchange

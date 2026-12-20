@@ -11,12 +11,12 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 type resolvedTLS struct {
 	tlsConfig    *tls.Config
-	verification agentgateway.InsecureTLSMode
+	verification taegis.InsecureTLSMode
 	serverName   string
 	caBundleHash string
 	nextProtos   []string
@@ -27,7 +27,7 @@ func (r *defaultResolver) resolveTLS(
 	namespace, group, kind, name string,
 	agwSections []string,
 	backendTLSSections []string,
-	backendPolicies *agentgateway.BackendFull,
+	backendPolicies *taegis.BackendFull,
 ) (*resolvedTLS, error) {
 	if backendPolicies != nil && backendPolicies.TLS != nil {
 		return resolvedTLSFromBackendTLS(krtctx, r.cfgmaps, r.secrets, namespace, backendPolicies.TLS)
@@ -35,7 +35,7 @@ func (r *defaultResolver) resolveTLS(
 	if r.policySelector == nil {
 		return nil, nil
 	}
-	if agwPolicy := r.policySelector.BestMatchingBackendTLSAgentgatewayPolicy(krtctx, namespace, group, kind, name, agwSections); agwPolicy != nil {
+	if agwPolicy := r.policySelector.BestMatchingBackendTLSTaegisPolicy(krtctx, namespace, group, kind, name, agwSections); agwPolicy != nil {
 		return resolvedTLSFromBackendTLS(krtctx, r.cfgmaps, r.secrets, namespace, agwPolicy.Spec.Backend.TLS)
 	}
 	if backendTLSPolicy := r.policySelector.BestMatchingBackendTLSPolicy(krtctx, namespace, group, kind, name, backendTLSSections); backendTLSPolicy != nil {
@@ -80,7 +80,7 @@ func resolvedTLSFromBackendTLS(
 	cfgmaps krt.Collection[*corev1.ConfigMap],
 	secrets krt.Collection[*corev1.Secret],
 	namespace string,
-	btls *agentgateway.BackendTLS,
+	btls *taegis.BackendTLS,
 ) (*resolvedTLS, error) {
 	if btls == nil {
 		return nil, nil
@@ -107,9 +107,9 @@ func resolvedTLSFromBackendTLS(
 	}
 
 	switch resolved.verification {
-	case agentgateway.InsecureTLSModeAll:
+	case taegis.InsecureTLSModeAll:
 		resolved.tlsConfig.InsecureSkipVerify = true //nolint:gosec
-	case agentgateway.InsecureTLSModeHostname:
+	case taegis.InsecureTLSModeHostname:
 		resolved.tlsConfig.InsecureSkipVerify = true //nolint:gosec
 		resolved.tlsConfig.VerifyConnection = verifyPeerChainWithoutHostname(resolved.tlsConfig.RootCAs)
 	}
@@ -117,12 +117,12 @@ func resolvedTLSFromBackendTLS(
 	return resolved, nil
 }
 
-func verificationMode(mode *agentgateway.InsecureTLSMode) agentgateway.InsecureTLSMode {
+func verificationMode(mode *taegis.InsecureTLSMode) taegis.InsecureTLSMode {
 	switch ptr.OrDefault(mode, "") {
-	case agentgateway.InsecureTLSModeAll:
-		return agentgateway.InsecureTLSModeAll
-	case agentgateway.InsecureTLSModeHostname:
-		return agentgateway.InsecureTLSModeHostname
+	case taegis.InsecureTLSModeAll:
+		return taegis.InsecureTLSModeAll
+	case taegis.InsecureTLSModeHostname:
+		return taegis.InsecureTLSModeHostname
 	default:
 		return ""
 	}

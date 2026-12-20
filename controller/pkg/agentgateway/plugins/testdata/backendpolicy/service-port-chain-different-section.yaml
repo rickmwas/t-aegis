@@ -23,8 +23,8 @@ spec:
     - name: admin
       port: 9090
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: policy-be
   namespace: default
@@ -33,8 +33,8 @@ spec:
     host: policy.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: chain-source
   namespace: default
@@ -48,19 +48,19 @@ spec:
     tunnel:
       backendRef:
         name: policy-be
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: chain-target
   namespace: default
 spec:
   targetRefs:
-    - kind: AgentgatewayBackend
+    - kind: TaegisBackend
       name: policy-be
-      group: agentgateway.dev
+      group: t-aegis.terraseptsolutions.com
   backend:
     http:
       version: HTTP2
@@ -78,7 +78,7 @@ output:
             backend: default/policy-be
       key: default/chain-source:backend-tunnel:default/svc-a.default.svc.cluster.local/9090
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: chain-source
         namespace: default
       target:
@@ -96,7 +96,7 @@ output:
           version: HTTP2
       key: default/chain-target:backend-http:default/policy-be
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: chain-target
         namespace: default
       target:
@@ -104,8 +104,8 @@ output:
           name: policy-be
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: chain-source
     namespace: default
@@ -128,9 +128,9 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: chain-target
     namespace: default
@@ -153,4 +153,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

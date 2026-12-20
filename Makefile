@@ -1,6 +1,6 @@
 # Image configuration
 DOCKER_REGISTRY ?= ghcr.io
-DOCKER_REPO ?= t-aegis
+DOCKER_REPO ?= rickmwas
 IMAGE_NAME ?= t-aegis
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || jj log -r @ -T 'commit_id.shortest(12)' --no-graph 2>/dev/null || echo unknown)
 GIT_REVISION ?= $(shell git rev-parse HEAD 2>/dev/null || jj log -r @ -T 'commit_id' --no-graph 2>/dev/null || echo unknown)
@@ -133,7 +133,7 @@ gen: generate-apis generate-schema format
 
 .PHONY: refresh-model-catalog
 refresh-model-catalog:
-	go run ./controller/cmd/agctl catalog import --source models.dev,aws-bedrock-mantle,vertex-pricing,openai-pricing --exclude-providers openrouter --overlay ./catalog/model-catalog-overrides.yaml --out ./catalog/model-catalog.json --pretty
+	go run ./controller/cmd/taegisctl catalog import --source models.dev,aws-bedrock-mantle,vertex-pricing,openai-pricing --exclude-providers openrouter --overlay ./catalog/model-catalog-overrides.yaml --out ./catalog/model-catalog.json --pretty
 
 .PHONY: generate-schema
 generate-schema:

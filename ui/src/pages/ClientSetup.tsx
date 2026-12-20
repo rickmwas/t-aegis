@@ -181,7 +181,7 @@ export function ClientSetupPage() {
 			{dumpMode ? (
 				<StatusBanner state="info" title="This page configures the client only">
 					Nothing here is written to the gateway. It does not create or change Gateway, HTTPRoute,
-					AgentgatewayBackend, AgentgatewayPolicy or Secret resources.
+					TaegisBackend, TaegisPolicy or Secret resources.
 				</StatusBanner>
 			) : null}
 			{dumpMode && !dumpModelNames.length && !mode.isLoading ? (
@@ -484,7 +484,7 @@ function clientRecipes(args: {
 		.join('');
 	const openCodeApiKey = args.apiKey
 		? `,
-        "apiKey": "{env:AGENTGATEWAY_API_KEY}"`
+        "apiKey": "{env:TAEGIS_API_KEY}"`
 		: '';
 	const continueApiKey = args.apiKey
 		? `
@@ -493,13 +493,13 @@ function clientRecipes(args: {
 	const openCodeApiKeyExport = args.apiKey
 		? `
 
-export AGENTGATEWAY_API_KEY=${JSON.stringify(args.apiKey)}  # Alternatively, type /connect to enter your API key.`
+export TAEGIS_API_KEY=${JSON.stringify(args.apiKey)}  # Alternatively, type /connect to enter your API key.`
 		: '';
 	return [
 		{
 			id: 'curl',
 			title: 'curl',
-			description: 'Send a chat completion request to agentgateway with curl.',
+			description: 'Send a chat completion request to t-aegis with curl.',
 			icon: 'curl',
 			language: 'bash',
 			code: `curl ${JSON.stringify(completions)} ${continuation}
@@ -507,14 +507,14 @@ ${curlAuthorization}${curlMatchHeaders}  -H "Content-Type: application/json" ${c
   -d '{
     "model": "${args.model}",
     "messages": [
-      { "role": "user", "content": "Hello from agentgateway" }
+      { "role": "user", "content": "Hello from T-Aegis" }
     ]
   }'`
 		},
 		{
 			id: 'claude-code',
 			title: 'Claude Code',
-			description: 'Connect Claude Code to agentgateway using the Anthropic Messages API.',
+			description: 'Connect Claude Code to t-aegis using the Anthropic Messages API.',
 			icon: 'claude',
 			language: 'bash',
 			code: `export ANTHROPIC_AUTH_TOKEN=${JSON.stringify(requiredApiKey)}
@@ -525,7 +525,7 @@ claude --model ${JSON.stringify(args.model)}`
 		{
 			id: 'claude-desktop',
 			title: 'Claude Desktop',
-			description: 'Connect Claude Desktop to agentgateway using third-party inference settings.',
+			description: 'Connect Claude Desktop to t-aegis using third-party inference settings.',
 			icon: 'claude',
 			steps: [
 				<Fragment key="developer-mode">
@@ -551,7 +551,7 @@ API Key: ${requiredApiKey}`
 		{
 			id: 'codex',
 			title: 'Codex CLI',
-			description: 'Connect Codex CLI to agentgateway with a custom model provider.',
+			description: 'Connect Codex CLI to t-aegis with a custom model provider.',
 			icon: 'codex',
 			language: 'bash',
 			code: `export OPENAI_API_KEY=${JSON.stringify(requiredApiKey)}
@@ -568,7 +568,7 @@ codex --model "${args.model}" \\
 		{
 			id: 'opencode',
 			title: 'OpenCode',
-			description: 'Connect OpenCode to agentgateway.',
+			description: 'Connect OpenCode to t-aegis.',
 			icon: 'opencode',
 			steps: [
 				<Fragment key="create-config">
@@ -583,11 +583,11 @@ codex --model "${args.model}" \\
 cat > opencode.json <<'EOF'
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "agentgateway/${args.model}",
+  "model": "t-aegis/${args.model}",
   "provider": {
-    "agentgateway": {
+    "t-aegis": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Agentgateway",
+      "name": "T-Aegis",
       "options": {
         "baseURL": "${v1}"${openCodeApiKey}
       },
@@ -606,23 +606,23 @@ opencode`
 		{
 			id: 'pi',
 			title: 'Pi',
-			description: 'Connect Pi to agentgateway using the Responses API.',
+			description: 'Connect Pi to t-aegis using the Responses API.',
 			icon: 'pi',
 			steps: [
 				<Fragment key="add-config">
 					Add this configuration to <code>~/.pi/agent/models.json</code>. If the file exists, merge
-					the <code>agentgateway</code> entry into its <code>providers</code> object.
+					the <code>t-aegis</code> entry into its <code>providers</code> object.
 				</Fragment>,
 				<Fragment key="select-model">
 					Start <code>pi</code>, then use <code>/model</code> to select <code>{args.model}</code>{' '}
-					under <code>agentgateway</code>.
+					under <code>t-aegis</code>.
 				</Fragment>
 			],
 			language: 'json',
 			code: JSON.stringify(
 				{
 					providers: {
-						agentgateway: {
+						't-aegis': {
 							baseUrl: v1,
 							api: 'openai-responses',
 							apiKey: requiredApiKey,
@@ -637,7 +637,7 @@ opencode`
 		{
 			id: 'goose',
 			title: 'Goose',
-			description: 'Connect Goose to agentgateway using its OpenAI provider.',
+			description: 'Connect Goose to t-aegis using its OpenAI provider.',
 			icon: 'goose',
 			steps: [
 				<Fragment key="configure">
@@ -665,7 +665,7 @@ goose session`
 		{
 			id: 'cursor',
 			title: 'Cursor',
-			description: 'Connect Cursor to agentgateway using the OpenAI base URL override.',
+			description: 'Connect Cursor to t-aegis using the OpenAI base URL override.',
 			icon: 'cursor',
 			steps: [
 				<Fragment key="open-settings">
@@ -687,7 +687,7 @@ Custom model: ${args.model}`
 		{
 			id: 'github-copilot',
 			title: 'GitHub Copilot',
-			description: 'Connect VS Code Copilot Business or Enterprise to agentgateway.',
+			description: 'Connect VS Code Copilot Business or Enterprise to t-aegis.',
 			icon: 'copilot',
 			steps: [
 				<Fragment key="open-settings">
@@ -708,7 +708,7 @@ Custom model: ${args.model}`
 		{
 			id: 'continue',
 			title: 'Continue',
-			description: 'Connect Continue to agentgateway using an OpenAI-compatible model.',
+			description: 'Connect Continue to t-aegis using an OpenAI-compatible model.',
 			icon: 'continue',
 			steps: [
 				<Fragment key="add-config">
@@ -716,15 +716,15 @@ Custom model: ${args.model}`
 					the model to its <code>models</code> list.
 				</Fragment>,
 				<Fragment key="select-model">
-					Save the file, then select <strong>agentgateway</strong> in the Continue model selector.
+					Save the file, then select <strong>t-aegis</strong> in the Continue model selector.
 				</Fragment>
 			],
 			language: 'text',
-			code: `name: agentgateway
+			code: `name: t-aegis
 version: 0.0.1
 schema: v1
 models:
-  - name: agentgateway
+  - name: t-aegis
     provider: openai
     model: ${JSON.stringify(args.model)}
     apiBase: ${JSON.stringify(v1)}${continueApiKey}`
@@ -732,7 +732,7 @@ models:
 		{
 			id: 'devin-desktop',
 			title: 'Devin Desktop',
-			description: 'Connect the Claude Agent in Devin Desktop (formerly Windsurf) to agentgateway.',
+			description: 'Connect the Claude Agent in Devin Desktop (formerly Windsurf) to t-aegis.',
 			icon: 'windsurf',
 			steps: [
 				<Fragment key="open-settings">
@@ -763,7 +763,7 @@ models:
 		{
 			id: 'openai-js',
 			title: 'OpenAI JavaScript SDK',
-			description: 'Call agentgateway using the OpenAI JavaScript SDK.',
+			description: 'Call t-aegis using the OpenAI JavaScript SDK.',
 			icon: 'codex',
 			provider: 'openai',
 			language: 'ts',
@@ -776,7 +776,7 @@ const client = new OpenAI({
 
 const response = await client.chat.completions.create({
   model: "${args.model}",
-  messages: [{ role: "user", content: "Hello from agentgateway" }],
+  messages: [{ role: "user", content: "Hello from T-Aegis" }],
 });
 
 console.log(response.choices[0]?.message?.content);`
@@ -784,7 +784,7 @@ console.log(response.choices[0]?.message?.content);`
 		{
 			id: 'openai-python',
 			title: 'OpenAI Python SDK',
-			description: 'Call agentgateway using the OpenAI Python SDK.',
+			description: 'Call t-aegis using the OpenAI Python SDK.',
 			icon: 'codex',
 			provider: 'openai',
 			language: 'python',
@@ -797,7 +797,7 @@ client = OpenAI(
 
 response = client.chat.completions.create(
     model="${args.model}",
-    messages=[{"role": "user", "content": "Hello from agentgateway"}],
+    messages=[{"role": "user", "content": "Hello from T-Aegis"}],
 )
 
 print(response.choices[0].message.content)`

@@ -30,12 +30,12 @@ spec:
         type: PathPrefix
         value: /tenant1
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayModel
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisModel
       name: "*"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: gpt-5-mini
   namespace: default
@@ -46,8 +46,8 @@ spec:
     name: tenant1
   provider: OpenAI
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: tenant1-auth
   namespace: default
@@ -140,7 +140,7 @@ output:
     policy:
       key: traffic/default/tenant1-auth:basicauth:default/tenant1/models
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: tenant1-auth
         namespace: default
       target:
@@ -174,8 +174,8 @@ output:
       - urlRewrite:
           prefix: ""
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayModel
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisModel
   metadata:
     name: gpt-5-mini
     namespace: default
@@ -184,7 +184,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: Successfully accepted AgentgatewayModel
+        message: Successfully accepted TaegisModel
         reason: Accepted
         status: "True"
         type: Accepted
@@ -193,7 +193,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: HTTPRoute
@@ -264,7 +264,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

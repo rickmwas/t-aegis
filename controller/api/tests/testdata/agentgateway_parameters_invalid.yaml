@@ -1,6 +1,6 @@
 _err: "unknown fields"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: spiffe-removed-federation-switch
 spec:
@@ -9,8 +9,8 @@ spec:
     allowAdditionalTrustDomains: true
 ---
 _err: "min' value must be less than or equal to the 'max"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: shutdown-min-gt-max
 spec:
@@ -19,21 +19,21 @@ spec:
     max: 60
 ---
 # min and max are required, which avoids the more confusing error
-# "AgentgatewayParameters/shutdown-min-gt-max/: spec.shutdown: Invalid value:
+# "TaegisParameters/shutdown-min-gt-max/: spec.shutdown: Invalid value:
 # \"object\": no such key: min evaluating rule: The 'min' value
 # must be less than or equal to the 'max' value."
-_err: "AgentgatewayParameters/shutdown-min-gt-max/: spec.shutdown.min: Required value"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+_err: "TaegisParameters/shutdown-min-gt-max/: spec.shutdown.min: Required value"
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: shutdown-min-gt-max
 spec:
   shutdown:
     max: 60
 ---
-_err: "AgentgatewayParameters/shutdown-min-gt-max/: spec.shutdown.max: Required value"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+_err: "TaegisParameters/shutdown-min-gt-max/: spec.shutdown.max: Required value"
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: shutdown-min-gt-max
 spec:
@@ -41,8 +41,8 @@ spec:
     min: 0
 ---
 _err: "Unsupported value"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: logging-format-invalid
 spec:
@@ -50,8 +50,8 @@ spec:
     format: Unknown
 ---
 _err: "Unsupported value"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: workload-kind-invalid
 spec:
@@ -59,8 +59,8 @@ spec:
     kind: StatefulSet
 ---
 _err: "deployment overlays are only valid when workload.kind is Deployment or unset"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: daemonset-with-deployment-overlay
 spec:
@@ -71,8 +71,8 @@ spec:
       replicas: 3
 ---
 _err: "daemonSet overlays are only valid when workload.kind is DaemonSet"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: deployment-with-daemonset-overlay
 spec:
@@ -82,8 +82,8 @@ spec:
         type: RollingUpdate
 ---
 _err: "horizontalPodAutoscaler is not valid when workload.kind is DaemonSet"
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: daemonset-with-hpa-overlay
 spec:
@@ -95,8 +95,8 @@ spec:
       maxReplicas: 3
 ---
 _err: spec.resources.limits.cpu in body should match
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: resources-unparseable-quantity
 spec:

@@ -11,10 +11,10 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/policyselection"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/policyselection"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
 )
 
 const testTrustBundleName = "example.com:ca:primary-bundle"
@@ -102,7 +102,7 @@ func TestResolveClusterTrustBundleWithoutAPI(t *testing.T) {
 		ConfigMaps:     ctx.Collections.ConfigMaps,
 		Secrets:        ctx.Collections.Secrets,
 		Services:       ctx.Collections.Services,
-		PolicySelector: policyselection.NewSelector(ctx.Collections.AgentgatewayPolicies, ctx.Collections.BackendTLSPolicies),
+		PolicySelector: policyselection.NewSelector(ctx.Collections.TaegisPolicies, ctx.Collections.BackendTLSPolicies),
 	})
 
 	_, err := resolver.Resolve(ctx.Krt, remotehttp.ResolveInput{
@@ -124,7 +124,7 @@ func TestResolveClusterTrustBundleCAReactsToRotation(t *testing.T) {
 	bundles := krt.NewMutableCollection(nil, []*certificatesv1.ClusterTrustBundle{bundle}, krt.WithStop(stop))
 	configMaps := krt.NewStaticCollection[*corev1.ConfigMap](nil, nil, krt.WithStop(stop))
 	secrets := krt.NewStaticCollection[*corev1.Secret](nil, nil, krt.WithStop(stop))
-	agwPolicies := krt.NewStaticCollection[*agentgateway.AgentgatewayPolicy](nil, nil, krt.WithStop(stop))
+	agwPolicies := krt.NewStaticCollection[*taegis.TaegisPolicy](nil, nil, krt.WithStop(stop))
 	backendTLSPolicies := krt.NewStaticCollection(nil, []*gwv1.BackendTLSPolicy{
 		testBackendTLSPolicy(namespace, gwv1.LocalObjectReference{Group: "certificates.k8s.io", Kind: "ClusterTrustBundle", Name: testTrustBundleName}),
 	}, krt.WithStop(stop))

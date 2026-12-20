@@ -8,9 +8,9 @@ import (
 
 	istioassert "istio.io/istio/pkg/test/util/assert"
 
-	e2e "github.com/agentgateway/agentgateway/controller/test/e2e"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	e2e "github.com/rickmwas/t-aegis/controller/test/e2e"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 const (
@@ -18,7 +18,7 @@ const (
 	podSecurityGatewayName = "restricted-gateway"
 
 	restrictedControllerNamespace = "agentgateway-restricted"
-	restrictedControllerName      = "test.agentgateway.dev/restricted"
+	restrictedControllerName      = "test.t-aegis.terraseptsolutions.com/restricted"
 	restrictedGatewayClass        = "agentgateway-restricted"
 )
 

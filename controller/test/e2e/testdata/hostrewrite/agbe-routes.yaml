@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: hostrewrite-static-backend
   namespace: agentgateway-base
@@ -20,8 +20,8 @@ spec:
     - "agbe-default.hostrewrite.test"
   rules:
     - backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: hostrewrite-static-backend
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -36,12 +36,12 @@ spec:
     - "agbe-none.hostrewrite.test"
   rules:
     - backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: hostrewrite-static-backend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: hostrewrite-agbe-none
   namespace: agentgateway-base
@@ -66,12 +66,12 @@ spec:
     - "agbe-auto.hostrewrite.test"
   rules:
     - backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: hostrewrite-static-backend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: hostrewrite-agbe-auto
   namespace: agentgateway-base

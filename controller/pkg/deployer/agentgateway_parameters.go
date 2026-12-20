@@ -20,13 +20,13 @@ import (
 	"k8s.io/client-go/tools/cache"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwplugins "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer/strategicpatch"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/collections"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwplugins "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer/strategicpatch"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/collections"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 const (
@@ -39,14 +39,14 @@ var defaultResourceRequests = corev1.ResourceList{
 	corev1.ResourceMemory: resource.MustParse("128Mi"),
 }
 
-// AgentgatewayParametersApplier applies AgentgatewayParameters configurations and overlays.
-type AgentgatewayParametersApplier struct {
-	params *agentgateway.AgentgatewayParameters
+// TaegisParametersApplier applies TaegisParameters configurations and overlays.
+type TaegisParametersApplier struct {
+	params *taegis.TaegisParameters
 }
 
-// NewAgentgatewayParametersApplier creates a new applier from the resolved parameters.
-func NewAgentgatewayParametersApplier(params *agentgateway.AgentgatewayParameters) *AgentgatewayParametersApplier {
-	return &AgentgatewayParametersApplier{params: params}
+// NewTaegisParametersApplier creates a new applier from the resolved parameters.
+func NewTaegisParametersApplier(params *taegis.TaegisParameters) *TaegisParametersApplier {
+	return &TaegisParametersApplier{params: params}
 }
 
 func setIfNonNil[T any](dst **T, src *T) {
@@ -88,7 +88,7 @@ func ResolveIstioIntegration(gtw *AgentgatewayHelmGateway, cols *agwplugins.AgwC
 		return
 	}
 	if gtw.Istio == nil {
-		gtw.Istio = &agentgateway.IstioSpec{}
+		gtw.Istio = &taegis.IstioSpec{}
 	}
 	setIfNonZero(&gtw.Istio.ClusterId, cols.IstioClusterId)
 	setIfNonZero(&gtw.Istio.Network, cols.IstioNetwork)
@@ -128,31 +128,31 @@ func ResolveSpiffeIntegration(gtw *AgentgatewayHelmGateway) {
 	}
 }
 
-// ApplyToHelmValues applies the AgentgatewayParameters configs to the helm
+// ApplyToHelmValues applies the TaegisParameters configs to the helm
 // values.  This is called before rendering the helm chart. (We render a helm
 // chart, but we do not use helm beyond that point.)
-func (a *AgentgatewayParametersApplier) ApplyToHelmValues(vals *HelmConfig) {
+func (a *TaegisParametersApplier) ApplyToHelmValues(vals *HelmConfig) {
 	if a.params == nil || vals == nil || vals.Agentgateway == nil {
 		return
 	}
 
-	// Deep copy to avoid mutating the cached AgentgatewayParameters object.
+	// Deep copy to avoid mutating the cached TaegisParameters object.
 	// Without this, the first Apply (GatewayClass) can alias configs.Resources
 	// into res, and the second Apply (Gateway) would mutate the cached
 	// GatewayClass object when merging maps in-place.
-	configs := *a.params.Spec.AgentgatewayParametersConfigs.DeepCopy()
-	res := vals.Agentgateway.AgentgatewayParametersConfigs
+	configs := *a.params.Spec.TaegisParametersConfigs.DeepCopy()
+	res := vals.Agentgateway.TaegisParametersConfigs
 
 	// Do a manual merge of the fields.
 	if configs.Workload != nil {
 		if res.Workload == nil {
-			res.Workload = &agentgateway.AgentgatewayParametersWorkload{}
+			res.Workload = &taegis.TaegisParametersWorkload{}
 		}
 		setIfNonZero(&res.Workload.Kind, configs.Workload.Kind)
 	}
 	if configs.Image != nil {
 		if res.Image == nil {
-			res.Image = &agentgateway.Image{}
+			res.Image = &taegis.Image{}
 		}
 		setIfNonNil(&res.Image.Tag, configs.Image.Tag)
 		setIfNonNil(&res.Image.Registry, configs.Image.Registry)
@@ -168,7 +168,7 @@ func (a *AgentgatewayParametersApplier) ApplyToHelmValues(vals *HelmConfig) {
 	// when Gateway AGWP only sets some fields (e.g., GWC sets caAddress, GW sets trustDomain).
 	if configs.Istio != nil {
 		if res.Istio == nil {
-			res.Istio = &agentgateway.IstioSpec{}
+			res.Istio = &taegis.IstioSpec{}
 		}
 		setIfNonNil(&res.Istio.Enabled, configs.Istio.Enabled)
 		setIfNonZero(&res.Istio.CaAddress, configs.Istio.CaAddress)
@@ -186,7 +186,7 @@ func (a *AgentgatewayParametersApplier) ApplyToHelmValues(vals *HelmConfig) {
 	// This ensures explicit env vars override logging.level if both specify RUST_LOG.
 	if configs.Logging != nil {
 		if res.Logging == nil {
-			res.Logging = &agentgateway.AgentgatewayParametersLogging{}
+			res.Logging = &taegis.TaegisParametersLogging{}
 		}
 		setIfNonZero(&res.Logging.Level, configs.Logging.Level)
 		setIfNonZero(&res.Logging.Format, configs.Logging.Format)
@@ -195,7 +195,7 @@ func (a *AgentgatewayParametersApplier) ApplyToHelmValues(vals *HelmConfig) {
 	// Apply explicit environment variables last so they can override logging.level.
 	res.Env = mergeEnvVars(res.Env, configs.Env)
 
-	vals.Agentgateway.AgentgatewayParametersConfigs = res
+	vals.Agentgateway.TaegisParametersConfigs = res
 }
 
 // mergeEnvVars merges two slices of environment variables.
@@ -250,7 +250,7 @@ func UsesManagedSessionKey(envs []corev1.EnvVar) bool {
 // This is called after rendering the helm chart.
 // It returns the (potentially modified) slice of objects, as new objects may be added
 // (e.g., PodDisruptionBudget, HorizontalPodAutoscaler).
-func (a *AgentgatewayParametersApplier) ApplyOverlaysToObjects(objs []common.KubeObject) ([]common.KubeObject, error) {
+func (a *TaegisParametersApplier) ApplyOverlaysToObjects(objs []common.KubeObject) ([]common.KubeObject, error) {
 	if a.params == nil {
 		return objs, nil
 	}
@@ -259,7 +259,7 @@ func (a *AgentgatewayParametersApplier) ApplyOverlaysToObjects(objs []common.Kub
 }
 
 type agentgatewayParametersHelmValuesGenerator struct {
-	agwParamClient kclient.Client[*agentgateway.AgentgatewayParameters]
+	agwParamClient kclient.Client[*taegis.TaegisParameters]
 	gwClassClient  kclient.Client[*gwv1.GatewayClass]
 	secretClient   kclient.Client[*corev1.Secret]
 	inputs         *Inputs
@@ -267,14 +267,14 @@ type agentgatewayParametersHelmValuesGenerator struct {
 	oidcCookieKeys *SessionKeys
 }
 
-func newAgentgatewayParametersHelmValuesGenerator(cli apiclient.Client, inputs *Inputs) *agentgatewayParametersHelmValuesGenerator {
+func newTaegisParametersHelmValuesGenerator(cli apiclient.Client, inputs *Inputs) *agentgatewayParametersHelmValuesGenerator {
 	filter := kclient.Filter{ObjectFilter: cli.ObjectFilter()}
 	secretClient := kclient.NewFiltered[*corev1.Secret](cli, kclient.Filter{
 		FieldSelector: apiclient.SecretsFieldSelector,
 		ObjectFilter:  cli.ObjectFilter(),
 	})
 	return &agentgatewayParametersHelmValuesGenerator{
-		agwParamClient: kclient.NewFilteredDelayed[*agentgateway.AgentgatewayParameters](cli, wellknown.AgentgatewayParametersGVR, filter),
+		agwParamClient: kclient.NewFilteredDelayed[*taegis.TaegisParameters](cli, wellknown.TaegisParametersGVR, filter),
 		gwClassClient:  kclient.NewFilteredDelayed[*gwv1.GatewayClass](cli, wellknown.GatewayClassGVR, filter),
 		secretClient:   secretClient,
 		inputs:         inputs,
@@ -283,7 +283,7 @@ func newAgentgatewayParametersHelmValuesGenerator(cli apiclient.Client, inputs *
 	}
 }
 
-// GetValues returns helm values derived from AgentgatewayParameters.
+// GetValues returns helm values derived from TaegisParameters.
 func (g *agentgatewayParametersHelmValuesGenerator) GetValues(ctx context.Context, obj common.KubeObject) (map[string]any, error) {
 	gw, ok := obj.(*gwv1.Gateway)
 	if !ok {
@@ -306,15 +306,15 @@ func (g *agentgatewayParametersHelmValuesGenerator) GetValues(ctx context.Contex
 	// Apply AGWP Configs in order: GatewayClass first, then Gateway on top.
 	// This allows Gateway-level configs to override GatewayClass-level configs.
 	if resolved.gatewayClassAGWP != nil {
-		applier := NewAgentgatewayParametersApplier(resolved.gatewayClassAGWP)
+		applier := NewTaegisParametersApplier(resolved.gatewayClassAGWP)
 		applier.ApplyToHelmValues(vals)
 	}
 	if resolved.gatewayAGWP != nil {
-		applier := NewAgentgatewayParametersApplier(resolved.gatewayAGWP)
+		applier := NewTaegisParametersApplier(resolved.gatewayAGWP)
 		applier.ApplyToHelmValues(vals)
 	}
 	// ModelCatalog ConfigMap sources are deployment-relative: they resolve from the
-	// Gateway's namespace, not the AgentgatewayParameters' namespace. Apply only from
+	// Gateway's namespace, not the TaegisParameters' namespace. Apply only from
 	// the Gateway-level AGWP so the reference is always unambiguous.
 	if resolved.gatewayAGWP != nil && resolved.gatewayAGWP.Spec.ModelCatalog != nil {
 		vals.Agentgateway.ModelCatalog = resolved.gatewayAGWP.Spec.ModelCatalog.DeepCopy()
@@ -353,18 +353,18 @@ func (g *agentgatewayParametersHelmValuesGenerator) GetValues(ctx context.Contex
 }
 
 // resolvedParameters holds the resolved parameters for a Gateway, supporting
-// both GatewayClass-level and Gateway-level AgentgatewayParameters.
+// both GatewayClass-level and Gateway-level TaegisParameters.
 type resolvedParameters struct {
-	// gatewayClassAGWP is the AgentgatewayParameters from the GatewayClass (if any).
-	gatewayClassAGWP *agentgateway.AgentgatewayParameters
-	// gatewayAGWP is the AgentgatewayParameters from the Gateway (if any).
-	gatewayAGWP *agentgateway.AgentgatewayParameters
+	// gatewayClassAGWP is the TaegisParameters from the GatewayClass (if any).
+	gatewayClassAGWP *taegis.TaegisParameters
+	// gatewayAGWP is the TaegisParameters from the Gateway (if any).
+	gatewayAGWP *taegis.TaegisParameters
 }
 
-// parametersLayer identifies an AgentgatewayParameters object in precedence order.
+// parametersLayer identifies an TaegisParameters object in precedence order.
 type parametersLayer struct {
 	source string
-	params *agentgateway.AgentgatewayParameters
+	params *taegis.TaegisParameters
 }
 
 func (r *resolvedParameters) layers() []parametersLayer {
@@ -378,8 +378,8 @@ func (r *resolvedParameters) layers() []parametersLayer {
 	}
 }
 
-func (r *resolvedParameters) resolveWorkloadKind() (agentgateway.AgentgatewayParametersWorkloadKind, error) {
-	resolved := agentgateway.AgentgatewayParametersWorkloadDeployment
+func (r *resolvedParameters) resolveWorkloadKind() (taegis.TaegisParametersWorkloadKind, error) {
+	resolved := taegis.TaegisParametersWorkloadDeployment
 
 	for _, layer := range r.layers() {
 		params := layer.params
@@ -389,8 +389,8 @@ func (r *resolvedParameters) resolveWorkloadKind() (agentgateway.AgentgatewayPar
 		resolved = params.Spec.Workload.Kind
 	}
 
-	if resolved != agentgateway.AgentgatewayParametersWorkloadDeployment &&
-		resolved != agentgateway.AgentgatewayParametersWorkloadDaemonSet {
+	if resolved != taegis.TaegisParametersWorkloadDeployment &&
+		resolved != taegis.TaegisParametersWorkloadDaemonSet {
 		return "", fmt.Errorf("unsupported workload kind %q", resolved)
 	}
 
@@ -408,13 +408,13 @@ func (r *resolvedParameters) validateWorkloadOverlays() error {
 			continue
 		}
 
-		overlays := layer.params.Spec.AgentgatewayParametersOverlays
+		overlays := layer.params.Spec.TaegisParametersOverlays
 		switch finalKind {
-		case agentgateway.AgentgatewayParametersWorkloadDeployment:
+		case taegis.TaegisParametersWorkloadDeployment:
 			if overlays.DaemonSet != nil {
 				return incompatibleWorkloadOverlayError(layer, "daemonSet", finalKind)
 			}
-		case agentgateway.AgentgatewayParametersWorkloadDaemonSet:
+		case taegis.TaegisParametersWorkloadDaemonSet:
 			if overlays.Deployment != nil {
 				return incompatibleWorkloadOverlayError(layer, "deployment", finalKind)
 			}
@@ -430,10 +430,10 @@ func (r *resolvedParameters) validateWorkloadOverlays() error {
 func incompatibleWorkloadOverlayError(
 	layer parametersLayer,
 	overlayName string,
-	finalKind agentgateway.AgentgatewayParametersWorkloadKind,
+	finalKind taegis.TaegisParametersWorkloadKind,
 ) error {
 	return fmt.Errorf(
-		"referenced %s AgentgatewayParameters %s/%s has incompatible %s overlay for final workload kind %s",
+		"referenced %s TaegisParameters %s/%s has incompatible %s overlay for final workload kind %s",
 		layer.source,
 		layer.params.GetNamespace(),
 		layer.params.GetName(),
@@ -442,7 +442,7 @@ func incompatibleWorkloadOverlayError(
 	)
 }
 
-// resolveParameters resolves the AgentgatewayParameters for the Gateway.
+// resolveParameters resolves the TaegisParameters for the Gateway.
 // It returns both GatewayClass-level and Gateway-level
 // separately to support ordered overlay merging (GatewayClass first, then Gateway).
 func (g *agentgatewayParametersHelmValuesGenerator) resolveParameters(gw *gwv1.Gateway) (*resolvedParameters, error) {
@@ -453,20 +453,20 @@ func (g *agentgatewayParametersHelmValuesGenerator) resolveParameters(gw *gwv1.G
 	if gwc != nil && gwc.Spec.ParametersRef != nil {
 		ref := gwc.Spec.ParametersRef
 
-		// Check for AgentgatewayParameters on GatewayClass
-		if ref.Group == agentgateway.GroupName && string(ref.Kind) == wellknown.AgentgatewayParametersGVK.Kind {
+		// Check for TaegisParameters on GatewayClass
+		if ref.Group == taegis.GroupName && string(ref.Kind) == wellknown.TaegisParametersGVK.Kind {
 			agwpNamespace := ""
 			if ref.Namespace != nil {
 				agwpNamespace = string(*ref.Namespace)
 			}
 			agwp := g.agwParamClient.Get(ref.Name, agwpNamespace)
 			if agwp == nil {
-				return nil, fmt.Errorf("for GatewayClass %s, AgentgatewayParameters %s/%s not found",
+				return nil, fmt.Errorf("for GatewayClass %s, TaegisParameters %s/%s not found",
 					gwc.GetName(), agwpNamespace, ref.Name)
 			}
 			result.gatewayClassAGWP = agwp
 		} else {
-			return nil, fmt.Errorf("the GatewayClass %s references parameters of a type other than AgentgatewayParameters: %s",
+			return nil, fmt.Errorf("the GatewayClass %s references parameters of a type other than TaegisParameters: %s",
 				gwc.GetName(), ref.Name)
 		}
 	}
@@ -475,17 +475,17 @@ func (g *agentgatewayParametersHelmValuesGenerator) resolveParameters(gw *gwv1.G
 	if gw.Spec.Infrastructure != nil && gw.Spec.Infrastructure.ParametersRef != nil {
 		ref := gw.Spec.Infrastructure.ParametersRef
 
-		if ref.Group == agentgateway.GroupName && ref.Kind == gwv1.Kind(wellknown.AgentgatewayParametersGVK.Kind) {
+		if ref.Group == taegis.GroupName && ref.Kind == gwv1.Kind(wellknown.TaegisParametersGVK.Kind) {
 			agwp := g.agwParamClient.Get(ref.Name, gw.GetNamespace())
 			if agwp == nil {
-				return nil, fmt.Errorf("AgentgatewayParameters %s/%s not found for Gateway %s/%s",
+				return nil, fmt.Errorf("TaegisParameters %s/%s not found for Gateway %s/%s",
 					gw.GetNamespace(), ref.Name, gw.GetNamespace(), gw.GetName())
 			}
 			result.gatewayAGWP = agwp
 			return result, nil
 		}
 
-		return nil, fmt.Errorf("infrastructure.parametersRef on Gateway %s/%s references unsupported type: group=%s kind=%s; use AgentgatewayParameters instead",
+		return nil, fmt.Errorf("infrastructure.parametersRef on Gateway %s/%s references unsupported type: group=%s kind=%s; use TaegisParameters instead",
 			gw.GetNamespace(), gw.GetName(), ref.Group, ref.Kind)
 	}
 
@@ -527,7 +527,7 @@ func (g *agentgatewayParametersHelmValuesGenerator) GetCacheSyncHandlers() []cac
 }
 
 // GetResolvedParametersForGateway returns both the GatewayClass-level and Gateway-level
-// AgentgatewayParameters for the given Gateway. This allows callers to apply overlays
+// TaegisParameters for the given Gateway. This allows callers to apply overlays
 // in order (GatewayClass first, then Gateway).
 func (g *agentgatewayParametersHelmValuesGenerator) GetResolvedParametersForGateway(gw *gwv1.Gateway) (*resolvedParameters, error) {
 	return g.resolveParameters(gw)
@@ -581,7 +581,7 @@ func (g *agentgatewayParametersHelmValuesGenerator) getDefaultAgentgatewayHelmVa
 		gtw.GatewayLabels = translateInfraMeta(i.Labels)
 	}
 
-	gtw.Image = &agentgateway.Image{
+	gtw.Image = &taegis.Image{
 		Registry:   g.inputs.ImageDefaults.Registry,
 		Repository: g.inputs.ImageDefaults.Repository,
 		Tag:        g.inputs.ImageDefaults.Tag,

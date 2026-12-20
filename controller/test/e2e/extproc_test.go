@@ -9,10 +9,10 @@ import (
 
 	"github.com/onsi/gomega"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
-	"github.com/agentgateway/agentgateway/controller/test/gomega/transforms"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/transforms"
 )
 
 func TestExtProc(tt *testing.T) {
@@ -29,7 +29,7 @@ func TestExtProc(tt *testing.T) {
 	})
 }
 
-// testExtProcWithGatewayTargetRef tests ExtProc with targetRef to Gateway using AgentgatewayPolicy
+// testExtProcWithGatewayTargetRef tests ExtProc with targetRef to Gateway using TaegisPolicy
 func testExtProcWithGatewayTargetRef(t base.Test) {
 	t.Apply(manifest("extproc", "gateway-targetref.yaml"))
 
@@ -77,7 +77,7 @@ func testExtProcWithGatewayTargetRef(t base.Test) {
 	}
 }
 
-// testExtProcWithHTTPRouteTargetRef tests ExtProc with targetRef to HTTPRoute using AgentgatewayPolicy
+// testExtProcWithHTTPRouteTargetRef tests ExtProc with targetRef to HTTPRoute using TaegisPolicy
 func testExtProcWithHTTPRouteTargetRef(t base.Test) {
 	t.Apply(manifest("extproc", "httproute-targetref.yaml"))
 

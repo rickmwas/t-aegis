@@ -13,8 +13,8 @@ spec:
         - name: backend
           port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: route-invalid-inline-jwks-policy
   namespace: agentgateway-base
@@ -27,6 +27,6 @@ spec:
     jwtAuthentication:
       mode: Strict
       providers:
-      - issuer: https://agentgateway.dev
+      - issuer: https://t-aegis.terraseptsolutions.com
         jwks:
           inline: '{"keys":[{"e":"AQAB","kid":"3161","kty":"RSB","n":"tmzcODUF5T9p"}]}'

@@ -124,7 +124,7 @@ export function AssumeRoleSetting(props: {
 								aria-label="Session name"
 								value={draft.sessionName}
 								onChange={event => patch({ sessionName: event.target.value })}
-								placeholder="agentgateway"
+								placeholder="t-aegis"
 							/>
 						) : null}
 					</div>

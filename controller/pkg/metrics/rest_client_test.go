@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 	clientmetrics "k8s.io/client-go/tools/metrics"
 
-	. "github.com/agentgateway/agentgateway/controller/pkg/metrics"
+	. "github.com/rickmwas/t-aegis/controller/pkg/metrics"
 )
 
 func TestRESTClientMetrics(t *testing.T) {

@@ -60,7 +60,7 @@ export function CelPage() {
 				actions={
 					<>
 						<Button
-							href="https://agentgateway.dev/docs/standalone/latest/reference/cel/"
+							href="https://t-aegis.terraseptsolutions.com/docs/concepts/cel-rbac"
 							rel="noreferrer"
 							target="_blank"
 							icon={<ExternalLink size={16} />}

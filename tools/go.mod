@@ -1,11 +1,11 @@
-module github.com/agentgateway/agentgateway/tools
+module github.com/rickmwas/t-aegis/tools
 
 go 1.27.0
 
 toolchain go1.27.5
 
 tool (
-	github.com/agentgateway/agentgateway/tools/cmd/oss_compliance
+	github.com/rickmwas/t-aegis/tools/cmd/oss_compliance
 	github.com/bufbuild/buf/cmd/buf
 	github.com/golang/mock/mockgen
 	github.com/golangci/golangci-lint/v2/cmd/golangci-lint

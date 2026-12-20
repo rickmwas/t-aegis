@@ -18,10 +18,10 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/policyselection"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/policyselection"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // BackendTLSTargetBuilder builds an agentgateway policy target for an extension
@@ -138,7 +138,7 @@ func translatePoliciesForBackendTLS(
 
 		targetGK := schema.GroupKind{Group: string(target.Group), Kind: string(target.Kind)}
 		switch targetGK {
-		case wellknown.AgentgatewayBackendGVK.GroupKind():
+		case wellknown.TaegisBackendGVK.GroupKind():
 			policyTarget = &api.PolicyTarget{
 				Kind: utils.BackendTarget(btls.Namespace, string(target.Name), target.SectionName),
 			}

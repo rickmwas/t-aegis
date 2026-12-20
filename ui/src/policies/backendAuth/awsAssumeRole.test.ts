@@ -33,7 +33,7 @@ test('editing the ARN keeps session name, external ID, and tags', () => {
 });
 
 test('a fixed session name stays a plain string', () => {
-	const value = { roleArn: role.roleArn, sessionName: 'agentgateway' };
+	const value = { roleArn: role.roleArn, sessionName: 't-aegis' };
 	assert.deepEqual(assumeRoleDraftToValue(assumeRoleDraftFrom(value)), value);
 });
 

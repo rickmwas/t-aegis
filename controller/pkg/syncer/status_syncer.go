@@ -19,12 +19,12 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var _ common.LeaderElectionRunnable = &AgentGwStatusSyncer{}
@@ -43,9 +43,9 @@ const (
 type AgentGwStatusSyncer struct {
 	client apiclient.Client
 
-	agentgatewayPolicies StatusSyncer[*agentgateway.AgentgatewayPolicy, gwv1.PolicyStatus]
-	agentgatewayBackends StatusSyncer[*agentgateway.AgentgatewayBackend, agentgateway.AgentgatewayBackendStatus]
-	agentgatewayModels   StatusSyncer[*agentgateway.AgentgatewayModel, *agentgateway.AgentgatewayModelStatus]
+	agentgatewayPolicies StatusSyncer[*taegis.TaegisPolicy, gwv1.PolicyStatus]
+	agentgatewayBackends StatusSyncer[*taegis.TaegisBackend, taegis.TaegisBackendStatus]
+	agentgatewayModels   StatusSyncer[*taegis.TaegisModel, *taegis.TaegisModelStatus]
 
 	// Configuration
 	controllerName string
@@ -88,12 +88,12 @@ func NewAgwStatusSyncer(
 		cacheSyncs:                     cacheSyncs,
 		extraAgwResourceStatusHandlers: extraHandlers,
 
-		agentgatewayPolicies: StatusSyncer[*agentgateway.AgentgatewayPolicy, gwv1.PolicyStatus]{
+		agentgatewayPolicies: StatusSyncer[*taegis.TaegisPolicy, gwv1.PolicyStatus]{
 			Name:           "agentgatewayPolicy",
 			ControllerName: controllerName,
-			Client:         kclient.NewFilteredDelayed[*agentgateway.AgentgatewayPolicy](client, wellknown.AgentgatewayPolicyGVR, f),
-			Build: func(om metav1.ObjectMeta, s gwv1.PolicyStatus) *agentgateway.AgentgatewayPolicy {
-				return &agentgateway.AgentgatewayPolicy{
+			Client:         kclient.NewFilteredDelayed[*taegis.TaegisPolicy](client, wellknown.TaegisPolicyGVR, f),
+			Build: func(om metav1.ObjectMeta, s gwv1.PolicyStatus) *taegis.TaegisPolicy {
+				return &taegis.TaegisPolicy{
 					ObjectMeta: om,
 					Status: gwv1.PolicyStatus{
 						Ancestors: s.Ancestors,
@@ -101,23 +101,23 @@ func NewAgwStatusSyncer(
 				}
 			},
 		},
-		agentgatewayModels: StatusSyncer[*agentgateway.AgentgatewayModel, *agentgateway.AgentgatewayModelStatus]{
+		agentgatewayModels: StatusSyncer[*taegis.TaegisModel, *taegis.TaegisModelStatus]{
 			Name:           "agentgatewayModel",
 			ControllerName: controllerName,
-			Client:         kclient.NewFilteredDelayed[*agentgateway.AgentgatewayModel](client, wellknown.AgentgatewayModelGVR, f),
-			Build: func(om metav1.ObjectMeta, s *agentgateway.AgentgatewayModelStatus) *agentgateway.AgentgatewayModel {
-				return &agentgateway.AgentgatewayModel{
+			Client:         kclient.NewFilteredDelayed[*taegis.TaegisModel](client, wellknown.TaegisModelGVR, f),
+			Build: func(om metav1.ObjectMeta, s *taegis.TaegisModelStatus) *taegis.TaegisModel {
+				return &taegis.TaegisModel{
 					ObjectMeta: om,
 					Status:     *s,
 				}
 			},
 		},
-		agentgatewayBackends: StatusSyncer[*agentgateway.AgentgatewayBackend, agentgateway.AgentgatewayBackendStatus]{
+		agentgatewayBackends: StatusSyncer[*taegis.TaegisBackend, taegis.TaegisBackendStatus]{
 			Name:           "agentgatewayBackend",
 			ControllerName: controllerName,
-			Client:         kclient.NewFilteredDelayed[*agentgateway.AgentgatewayBackend](client, wellknown.AgentgatewayBackendGVR, f),
-			Build: func(om metav1.ObjectMeta, s agentgateway.AgentgatewayBackendStatus) *agentgateway.AgentgatewayBackend {
-				return &agentgateway.AgentgatewayBackend{
+			Client:         kclient.NewFilteredDelayed[*taegis.TaegisBackend](client, wellknown.TaegisBackendGVR, f),
+			Build: func(om metav1.ObjectMeta, s taegis.TaegisBackendStatus) *taegis.TaegisBackend {
+				return &taegis.TaegisBackend{
 					ObjectMeta: om,
 					Status:     s,
 				}
@@ -306,11 +306,11 @@ func (s *AgentGwStatusSyncer) SyncStatus(ctx context.Context, resource status.Re
 		s.udpRoutes.ApplyStatus(ctx, resource, statusObj)
 	case wellknown.HTTPRouteGVK:
 		s.httpRoutes.ApplyStatus(ctx, resource, statusObj)
-	case wellknown.AgentgatewayPolicyGVK:
+	case wellknown.TaegisPolicyGVK:
 		s.agentgatewayPolicies.ApplyStatus(ctx, resource, statusObj)
-	case wellknown.AgentgatewayBackendGVK:
+	case wellknown.TaegisBackendGVK:
 		s.agentgatewayBackends.ApplyStatus(ctx, resource, statusObj)
-	case wellknown.AgentgatewayModelGVK:
+	case wellknown.TaegisModelGVK:
 		s.agentgatewayModels.ApplyStatus(ctx, resource, statusObj)
 	case wellknown.BackendTLSPolicyGVK:
 		s.backendTLSPolicies.ApplyStatus(ctx, resource, statusObj)
@@ -385,7 +385,7 @@ func (s StatusSyncer[O, S]) ApplyStatus(ctx context.Context, obj status.Resource
 		case gwv1.PolicyStatus:
 			// PolicyStatus is multi-writer across controllers, so preserve entries not owned by our controller.
 			// NOTE: We can only merge if the current object is the expected type.
-			curPol, ok := any(current).(*agentgateway.AgentgatewayPolicy)
+			curPol, ok := any(current).(*taegis.TaegisPolicy)
 			if ok {
 				merged := desired
 				merged.Ancestors = mergePolicyAncestorStatuses(s.ControllerName, curPol.Status.Ancestors, desired.Ancestors)
@@ -432,8 +432,8 @@ func (s StatusSyncer[O, S]) ApplyStatus(ctx context.Context, obj status.Resource
 				merged.Parents = mergeRouteParentStatuses(s.ControllerName, cur.Status.Parents, desired.Parents)
 				mergedAny = &merged
 			}
-		case *agentgateway.AgentgatewayModelStatus:
-			cur, ok := any(current).(*agentgateway.AgentgatewayModel)
+		case *taegis.TaegisModelStatus:
+			cur, ok := any(current).(*taegis.TaegisModel)
 			if ok {
 				merged := *desired
 				merged.Parents = mergeRouteParentStatuses(s.ControllerName, cur.Status.Parents, desired.Parents)

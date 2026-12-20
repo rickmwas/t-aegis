@@ -28,8 +28,8 @@ spec:
         - name: backend
           port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: secure-route-policy
   namespace: agentgateway-base
@@ -46,8 +46,8 @@ spec:
       - "alice:$apr1$SrcRE04W$bio6ASdFjG8ANvVHWgfr80"
       - "bob:$apr1$dNQyeFtD$xsHfBS/Bn5fbMLhjNlV1A/"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: secure-route-with-secret-policy
   namespace: agentgateway-base

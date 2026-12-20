@@ -16,11 +16,11 @@ spec:
       backendRefs:
         - name: be
           namespace: other
-          kind: AgentgatewayBackend
-          group: agentgateway.dev
+          kind: TaegisBackend
+          group: t-aegis.terraseptsolutions.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: be
   namespace: other
@@ -70,7 +70,7 @@ status:
         reason: RefNotPermitted
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

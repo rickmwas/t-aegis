@@ -28,7 +28,7 @@ const knownJsonSchemaFormats = new Set([
 	'uuid'
 ]);
 
-export const rawConfigModelPath = 'agentgateway-config.yaml';
+export const rawConfigModelPath = 't-aegis-config.yaml';
 const rawConfigSchemaFileMatch = [
 	rawConfigModelPath,
 	`/${rawConfigModelPath}`,
@@ -38,7 +38,7 @@ const rawConfigSchemaFileMatch = [
 const monacoConfigSchema = toMonacoYamlSchema(configSchema) as JSONSchema;
 const baseSchemas: SchemasSettings[] = [
 	{
-		uri: 'file:///agentgateway-config-schema.json',
+		uri: 'file:///t-aegis-config-schema.json',
 		fileMatch: rawConfigSchemaFileMatch,
 		schema: monacoConfigSchema
 	}
@@ -61,7 +61,7 @@ export { configureConfigMonacoWorkers };
 
 export function registerConfigYamlSchema(monaco: typeof Monaco, path: string, schema: unknown) {
 	configureConfigYamlMonaco(monaco);
-	const uri = `file:///agentgateway-${path}-schema.json`;
+	const uri = `file:///t-aegis-${path}-schema.json`;
 	registeredSchemas.set(path, {
 		uri,
 		fileMatch: [path, `/${path}`, `**/${path}`, `file:///${path}`],

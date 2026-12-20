@@ -43,10 +43,10 @@ import (
 
 	_ "istio.io/istio/pkg/util/protomarshal" // Ensure we get the more efficient vtproto gRPC encoder
 
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/metrics"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/nack"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/metrics"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/nack"
 )
 
 var (
@@ -1491,7 +1491,7 @@ func ResourceSize(resp *discovery.DeltaDiscoveryResponse) int {
 }
 
 const (
-	TargetTypeResourceUrl = "type.googleapis.com/agentgateway.dev.resource.Resource"
+	TargetTypeResourceUrl = "type.googleapis.com/taegis.resource.Resource"
 	TargetTypeAddressUrl  = "type.googleapis.com/istio.workload.Address"
 )
 

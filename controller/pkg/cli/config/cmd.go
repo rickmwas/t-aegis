@@ -1,8 +1,8 @@
 package config
 
 import (
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	proxyconfig "github.com/agentgateway/agentgateway/controller/pkg/cli/proxy/config"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	proxyconfig "github.com/rickmwas/t-aegis/controller/pkg/cli/proxy/config"
 )
 
 func Command() flag.Command {

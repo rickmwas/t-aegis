@@ -11,22 +11,22 @@ import (
 	"istio.io/istio/pkg/test"
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
 )
 
 func TestSharedJwksRequestsCollapseMinTTLAcrossOwners(t *testing.T) {
 	krtOpts := testKrtOptions(t)
-	policies := krt.NewStaticCollection(alwaysSynced{}, []*agentgateway.AgentgatewayPolicy{
+	policies := krt.NewStaticCollection(alwaysSynced{}, []*taegis.TaegisPolicy{
 		testRemotePolicy("one", "https://issuer.example/jwks", 10*time.Minute),
 	}, krtOpts.ToOptions("jwks/SharedOwnerPolicies")...)
-	backends := krt.NewStaticCollection(alwaysSynced{}, []*agentgateway.AgentgatewayBackend{
+	backends := krt.NewStaticCollection(alwaysSynced{}, []*taegis.TaegisBackend{
 		testBackend("shared-backend", "https://issuer.example/jwks", 5*time.Minute),
 	}, krtOpts.ToOptions("jwks/SharedOwnerBackends")...)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies,
+		TaegisPolicies: policies,
 		Backends:             backends,
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, "https://issuer.example/jwks"), nil
@@ -41,13 +41,13 @@ func TestSharedJwksRequestsCollapseMinTTLAcrossOwners(t *testing.T) {
 
 func TestSharedJwksRequestsRetargetOwnerAcrossRequestKeys(t *testing.T) {
 	krtOpts := testKrtOptions(t)
-	policies := dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{
+	policies := dynamicRemotePolicies(t, []*taegis.TaegisPolicy{
 		testRemotePolicy("moving", "https://issuer.example/a", 5*time.Minute),
 		testRemotePolicy("staying", "https://issuer.example/a", 10*time.Minute),
 	}, krtOpts)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -58,7 +58,7 @@ func TestSharedJwksRequestsRetargetOwnerAcrossRequestKeys(t *testing.T) {
 	requests := awaitSharedJwksRequests(t, collections.SharedRequests, 1)
 	assert.Equal(t, 5*time.Minute, requests[0].TTL)
 
-	updatedPolicies := []*agentgateway.AgentgatewayPolicy{
+	updatedPolicies := []*taegis.TaegisPolicy{
 		testRemotePolicy("moving", "https://issuer.example/b", 5*time.Minute),
 		testRemotePolicy("staying", "https://issuer.example/a", 10*time.Minute),
 	}
@@ -71,12 +71,12 @@ func TestSharedJwksRequestsRetargetOwnerAcrossRequestKeys(t *testing.T) {
 
 func TestSharedJwksRequestsRemoveLastOwnerDeletesRequest(t *testing.T) {
 	krtOpts := testKrtOptions(t)
-	policies := dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{
+	policies := dynamicRemotePolicies(t, []*taegis.TaegisPolicy{
 		testRemotePolicy("one", "https://issuer.example/jwks", 5*time.Minute),
 	}, krtOpts)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -132,12 +132,12 @@ func TestStoreTracksSharedRequestCollectionLifecycle(t *testing.T) {
 
 func TestStoreDropsOldFetchStateWhenPolicyRetargets(t *testing.T) {
 	krtOpts := testKrtOptions(t)
-	policies := dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{
+	policies := dynamicRemotePolicies(t, []*taegis.TaegisPolicy{
 		testRemotePolicy("one", "https://issuer.example/v1", 5*time.Minute),
 	}, krtOpts)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -166,7 +166,7 @@ func TestStoreDropsOldFetchStateWhenPolicyRetargets(t *testing.T) {
 	assert.Eventually(t, store.HasSynced, testEventuallyTimeout, testEventuallyPoll)
 	awaitJwksFetchState(t, store.jwksFetcher, oldKey)
 
-	policies.Reset([]*agentgateway.AgentgatewayPolicy{
+	policies.Reset([]*taegis.TaegisPolicy{
 		testRemotePolicy("one", "https://issuer.example/v2", 5*time.Minute),
 	})
 
@@ -214,7 +214,7 @@ func TestStoreLoadsPersistedKeysetsBeforeServing(t *testing.T) {
 	assert.Equal(t, keyset, actual)
 }
 
-// Reproducer for https://github.com/agentgateway/agentgateway/issues/1616.
+// Reproducer for https://github.com/rickmwas/t-aegis/issues/1616.
 // Stand up the full AgentPolicy -> ... -> SharedJwksRequest KRT derivation,
 // populate the fetcher cache (simulating a successful remote fetch), then
 // delete the AgentPolicy and assert the cache is cleared.
@@ -223,12 +223,12 @@ func TestStoreClearsCacheWhenLastPolicyDeleted(t *testing.T) {
 	uri := "https://issuer.example/jwks"
 	requestKey := remotehttp.FetchTarget{URL: uri}.Key()
 
-	policies := dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{
+	policies := dynamicRemotePolicies(t, []*taegis.TaegisPolicy{
 		testRemotePolicy("one", uri, 5*time.Minute),
 	}, krtOpts)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -279,13 +279,13 @@ func TestStoreClearsCacheWhenAllSharedPoliciesDeleted(t *testing.T) {
 	uri := "https://issuer.example/jwks"
 	requestKey := remotehttp.FetchTarget{URL: uri}.Key()
 
-	policies := dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{
+	policies := dynamicRemotePolicies(t, []*taegis.TaegisPolicy{
 		testRemotePolicy("one", uri, 5*time.Minute),
 		testRemotePolicy("two", uri, 5*time.Minute),
 	}, krtOpts)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -343,12 +343,12 @@ func TestStoreClearsCacheWhenPolicyDeletedAfterWarmStart(t *testing.T) {
 	}
 	assert.NoError(t, SetJwksInConfigMap(cm, persistedKeyset))
 
-	policies := dynamicRemotePolicies(t, []*agentgateway.AgentgatewayPolicy{
+	policies := dynamicRemotePolicies(t, []*taegis.TaegisPolicy{
 		testRemotePolicy("one", uri, 5*time.Minute),
 	}, krtOpts)
 
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -408,7 +408,7 @@ func TestStoreClearsOrphanCacheAtStartup(t *testing.T) {
 	// No AgentPolicies exist.
 	policies := dynamicRemotePolicies(t, nil, krtOpts)
 	collections := NewCollections(CollectionInputs{
-		AgentgatewayPolicies: policies.AsCollection(),
+		TaegisPolicies: policies.AsCollection(),
 		Backends:             staticBackends(t, krtOpts),
 		Resolver: jwksResolverFunc(func(owner RemoteJwksOwner) (*ResolvedJwksRequest, error) {
 			return resolvedJwksRequest(owner, jwksPath(owner.Remote.JwksPath)), nil
@@ -473,19 +473,19 @@ func testKrtOptions(t *testing.T) krtutil.KrtOptions {
 	return krtutil.NewKrtOptions(test.NewStop(t), new(krt.DebugHandler))
 }
 
-func testRemotePolicy(name, uri string, ttl time.Duration) *agentgateway.AgentgatewayPolicy {
-	return &agentgateway.AgentgatewayPolicy{
+func testRemotePolicy(name, uri string, ttl time.Duration) *taegis.TaegisPolicy {
+	return &taegis.TaegisPolicy{
 		Namespace: "default",
 		Name:      name,
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: make([]agentgateway.LocalPolicyTargetReferenceWithSectionName, 1),
-			Traffic: &agentgateway.Traffic{
-				JWTAuthentication: &agentgateway.JWTAuthentication{
-					Providers: []agentgateway.JWTProvider{{
-						JWKS: agentgateway.JWKS{
-							Remote: &agentgateway.RemoteJWKS{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: make([]taegis.LocalPolicyTargetReferenceWithSectionName, 1),
+			Traffic: &taegis.Traffic{
+				JWTAuthentication: &taegis.JWTAuthentication{
+					Providers: []taegis.JWTProvider{{
+						JWKS: taegis.JWKS{
+							Remote: &taegis.RemoteJWKS{
 								JwksPath:      longStringPtr(uri),
-								CacheDuration: &agentgateway.Duration{Duration: ttl},
+								CacheDuration: &taegis.Duration{Duration: ttl},
 							},
 						},
 					}},
@@ -495,30 +495,30 @@ func testRemotePolicy(name, uri string, ttl time.Duration) *agentgateway.Agentga
 	}
 }
 
-func longStringPtr(s string) *agentgateway.LongString {
+func longStringPtr(s string) *taegis.LongString {
 	v := s
 	return &v
 }
 
-func jwksPath(s *agentgateway.LongString) string {
+func jwksPath(s *taegis.LongString) string {
 	if s == nil {
 		return ""
 	}
 	return *s
 }
 
-func testBackend(name, uri string, ttl time.Duration) *agentgateway.AgentgatewayBackend {
-	return &agentgateway.AgentgatewayBackend{
+func testBackend(name, uri string, ttl time.Duration) *taegis.TaegisBackend {
+	return &taegis.TaegisBackend{
 		Namespace: "default",
 		Name:      name,
-		Spec: agentgateway.AgentgatewayBackendSpec{
-			MCP: &agentgateway.MCPBackend{},
-			Policies: &agentgateway.BackendFull{
-				MCP: &agentgateway.BackendMCP{
-					Authentication: &agentgateway.MCPAuthentication{
-						JWKS: agentgateway.RemoteJWKS{
+		Spec: taegis.TaegisBackendSpec{
+			MCP: &taegis.MCPBackend{},
+			Policies: &taegis.BackendFull{
+				MCP: &taegis.BackendMCP{
+					Authentication: &taegis.MCPAuthentication{
+						JWKS: taegis.RemoteJWKS{
 							JwksPath:      longStringPtr(uri),
-							CacheDuration: &agentgateway.Duration{Duration: ttl},
+							CacheDuration: &taegis.Duration{Duration: ttl},
 						},
 					},
 				},
@@ -529,18 +529,18 @@ func testBackend(name, uri string, ttl time.Duration) *agentgateway.Agentgateway
 
 func dynamicRemotePolicies(
 	t *testing.T,
-	initial []*agentgateway.AgentgatewayPolicy,
+	initial []*taegis.TaegisPolicy,
 	krtOpts krtutil.KrtOptions,
-) krt.StaticCollection[*agentgateway.AgentgatewayPolicy] {
+) krt.StaticCollection[*taegis.TaegisPolicy] {
 	t.Helper()
 
 	return krt.NewMutableCollection(alwaysSynced{}, initial, krtOpts.ToOptions("jwks/Policies")...)
 }
 
-func staticBackends(t *testing.T, krtOpts krtutil.KrtOptions) krt.Collection[*agentgateway.AgentgatewayBackend] {
+func staticBackends(t *testing.T, krtOpts krtutil.KrtOptions) krt.Collection[*taegis.TaegisBackend] {
 	t.Helper()
 
-	return krt.NewStaticCollection[*agentgateway.AgentgatewayBackend](alwaysSynced{}, nil, krtOpts.ToOptions("jwks/Backends")...)
+	return krt.NewStaticCollection[*taegis.TaegisBackend](alwaysSynced{}, nil, krtOpts.ToOptions("jwks/Backends")...)
 }
 
 func staticJwksConfigMaps(

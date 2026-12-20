@@ -11,7 +11,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/util/cert"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 // DefaultKey is the data key a CA bundle is read from when a reference does not name one.
@@ -46,7 +46,7 @@ func Kind(kind string) string {
 }
 
 // Key returns the data key ref reads its CA bundle from, defaulting to ca.crt.
-func Key(ref agentgateway.LocalCACertificateRef) string {
+func Key(ref taegis.LocalCACertificateRef) string {
 	if ref.Key == "" {
 		return DefaultKey
 	}
@@ -60,7 +60,7 @@ func Resolve(
 	configMaps krt.Collection[*corev1.ConfigMap],
 	secrets krt.Collection[*corev1.Secret],
 	namespace string,
-	ref agentgateway.LocalCACertificateRef,
+	ref taegis.LocalCACertificateRef,
 ) (string, error) {
 	nn := types.NamespacedName{Namespace: namespace, Name: string(ref.Name)}
 	kind := Kind(ref.Kind)

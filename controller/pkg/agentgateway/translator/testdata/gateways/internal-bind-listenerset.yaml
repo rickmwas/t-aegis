@@ -19,7 +19,7 @@ metadata:
   name: foo
   namespace: default
   annotations:
-    agentgateway.dev/internal-ports: "9090"
+    t-aegis.terraseptsolutions.com/internal-ports: "9090"
 spec:
   parentRef:
     name: example

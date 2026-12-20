@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw-audit
   namespace: default
@@ -144,7 +144,7 @@ output:
                 failureMode: FAIL_OPEN
       key: backend/default/agw-audit:ai:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw-audit
         namespace: default
       target:
@@ -153,8 +153,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw-audit
     namespace: default
@@ -177,4 +177,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

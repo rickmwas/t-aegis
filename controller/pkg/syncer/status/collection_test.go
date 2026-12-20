@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type captureQueue struct {
@@ -20,18 +20,18 @@ func (c *captureQueue) Push(target Resource, data any) {
 
 func (*captureQueue) Run(context.Context) {}
 
-func TestEnqueueStatusAgentgatewayModelWithoutTypeMeta(t *testing.T) {
+func TestEnqueueStatusTaegisModelWithoutTypeMeta(t *testing.T) {
 	queue := &captureQueue{}
-	model := &agentgateway.AgentgatewayModel{}
+	model := &taegis.TaegisModel{}
 	model.Name = "model"
 	model.Namespace = "default"
 	model.ResourceVersion = "123"
-	wantStatus := &agentgateway.AgentgatewayModelStatus{}
+	wantStatus := &taegis.TaegisModelStatus{}
 
 	enqueueStatus(queue, model, wantStatus, nil)
 
-	if queue.target.GroupVersionKind != wellknown.AgentgatewayModelGVK {
-		t.Fatalf("GVK = %v, want %v", queue.target.GroupVersionKind, wellknown.AgentgatewayModelGVK)
+	if queue.target.GroupVersionKind != wellknown.TaegisModelGVK {
+		t.Fatalf("GVK = %v, want %v", queue.target.GroupVersionKind, wellknown.TaegisModelGVK)
 	}
 	if queue.target.Name != model.Name || queue.target.Namespace != model.Namespace {
 		t.Fatalf("namespaced name = %s/%s, want %s/%s", queue.target.Namespace, queue.target.Name, model.Namespace, model.Name)
@@ -42,16 +42,16 @@ func TestEnqueueStatusAgentgatewayModelWithoutTypeMeta(t *testing.T) {
 }
 
 func TestEnqueueStatusMergesUpdatesToTheSameObject(t *testing.T) {
-	model := &agentgateway.AgentgatewayModel{}
+	model := &taegis.TaegisModel{}
 	model.Name = "model"
 	model.Namespace = "default"
 	model.ResourceVersion = "123"
 	first := &captureQueue{}
-	enqueueStatus(first, model, &agentgateway.AgentgatewayModelStatus{}, nil)
+	enqueueStatus(first, model, &taegis.TaegisModelStatus{}, nil)
 
 	model.ResourceVersion = "456"
 	second := &captureQueue{}
-	enqueueStatus(second, model, &agentgateway.AgentgatewayModelStatus{}, nil)
+	enqueueStatus(second, model, &taegis.TaegisModelStatus{}, nil)
 
 	// Both pushes must land on the same queue key: the key identifies the object, not one version of it. An
 	// update that produced a new key would look like another target, so the pushes would not coalesce and the
@@ -70,18 +70,18 @@ func TestEnqueueStatusMergesUpdatesToTheSameObject(t *testing.T) {
 
 func TestEnqueueStatusMergesUpdatesWhileProcessing(t *testing.T) {
 	queue := &WorkQueue{pending: map[Resource]any{}, processing: map[Resource]any{}}
-	model := &agentgateway.AgentgatewayModel{}
+	model := &taegis.TaegisModel{}
 	model.Name = "model"
 	model.Namespace = "default"
-	push := func(version string, status *agentgateway.AgentgatewayModelStatus) {
+	push := func(version string, status *taegis.TaegisModelStatus) {
 		model.ResourceVersion = version
 		captured := &captureQueue{}
 		enqueueStatus(captured, model, status, nil)
 		queue.Enqueue(captured.target, captured.data)
 	}
 
-	old := &agentgateway.AgentgatewayModelStatus{}
-	newest := &agentgateway.AgentgatewayModelStatus{}
+	old := &taegis.TaegisModelStatus{}
+	newest := &taegis.TaegisModelStatus{}
 	push("123", old)
 	key, data, ok := queue.Dequeue()
 	if !ok || data != old {
@@ -89,7 +89,7 @@ func TestEnqueueStatusMergesUpdatesWhileProcessing(t *testing.T) {
 	}
 
 	// Updates arriving before MarkDone must wait and retain only the latest status.
-	push("456", &agentgateway.AgentgatewayModelStatus{})
+	push("456", &taegis.TaegisModelStatus{})
 	push("789", newest)
 	if _, _, ok := queue.Dequeue(); ok {
 		t.Fatal("object dequeued again while its previous write is still processing")

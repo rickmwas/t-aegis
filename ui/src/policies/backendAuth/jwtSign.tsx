@@ -90,7 +90,7 @@ export function JwtSignFields(props: {
 							value={draft}
 							at="jwtSign"
 							tip={tip}
-							filePlaceholder="/etc/agentgateway/jwt-signing.pem"
+							filePlaceholder="/etc/t-aegis/jwt-signing.pem"
 							showAdvanced={Boolean(draft.ttl || draft.location.mode !== 'default')}
 							onChange={patch}
 						>

@@ -9,11 +9,11 @@ spec:
   rules:
     - backendRefs:
         - name: ghost
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: policy-be
   namespace: default
@@ -22,33 +22,33 @@ spec:
     host: policy.example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: chain-source
   namespace: default
 spec:
   targetRefs:
-    - kind: AgentgatewayBackend
+    - kind: TaegisBackend
       name: ghost
-      group: agentgateway.dev
+      group: t-aegis.terraseptsolutions.com
   backend:
     tunnel:
       backendRef:
         name: policy-be
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: chain-target
   namespace: default
 spec:
   targetRefs:
-    - kind: AgentgatewayBackend
+    - kind: TaegisBackend
       name: policy-be
-      group: agentgateway.dev
+      group: t-aegis.terraseptsolutions.com
   backend:
     http:
       version: HTTP2
@@ -56,8 +56,8 @@ spec:
 # Output
 output: []
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: chain-source
     namespace: default
@@ -65,7 +65,7 @@ status:
   status:
     ancestors:
     - ancestorRef:
-        group: agentgateway.dev
+        group: t-aegis.terraseptsolutions.com
         name: StatusSummary
       conditions:
       - lastTransitionTime: fake
@@ -74,13 +74,13 @@ status:
         status: "True"
         type: Accepted
       - lastTransitionTime: fake
-        message: 'Policy is not attached: AgentgatewayBackend default/ghost not found'
+        message: 'Policy is not attached: TaegisBackend default/ghost not found'
         reason: Pending
         status: "False"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: chain-target
     namespace: default
@@ -88,7 +88,7 @@ status:
   status:
     ancestors:
     - ancestorRef:
-        group: agentgateway.dev
+        group: t-aegis.terraseptsolutions.com
         name: StatusSummary
       conditions:
       - lastTransitionTime: fake
@@ -97,9 +97,9 @@ status:
         status: "True"
         type: Accepted
       - lastTransitionTime: fake
-        message: 'Policy is not attached: AgentgatewayBackend default/policy-be is
+        message: 'Policy is not attached: TaegisBackend default/policy-be is
           not attached to any Gateway'
         reason: Pending
         status: "False"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -4,8 +4,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/cmdutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/threadsafe"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/cmdutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/threadsafe"
 )
 
 // Client is a utility for executing `helm` commands

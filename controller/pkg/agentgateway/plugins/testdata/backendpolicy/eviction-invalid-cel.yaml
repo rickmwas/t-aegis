@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: be
   namespace: default
@@ -8,16 +8,16 @@ spec:
     host: example.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: eviction-invalid-cel
   namespace: default
 spec:
   targetRefs:
-  - kind: AgentgatewayBackend
+  - kind: TaegisBackend
     name: be
-    group: agentgateway.dev
+    group: t-aegis.terraseptsolutions.com
   backend:
     health:
       unhealthyCondition: foolen_{{response.code}}
@@ -35,7 +35,7 @@ output:
           unhealthyCondition: foolen_{{response.code}}
       key: default/eviction-invalid-cel:health:default/be
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: eviction-invalid-cel
         namespace: default
       target:
@@ -43,8 +43,8 @@ output:
           name: be
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: eviction-invalid-cel
     namespace: default
@@ -68,4 +68,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

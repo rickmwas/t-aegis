@@ -33,8 +33,8 @@ spec:
             type: PathPrefix
             value: /get
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: cel-rbac-policy
   namespace: agentgateway-base

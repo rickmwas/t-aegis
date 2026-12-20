@@ -25,20 +25,20 @@ import (
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 	"sigs.k8s.io/yaml"
 
-	apitests "github.com/agentgateway/agentgateway/controller/api/tests"
-	agwv1alpha1 "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/policyselection"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/translator"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient/fake"
-	"github.com/agentgateway/agentgateway/controller/pkg/controller"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apitests "github.com/rickmwas/t-aegis/controller/api/tests"
+	agwv1alpha1 "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/policyselection"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/translator"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient/fake"
+	"github.com/rickmwas/t-aegis/controller/pkg/controller"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func CompareGolden(t test.Failer, content []byte, goldenFile string) {
@@ -224,7 +224,7 @@ func BuildMockPolicyContext(t test.Failer, inputs []any) plugins.PolicyCtx {
 	grants := BuildReferenceGrants(collections)
 	persistedJWKS := jwks.NewPersistedEntriesFromCollection(collections.ConfigMaps, jwks.DefaultJwksStorePrefix, collections.SystemNamespace, collections.KrtOpts.ToOptions("jwks/PersistedEntries")...)
 	jwksCollections := jwks.NewCollections(jwks.CollectionInputs{
-		AgentgatewayPolicies: collections.AgentgatewayPolicies,
+		TaegisPolicies: collections.TaegisPolicies,
 		Backends:             collections.Backends,
 		Persisted:            persistedJWKS,
 		Resolver:             jwks.NewResolver(resolver, grants, collections.Settings.BackendRefGrantMode),
@@ -270,9 +270,9 @@ func BuildMockCollection(t test.Failer, inputs []any) *plugins.AgwCollections {
 		ListenerSets:         krttest.GetMockCollection[*gwv1.ListenerSet](mock),
 		XBackends:            krttest.GetMockCollection[*gwxv1a1.XBackend](mock),
 		InferencePools:       krttest.GetMockCollection[*inf.InferencePool](mock),
-		Backends:             krttest.GetMockCollection[*agwv1alpha1.AgentgatewayBackend](mock),
-		Models:               krttest.GetMockCollection[*agwv1alpha1.AgentgatewayModel](mock),
-		AgentgatewayPolicies: krttest.GetMockCollection[*agwv1alpha1.AgentgatewayPolicy](mock),
+		Backends:             krttest.GetMockCollection[*agwv1alpha1.TaegisBackend](mock),
+		Models:               krttest.GetMockCollection[*agwv1alpha1.TaegisModel](mock),
+		TaegisPolicies: krttest.GetMockCollection[*agwv1alpha1.TaegisPolicy](mock),
 		ControllerName:       wellknown.DefaultAgwControllerName,
 		SystemNamespace:      "agentgateway-system",
 		IstioNamespace:       "istio-system",
@@ -304,14 +304,14 @@ func BuildRemoteHTTPResolver(collections *plugins.AgwCollections) remotehttp.Res
 		Secrets:             collections.Secrets,
 		Services:            collections.Services,
 		Backends:            collections.Backends,
-		PolicySelector:      policyselection.NewSelector(collections.AgentgatewayPolicies, collections.BackendTLSPolicies),
+		PolicySelector:      policyselection.NewSelector(collections.TaegisPolicies, collections.BackendTLSPolicies),
 	})
 }
 
 func BuildJWKSLookup(collections *plugins.AgwCollections) jwks.Lookup {
 	persistedJWKS := jwks.NewPersistedEntriesFromCollection(collections.ConfigMaps, jwks.DefaultJwksStorePrefix, collections.SystemNamespace, collections.KrtOpts.ToOptions("jwks/PersistedEntries")...)
 	jwksCollections := jwks.NewCollections(jwks.CollectionInputs{
-		AgentgatewayPolicies: collections.AgentgatewayPolicies,
+		TaegisPolicies: collections.TaegisPolicies,
 		Backends:             collections.Backends,
 		Persisted:            persistedJWKS,
 		Resolver: jwks.NewResolver(

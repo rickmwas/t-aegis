@@ -11,10 +11,10 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestResolve(t *testing.T) {
@@ -29,7 +29,7 @@ func TestResolve(t *testing.T) {
 		wantProxyURL        string
 		wantTLSConfig       bool
 		wantProxyTLSConfig  bool
-		wantVerification    agentgateway.InsecureTLSMode
+		wantVerification    taegis.InsecureTLSMode
 		wantServerName      string
 		wantCABundleHash    bool
 		wantVerifyConnCheck bool
@@ -65,25 +65,25 @@ func TestResolve(t *testing.T) {
 		{
 			name: "backend prefers backend tls over policy and backend tls policy",
 			inputs: []any{
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "discovery-backend", Namespace: "default",
-					Spec: agentgateway.AgentgatewayBackendSpec{
-						Static: &agentgateway.StaticBackend{Host: "dummy-idp.default", Port: 8443},
-						Policies: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{Sni: new(agentgateway.SNI("backend.example.com"))},
+					Spec: taegis.TaegisBackendSpec{
+						Static: &taegis.StaticBackend{Host: "dummy-idp.default", Port: 8443},
+						Policies: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{Sni: new(taegis.SNI("backend.example.com"))},
 						},
 					},
 				},
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name: "backend-policy", Namespace: "default",
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
-							Group: gwv1.Group(wellknown.AgentgatewayBackendGVK.Group),
-							Kind:  gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind),
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
+							Group: gwv1.Group(wellknown.TaegisBackendGVK.Group),
+							Kind:  gwv1.Kind(wellknown.TaegisBackendGVK.Kind),
 							Name:  gwv1.ObjectName("discovery-backend"),
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{Sni: new(agentgateway.SNI("policy.example.com"))},
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{Sni: new(taegis.SNI("policy.example.com"))},
 						},
 					},
 				},
@@ -91,8 +91,8 @@ func TestResolve(t *testing.T) {
 					Name: "backend-tls-policy", Namespace: "default",
 					Spec: gwv1.BackendTLSPolicySpec{
 						TargetRefs: []gwv1.LocalPolicyTargetReferenceWithSectionName{{
-							Group: gwv1.Group(wellknown.AgentgatewayBackendGVK.Group),
-							Kind:  gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind),
+							Group: gwv1.Group(wellknown.TaegisBackendGVK.Group),
+							Kind:  gwv1.Kind(wellknown.TaegisBackendGVK.Kind),
 							Name:  gwv1.ObjectName("discovery-backend"),
 						}},
 						Validation: gwv1.BackendTLSPolicyValidation{
@@ -104,8 +104,8 @@ func TestResolve(t *testing.T) {
 			},
 			backendRef: gwv1.BackendObjectReference{
 				Name:  gwv1.ObjectName("discovery-backend"),
-				Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-				Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+				Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+				Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 			},
 			wantURL:          "https://dummy-idp.default:8443/",
 			wantTLSConfig:    true,
@@ -119,34 +119,34 @@ func TestResolve(t *testing.T) {
 					{Name: "http", Port: 8080},
 					{Name: "https", Port: 8443},
 				}),
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name:              "whole-service",
 					Namespace:         "default",
 					CreationTimestamp: metav1.Unix(20, 0),
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Group: gwv1.Group(""),
 							Kind:  gwv1.Kind("Service"),
 							Name:  gwv1.ObjectName("oauth2-discovery"),
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{Sni: new(agentgateway.SNI("whole.example.com"))},
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{Sni: new(taegis.SNI("whole.example.com"))},
 						},
 					},
 				},
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name:              "port-specific",
 					Namespace:         "default",
 					CreationTimestamp: metav1.Unix(10, 0),
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Group:       gwv1.Group(""),
 							Kind:        gwv1.Kind("Service"),
 							Name:        gwv1.ObjectName("oauth2-discovery"),
 							SectionName: new(gwv1.SectionName("8443")),
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{Sni: new(agentgateway.SNI("port.example.com"))},
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{Sni: new(taegis.SNI("port.example.com"))},
 						},
 					},
 				},
@@ -167,34 +167,34 @@ func TestResolve(t *testing.T) {
 				testService([]corev1.ServicePort{
 					{Name: "https", Port: 8443},
 				}),
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name:              "whole-service-tls",
 					Namespace:         "default",
 					CreationTimestamp: metav1.Unix(20, 0),
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Group: gwv1.Group(""),
 							Kind:  gwv1.Kind("Service"),
 							Name:  gwv1.ObjectName("oauth2-discovery"),
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{Sni: new(agentgateway.SNI("whole.example.com"))},
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{Sni: new(taegis.SNI("whole.example.com"))},
 						},
 					},
 				},
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name:              "port-specific-http",
 					Namespace:         "default",
 					CreationTimestamp: metav1.Unix(10, 0),
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Group:       gwv1.Group(""),
 							Kind:        gwv1.Kind("Service"),
 							Name:        gwv1.ObjectName("oauth2-discovery"),
 							SectionName: new(gwv1.SectionName("8443")),
 						}},
-						Backend: &agentgateway.BackendFull{
-							HTTP: &agentgateway.BackendHTTP{},
+						Backend: &taegis.BackendFull{
+							HTTP: &taegis.BackendHTTP{},
 						},
 					},
 				},
@@ -263,18 +263,18 @@ func TestResolve(t *testing.T) {
 		{
 			name: "backend tls hostname mode preserves custom verification",
 			inputs: []any{
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name: "backend-policy", Namespace: "default",
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Group: gwv1.Group(""),
 							Kind:  gwv1.Kind("Service"),
 							Name:  gwv1.ObjectName("oauth2-discovery"),
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{
-								InsecureSkipVerify: new(agentgateway.InsecureTLSModeHostname),
-								Sni:                new(agentgateway.SNI("oauth2-discovery.default.svc.cluster.local")),
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{
+								InsecureSkipVerify: new(taegis.InsecureTLSModeHostname),
+								Sni:                new(taegis.SNI("oauth2-discovery.default.svc.cluster.local")),
 							},
 						},
 					},
@@ -287,40 +287,40 @@ func TestResolve(t *testing.T) {
 			},
 			wantURL:             "https://oauth2-discovery.default.svc.cluster.local:8443/",
 			wantTLSConfig:       true,
-			wantVerification:    agentgateway.InsecureTLSModeHostname,
+			wantVerification:    taegis.InsecureTLSModeHostname,
 			wantServerName:      "oauth2-discovery.default.svc.cluster.local",
 			wantVerifyConnCheck: true,
 		},
 		{
 			name: "backend with tunnel proxy resolves proxy URL",
 			inputs: []any{
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "idp-jwks", Namespace: "default",
-					Spec: agentgateway.AgentgatewayBackendSpec{
-						Static: &agentgateway.StaticBackend{Host: "idp.example.com", Port: 443},
-						Policies: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{},
-							Tunnel: &agentgateway.BackendTunnel{
+					Spec: taegis.TaegisBackendSpec{
+						Static: &taegis.StaticBackend{Host: "idp.example.com", Port: 443},
+						Policies: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{},
+							Tunnel: &taegis.BackendTunnel{
 								BackendRef: &gwv1.BackendObjectReference{
-									Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-									Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+									Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+									Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 									Name:  gwv1.ObjectName("corporate-proxy"),
 								},
 							},
 						},
 					},
 				},
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "corporate-proxy", Namespace: "default",
-					Spec: agentgateway.AgentgatewayBackendSpec{
-						Static: &agentgateway.StaticBackend{Host: "proxy.internal.example.com", Port: 8080},
+					Spec: taegis.TaegisBackendSpec{
+						Static: &taegis.StaticBackend{Host: "proxy.internal.example.com", Port: 8080},
 					},
 				},
 			},
 			backendRef: gwv1.BackendObjectReference{
 				Name:  gwv1.ObjectName("idp-jwks"),
-				Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-				Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+				Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+				Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 			},
 			wantURL:       "https://idp.example.com:443/",
 			wantProxyURL:  "http://proxy.internal.example.com:8080",
@@ -329,13 +329,13 @@ func TestResolve(t *testing.T) {
 		{
 			name: "backend with inline tunnel proxy URL",
 			inputs: []any{
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "idp-jwks", Namespace: "default",
-					Spec: agentgateway.AgentgatewayBackendSpec{
-						Static: &agentgateway.StaticBackend{Host: "idp.example.com", Port: 443},
-						Policies: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{},
-							Tunnel: &agentgateway.BackendTunnel{
+					Spec: taegis.TaegisBackendSpec{
+						Static: &taegis.StaticBackend{Host: "idp.example.com", Port: 443},
+						Policies: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{},
+							Tunnel: &taegis.BackendTunnel{
 								URL: new("https://proxy.internal.example.com:8443"),
 							},
 						},
@@ -344,8 +344,8 @@ func TestResolve(t *testing.T) {
 			},
 			backendRef: gwv1.BackendObjectReference{
 				Name:  gwv1.ObjectName("idp-jwks"),
-				Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-				Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+				Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+				Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 			},
 			wantURL:       "https://idp.example.com:443/",
 			wantProxyURL:  "https://proxy.internal.example.com:8443",
@@ -354,29 +354,29 @@ func TestResolve(t *testing.T) {
 		{
 			name: "backend with tunnel proxy resolves proxy TLS when proxy backend has TLS policy",
 			inputs: []any{
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "idp-jwks", Namespace: "default",
-					Spec: agentgateway.AgentgatewayBackendSpec{
-						Static: &agentgateway.StaticBackend{Host: "idp.example.com", Port: 443},
-						Policies: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{},
-							Tunnel: &agentgateway.BackendTunnel{
+					Spec: taegis.TaegisBackendSpec{
+						Static: &taegis.StaticBackend{Host: "idp.example.com", Port: 443},
+						Policies: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{},
+							Tunnel: &taegis.BackendTunnel{
 								BackendRef: &gwv1.BackendObjectReference{
-									Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-									Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+									Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+									Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 									Name:  gwv1.ObjectName("tls-proxy"),
 								},
 							},
 						},
 					},
 				},
-				&agentgateway.AgentgatewayBackend{
+				&taegis.TaegisBackend{
 					Name: "tls-proxy", Namespace: "default",
-					Spec: agentgateway.AgentgatewayBackendSpec{
-						Static: &agentgateway.StaticBackend{Host: "proxy.internal.example.com", Port: 8443},
-						Policies: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{
-								InsecureSkipVerify: new(agentgateway.InsecureTLSModeAll),
+					Spec: taegis.TaegisBackendSpec{
+						Static: &taegis.StaticBackend{Host: "proxy.internal.example.com", Port: 8443},
+						Policies: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{
+								InsecureSkipVerify: new(taegis.InsecureTLSModeAll),
 							},
 						},
 					},
@@ -384,8 +384,8 @@ func TestResolve(t *testing.T) {
 			},
 			backendRef: gwv1.BackendObjectReference{
 				Name:  gwv1.ObjectName("idp-jwks"),
-				Group: new(gwv1.Group(wellknown.AgentgatewayBackendGVK.Group)),
-				Kind:  new(gwv1.Kind(wellknown.AgentgatewayBackendGVK.Kind)),
+				Group: new(gwv1.Group(wellknown.TaegisBackendGVK.Group)),
+				Kind:  new(gwv1.Kind(wellknown.TaegisBackendGVK.Kind)),
 			},
 			wantURL:            "https://idp.example.com:443/",
 			wantProxyURL:       "https://proxy.internal.example.com:8443",
@@ -402,17 +402,17 @@ func TestResolve(t *testing.T) {
 						"ca.crt": "-----BEGIN CERTIFICATE-----\nMIIFfDCCA2SgAwIBAgIUOBEwNkgGCBk5gTlks4MgZjBwcB0wDQYJKoZIhvcNAQEL\nBQAwKzEpMCcGA1UEAwwgZHVtbXktaWRwLmRlZmF1bHQsTz1rZ2F0ZXdheS5kZXYw\nHhcNMjUxMjEyMjIyNTAyWhcNMzUxMjEwMjIyNTAyWjArMSkwJwYDVQQDDCBkdW1t\neS1pZHAuZGVmYXVsdCxPPWtnYXRld2F5LmRldjCCAiIwDQYJKoZIhvcNAQEBBQAD\nggIPADCCAgoCggIBAKPDXO2JEDlruWLQACZqQyFoJTw9dUpay+QcVrgnDv8ULM9F\nwSVpIgiT7/reqfWQsyWH8bhyZ60SD2v6BqRdvU8d5G7Lzjjiv7D1kRmdoM05rHeW\nrFWrMsd3tTVYIdkDwsOqb/4/3YXhzZstI8N9I9mqQFfR0Oahjwub1fQqGkU4AldO\nWGTgsllI0ZDV8IDuARlOQ8ZysxL2axxXJ4Io4eDMZ6uwbeW5JXv/ajLz3Gx9vpWf\nLlfPHCB4/Z+EErw/g55PEM8ftvK5ijT2+QPULSdrkO/YjByV9IPNjYou9JEcI1KP\nQ2q4VcjQV83dcRFDw11o6MhOicVNwdTFBia6aStpxU/fsYaoaPiK0OWOZ3SjtoNV\nPT17geh5kX+4eTmzdC/9hFh+qncyzfHdomBFQlamQ5Pzg3ngLoNm5Iyk/OuUgLg8\nsgYf7coYDygzzagxxpTRS7VyfwqLlMaRbqBUrX9IHVpn17CqtsrI1ihadv9q4wc3\nMxt2rdT1GfpE7yCB/NrAzCe2ZVWkNkX8Zb0taD79r/daOBgakHf9L/EqYTsgGO3s\nXiF7G3lbRpLwOKHiHP9YbQCdoh8Y3qzGi9DLlmDIaQShtJPUmCb7u7kL9bW2SPRL\n+zH2ZY5258CZWndAGe06wQVgLv0aI7kre+Sf1YfZxRbzE595TBWQO/RRT3I7AgMB\nAAGjgZcwgZQwHQYDVR0OBBYEFAIkfyn6riDFT/LhatXG1uS5u8HKMB8GA1UdIwQY\nMBaAFAIkfyn6riDFT/LhatXG1uS5u8HKMA8GA1UdEwEB/wQFMAMBAf8wQQYDVR0R\nBDowOIIRZHVtbXktaWRwLmRlZmF1bHSCI2R1bW15LWlkcC5kZWZhdWx0LnN2Yy5j\nbHVzdGVyLmxvY2FsMA0GCSqGSIb3DQEBCwUAA4ICAQAxzxHhT9uvTBHKeu+7zOdU\nA+rju5gPjeItds3r2YdHqqjidkK53qWnvrqteoguT8lxGXaSL0QzL3l9eFp80BIP\n8MmlI+zs8Q/cO9gCeEf+3ul+nx2YzF33W/PNahHfLDbLIFDoQMkhTyemEh1GEqmm\n6frHgO2OgdIO6jyIF0GN0SFvCW6J32k3teRsN2OLRQCuCftJ/Q2dwuXZfmx0sf0R\nHz7JNBdH9U8iCYhSefd3VWCro2sPB3XT7evH9+orFikvbb5fggo4WGjvc7CPKlMj\n59PGlloJCUP9FIhR5/oot6yH9NsdOzDWY51makMhE4nq/ET8omaawSCclTE8mDWk\n+s/8MBQkk6T72zaVX6Eqnb0RatIHkr9C6zfy/ZE4E5A6Lw+EwdGPaXg5pCBO0miM\njImoFyNvXEGWY3w6AX8ho1L27ZiTApMTc2fYUYCy4QP+MDjEp1+yFrjFSFpUhF0Z\n+Tl37cUWZcm4nUxEcu/pfedKyliR2yKBfi3jg7cDzVB86tSHzIvPgxpl2ivEEb0E\nohncCC1Z//SKb7QFs1Obry3hIIBpEyVVvGB580AdxgLY9nhrvv/6gw01JtEPXczV\n1BTCWIUc6WafBlAiWrm3tR36kaRn2RrIlCAFrMznQMafCfMLCTWsYudkrabl7W9n\nyamda6yFfH9bkPO+XBK3lQ==\n-----END CERTIFICATE-----\n",
 					},
 				},
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name: "backend-policy", Namespace: "default",
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Group: gwv1.Group(""),
 							Kind:  gwv1.Kind("Service"),
 							Name:  gwv1.ObjectName("oauth2-discovery"),
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{
-								CACertificateRefs: []agentgateway.LocalCACertificateRef{{Name: "ca"}},
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{
+								CACertificateRefs: []taegis.LocalCACertificateRef{{Name: "ca"}},
 							},
 						},
 					},
@@ -478,7 +478,7 @@ func TestResolveWithAdditionalBackendResolver(t *testing.T) {
 			backendGK: func(_ krt.HandlerContext, nn types.NamespacedName) (*remotehttp.ResolvedBackend, bool, error) {
 				require.Equal(t, types.NamespacedName{Namespace: "default", Name: "custom"}, nn)
 				return &remotehttp.ResolvedBackend{
-					Static: &agentgateway.StaticBackend{
+					Static: &taegis.StaticBackend{
 						Host: "custom.example.com",
 						Port: 8443,
 					},

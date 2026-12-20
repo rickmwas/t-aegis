@@ -1,4 +1,4 @@
-package agentgatewaybackend
+package taegisbackend
 
 import (
 	"errors"
@@ -18,40 +18,40 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	agwir "github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/translator"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/logging"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	agwir "github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/translator"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/logging"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 var logger = logging.New("agentgateway/backend")
 
-// NewBackendPlugin creates a new plugin for AgentgatewayBackends
+// NewBackendPlugin creates a new plugin for TaegisBackends
 func NewBackendPlugin(agw *plugins.AgwCollections, resolver remotehttp.Resolver, jwksLookup jwks.Lookup, credentialResolver kubeutils.CredentialResolver) plugins.AgwPlugin {
 	backends := map[schema.GroupKind]plugins.BackendPlugin{
-		wellknown.AgentgatewayBackendGVK.GroupKind(): {
+		wellknown.TaegisBackendGVK.GroupKind(): {
 			BuildReferences: func(input plugins.PolicyPluginInput) krt.Collection[*plugins.PolicyAttachment] {
-				return krt.NewManyCollection(agw.Backends, func(ctx krt.HandlerContext, backend *agentgateway.AgentgatewayBackend) []*plugins.PolicyAttachment {
+				return krt.NewManyCollection(agw.Backends, func(ctx krt.HandlerContext, backend *taegis.TaegisBackend) []*plugins.PolicyAttachment {
 					pc := plugins.PolicyCtx{
 						Krt:         ctx,
 						Collections: agw,
 						Grants:      input.Grants,
-						SourceGVK:   wellknown.AgentgatewayBackendGVK,
+						SourceGVK:   wellknown.TaegisBackendGVK,
 					}
 					return BuildAgwBackendReferences(pc, backend)
-				}, agw.KrtOpts.ToOptions("references/AgentgatewayBackendPolicyAttachments")...)
+				}, agw.KrtOpts.ToOptions("references/TaegisBackendPolicyAttachments")...)
 			},
 			Build: func(input plugins.PolicyPluginInput) (krt.StatusCollection[controllers.Object, any], krt.Collection[agwir.AgwResource]) {
-				status, col := krt.NewStatusManyCollection(agw.Backends, func(ctx krt.HandlerContext, backend *agentgateway.AgentgatewayBackend) (
-					*agentgateway.AgentgatewayBackendStatus,
+				status, col := krt.NewStatusManyCollection(agw.Backends, func(ctx krt.HandlerContext, backend *taegis.TaegisBackend) (
+					*taegis.TaegisBackendStatus,
 					[]agwir.AgwResource,
 				) {
 					pc := plugins.PolicyCtx{
@@ -59,7 +59,7 @@ func NewBackendPlugin(agw *plugins.AgwCollections, resolver remotehttp.Resolver,
 						Collections:        agw,
 						References:         input.References,
 						Grants:             input.Grants,
-						SourceGVK:          wellknown.AgentgatewayBackendGVK,
+						SourceGVK:          wellknown.TaegisBackendGVK,
 						Resolver:           resolver,
 						JWKSLookup:         jwksLookup,
 						CredentialResolver: credentialResolver,
@@ -88,12 +88,12 @@ func NewBackendPlugin(agw *plugins.AgwCollections, resolver remotehttp.Resolver,
 
 func BuildAgwBackendReferences(
 	pc plugins.PolicyCtx,
-	backend *agentgateway.AgentgatewayBackend,
+	backend *taegis.TaegisBackend,
 ) []*plugins.PolicyAttachment {
 	var attachments []*plugins.PolicyAttachment
 	self := utils.TypedNamespacedName{
 		Namespace: backend.Namespace, Name: backend.Name,
-		Kind: wellknown.AgentgatewayBackendGVK.Kind,
+		Kind: wellknown.TaegisBackendGVK.Kind,
 	}
 	app := func(ref gwv1.BackendObjectReference) {
 		gk := schema.GroupKind{Group: string(ptr.OrDefault(ref.Group, "")), Kind: string(ptr.OrDefault(ref.Kind, wellknown.ServiceKind))}
@@ -118,7 +118,7 @@ func BuildAgwBackendReferences(
 			for _, p := range r.Providers {
 				appendLLMProviderBackendReferences(&p.LLMProvider, app)
 				if p.Policies != nil {
-					plugins.BackendReferencesFromBackendPolicy(&agentgateway.BackendFull{
+					plugins.BackendReferencesFromBackendPolicy(&taegis.BackendFull{
 						BackendSimple:  p.Policies.BackendSimple,
 						AI:             p.Policies.AI,
 						MCP:            nil,
@@ -132,7 +132,7 @@ func BuildAgwBackendReferences(
 	if mcp := backend.Spec.MCP; mcp != nil {
 		for _, r := range mcp.Targets {
 			if r.Static != nil && r.Static.Policies != nil {
-				plugins.BackendReferencesFromBackendPolicy(&agentgateway.BackendFull{
+				plugins.BackendReferencesFromBackendPolicy(&taegis.BackendFull{
 					BackendSimple: *r.Static.Policies,
 				}, app)
 			}
@@ -141,7 +141,7 @@ func BuildAgwBackendReferences(
 	return attachments
 }
 
-func appendLLMProviderBackendReferences(llm *agentgateway.LLMProvider, app func(ref gwv1.BackendObjectReference)) {
+func appendLLMProviderBackendReferences(llm *taegis.LLMProvider, app func(ref gwv1.BackendObjectReference)) {
 	if llm == nil || llm.Custom == nil || llm.Custom.BackendRef == nil {
 		return
 	}
@@ -163,7 +163,7 @@ func appendLLMProviderBackendReferences(llm *agentgateway.LLMProvider, app func(
 // BuildAgwBackend translates a Backend to an AgwBackend
 func BuildAgwBackend(
 	ctx plugins.PolicyCtx,
-	backend *agentgateway.AgentgatewayBackend,
+	backend *taegis.TaegisBackend,
 ) ([]*api.Backend, error) {
 	errs := []error{}
 	if owners := jwks.OwnersFromBackend(backend); len(owners) > 0 {
@@ -243,9 +243,9 @@ func BuildAgwBackend(
 
 func TranslateAgwBackend(
 	ctx plugins.PolicyCtx,
-	backend *agentgateway.AgentgatewayBackend,
+	backend *taegis.TaegisBackend,
 	references plugins.ReferenceIndex,
-) (*agentgateway.AgentgatewayBackendStatus, []agwir.AgwResource) {
+) (*taegis.TaegisBackendStatus, []agwir.AgwResource) {
 	var results []agwir.AgwResource
 	backends, err := BuildAgwBackend(ctx, backend)
 	condition := metav1.Condition{
@@ -265,7 +265,7 @@ func TranslateAgwBackend(
 		if len(backends) == 0 {
 			condition.Status = metav1.ConditionFalse
 			condition.Reason = "TranslationError"
-			return &agentgateway.AgentgatewayBackendStatus{
+			return &taegis.TaegisBackendStatus{
 				Conditions: kstatus.UpdateConditionIfChanged(backend.Status.Conditions, condition),
 			}, results
 		}
@@ -273,7 +273,7 @@ func TranslateAgwBackend(
 
 	gtws := references.LookupGatewaysForBackend(ctx.Krt, utils.TypedNamespacedName{
 		NamespacedName: config.NamespacedName(backend),
-		Kind:           wellknown.AgentgatewayBackendGVK.Kind,
+		Kind:           wellknown.TaegisBackendGVK.Kind,
 	})
 	// handle all backends created as an MCPBackend backend may create multiple backends
 	for gateway := range gtws {
@@ -288,12 +288,12 @@ func TranslateAgwBackend(
 		}
 	}
 
-	return &agentgateway.AgentgatewayBackendStatus{
+	return &taegis.TaegisBackendStatus{
 		Conditions: kstatus.UpdateConditionIfChanged(backend.Status.Conditions, condition),
 	}, results
 }
 
-func applyMCPTargetSettings(targets []*api.MCPTarget, target agentgateway.McpTargetSelector) error {
+func applyMCPTargetSettings(targets []*api.MCPTarget, target taegis.McpTargetSelector) error {
 	for _, t := range targets {
 		if target.Condition != nil {
 			t.Condition = new(string(*target.Condition))
@@ -314,7 +314,7 @@ func applyMCPTargetSettings(targets []*api.MCPTarget, target agentgateway.McpTar
 	return nil
 }
 
-func TranslateMCPBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBackend, inlinePolicies []*api.BackendPolicySpec) ([]*api.Backend, error) {
+func TranslateMCPBackends(ctx plugins.PolicyCtx, be *taegis.TaegisBackend, inlinePolicies []*api.BackendPolicySpec) ([]*api.Backend, error) {
 	mcp := be.Spec.MCP
 	var mcpTargets []*api.MCPTarget
 	var backends []*api.Backend
@@ -343,9 +343,9 @@ func TranslateMCPBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBa
 				}
 
 				switch ptr.OrEmpty(s.Protocol) {
-				case agentgateway.MCPProtocolSSE:
+				case taegis.MCPProtocolSSE:
 					mcpTarget.Protocol = api.MCPTarget_SSE
-				case agentgateway.MCPProtocolStreamableHTTP:
+				case taegis.MCPProtocolStreamableHTTP:
 					mcpTarget.Protocol = api.MCPTarget_STREAMABLE_HTTP
 				}
 
@@ -370,7 +370,7 @@ func TranslateMCPBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBa
 			}
 
 			if s.Policies != nil {
-				polt, err := TranslateBackendPolicies(ctx, be.Namespace, &agentgateway.BackendFull{
+				polt, err := TranslateBackendPolicies(ctx, be.Namespace, &taegis.BackendFull{
 					BackendSimple: *s.Policies,
 				})
 				if err != nil {
@@ -392,9 +392,9 @@ func TranslateMCPBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBa
 			}
 
 			switch ptr.OrEmpty(s.Protocol) {
-			case agentgateway.MCPProtocolSSE:
+			case taegis.MCPProtocolSSE:
 				mcpTarget.Protocol = api.MCPTarget_SSE
-			case agentgateway.MCPProtocolStreamableHTTP:
+			case taegis.MCPProtocolStreamableHTTP:
 				mcpTarget.Protocol = api.MCPTarget_STREAMABLE_HTTP
 			}
 
@@ -417,18 +417,18 @@ func TranslateMCPBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBa
 	errs = append(errs, dedupeErrs...)
 	// defaults to stateful session routing
 	sessionRouting := api.MCPBackend_STATEFUL
-	if mcp.SessionRouting == agentgateway.Stateless {
+	if mcp.SessionRouting == taegis.Stateless {
 		sessionRouting = api.MCPBackend_STATELESS
 	}
 	failureMode := api.MCPBackend_FAIL_CLOSED
-	if mcp.FailureMode == agentgateway.FailOpen {
+	if mcp.FailureMode == taegis.FailOpen {
 		failureMode = api.MCPBackend_FAIL_OPEN
 	}
 	prefixMode := api.MCPBackend_CONDITIONAL
 	switch mcp.PrefixMode {
-	case agentgateway.PrefixAlways:
+	case taegis.PrefixAlways:
 		prefixMode = api.MCPBackend_ALWAYS
-	case agentgateway.PrefixNever:
+	case taegis.PrefixNever:
 		prefixMode = api.MCPBackend_NEVER
 	}
 	mcpBackend := &api.Backend{
@@ -448,7 +448,7 @@ func TranslateMCPBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBa
 	return backends, errors.Join(errs...)
 }
 
-func translateAIBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBackend, inlinePolicies []*api.BackendPolicySpec) (*api.Backend, error) {
+func translateAIBackends(ctx plugins.PolicyCtx, be *taegis.TaegisBackend, inlinePolicies []*api.BackendPolicySpec) (*api.Backend, error) {
 	ai := be.Spec.AI
 	var errs []error
 
@@ -502,7 +502,7 @@ func translateAIBackends(ctx plugins.PolicyCtx, be *agentgateway.AgentgatewayBac
 func TranslateBackendPolicies(
 	ctx plugins.PolicyCtx,
 	namespace string,
-	policies *agentgateway.BackendFull,
+	policies *taegis.BackendFull,
 ) ([]*api.BackendPolicySpec, error) {
 	if policies == nil {
 		return nil, nil
@@ -512,12 +512,12 @@ func TranslateBackendPolicies(
 
 func translateAIBackendPolicies(
 	ctx plugins.PolicyCtx,
-	namespace string, policies *agentgateway.BackendWithAI,
+	namespace string, policies *taegis.BackendWithAI,
 ) ([]*api.BackendPolicySpec, error) {
 	if policies == nil {
 		return nil, nil
 	}
-	return TranslateBackendPolicies(ctx, namespace, &agentgateway.BackendFull{
+	return TranslateBackendPolicies(ctx, namespace, &taegis.BackendFull{
 		BackendSimple:  policies.BackendSimple,
 		Authorization:  policies.Authorization,
 		AI:             policies.AI,
@@ -526,7 +526,7 @@ func translateAIBackendPolicies(
 	})
 }
 
-func translateLLMProvider(ctx plugins.PolicyCtx, namespace string, llm *agentgateway.LLMProvider, providerName string) (*api.AIBackend_Provider, error) {
+func translateLLMProvider(ctx plugins.PolicyCtx, namespace string, llm *taegis.LLMProvider, providerName string) (*api.AIBackend_Provider, error) {
 	provider := &api.AIBackend_Provider{
 		Name: providerName,
 	}
@@ -574,7 +574,7 @@ func translateLLMProvider(ctx plugins.PolicyCtx, namespace string, llm *agentgat
 		}
 	} else if llm.Azure != nil {
 		resourceType := api.AIBackend_OPEN_AI
-		if llm.Azure.ResourceType == agentgateway.AzureResourceTypeFoundry {
+		if llm.Azure.ResourceType == taegis.AzureResourceTypeFoundry {
 			resourceType = api.AIBackend_FOUNDRY
 		}
 		provider.Provider = &api.AIBackend_Provider_Azure{
@@ -659,7 +659,7 @@ func translateLLMProvider(ctx plugins.PolicyCtx, namespace string, llm *agentgat
 
 const defaultOpenAIInlineModerationModel = "omni-moderation-latest"
 
-func translateOpenAIInlineModeration(m *agentgateway.OpenAIInlineModeration) (*api.AIBackend_OpenAI_Moderation, error) {
+func translateOpenAIInlineModeration(m *taegis.OpenAIInlineModeration) (*api.AIBackend_OpenAI_Moderation, error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -677,7 +677,7 @@ func translateOpenAIInlineModeration(m *agentgateway.OpenAIInlineModeration) (*a
 	}, nil
 }
 
-func translateOpenAIInlineModerationPolicy(p *agentgateway.OpenAIInlineModerationPolicy) (*api.AIBackend_OpenAI_ModerationPolicy, error) {
+func translateOpenAIInlineModerationPolicy(p *taegis.OpenAIInlineModerationPolicy) (*api.AIBackend_OpenAI_ModerationPolicy, error) {
 	if p == nil {
 		return nil, nil
 	}
@@ -695,15 +695,15 @@ func translateOpenAIInlineModerationPolicy(p *agentgateway.OpenAIInlineModeratio
 	}, nil
 }
 
-func translateOpenAIInlineModerationConfig(c *agentgateway.OpenAIInlineModerationConfig) (*api.AIBackend_OpenAI_ModerationConfig, error) {
+func translateOpenAIInlineModerationConfig(c *taegis.OpenAIInlineModerationConfig) (*api.AIBackend_OpenAI_ModerationConfig, error) {
 	if c == nil {
 		return nil, nil
 	}
 	var mode api.AIBackend_OpenAI_ModerationMode
 	switch c.Mode {
-	case agentgateway.OpenAIInlineModerationModeScore:
+	case taegis.OpenAIInlineModerationModeScore:
 		mode = api.AIBackend_OpenAI_MODERATION_MODE_SCORE
-	case agentgateway.OpenAIInlineModerationModeBlock:
+	case taegis.OpenAIInlineModerationModeBlock:
 		mode = api.AIBackend_OpenAI_MODERATION_MODE_BLOCK
 	default:
 		return nil, fmt.Errorf("unknown OpenAI inline moderation mode %q", c.Mode)
@@ -714,7 +714,7 @@ func translateOpenAIInlineModerationConfig(c *agentgateway.OpenAIInlineModeratio
 }
 
 func translateAwsBackends(
-	be *agentgateway.AgentgatewayBackend,
+	be *taegis.TaegisBackend,
 	inlinePolicies []*api.BackendPolicySpec,
 ) ([]*api.Backend, error) {
 	aws := be.Spec.Aws

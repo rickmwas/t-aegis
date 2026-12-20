@@ -1,4 +1,4 @@
-# This test validates deep merging of AgentgatewayParameters between GWC and GW.
+# This test validates deep merging of TaegisParameters between GWC and GW.
 #
 # When GatewayClass sets some fields and Gateway sets other fields within the
 # same struct, the merging should preserve both. This test covers:
@@ -12,8 +12,8 @@
 # NOTE: We use a non-default caAddress value because the helm template has
 # a default fallback of "https://istiod.istio-system.svc:15012". Using that
 # default would mask potential bugs.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: gwc-params
   namespace: default
@@ -27,8 +27,8 @@ spec:
       memory: 1Gi
     # requests intentionally not set - should come from Gateway AGWP
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: gw-params
   namespace: default
@@ -47,11 +47,11 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   description: Specialized class for agentgateway.
   parametersRef:
-    group: agentgateway.dev
-    kind: AgentgatewayParameters
+    group: t-aegis.terraseptsolutions.com
+    kind: TaegisParameters
     name: gwc-params
     namespace: default
 ---
@@ -64,8 +64,8 @@ spec:
   gatewayClassName: agentgateway
   infrastructure:
     parametersRef:
-      group: agentgateway.dev
-      kind: AgentgatewayParameters
+      group: t-aegis.terraseptsolutions.com
+      kind: TaegisParameters
       name: gw-params
   listeners:
     - protocol: HTTP

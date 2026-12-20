@@ -13,8 +13,8 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
 )
 
 func simpleAuthPolicyCtx(col *AgwCollections, res kubeutils.CredentialResolver) PolicyCtx {
@@ -33,13 +33,13 @@ func TestAwsAuthResolvesConfiguredCredentialRef(t *testing.T) {
 			Secrets: secrets,
 		}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	policy, err := buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{}, "default")
+	policy, err := buildAwsAuthPolicy(ctx, &taegis.AwsAuth{}, "default")
 	assert.NoError(t, err)
 	assert.Equal(t, policy != nil, true)
 
-	_, err = buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{
-		SecretRef: &agentgateway.LocalSecretObjectRef{
-			Group: "agentgateway.dev",
+	_, err = buildAwsAuthPolicy(ctx, &taegis.AwsAuth{
+		SecretRef: &taegis.LocalSecretObjectRef{
+			Group: "taegis.dev",
 			Kind:  "FileCredential",
 			Name:  "file",
 		},
@@ -56,11 +56,11 @@ func TestAwsAuthPropagatesAssumeRoleSessionNameAndTags(t *testing.T) {
 			Secrets: secrets,
 		}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	policy, err := buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{
-		AssumeRole: &agentgateway.AwsAssumeRole{
+	policy, err := buildAwsAuthPolicy(ctx, &taegis.AwsAuth{
+		AssumeRole: &taegis.AwsAssumeRole{
 			RoleArn:     "arn:aws:iam::111122223333:role/bedrock-team-acme-payments",
 			SessionName: new("acme-payments-invoice-processor"),
-			Tags: []agentgateway.AwsSessionTag{
+			Tags: []taegis.AwsSessionTag{
 				{Key: "Team", Value: new("acme-payments")},
 				{Key: "App", Value: new("invoice-processor")},
 			},
@@ -88,11 +88,11 @@ func TestAwsAuthPropagatesDynamicSessionTags(t *testing.T) {
 			Secrets: secrets,
 		}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	expression := agentgateway.CELExpression(`request.headers["x-app"]`)
-	policy, err := buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{
-		AssumeRole: &agentgateway.AwsAssumeRole{
+	expression := taegis.CELExpression(`request.headers["x-app"]`)
+	policy, err := buildAwsAuthPolicy(ctx, &taegis.AwsAuth{
+		AssumeRole: &taegis.AwsAssumeRole{
 			RoleArn: "arn:aws:iam::111122223333:role/bedrock-caller",
-			Tags: []agentgateway.AwsSessionTag{
+			Tags: []taegis.AwsSessionTag{
 				{Key: "Team", Value: new("acme-payments")},
 				{Key: "App", Expression: &expression},
 			},
@@ -117,9 +117,9 @@ func TestAwsAuthPropagatesDynamicSessionName(t *testing.T) {
 			Secrets: secrets,
 		}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	expression := agentgateway.CELExpression(`jwt.sub`)
-	policy, err := buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{
-		AssumeRole: &agentgateway.AwsAssumeRole{
+	expression := taegis.CELExpression(`jwt.sub`)
+	policy, err := buildAwsAuthPolicy(ctx, &taegis.AwsAuth{
+		AssumeRole: &taegis.AwsAssumeRole{
 			RoleArn:               "arn:aws:iam::111122223333:role/bedrock-caller",
 			SessionNameExpression: &expression,
 		},
@@ -139,8 +139,8 @@ func TestAwsAuthPropagatesExternalID(t *testing.T) {
 			Secrets: secrets,
 		}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	policy, err := buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{
-		AssumeRole: &agentgateway.AwsAssumeRole{
+	policy, err := buildAwsAuthPolicy(ctx, &taegis.AwsAuth{
+		AssumeRole: &taegis.AwsAssumeRole{
 			RoleArn:    "arn:aws:iam::111122223333:role/backend",
 			ExternalID: new("tenant-a:prod/12345"),
 		},
@@ -159,8 +159,8 @@ func TestAwsAuthAssumeRoleOmitsUnsetSessionNameAndTags(t *testing.T) {
 			Secrets: secrets,
 		}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	policy, err := buildAwsAuthPolicy(ctx, &agentgateway.AwsAuth{
-		AssumeRole: &agentgateway.AwsAssumeRole{
+	policy, err := buildAwsAuthPolicy(ctx, &taegis.AwsAuth{
+		AssumeRole: &taegis.AwsAssumeRole{
 			RoleArn: "arn:aws:iam::111122223333:role/backend",
 		},
 	}, "default")
@@ -180,9 +180,9 @@ func TestAzureAuthResolvesConfiguredCredentialRef(t *testing.T) {
 		Secrets: secrets,
 	}, kubeutils.NewSecretCredentialResolver(secrets))
 
-	_, err := buildAzureAuthPolicy(ctx, &agentgateway.AzureAuth{
-		SecretRef: &agentgateway.LocalSecretObjectRef{
-			Group: "agentgateway.dev",
+	_, err := buildAzureAuthPolicy(ctx, &taegis.AzureAuth{
+		SecretRef: &taegis.LocalSecretObjectRef{
+			Group: "taegis.dev",
 			Kind:  "FileCredential",
 			Name:  "file",
 		},
@@ -200,8 +200,8 @@ func TestAzureAuthBuildsExplicitAndImplicitConfigs(t *testing.T) {
 	}, kubeutils.NewSecretCredentialResolver(secrets))
 
 	t.Run("workloadIdentity", func(t *testing.T) {
-		policy, err := buildAzureAuthPolicy(ctx, &agentgateway.AzureAuth{
-			WorkloadIdentity: &agentgateway.AzureWorkloadIdentity{},
+		policy, err := buildAzureAuthPolicy(ctx, &taegis.AzureAuth{
+			WorkloadIdentity: &taegis.AzureWorkloadIdentity{},
 			Scopes:           []string{"https://graph.microsoft.com/.default"},
 		}, "default")
 		assert.NoError(t, err)
@@ -212,7 +212,7 @@ func TestAzureAuthBuildsExplicitAndImplicitConfigs(t *testing.T) {
 	})
 
 	t.Run("implicit when no credential source is set", func(t *testing.T) {
-		policy, err := buildAzureAuthPolicy(ctx, &agentgateway.AzureAuth{
+		policy, err := buildAzureAuthPolicy(ctx, &taegis.AzureAuth{
 			Scopes: []string{"https://graph.microsoft.com/.default"},
 		}, "default")
 		assert.NoError(t, err)
@@ -233,10 +233,10 @@ func TestBasicAuthCanUseInjectedCredentialResolver(t *testing.T) {
 	configMaps := krt.NewStaticCollection[*corev1.ConfigMap](nil, []*corev1.ConfigMap{configMap}, krt.WithName("plugins/TestBasicAuthCanUseInjectedCredentialResolver"), krt.WithStop(stop))
 	ctx := simpleAuthPolicyCtx(nil, configMapCredentialResolver{configMaps: configMaps})
 
-	policy, err := processBasicAuthenticationPolicy(ctx, &agentgateway.BasicAuthentication{
-		SecretRef: &agentgateway.LocalSecretKeyRef{
+	policy, err := processBasicAuthenticationPolicy(ctx, &taegis.BasicAuthentication{
+		SecretRef: &taegis.LocalSecretKeyRef{
 			Name:  "basic-auth",
-			Group: "example.agentgateway.dev",
+			Group: "example.taegis.dev",
 			Kind:  "ConfigMapCredential",
 			Key:   new("users"),
 		},
@@ -269,8 +269,8 @@ func TestBasicAuthFallsBackToSecretResolverWithInjectedCredentialResolver(t *tes
 		),
 	)
 
-	policy, err := processBasicAuthenticationPolicy(ctx, &agentgateway.BasicAuthentication{
-		SecretRef: &agentgateway.LocalSecretKeyRef{
+	policy, err := processBasicAuthenticationPolicy(ctx, &taegis.BasicAuthentication{
+		SecretRef: &taegis.LocalSecretKeyRef{
 			Name: "basic-auth",
 			Kind: "Secret",
 		},
@@ -297,8 +297,8 @@ func TestBasicAuthCustomResolverDoesNotImplicitlyFallbackToSecret(t *testing.T) 
 		Secrets: secrets,
 	}, configMapCredentialResolver{})
 
-	_, err := processBasicAuthenticationPolicy(ctx, &agentgateway.BasicAuthentication{
-		SecretRef: &agentgateway.LocalSecretKeyRef{
+	_, err := processBasicAuthenticationPolicy(ctx, &taegis.BasicAuthentication{
+		SecretRef: &taegis.LocalSecretKeyRef{
 			Name: "basic-auth",
 			Kind: "Secret",
 		},
@@ -321,13 +321,13 @@ func TestBackendAuthCustomKeyRejectsEmptyValue(t *testing.T) {
 	ctx := simpleAuthPolicyCtx(&AgwCollections{
 		Secrets: secrets,
 	}, kubeutils.NewSecretCredentialResolver(secrets))
-	policy := &agentgateway.AgentgatewayPolicy{
+	policy := &taegis.TaegisPolicy{
 		Namespace: "default",
 		Name:      "backend-auth",
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			Backend: &agentgateway.BackendFull{
-				Auth: &agentgateway.BackendAuth{
-					SecretRef: &agentgateway.LocalSecretKeyRef{
+		Spec: taegis.TaegisPolicySpec{
+			Backend: &taegis.BackendFull{
+				Auth: &taegis.BackendAuth{
+					SecretRef: &taegis.LocalSecretKeyRef{
 						Name: "backend-auth",
 						Key:  new("token"),
 					},
@@ -346,8 +346,8 @@ type configMapCredentialResolver struct {
 	configMaps krt.Collection[*corev1.ConfigMap]
 }
 
-func (r configMapCredentialResolver) ResolveCredentialRef(krtctx krt.HandlerContext, ref agentgateway.LocalSecretObjectRef, namespace string) (map[string][]byte, error) {
-	if ref.Group != "example.agentgateway.dev" || ref.Kind != "ConfigMapCredential" {
+func (r configMapCredentialResolver) ResolveCredentialRef(krtctx krt.HandlerContext, ref taegis.LocalSecretObjectRef, namespace string) (map[string][]byte, error) {
+	if ref.Group != "example.taegis.dev" || ref.Kind != "ConfigMapCredential" {
 		return nil, fmt.Errorf("%w: %q/%q", kubeutils.ErrUnsupportedCredentialKind, ref.Group, ref.Kind)
 	}
 	configMap := ptr.Flatten(krt.FetchOne(krtctx, r.configMaps, krt.FilterKey(namespace+"/"+string(ref.Name))))

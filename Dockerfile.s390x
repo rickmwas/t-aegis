@@ -5,7 +5,7 @@
 #   docker build -f Dockerfile.s390x \
 #     --build-arg VERSION="$(git describe --tags --always --dirty)" \
 #     --build-arg GIT_REVISION="$(git rev-parse HEAD)" \
-#     -t <repo>/agentgateway:<tag> .
+#     -t <repo>/t-aegis:<tag> .
 #
 # s390x-specific notes:
 #  * lightningcss ships no working s390x prebuilt native, so we compile it from
@@ -85,7 +85,7 @@ FROM docker.io/library/rust:1.100.0-bookworm AS builder
 ARG PROFILE=release
 ARG VERSION
 ARG GIT_REVISION
-ARG CARGO_FEATURES=agentgateway-app/ui
+ARG CARGO_FEATURES=taegis-app/ui
 ARG CARGO_NO_DEFAULT_FEATURES=false
 
 WORKDIR /app
@@ -130,10 +130,10 @@ else
   cargo build --features "${CARGO_FEATURES}" --target "${TARGET}" --profile ${PROFILE}
 fi
 mkdir /out
-mv /app/target/${TARGET}/${PROFILE}/agentgateway /out/
-/out/agentgateway --version
+mv /app/target/${TARGET}/${PROFILE}/t-aegis /out/
+/out/t-aegis --version
 # Fail the build if the version was not stamped in.
-if /out/agentgateway --version | grep -q '"unknown"'; then
+if /out/t-aegis --version | grep -q '"unknown"'; then
   echo "ERROR: version is 'unknown' — VERSION/GIT_REVISION not set" >&2
   exit 1
 fi
@@ -147,13 +147,14 @@ FROM debian:bookworm-slim AS runner
 # Matches the main Dockerfile: marks this as an official container build, which
 # makes the generated default config bind adminAddr to 0.0.0.0 instead of
 # localhost (see running_in_official_container()).
-ENV AGENTGATEWAY_ENV=container
+ENV TAEGIS_ENV=container
 
 WORKDIR /
 
-COPY --from=builder /out/agentgateway /app/agentgateway
+COPY LICENSE NOTICE /
+COPY --from=builder /out/t-aegis /app/t-aegis
 
-LABEL org.opencontainers.image.source=https://github.com/agentgateway/agentgateway
-LABEL org.opencontainers.image.description="Agentgateway is an open source project that is built on AI-native protocols to connect, secure, and observe agent-to-agent and agent-to-tool communication across any agent framework and environment."
+LABEL org.opencontainers.image.source=https://github.com/t-aegis/t-aegis
+LABEL org.opencontainers.image.description="T-Aegis is an open-source, self-hosted AI and agent gateway that is built on AI-native protocols to connect, secure, and observe agent-to-agent and agent-to-tool communication across any agent framework and environment."
 
-ENTRYPOINT ["/app/agentgateway"]
+ENTRYPOINT ["/app/t-aegis"]

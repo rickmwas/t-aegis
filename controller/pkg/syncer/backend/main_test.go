@@ -1,4 +1,4 @@
-package agentgatewaybackend
+package taegisbackend
 
 import (
 	"testing"

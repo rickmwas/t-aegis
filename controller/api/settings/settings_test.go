@@ -19,32 +19,32 @@ import (
 // with values set to a non-default value.
 func allEnvVarsSet() map[string]string {
 	return map[string]string{
-		"AGW_UNSAFE_ADMIN_BIND_ADDRESS":     "0.0.0.0",
-		"AGW_ISTIO_NAMESPACE":               "my-istio-namespace",
-		"AGW_ISTIO_REVISION":                "my-istio-revision",
-		"AGW_ISTIO_AUTO_ENABLED":            "true",
-		"AGW_ISTIO_CLUSTER_ID":              "my-cluster",
-		"AGW_ISTIO_NETWORK":                 "my-network",
-		"AGW_ISTIO_CA_ADDRESS":              "https://my-istiod:15012",
-		"AGW_XDS_SERVICE_HOST":              "my-xds-host",
-		"AGW_ADDITIONAL_XDS_TLS_HOSTS":      "localhost,xds.example.com",
-		"AGW_XDS_SERVICE_NAME":              "custom-svc",
-		"AGW_AGENTGATEWAY_XDS_SERVICE_PORT": "5678",
-		"AGW_NO_LISTENERS_DUMMY_PORT":       "8443",
-		"AGW_ENABLE_INFER_EXT":              "true",
-		"AGW_ENABLE_X_BACKEND":              "true",
-		"AGW_LOG_LEVEL":                     "debug",
-		"AGW_DISCOVERY_NAMESPACE_SELECTORS": `[{"matchLabels":{"app":"test"}}]`,
-		"AGW_DISABLE_LEADER_ELECTION":       "true",
-		"AGW_GATEWAY_CLASS_PARAMETERS_REFS": `{"kgateway":{"name":"custom-gwp","namespace":"infra"},"agentgateway":{"name":"custom-gwp-agw","namespace":"infra"}}`,
-		"AGW_XDS_AUTH":                      "false",
-		"AGW_XDS_MODE":                      "tls",
-		"AGW_BACKEND_REF_GRANT_MODE":        "route-and-policy",
-		"AGW_PROXY_IMAGE_REGISTRY":          "my-registry",
-		"AGW_PROXY_IMAGE_REPOSITORY":        "my-repo",
-		"AGW_PROXY_IMAGE_TAG":               "my-tag",
-		"AGW_CONTROLLER_NAME":               "example.com/my-controller",
-		"AGW_AGENTGATEWAY_CLASS_NAME":       "my-gateway-class",
+		"TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS":     "0.0.0.0",
+		"TAEGIS_ISTIO_NAMESPACE":               "my-istio-namespace",
+		"TAEGIS_ISTIO_REVISION":                "my-istio-revision",
+		"TAEGIS_ISTIO_AUTO_ENABLED":            "true",
+		"TAEGIS_ISTIO_CLUSTER_ID":              "my-cluster",
+		"TAEGIS_ISTIO_NETWORK":                 "my-network",
+		"TAEGIS_ISTIO_CA_ADDRESS":              "https://my-istiod:15012",
+		"TAEGIS_XDS_SERVICE_HOST":              "my-xds-host",
+		"TAEGIS_ADDITIONAL_XDS_TLS_HOSTS":      "localhost,xds.example.com",
+		"TAEGIS_XDS_SERVICE_NAME":              "custom-svc",
+		"TAEGIS_AGENTGATEWAY_XDS_SERVICE_PORT": "5678",
+		"TAEGIS_NO_LISTENERS_DUMMY_PORT":       "8443",
+		"TAEGIS_ENABLE_INFER_EXT":              "true",
+		"TAEGIS_ENABLE_X_BACKEND":              "true",
+		"TAEGIS_LOG_LEVEL":                     "debug",
+		"TAEGIS_DISCOVERY_NAMESPACE_SELECTORS": `[{"matchLabels":{"app":"test"}}]`,
+		"TAEGIS_DISABLE_LEADER_ELECTION":       "true",
+		"TAEGIS_GATEWAY_CLASS_PARAMETERS_REFS": `{"kgateway":{"name":"custom-gwp","namespace":"infra"},"agentgateway":{"name":"custom-gwp-agw","namespace":"infra"}}`,
+		"TAEGIS_XDS_AUTH":                      "false",
+		"TAEGIS_XDS_MODE":                      "tls",
+		"TAEGIS_BACKEND_REF_GRANT_MODE":        "route-and-policy",
+		"TAEGIS_PROXY_IMAGE_REGISTRY":          "my-registry",
+		"TAEGIS_PROXY_IMAGE_REPOSITORY":        "my-repo",
+		"TAEGIS_PROXY_IMAGE_TAG":               "my-tag",
+		"TAEGIS_CONTROLLER_NAME":               "example.com/my-controller",
+		"TAEGIS_AGENTGATEWAY_CLASS_NAME":       "my-gateway-class",
 	}
 }
 
@@ -73,7 +73,7 @@ func TestSettings(t *testing.T) {
 				IstioRevision:               "default",
 				XdsServiceHost:              "",
 				AdditionalXdsTLSHosts:       nil,
-				XdsServiceName:              "agentgateway",
+				XdsServiceName:              "t-aegis",
 				AgentgatewayXdsServicePort:  9978,
 				NoListenersDummyPort:        443,
 				EnableInferExt:              false,
@@ -85,10 +85,10 @@ func TestSettings(t *testing.T) {
 				XdsMode:                     XdsModePlaintext,
 				BackendRefGrantMode:         BackendRefGrantModeRoute,
 				GatewayClassParametersRefs:  GatewayClassParametersRefs{},
-				ProxyImageRegistry:          "cr.agentgateway.dev",
-				ProxyImageRepository:        "agentgateway",
-				ControllerName:              "agentgateway.dev/agentgateway",
-				AgentgatewayClassName:       "agentgateway",
+				ProxyImageRegistry:          "ghcr.io/rickmwas",
+				ProxyImageRepository:        "t-aegis",
+				ControllerName:              "t-aegis.terraseptsolutions.com/t-aegis",
+				AgentgatewayClassName:       "t-aegis",
 			},
 		},
 		{
@@ -137,35 +137,35 @@ func TestSettings(t *testing.T) {
 		{
 			name: "errors on invalid bool",
 			envVars: map[string]string{
-				"AGW_ENABLE_INFER_EXT": "true123",
+				"TAEGIS_ENABLE_INFER_EXT": "true123",
 			},
 			expectedErrorStr: "invalid syntax",
 		},
 		{
 			name: "errors on invalid port",
 			envVars: map[string]string{
-				"AGW_AGENTGATEWAY_XDS_SERVICE_PORT": "a123",
+				"TAEGIS_AGENTGATEWAY_XDS_SERVICE_PORT": "a123",
 			},
 			expectedErrorStr: "invalid syntax",
 		},
 		{
 			name: "errors on invalid backend reference grant mode",
 			envVars: map[string]string{
-				"AGW_BACKEND_REF_GRANT_MODE": "invalid",
+				"TAEGIS_BACKEND_REF_GRANT_MODE": "invalid",
 			},
 			expectedErrorStr: `invalid backend ReferenceGrant mode: "invalid"`,
 		},
 		{
 			name: "errors on invalid gatewayclass parameters refs: missing name",
 			envVars: map[string]string{
-				"AGW_GATEWAY_CLASS_PARAMETERS_REFS": `{"kgateway":{"namespace":"missing-name"}}`,
+				"TAEGIS_GATEWAY_CLASS_PARAMETERS_REFS": `{"kgateway":{"namespace":"missing-name"}}`,
 			},
 			expectedErrorStr: `gateway class "kgateway" parametersRef.name must be set`,
 		},
 		{
 			name: "errors on invalid gatewayclass parameters refs: missing namespace",
 			envVars: map[string]string{
-				"AGW_GATEWAY_CLASS_PARAMETERS_REFS": `{"kgateway":{"name":"custom-gwp"}}`,
+				"TAEGIS_GATEWAY_CLASS_PARAMETERS_REFS": `{"kgateway":{"name":"custom-gwp"}}`,
 			},
 			expectedErrorStr: `gateway class "kgateway" parametersRef.namespace must be set`,
 		},
@@ -180,7 +180,7 @@ func TestSettings(t *testing.T) {
 				UnsafeAdminBindAddress:      "localhost",
 				IstioNamespace:              "istio-system",
 				IstioRevision:               "default",
-				XdsServiceName:              "agentgateway",
+				XdsServiceName:              "t-aegis",
 				AgentgatewayXdsServicePort:  9978,
 				EnableInferExt:              false,
 				NoListenersDummyPort:        443,
@@ -191,10 +191,10 @@ func TestSettings(t *testing.T) {
 				XdsMode:                     XdsModePlaintext,
 				BackendRefGrantMode:         BackendRefGrantModeRoute,
 				GatewayClassParametersRefs:  GatewayClassParametersRefs{},
-				ProxyImageRegistry:          "cr.agentgateway.dev",
-				ProxyImageRepository:        "agentgateway",
-				ControllerName:              "agentgateway.dev/agentgateway",
-				AgentgatewayClassName:       "agentgateway",
+				ProxyImageRegistry:          "ghcr.io/rickmwas",
+				ProxyImageRepository:        "t-aegis",
+				ControllerName:              "t-aegis.terraseptsolutions.com/t-aegis",
+				AgentgatewayClassName:       "t-aegis",
 			},
 		},
 	}
@@ -229,9 +229,9 @@ func TestSettings(t *testing.T) {
 func TestUnsafeAdminBindAddressRejectsInvalidAddresses(t *testing.T) {
 	for _, address := range []string{"", " ", "http://localhost", "localhost:9095", "0.0.0.0:9095", "[::]", "[::]:9095", "bad host", "-localhost", "localhost/path", "agwadmin.local", "debug.example.com", "DEBUG.example.com.", "controller-0", "LOCALHOST", "localhost.", "999.999.1.1", "::gg"} {
 		t.Run(address, func(t *testing.T) {
-			t.Setenv("AGW_UNSAFE_ADMIN_BIND_ADDRESS", address)
+			t.Setenv("TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS", address)
 			_, err := BuildSettings()
-			require.ErrorContains(t, err, "AGW_UNSAFE_ADMIN_BIND_ADDRESS")
+			require.ErrorContains(t, err, "TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS")
 		})
 	}
 }
@@ -239,18 +239,18 @@ func TestUnsafeAdminBindAddressRejectsInvalidAddresses(t *testing.T) {
 func TestUnsafeAdminBindAddress(t *testing.T) {
 	for _, address := range []string{"localhost", "0.0.0.0", "127.0.0.1", "::", "::1", "192.0.2.10", "2001:db8::10"} {
 		t.Run(address, func(t *testing.T) {
-			t.Setenv("AGW_UNSAFE_ADMIN_BIND_ADDRESS", address)
+			t.Setenv("TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS", address)
 			settings, err := BuildSettings()
 			require.NoError(t, err)
 			require.Equal(t, address, settings.UnsafeAdminBindAddress)
 		})
 	}
 	t.Run("default is loopback", func(t *testing.T) {
-		original, present := os.LookupEnv("AGW_UNSAFE_ADMIN_BIND_ADDRESS")
-		require.NoError(t, os.Unsetenv("AGW_UNSAFE_ADMIN_BIND_ADDRESS"))
+		original, present := os.LookupEnv("TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS")
+		require.NoError(t, os.Unsetenv("TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS"))
 		t.Cleanup(func() {
 			if present {
-				require.NoError(t, os.Setenv("AGW_UNSAFE_ADMIN_BIND_ADDRESS", original))
+				require.NoError(t, os.Setenv("TAEGIS_UNSAFE_ADMIN_BIND_ADDRESS", original))
 			}
 		})
 		settings, err := BuildSettings()
@@ -288,14 +288,14 @@ func TestExpectedEnvVars(t *testing.T) {
 	require.Equal(t, len(expectedEnvVars), validateValue.NumField())
 
 	// Check that the env vars are correct
-	require.Contains(t, expectedEnvVars, "AGW_FIELD_ONE", "Env var KGW_FIELD_ONE is not set")
-	require.Equal(t, expectedEnvVars["AGW_FIELD_ONE"], "default_value_1", "Env var KGW_FIELD_ONE is not set to the default value")
-	require.Contains(t, expectedEnvVars, "AGW_FIELDTWO", "Env var KGW_FIELDTWO is not set")
-	require.Equal(t, expectedEnvVars["AGW_FIELDTWO"], "", "Env var KGW_FIELDTWO is not set to the default value")
+	require.Contains(t, expectedEnvVars, "TAEGIS_FIELD_ONE", "Env var TAEGIS_FIELD_ONE is not set")
+	require.Equal(t, expectedEnvVars["TAEGIS_FIELD_ONE"], "default_value_1", "Env var TAEGIS_FIELD_ONE is not set to the default value")
+	require.Contains(t, expectedEnvVars, "TAEGIS_FIELDTWO", "Env var TAEGIS_FIELDTWO is not set")
+	require.Equal(t, expectedEnvVars["TAEGIS_FIELDTWO"], "", "Env var TAEGIS_FIELDTWO is not set to the default value")
 	require.Contains(t, expectedEnvVars, "ALT_FIELD_3", "Env var ALT_FIELD_3 is not set")
 	require.Contains(t, expectedEnvVars, "ALT_FIELD_4", "Env var ALT_FIELD_4 is not set")
-	require.Contains(t, expectedEnvVars, "AGW_FIELD_SSL_CONFIG", "Env var KGW_FIELD_SSL_CONFIG is not set")
-	require.Contains(t, expectedEnvVars, "AGW_FIELDHTTPCONFIG", "Env var KGW_FIELDHTTPCONFIG is not set")
+	require.Contains(t, expectedEnvVars, "TAEGIS_FIELD_SSL_CONFIG", "Env var TAEGIS_FIELD_SSL_CONFIG is not set")
+	require.Contains(t, expectedEnvVars, "TAEGIS_FIELDHTTPCONFIG", "Env var TAEGIS_FIELDHTTPCONFIG is not set")
 }
 
 func cleanupEnvVars(t *testing.T, envVars map[string]string) {
@@ -339,7 +339,7 @@ func expectedEnvVars(settingsValue reflect.Value) map[string]any {
 
 		envVarName = strings.ToUpper(envVarName)
 		// Always have a prefix
-		envVarName = fmt.Sprintf("AGW_%s", envVarName)
+		envVarName = fmt.Sprintf("TAEGIS_%s", envVarName)
 
 		// If the field has an alt tag, use that as the env var name
 		if fieldType.Tag.Get("alt") != "" {

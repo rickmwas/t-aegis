@@ -6,14 +6,14 @@ import (
 
 	apiequality "k8s.io/apimachinery/pkg/api/equality"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 type OwnerKind string
 
 const (
-	OwnerKindPolicy  OwnerKind = "AgentgatewayPolicy"
-	OwnerKindBackend OwnerKind = "AgentgatewayBackend"
+	OwnerKindPolicy  OwnerKind = "TaegisPolicy"
+	OwnerKindBackend OwnerKind = "TaegisBackend"
 )
 
 type JwksOwnerID struct {
@@ -32,7 +32,7 @@ type OwnerKey = JwksOwnerID
 type RemoteJwksOwner struct {
 	ID               JwksOwnerID
 	DefaultNamespace string
-	Remote           agentgateway.RemoteJWKS
+	Remote           taegis.RemoteJWKS
 	TTL              time.Duration
 	DocumentKind     DocumentKind
 }
@@ -49,7 +49,7 @@ func (o RemoteJwksOwner) Equals(other RemoteJwksOwner) bool {
 		apiequality.Semantic.DeepEqual(o.Remote, other.Remote)
 }
 
-func OwnersFromPolicy(policy *agentgateway.AgentgatewayPolicy) []RemoteJwksOwner {
+func OwnersFromPolicy(policy *taegis.TaegisPolicy) []RemoteJwksOwner {
 	if len(policy.Spec.TargetRefs) == 0 && len(policy.Spec.TargetSelectors) == 0 {
 		return nil
 	}
@@ -87,7 +87,7 @@ func OwnersFromPolicy(policy *agentgateway.AgentgatewayPolicy) []RemoteJwksOwner
 	return owners
 }
 
-func OwnersFromBackend(backend *agentgateway.AgentgatewayBackend) []RemoteJwksOwner {
+func OwnersFromBackend(backend *taegis.TaegisBackend) []RemoteJwksOwner {
 	if backend.Spec.MCP == nil || backend.Spec.Policies == nil || backend.Spec.Policies.MCP == nil || backend.Spec.Policies.MCP.Authentication == nil {
 		return nil
 	}
@@ -99,7 +99,7 @@ func OwnersFromBackend(backend *agentgateway.AgentgatewayBackend) []RemoteJwksOw
 	)}
 }
 
-func PolicyJWTProviderLookupOwner(namespace, name string, providerIndex int, provider agentgateway.JWTProvider) (RemoteJwksOwner, bool) {
+func PolicyJWTProviderLookupOwner(namespace, name string, providerIndex int, provider taegis.JWTProvider) (RemoteJwksOwner, bool) {
 	if provider.JWKS.Remote == nil {
 		return RemoteJwksOwner{}, false
 	}
@@ -117,7 +117,7 @@ func PolicyJWTProviderLookupOwner(namespace, name string, providerIndex int, pro
 	}, true
 }
 
-func PolicyOIDCLookupOwner(namespace, name string, remote agentgateway.RemoteJWKS) RemoteJwksOwner {
+func PolicyOIDCLookupOwner(namespace, name string, remote taegis.RemoteJWKS) RemoteJwksOwner {
 	return RemoteJwksOwner{
 		ID: JwksOwnerID{
 			Kind:      OwnerKindPolicy,
@@ -143,8 +143,8 @@ func PolicyOIDCDiscoveryLookupOwner(namespace, name, issuer string) RemoteJwksOw
 			Path:      "spec.traffic.oidc.provider.issuer",
 		},
 		DefaultNamespace: namespace,
-		Remote:           agentgateway.RemoteJWKS{URL: &url},
-		TTL:              TTLForRemote(agentgateway.RemoteJWKS{}),
+		Remote:           taegis.RemoteJWKS{URL: &url},
+		TTL:              TTLForRemote(taegis.RemoteJWKS{}),
 		DocumentKind:     DocumentKindOIDCDiscovery,
 	}
 }
@@ -160,12 +160,12 @@ func PolicyOIDCDiscoveredJWKSLookupOwner(namespace, name, jwksURI string) Remote
 			Path:      "spec.traffic.oidc.provider.issuer.jwks_uri",
 		},
 		DefaultNamespace: namespace,
-		Remote:           agentgateway.RemoteJWKS{URL: &jwksURI},
-		TTL:              TTLForRemote(agentgateway.RemoteJWKS{}),
+		Remote:           taegis.RemoteJWKS{URL: &jwksURI},
+		TTL:              TTLForRemote(taegis.RemoteJWKS{}),
 	}
 }
 
-func PolicyBackendMCPAuthenticationLookupOwner(namespace, name string, remote agentgateway.RemoteJWKS) RemoteJwksOwner {
+func PolicyBackendMCPAuthenticationLookupOwner(namespace, name string, remote taegis.RemoteJWKS) RemoteJwksOwner {
 	return RemoteJwksOwner{
 		ID: JwksOwnerID{
 			Kind:      OwnerKindPolicy,
@@ -179,7 +179,7 @@ func PolicyBackendMCPAuthenticationLookupOwner(namespace, name string, remote ag
 	}
 }
 
-func backendMCPAuthenticationOwner(namespace, name string, remote agentgateway.RemoteJWKS) RemoteJwksOwner {
+func backendMCPAuthenticationOwner(namespace, name string, remote taegis.RemoteJWKS) RemoteJwksOwner {
 	return RemoteJwksOwner{
 		ID: JwksOwnerID{
 			Kind:      OwnerKindBackend,
@@ -193,7 +193,7 @@ func backendMCPAuthenticationOwner(namespace, name string, remote agentgateway.R
 	}
 }
 
-func TTLForRemote(remote agentgateway.RemoteJWKS) time.Duration {
+func TTLForRemote(remote taegis.RemoteJWKS) time.Duration {
 	if remote.CacheDuration == nil {
 		return 5 * time.Minute
 	}

@@ -10,7 +10,7 @@ import (
 	"istio.io/istio/pkg/config/schema/gvk"
 	"istio.io/istio/pkg/slices"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer/status"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer/status"
 )
 
 var _ status.WorkerQueue = &TestStatusQueue{}

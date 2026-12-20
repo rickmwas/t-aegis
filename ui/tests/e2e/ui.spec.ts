@@ -186,7 +186,7 @@ test('onboards all surfaces from a completely empty config', async ({ page }) =>
 	const gateway = await mockGateway(page, {});
 	await page.goto('/');
 
-	await expect(page.getByRole('heading', { name: 'Welcome to Agentgateway' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Welcome to T-Aegis' })).toBeVisible();
 	await expect(page.getByRole('button', { name: /LLM/ })).toBeVisible();
 	await expect(page.getByRole('button', { name: /MCP/ })).toBeVisible();
 	await page.getByRole('button', { name: /^Enable Traffic/ }).click();
@@ -195,7 +195,7 @@ test('onboards all surfaces from a completely empty config', async ({ page }) =>
 	expect(gateway.postedConfigs[0].gateways).toMatchObject({
 		public: { port: 8080 }
 	});
-	await expect(page.getByRole('heading', { name: 'Welcome to Agentgateway' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Welcome to T-Aegis' })).toBeVisible();
 	await expect(page.locator('.nav-list').getByRole('link', { name: 'Gateways' })).toBeVisible();
 
 	await page.getByRole('button', { name: /LLM/ }).click();
@@ -203,14 +203,14 @@ test('onboards all surfaces from a completely empty config', async ({ page }) =>
 	expect(gateway.postedConfigs[1].llm).toEqual({
 		gateways: 'public'
 	});
-	await expect(page.getByRole('heading', { name: 'Welcome to Agentgateway' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Welcome to T-Aegis' })).toBeVisible();
 
 	await page.getByRole('button', { name: /MCP/ }).click();
 	await expect.poll(() => gateway.postedConfigs.length).toBe(3);
 	expect(gateway.postedConfigs[2].mcp).toEqual({
 		gateways: 'public'
 	});
-	await expect(page.getByRole('heading', { name: 'Welcome to Agentgateway' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Welcome to T-Aegis' })).toBeVisible();
 	await page.getByRole('button', { name: 'Continue' }).click();
 	await expect(page.getByRole('heading', { name: 'Gateway Overview' })).toBeVisible();
 });
@@ -306,8 +306,8 @@ test('raw configuration lists hybrid database resources with masked keys', async
 						value: {
 							key: 'agw_sk_supersecret123',
 							metadata: {
-								'agentgateway.dev/id': 'key-id',
-								'agentgateway.dev/createdAt': 1783641600,
+								't-aegis.terraseptsolutions.com/id': 'key-id',
+								't-aegis.terraseptsolutions.com/createdAt': 1783641600,
 								name: 'Test key'
 							}
 						},
@@ -347,7 +347,7 @@ test('onboards LLM and MCP onto the UI gateway when present', async ({ page }) =
 	});
 	await page.goto('/');
 
-	await expect(page.getByRole('heading', { name: 'Welcome to Agentgateway' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Welcome to T-Aegis' })).toBeVisible();
 	await expect(page.getByRole('button', { name: /^Traffic enabled/ })).toBeDisabled();
 
 	await page.getByRole('button', { name: /LLM/ }).click();
@@ -403,7 +403,7 @@ for (const delayed of ['first', 'second']) {
 		});
 		await page.goto('/');
 
-		await expect(page.getByRole('heading', { name: 'Welcome to Agentgateway' })).toBeVisible();
+		await expect(page.getByRole('heading', { name: 'Welcome to T-Aegis' })).toBeVisible();
 	});
 }
 
@@ -2435,7 +2435,7 @@ test('login loads without protected API requests and preserves the return destin
 	await page.goto('/login?returnTo=%2Fui%2Fllm%2Fmodels%3Ftab%3Dall');
 	await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
 	await expect(
-		page.getByRole('img', { name: 'agentgateway' }).filter({ visible: true })
+		page.getByRole('img', { name: 't-aegis' }).filter({ visible: true })
 	).toBeVisible();
 	await expect(page.getByRole('navigation')).toHaveCount(0);
 	await page.evaluate(() => document.fonts.ready);

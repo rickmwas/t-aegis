@@ -57,4 +57,4 @@ status:
         reason: Accepted
         status: "True"
         type: Accepted
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -574,7 +574,7 @@ where
 
 		let target = meta.target();
 		// No need to prefix everything
-		let target = target.strip_prefix("agentgateway::").unwrap_or(target);
+		let target = target.strip_prefix("taegis::").unwrap_or(target);
 		write!(writer, "{target}")?;
 		let task_local_ids = current_task_local_ids();
 

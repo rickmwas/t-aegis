@@ -8,11 +8,11 @@ import (
 	"istio.io/istio/pkg/ptr"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
-func processRequestGuard(ctx PolicyCtx, namespace string, reqs []agentgateway.PromptguardRequest) ([]*api.BackendPolicySpec_Ai_RequestGuard, error) {
+func processRequestGuard(ctx PolicyCtx, namespace string, reqs []taegis.PromptguardRequest) ([]*api.BackendPolicySpec_Ai_RequestGuard, error) {
 	var res []*api.BackendPolicySpec_Ai_RequestGuard
 	var errs []error
 	for _, req := range reqs {
@@ -63,22 +63,22 @@ func processRequestGuard(ctx PolicyCtx, namespace string, reqs []agentgateway.Pr
 	return res, errors.Join(errs...)
 }
 
-func processContentScope(scope agentgateway.ContentScope) api.BackendPolicySpec_Ai_ContentScope {
+func processContentScope(scope taegis.ContentScope) api.BackendPolicySpec_Ai_ContentScope {
 	switch scope {
-	case agentgateway.ContentScopeSystemPrompt:
+	case taegis.ContentScopeSystemPrompt:
 		return api.BackendPolicySpec_Ai_CONTENT_SCOPE_SYSTEM_PROMPT
-	case agentgateway.ContentScopeMessages:
+	case taegis.ContentScopeMessages:
 		return api.BackendPolicySpec_Ai_CONTENT_SCOPE_MESSAGES
-	case agentgateway.ContentScopeToolOutput:
+	case taegis.ContentScopeToolOutput:
 		return api.BackendPolicySpec_Ai_CONTENT_SCOPE_TOOL_OUTPUT
-	case agentgateway.ContentScopeToolInput:
+	case taegis.ContentScopeToolInput:
 		return api.BackendPolicySpec_Ai_CONTENT_SCOPE_TOOL_INPUT
 	default:
 		return api.BackendPolicySpec_Ai_CONTENT_SCOPE_UNSPECIFIED
 	}
 }
 
-func processResponseGuard(ctx PolicyCtx, namespace string, resps []agentgateway.PromptguardResponse) ([]*api.BackendPolicySpec_Ai_ResponseGuard, error) {
+func processResponseGuard(ctx PolicyCtx, namespace string, resps []taegis.PromptguardResponse) ([]*api.BackendPolicySpec_Ai_ResponseGuard, error) {
 	var res []*api.BackendPolicySpec_Ai_ResponseGuard
 	var errs []error
 	for _, resp := range resps {
@@ -136,7 +136,7 @@ func processRejectionHeaders(headers []gwv1.HTTPHeader) *api.HeaderModifier {
 	}
 }
 
-func processPromptEnrichment(enrichment *agentgateway.AIPromptEnrichment) *api.BackendPolicySpec_Ai_PromptEnrichment {
+func processPromptEnrichment(enrichment *taegis.AIPromptEnrichment) *api.BackendPolicySpec_Ai_PromptEnrichment {
 	pgPromptEnrichment := &api.BackendPolicySpec_Ai_PromptEnrichment{}
 
 	// Add prepend messages
@@ -158,7 +158,7 @@ func processPromptEnrichment(enrichment *agentgateway.AIPromptEnrichment) *api.B
 	return pgPromptEnrichment
 }
 
-func processWebhook(ctx PolicyCtx, namespace string, webhook *agentgateway.Webhook, policies *agentgateway.PromptGuardPolicy) (*api.BackendPolicySpec_Ai_Webhook, error) {
+func processWebhook(ctx PolicyCtx, namespace string, webhook *taegis.Webhook, policies *taegis.PromptGuardPolicy) (*api.BackendPolicySpec_Ai_Webhook, error) {
 	if webhook == nil {
 		return nil, nil
 	}
@@ -184,7 +184,7 @@ func processWebhook(ctx PolicyCtx, namespace string, webhook *agentgateway.Webho
 		w.InlinePolicies = pols
 	}
 
-	w.Headers = castCELMap(webhook.Headers, func(key string, expr agentgateway.CELExpression) {
+	w.Headers = castCELMap(webhook.Headers, func(key string, expr taegis.CELExpression) {
 		errs = append(errs, fmt.Errorf("webhook header %q is not a valid CEL expression: %s", key, expr))
 	})
 
@@ -211,29 +211,29 @@ func processWebhook(ctx PolicyCtx, namespace string, webhook *agentgateway.Webho
 	return w, errors.Join(errs...)
 }
 
-func guardrailFailureMode(mode agentgateway.FailureMode) api.BackendPolicySpec_Ai_Webhook_FailureMode {
-	if mode == agentgateway.FailOpen {
+func guardrailFailureMode(mode taegis.FailureMode) api.BackendPolicySpec_Ai_Webhook_FailureMode {
+	if mode == taegis.FailOpen {
 		return api.BackendPolicySpec_Ai_Webhook_FAIL_OPEN
 	}
 	return api.BackendPolicySpec_Ai_Webhook_FAIL_CLOSED
 }
 
-func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) *api.BackendPolicySpec_Ai_RegexRule {
+func processBuiltinRegexRule(builtin taegis.BuiltIn, logger *slog.Logger) *api.BackendPolicySpec_Ai_RegexRule {
 	v := api.BackendPolicySpec_Ai_BUILTIN_UNSPECIFIED
 	switch builtin {
-	case agentgateway.SSN:
+	case taegis.SSN:
 		v = api.BackendPolicySpec_Ai_SSN
 
-	case agentgateway.CREDIT_CARD:
+	case taegis.CREDIT_CARD:
 		v = api.BackendPolicySpec_Ai_CREDIT_CARD
 
-	case agentgateway.PHONE_NUMBER:
+	case taegis.PHONE_NUMBER:
 		v = api.BackendPolicySpec_Ai_PHONE_NUMBER
 
-	case agentgateway.EMAIL:
+	case taegis.EMAIL:
 		v = api.BackendPolicySpec_Ai_EMAIL
 
-	case agentgateway.CA_SIN:
+	case taegis.CA_SIN:
 		v = api.BackendPolicySpec_Ai_CA_SIN
 
 	default:
@@ -254,14 +254,14 @@ func processRegexRule(pattern string) *api.BackendPolicySpec_Ai_RegexRule {
 	}
 }
 
-func mapRejectAuditAction(action *agentgateway.RejectAuditAction) api.BackendPolicySpec_Ai_RejectAuditAction {
-	if action != nil && *action == agentgateway.RejectAuditAudit {
+func mapRejectAuditAction(action *taegis.RejectAuditAction) api.BackendPolicySpec_Ai_RejectAuditAction {
+	if action != nil && *action == taegis.RejectAuditAudit {
 		return api.BackendPolicySpec_Ai_REJECT_AUDIT_ACTION_AUDIT
 	}
 	return api.BackendPolicySpec_Ai_REJECT_AUDIT_ACTION_REJECT
 }
 
-func processRegex(regex *agentgateway.Regex) *api.BackendPolicySpec_Ai_RegexRules {
+func processRegex(regex *taegis.Regex) *api.BackendPolicySpec_Ai_RegexRules {
 	if regex == nil {
 		return nil
 	}
@@ -269,11 +269,11 @@ func processRegex(regex *agentgateway.Regex) *api.BackendPolicySpec_Ai_RegexRule
 	rules := &api.BackendPolicySpec_Ai_RegexRules{Action: api.BackendPolicySpec_Ai_MASK}
 	if regex.Action != nil {
 		switch *regex.Action {
-		case agentgateway.MASK:
+		case taegis.MASK:
 			rules.Action = api.BackendPolicySpec_Ai_MASK
-		case agentgateway.REJECT:
+		case taegis.REJECT:
 			rules.Action = api.BackendPolicySpec_Ai_REJECT
-		case agentgateway.AUDIT:
+		case taegis.AUDIT:
 			rules.Action = api.BackendPolicySpec_Ai_AUDIT
 		default:
 			logger.Warn("unsupported regex action", "action", *regex.Action)
@@ -291,7 +291,7 @@ func processRegex(regex *agentgateway.Regex) *api.BackendPolicySpec_Ai_RegexRule
 	return rules
 }
 
-func processModeration(ctx PolicyCtx, namespace string, moderation *agentgateway.OpenAIModeration, policies *agentgateway.PromptGuardPolicy) *api.BackendPolicySpec_Ai_Moderation {
+func processModeration(ctx PolicyCtx, namespace string, moderation *taegis.OpenAIModeration, policies *taegis.PromptGuardPolicy) *api.BackendPolicySpec_Ai_Moderation {
 	if moderation == nil {
 		return nil
 	}
@@ -311,7 +311,7 @@ func processModeration(ctx PolicyCtx, namespace string, moderation *agentgateway
 	return pgModeration
 }
 
-func processBedrockGuardrails(ctx PolicyCtx, namespace string, guardrails *agentgateway.BedrockGuardrails, policies *agentgateway.PromptGuardPolicy) *api.BackendPolicySpec_Ai_BedrockGuardrails {
+func processBedrockGuardrails(ctx PolicyCtx, namespace string, guardrails *taegis.BedrockGuardrails, policies *taegis.PromptGuardPolicy) *api.BackendPolicySpec_Ai_BedrockGuardrails {
 	if guardrails == nil {
 		return nil
 	}
@@ -334,7 +334,7 @@ func processBedrockGuardrails(ctx PolicyCtx, namespace string, guardrails *agent
 	return pgGuardrails
 }
 
-func processGoogleModelArmor(ctx PolicyCtx, namespace string, armor *agentgateway.GoogleModelArmor, policies *agentgateway.PromptGuardPolicy) *api.BackendPolicySpec_Ai_GoogleModelArmor {
+func processGoogleModelArmor(ctx PolicyCtx, namespace string, armor *taegis.GoogleModelArmor, policies *taegis.PromptGuardPolicy) *api.BackendPolicySpec_Ai_GoogleModelArmor {
 	if armor == nil {
 		return nil
 	}
@@ -363,7 +363,7 @@ func processGoogleModelArmor(ctx PolicyCtx, namespace string, armor *agentgatewa
 	return pgArmor
 }
 
-func processAzureContentSafety(ctx PolicyCtx, namespace string, acs *agentgateway.AzureContentSafety, policies *agentgateway.PromptGuardPolicy) *api.BackendPolicySpec_Ai_AzureContentSafety {
+func processAzureContentSafety(ctx PolicyCtx, namespace string, acs *taegis.AzureContentSafety, policies *taegis.PromptGuardPolicy) *api.BackendPolicySpec_Ai_AzureContentSafety {
 	if acs == nil {
 		return nil
 	}
@@ -407,12 +407,12 @@ func processAzureContentSafety(ctx PolicyCtx, namespace string, acs *agentgatewa
 }
 
 type backendSimplePolicy interface {
-	BackendSimple() *agentgateway.BackendSimple
+	BackendSimple() *taegis.BackendSimple
 }
 
 // translateGuardPolicies translates the policies for calling a prompt guard provider,
 // including retry. An invalid retry is dropped so the other policies still apply.
-func translateGuardPolicies(ctx PolicyCtx, namespace string, guardLevel *agentgateway.PromptGuardPolicy, deprecated backendSimplePolicy) ([]*api.BackendPolicySpec, error) {
+func translateGuardPolicies(ctx PolicyCtx, namespace string, guardLevel *taegis.PromptGuardPolicy, deprecated backendSimplePolicy) ([]*api.BackendPolicySpec, error) {
 	pols, err := translateAuxiliaryBackendPolicies(ctx, namespace, guardPolicies(guardLevel, deprecated))
 	if err != nil {
 		return nil, err
@@ -429,7 +429,7 @@ func translateGuardPolicies(ctx PolicyCtx, namespace string, guardLevel *agentga
 }
 
 // TranslateGuardRetry translates a prompt guard's retry, or returns nil if none is set.
-func TranslateGuardRetry(policies *agentgateway.PromptGuardPolicy) (*api.BackendPolicySpec, error) {
+func TranslateGuardRetry(policies *taegis.PromptGuardPolicy) (*api.BackendPolicySpec, error) {
 	if policies == nil {
 		return nil, nil
 	}
@@ -437,7 +437,7 @@ func TranslateGuardRetry(policies *agentgateway.PromptGuardPolicy) (*api.Backend
 }
 
 // translateBackendRetry translates a retry into a backend policy, or returns nil if none is set.
-func translateBackendRetry(r *agentgateway.Retry) (*api.BackendPolicySpec, error) {
+func translateBackendRetry(r *taegis.Retry) (*api.BackendPolicySpec, error) {
 	if r == nil {
 		return nil, nil
 	}
@@ -451,7 +451,7 @@ func translateBackendRetry(r *agentgateway.Retry) (*api.BackendPolicySpec, error
 }
 
 // guardPolicies prefers guard-level policies over the deprecated provider-level policies.
-func guardPolicies(guardLevel *agentgateway.PromptGuardPolicy, deprecated backendSimplePolicy) backendSimplePolicy {
+func guardPolicies(guardLevel *taegis.PromptGuardPolicy, deprecated backendSimplePolicy) backendSimplePolicy {
 	if guardLevel != nil {
 		return guardLevel
 	}
@@ -466,7 +466,7 @@ func translateAuxiliaryBackendPolicies(ctx PolicyCtx, namespace string, policies
 	if backend == nil {
 		return nil, nil
 	}
-	pol := &agentgateway.BackendFull{
+	pol := &taegis.BackendFull{
 		BackendSimple: *backend,
 	}
 	return TranslateInlineBackendPolicy(ctx, namespace, pol)

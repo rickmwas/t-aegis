@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: example-policy
   namespace: default
@@ -30,7 +30,7 @@ status:
           reason: Pending
           status: "False"
           type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
     # Another controller's entry that sorts before ours; it must keep its position.
     - ancestorRef:
         group: gateway.networking.k8s.io
@@ -53,7 +53,7 @@ output:
     policy:
       key: traffic/default/example-policy:timeout:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: example-policy
         namespace: default
       target:
@@ -64,8 +64,8 @@ output:
         timeout:
           request: 5s
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: example-policy
     namespace: default
@@ -88,7 +88,7 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
     - ancestorRef:
         group: gateway.networking.k8s.io
         kind: Gateway

@@ -66,7 +66,7 @@ const keySources: SourceOption<KeyDraft['source']>[] = [
 		label: 'File',
 		description: 'Read from a file',
 		icon: <FileText size={14} />,
-		placeholder: '/etc/agentgateway/api-key'
+		placeholder: '/etc/t-aegis/api-key'
 	},
 	{
 		value: 'expression',

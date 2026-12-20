@@ -364,7 +364,7 @@ export function BackendAuthFields(props: {
 					) : null}
 					<FieldGroup label="Backend auth YAML">
 						<SchemaYamlEditor
-							path="agentgateway-policy-backend-auth-raw.yaml"
+							path="t-aegis-policy-backend-auth-raw.yaml"
 							schema={schema ?? {}}
 							showLineNumbers={false}
 							invalid={Boolean(props.error)}

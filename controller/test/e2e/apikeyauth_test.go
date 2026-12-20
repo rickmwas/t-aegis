@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
 )
 
 func TestApiKeyAuth(tt *testing.T) {

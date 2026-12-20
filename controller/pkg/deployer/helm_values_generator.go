@@ -5,7 +5,7 @@ import (
 
 	"k8s.io/client-go/tools/cache"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
 )
 
 // Deployer uses HelmValueGenerator implementation to generate a set of helm values
@@ -22,7 +22,7 @@ type HelmValuesGenerator interface {
 
 // ObjectPostProcessor is an optional interface that can be implemented by HelmValuesGenerator
 // to post-process rendered objects before they are deployed. This is used for applying
-// strategic merge patch overlays from AgentgatewayParameters.
+// strategic merge patch overlays from TaegisParameters.
 type ObjectPostProcessor interface {
 	// PostProcessObjects applies any post-processing to the rendered objects.
 	// This is called after helm rendering but before deployment.

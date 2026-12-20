@@ -5,50 +5,6 @@
       "kind": "server",
       "attributes": [
         {
-          "name": "agw.endpoint",
-          "type": "string"
-        },
-        {
-          "name": "agw.gateway",
-          "type": "string"
-        },
-        {
-          "name": "agw.inferencepool.selected_endpoint",
-          "type": "string"
-        },
-        {
-          "name": "agw.jwt.sub",
-          "type": "string"
-        },
-        {
-          "name": "agw.listener",
-          "type": "string"
-        },
-        {
-          "name": "agw.protocol",
-          "type": "string"
-        },
-        {
-          "name": "agw.reason",
-          "type": "string"
-        },
-        {
-          "name": "agw.retry.attempt",
-          "type": "int"
-        },
-        {
-          "name": "agw.route",
-          "type": "string"
-        },
-        {
-          "name": "agw.route_rule",
-          "type": "string"
-        },
-        {
-          "name": "agw.src.identity",
-          "type": "string"
-        },
-        {
           "name": "client.address",
           "type": "string"
         },
@@ -85,6 +41,50 @@
           "type": "int"
         },
         {
+          "name": "taegis.endpoint",
+          "type": "string"
+        },
+        {
+          "name": "taegis.gateway",
+          "type": "string"
+        },
+        {
+          "name": "taegis.inferencepool.selected_endpoint",
+          "type": "string"
+        },
+        {
+          "name": "taegis.jwt.sub",
+          "type": "string"
+        },
+        {
+          "name": "taegis.listener",
+          "type": "string"
+        },
+        {
+          "name": "taegis.protocol",
+          "type": "string"
+        },
+        {
+          "name": "taegis.reason",
+          "type": "string"
+        },
+        {
+          "name": "taegis.retry.attempt",
+          "type": "int"
+        },
+        {
+          "name": "taegis.route",
+          "type": "string"
+        },
+        {
+          "name": "taegis.route_rule",
+          "type": "string"
+        },
+        {
+          "name": "taegis.src.identity",
+          "type": "string"
+        },
+        {
           "name": "url.path",
           "type": "string"
         },
@@ -94,74 +94,6 @@
         },
         {
           "name": "url.scheme",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.guardrails",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.original_model",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.time_per_output_token",
-          "type": "double"
-        },
-        {
-          "name": "agw.ai.time_to_first_token",
-          "type": "double"
-        },
-        {
-          "name": "agw.ai.usage.audio_seconds",
-          "type": "double"
-        },
-        {
-          "name": "agw.ai.usage.cost.audio_duration",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.cache_read",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.cache_write",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.cache_write_details.12h",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.cache_write_details.1h",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.input",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.input_audio",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.output",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.output_audio",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.pages",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.reasoning",
-          "type": "string"
-        },
-        {
-          "name": "agw.ai.usage.cost.total",
           "type": "string"
         },
         {
@@ -253,19 +185,71 @@
           "type": "int"
         },
         {
-          "name": "agw.mcp.error.code",
-          "type": "int"
-        },
-        {
-          "name": "agw.mcp.error.message",
+          "name": "taegis.ai.guardrails",
           "type": "string"
         },
         {
-          "name": "agw.mcp.resource.type",
+          "name": "taegis.ai.original_model",
           "type": "string"
         },
         {
-          "name": "agw.mcp.target",
+          "name": "taegis.ai.time_per_output_token",
+          "type": "double"
+        },
+        {
+          "name": "taegis.ai.time_to_first_token",
+          "type": "double"
+        },
+        {
+          "name": "taegis.ai.usage.audio_seconds",
+          "type": "double"
+        },
+        {
+          "name": "taegis.ai.usage.cost.audio_duration",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.cache_read",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.cache_write",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.cache_write_details.12h",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.cache_write_details.1h",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.input",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.input_audio",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.output",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.output_audio",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.pages",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.reasoning",
+          "type": "string"
+        },
+        {
+          "name": "taegis.ai.usage.cost.total",
           "type": "string"
         },
         {
@@ -289,6 +273,22 @@
           "type": "string"
         },
         {
+          "name": "taegis.mcp.error.code",
+          "type": "int"
+        },
+        {
+          "name": "taegis.mcp.error.message",
+          "type": "string"
+        },
+        {
+          "name": "taegis.mcp.resource.type",
+          "type": "string"
+        },
+        {
+          "name": "taegis.mcp.target",
+          "type": "string"
+        },
+        {
           "name": "a2a.method.name",
           "type": "string"
         },
@@ -297,19 +297,19 @@
           "type": "string"
         },
         {
-          "name": "agw.a2a.response.error_code",
+          "name": "gen_ai.conversation.id",
+          "type": "string"
+        },
+        {
+          "name": "taegis.a2a.response.error_code",
           "type": "int"
         },
         {
-          "name": "agw.a2a.response.outcome",
+          "name": "taegis.a2a.response.outcome",
           "type": "string"
         },
         {
-          "name": "agw.a2a.result.kind",
-          "type": "string"
-        },
-        {
-          "name": "gen_ai.conversation.id",
+          "name": "taegis.a2a.result.kind",
           "type": "string"
         },
         {

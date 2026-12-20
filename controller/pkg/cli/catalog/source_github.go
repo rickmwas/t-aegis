@@ -11,7 +11,7 @@ import (
 
 const (
 	githubSourceName = "github"
-	githubCatalogURL = "https://agentgateway.dev/model-catalog"
+	githubCatalogURL = "https://t-aegis.terraseptsolutions.com/model-catalog"
 )
 
 func init() {

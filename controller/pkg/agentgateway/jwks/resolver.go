@@ -9,9 +9,9 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type ResolvedJwksRequest struct {
@@ -121,8 +121,8 @@ func (r *defaultResolver) checkBackendRefGrant(krtctx krt.HandlerContext, owner 
 func ownerSourceGVK(kind OwnerKind) schema.GroupVersionKind {
 	switch kind {
 	case OwnerKindBackend:
-		return wellknown.AgentgatewayBackendGVK
+		return wellknown.TaegisBackendGVK
 	default:
-		return wellknown.AgentgatewayPolicyGVK
+		return wellknown.TaegisPolicyGVK
 	}
 }

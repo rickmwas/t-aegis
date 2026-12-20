@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: mcp-backend
@@ -17,8 +17,8 @@ spec:
         jwks:
           jwksPath: /
           backendRef:
-              group: agentgateway.dev
-              kind: AgentgatewayBackend
+              group: t-aegis.terraseptsolutions.com
+              kind: TaegisBackend
               name: test-jwks
 ---
 # Output
@@ -39,8 +39,8 @@ output:
         name: mcp-backend
         namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: mcp-backend
     namespace: default
@@ -49,7 +49,7 @@ status:
     conditions:
     - lastTransitionTime: fake
       message: 'failed to translate backend: backend default/test-jwks not found,
-        referenced by AgentgatewayBackend default/mcp-backend'
+        referenced by TaegisBackend default/mcp-backend'
       reason: PartiallyValid
       status: "True"
       type: Accepted

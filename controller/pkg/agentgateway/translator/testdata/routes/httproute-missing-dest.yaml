@@ -16,8 +16,8 @@ spec:
       port: 8080
       weight: 4
     - name: unknown-backend
-      group: agentgateway.dev
-      kind: AgentgatewayBackend
+      group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       weight: 6
     - name: unknown-kind
       group: example.com
@@ -70,7 +70,7 @@ status:
         reason: InvalidKind
         status: "False"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

@@ -1,12 +1,12 @@
 # agentgateway syncer
 
-This syncer configures xds updates for the [agentgateway](https://agentgateway.dev/) data plane.
+This syncer configures xds updates for the [agentgateway](https://t-aegis.terraseptsolutions.com/) data plane.
 
 You can configure the agentgateway Gateway class to use a specific image by setting the image field on the
-AgentgatewayParameters:
+TaegisParameters:
 ```yaml
-kind: AgentgatewayParameters
-apiVersion: agentgateway.dev/v1alpha1
+kind: TaegisParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
 metadata:
   name: agentgateway-params
   namespace: default
@@ -21,10 +21,10 @@ apiVersion: gateway.networking.k8s.io/v1
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   parametersRef:
-    group: agentgateway.dev
-    kind: AgentgatewayParameters
+    group: t-aegis.terraseptsolutions.com
+    kind: TaegisParameters
     name: agentgateway-params
     namespace: default
 ---
@@ -100,9 +100,9 @@ Routes support various filters including header modification, redirects, URL rew
 
 Backend resources define target services and systems that traffic should be routed to. Unlike other resources, backends are global resources (not per-gateway) and are applied to all gateways in the agentgateway syncer.
 
-Each backend has a unique name in the format `namespace/name`. Backends are processed through the plugin system that translates Kubernetes AgentgatewayBackend CRDs to agentgateway API resources
+Each backend has a unique name in the format `namespace/name`. Backends are processed through the plugin system that translates Kubernetes TaegisBackend CRDs to agentgateway API resources
 
-Backends for agentgateway are represented by the `AgentgatewayBackend` CRD and support the following backend types:
+Backends for agentgateway are represented by the `TaegisBackend` CRD and support the following backend types:
 
 **Backend Types (agentgateway):**
 - **AI**: Routes traffic to AI/LLM providers (OpenAI, Anthropic, Azure OpenAI, Bedrock, etc.)
@@ -117,20 +117,20 @@ kind: HTTPRoute
 spec:
   rules:
     - backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: my-backend
 ```
 
 **Translation Process:**
-1. AgentgatewayBackend CRDs are watched by the agentgateway syncer
+1. TaegisBackend CRDs are watched by the agentgateway syncer
 2. Each backend is processed through registered plugins based on its type
 3. Plugins translate the backend configuration to agentgateway API format
 4. The resulting backend resources and associated policies are distributed to **all** gateways via xDS
 
 #### Policies:
 
-Policies for agentgateway are configured via the `AgentgatewayPolicy` CRD (attached to `Gateway`/`HTTPRoute`/`TCPRoute`). They configure the following agentgateway Policies:
+Policies for agentgateway are configured via the `TaegisPolicy` CRD (attached to `Gateway`/`HTTPRoute`/`TCPRoute`). They configure the following agentgateway Policies:
 
 Policies are configurable rules that control traffic behavior, security, and transformations for routes and backends.
 - Request Header Modifier: Add, set, or remove HTTP request headers.
@@ -147,7 +147,7 @@ Policies are configurable rules that control traffic behavior, security, and tra
 
 ### CEL Transformations
 
-The agentgateway data plane supports [CEL](https://cel.dev/) (Common Expression Language) transformations through AgentgatewayPolicy resources. CEL transformations allow you to modify requests and responses using powerful expression language.
+The agentgateway data plane supports [CEL](https://cel.dev/) (Common Expression Language) transformations through TaegisPolicy resources. CEL transformations allow you to modify requests and responses using powerful expression language.
 
 Unlike the Envoy data plane transformations that support Inja, the agentgateway transformations use CEL expressions.
 
@@ -245,8 +245,8 @@ spec:
         - name: simple-svc
           port: 8080
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: example-agentgateway-policy-for-gateway-attached-transform
 spec:
@@ -290,7 +290,7 @@ flowchart TD
 
         C1 --> C2["Gateway Collection<br/>Filter by agentgateway class"]
         C1 --> C3["Route Collections<br/>HTTPRoute, GRPCRoute, etc.<br/>Builtin and attached policy via plugins"]
-        C1 --> C4["AgentgatewayBackend Collections<br/>AgentgatewayBackend CRDs via plugins"]
+        C1 --> C4["TaegisBackend Collections<br/>TaegisBackend CRDs via plugins"]
         C1 --> C5["Policy Collections<br/>(InferencePools, A2A, etc.)"]
         C1 --> C6["Address Collections<br/>Services & Workloads"]
 
@@ -638,11 +638,11 @@ spec:
   rules:
     - backendRefs:
         - name: json-backend
-          kind: AgentgatewayBackend
-          group: agentgateway.dev
+          kind: TaegisBackend
+          group: t-aegis.terraseptsolutions.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: json-backend
 spec:
@@ -701,11 +701,11 @@ spec:
             value: /openai
       backendRefs:
         - name: openai
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: openai
 spec:
@@ -755,19 +755,19 @@ spec:
             value: /openai
       backendRefs:
         - name: openai
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
     - matches:
         - path:
             type: PathPrefix
             value: /bedrock
       backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: bedrock
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: bedrock
 spec:
@@ -850,11 +850,11 @@ spec:
   rules:
     - backendRefs:
         - name: mcp-backend
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend
 spec:
@@ -903,7 +903,7 @@ spec:
     - protocol: TCP
       port: 3001
       targetPort: 3001
-      appProtocol: agentgateway.dev/mcp
+      appProtocol: t-aegis.terraseptsolutions.com/mcp
   type: ClusterIP
 EOF
 ```
@@ -949,11 +949,11 @@ spec:
   rules:
     - backendRefs:
       - name: mcp-backend
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-backend
 spec:
@@ -995,7 +995,7 @@ spec:
   ports:
   - port: 80
     targetPort: 8000
-    appProtocol: agentgateway.dev/mcp
+    appProtocol: t-aegis.terraseptsolutions.com/mcp
 EOF
 ```
 
@@ -1037,11 +1037,11 @@ spec:
     - protocol: TCP
       port: 9090
       targetPort: 9090
-      appProtocol: agentgateway.dev/a2a
+      appProtocol: t-aegis.terraseptsolutions.com/a2a
 EOF
 ```
 
-Note, you must use `agentgateway.dev/a2a` as the app protocol for the kgateway control plane to configure agentgateway to use a2a.
+Note, you must use `t-aegis.terraseptsolutions.com/a2a` as the app protocol for the kgateway control plane to configure agentgateway to use a2a.
 
 Apply the routing config:
 ```shell
@@ -1103,17 +1103,17 @@ Port-forward, and send a request through the gateway:
 
 ### Tracing and Observability
 
-The agentgateway data plane supports comprehensive observability through OpenTelemetry (OTEL) tracing. You can configure tracing using the `rawConfig` field in AgentgatewayParameters to integrate with various observability platforms and add custom trace fields for enhanced monitoring of your AI/LLM traffic.
+The agentgateway data plane supports comprehensive observability through OpenTelemetry (OTEL) tracing. You can configure tracing using the `rawConfig` field in TaegisParameters to integrate with various observability platforms and add custom trace fields for enhanced monitoring of your AI/LLM traffic.
 
-For detailed information about tracing configuration and observability features, see the [agentgateway observability documentation](https://agentgateway.dev/docs/kubernetes/latest/documentation/observability/traces/).
+For detailed information about tracing configuration and observability features, see the [agentgateway observability documentation](https://t-aegis.terraseptsolutions.com/docs/kubernetes/latest/documentation/observability/traces/).
 
 #### Configuring Tracing with RawConfig
 
-To enable tracing, configure the `rawConfig` field in AgentgatewayParameters with your tracing settings. Changes to `rawConfig` will automatically trigger an agentgateway pod rollout.
+To enable tracing, configure the `rawConfig` field in TaegisParameters with your tracing settings. Changes to `rawConfig` will automatically trigger an agentgateway pod rollout.
 
 ```yaml
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: agentgateway-params
   namespace: default
@@ -1140,10 +1140,10 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   parametersRef:
-    group: agentgateway.dev
-    kind: AgentgatewayParameters
+    group: t-aegis.terraseptsolutions.com
+    kind: TaegisParameters
     name: agentgateway-params
     namespace: default
 ---
@@ -1282,7 +1282,7 @@ rawConfig:
 
 #### Important Notes
 
-- **RawConfig Updates**: Changes to `rawConfig` in AgentgatewayParameters will trigger an agentgateway pod rollout automatically
+- **RawConfig Updates**: Changes to `rawConfig` in TaegisParameters will trigger an agentgateway pod rollout automatically
 - **Validation**: Invalid CEL expressions in trace fields will be logged but won't prevent the gateway from starting
 - **Performance**: Be mindful of the number and complexity of custom trace fields, as they impact performance
 - **Sampling**: Use `randomSampling` to control trace volume in production environments
@@ -1291,9 +1291,9 @@ rawConfig:
 
 ```shell
 kubectl apply -f- <<'EOF'
-# AgentgatewayParameters with inline tracing configuration via rawConfig
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+# TaegisParameters with inline tracing configuration via rawConfig
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: agentgateway-params
   namespace: default
@@ -1323,10 +1323,10 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   parametersRef:
-    group: agentgateway.dev
-    kind: AgentgatewayParameters
+    group: t-aegis.terraseptsolutions.com
+    kind: TaegisParameters
     name: agentgateway-params
     namespace: default
 ---
@@ -1342,8 +1342,8 @@ spec:
       name: http
 ---
 # AI Backend and Route
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: openai-backend
 spec:
@@ -1366,8 +1366,8 @@ spec:
   rules:
     - backendRefs:
         - name: openai-backend
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
 EOF
 ```
 
@@ -1377,9 +1377,9 @@ Here's a complete example that demonstrates tracing MCP tool calls, which genera
 
 ```shell
 kubectl apply -f- <<'EOF'
-# AgentgatewayParameters with inline tracing configuration via rawConfig
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayParameters
+# TaegisParameters with inline tracing configuration via rawConfig
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisParameters
 metadata:
   name: agentgateway-params
   namespace: default
@@ -1407,10 +1407,10 @@ kind: GatewayClass
 metadata:
   name: agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   parametersRef:
-    group: agentgateway.dev
-    kind: AgentgatewayParameters
+    group: t-aegis.terraseptsolutions.com
+    kind: TaegisParameters
     name: agentgateway-params
     namespace: default
 ---
@@ -1431,8 +1431,8 @@ spec:
           from: All
 ---
 # MCP Backend
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: mcp-everything-backend
   namespace: default
@@ -1485,8 +1485,8 @@ spec:
             maxAge: 86400
       backendRefs:
         - name: mcp-everything-backend
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
 ---
 # MCP Everything Server Deployment
 apiVersion: apps/v1
@@ -1532,7 +1532,7 @@ spec:
     - protocol: TCP
       port: 3001
       targetPort: 3001
-      appProtocol: agentgateway.dev/mcp
+      appProtocol: t-aegis.terraseptsolutions.com/mcp
   type: ClusterIP
 EOF
 ```
@@ -1571,10 +1571,10 @@ kubectl port-forward deployment/agentgateway 15000:15000 3000:3000
 This configuration provides comprehensive tracing for your MCP tool interactions, making it easy to debug issues and monitor performance of your agent-to-agent communications.
 
 
-### Additional AgentgatewayPolicy examples
+### Additional TaegisPolicy examples
 
 #### JWTAuthentication
-Use `AgentgatewayPolicy.spec.traffic.jwtAuthentication` to validate JWTs at the Gateway or Route. You can configure multiple providers and supply keys via remote JWKS (`jwks.remote.jwksUri`) or inline JWKS (`jwks.inline`). JWT auth can be combined with `authorization.policy.matchExpressions` for simple RBAC-style allow rules.
+Use `TaegisPolicy.spec.traffic.jwtAuthentication` to validate JWTs at the Gateway or Route. You can configure multiple providers and supply keys via remote JWKS (`jwks.remote.jwksUri`) or inline JWKS (`jwks.inline`). JWT auth can be combined with `authorization.policy.matchExpressions` for simple RBAC-style allow rules.
 
 ```shell
 kubectl apply -f- <<EOF
@@ -1613,8 +1613,8 @@ spec:
           port: 8080
 ---
 # jwks were generated using hack/utils/jwt/jwt-generator.go
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: route-policy
 spec:
@@ -1656,8 +1656,8 @@ spec:
           port: 8080
 ---
 # jwks were generated using hack/utils/jwt/jwt-generator.go
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: route-policy
 spec:
@@ -1697,8 +1697,8 @@ spec:
           port: 8080
 ---
 # jwks were generated using hack/utils/jwt/jwt-generator.go
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: route-policy
 spec:
@@ -1721,12 +1721,12 @@ spec:
 EOF
 ```
 #### Rate limit (local + global)
-Configure request limiting with `AgentgatewayPolicy.spec.traffic.rateLimit`. Local limits apply per proxy instance, while global limits use an external rate limit service (provide `backendRef`, `domain`, and `descriptors`). Combine `requests`, `unit`, and `burst` to shape traffic precisely.
+Configure request limiting with `TaegisPolicy.spec.traffic.rateLimit`. Local limits apply per proxy instance, while global limits use an external rate limit service (provide `backendRef`, `domain`, and `descriptors`). Combine `requests`, `unit`, and `burst` to shape traffic precisely.
 
 ```shell
 kubectl apply -f- <<EOF
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: combined-rate-limit
 spec:
@@ -1757,8 +1757,8 @@ EOF
 
 ```shell
 kubectl apply -f- <<EOF
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: token-rate-limit
 spec:
@@ -1789,12 +1789,12 @@ EOF
 ```
 
 #### External Authentication
-Add external auth using `AgentgatewayPolicy.spec.traffic.extAuth` to call a gRPC ext-authz server before routing. Useful for centralized authN/authZ decisions, and can be paired with request body passthrough/timeouts as needed.
+Add external auth using `TaegisPolicy.spec.traffic.extAuth` to call a gRPC ext-authz server before routing. Useful for centralized authN/authZ decisions, and can be paired with request body passthrough/timeouts as needed.
 
 ```shell
 kubectl apply -f- <<EOF
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: secure-route-policy
 spec:
@@ -1812,12 +1812,12 @@ EOF
 
 #### Azure OpenAI support
 
-You can now route to Azure OpenAI using the AI AgentgatewayBackend type:
+You can now route to Azure OpenAI using the AI TaegisBackend type:
 
 ```shell
 kubectl apply -f- <<EOF
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: azure-openai
 spec:
@@ -1844,19 +1844,19 @@ spec:
         type: PathPrefix
         value: /v1
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: azure-openai
 EOF
 ```
 
 #### Anthropic token counting
-Map provider-specific endpoints to behavior using `AgentgatewayPolicy.spec.backend.ai.routes`. The `anthropic_token_count` route type processes Anthropic `/v1/messages/count_tokens` requests to return token usage estimates.
+Map provider-specific endpoints to behavior using `TaegisPolicy.spec.backend.ai.routes`. The `anthropic_token_count` route type processes Anthropic `/v1/messages/count_tokens` requests to return token usage estimates.
 
 ```shell
 kubectl apply -f- <<EOF
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: anthropic-token-count
 spec:
@@ -1873,12 +1873,12 @@ EOF
 ```
 
 #### OpenAI Responses API
-Route OpenAI’s unified Responses API by mapping `/v1/responses` to the `responses` route type in `AgentgatewayPolicy.spec.backend.ai.routes`. This enables the Responses workflow alongside other OpenAI formats on the same route.
+Route OpenAI’s unified Responses API by mapping `/v1/responses` to the `responses` route type in `TaegisPolicy.spec.backend.ai.routes`. This enables the Responses workflow alongside other OpenAI formats on the same route.
 
 ```shell
 kubectl apply -f- <<EOF
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: openai-responses-routing
 spec:
@@ -1894,7 +1894,7 @@ EOF
 ```
 
 #### Bedrock prompt caching
-Enable Bedrock prompt caching via `AgentgatewayPolicy.spec.backend.ai.promptCaching` to reduce costs on repeated prompts and tool specs. Set `minTokens` to avoid caching short prompts; only Bedrock models support this feature. Use `cacheMessageOffset` to shift the message cache point further back in the conversation (0 = default second-to-last message; higher values move it N additional messages toward the start).
+Enable Bedrock prompt caching via `TaegisPolicy.spec.backend.ai.promptCaching` to reduce costs on repeated prompts and tool specs. Set `minTokens` to avoid caching short prompts; only Bedrock models support this feature. Use `cacheMessageOffset` to shift the message cache point further back in the conversation (0 = default second-to-last message; higher values move it N additional messages toward the start).
 
 ```shell
 kubectl apply -f- <<EOF
@@ -1909,8 +1909,8 @@ spec:
     port: 8080
     protocol: HTTP
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-caching-policy
 spec:
@@ -1938,8 +1938,8 @@ spec:
   - name: ai-gateway
   rules:
   - backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: bedrock
 EOF
 ```

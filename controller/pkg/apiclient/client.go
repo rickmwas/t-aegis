@@ -5,7 +5,7 @@ import (
 	"istio.io/istio/pkg/kube"
 	"k8s.io/client-go/rest"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned"
+	"github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned"
 )
 
 var _ Client = (*client)(nil)

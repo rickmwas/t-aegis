@@ -5,7 +5,7 @@ import (
 
 	"istio.io/istio/pkg/test/util/assert"
 
-	"github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
 )
 
 func TestContainSubstrings(t *testing.T) {

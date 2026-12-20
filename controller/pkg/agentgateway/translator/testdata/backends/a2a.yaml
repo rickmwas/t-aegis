@@ -11,7 +11,7 @@ spec:
     - protocol: TCP
       port: 9090
       targetPort: 9090
-      appProtocol: agentgateway.dev/a2a
+      appProtocol: t-aegis.terraseptsolutions.com/a2a
 ---
 # Output
 output:

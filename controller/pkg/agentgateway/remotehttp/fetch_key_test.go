@@ -3,8 +3,8 @@ package remotehttp_test
 import (
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 func TestRequestKeyIncludesTransportSemantics(t *testing.T) {
@@ -19,7 +19,7 @@ func TestRequestKeyIncludesTransportSemantics(t *testing.T) {
 	hostname := remotehttp.FetchTarget{
 		URL: "https://issuer.example/jwks",
 		Transport: remotehttp.TransportFingerprint{
-			Verification: agentgateway.InsecureTLSModeHostname,
+			Verification: taegis.InsecureTLSModeHostname,
 			CABundleHash: "ca-a",
 		},
 	}
@@ -52,14 +52,14 @@ func TestRequestKeyPreservesVerificationFingerprintCompatibility(t *testing.T) {
 	hostname := remotehttp.FetchTarget{
 		URL: url,
 		Transport: remotehttp.TransportFingerprint{
-			Verification: agentgateway.InsecureTLSModeHostname,
+			Verification: taegis.InsecureTLSModeHostname,
 			CABundleHash: "ca-a",
 		},
 	}
 	insecure := remotehttp.FetchTarget{
 		URL: url,
 		Transport: remotehttp.TransportFingerprint{
-			Verification: agentgateway.InsecureTLSModeAll,
+			Verification: taegis.InsecureTLSModeAll,
 			CABundleHash: "ca-a",
 		},
 	}

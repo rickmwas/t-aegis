@@ -6,8 +6,8 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	"istio.io/istio/pkg/ptr"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 var (
@@ -19,7 +19,7 @@ func ResolveEndpoint(
 	resolver remotehttp.Resolver,
 	parentKind OwnerKind,
 	parentName, defaultNS string,
-	remoteProvider agentgateway.RemoteJWKS,
+	remoteProvider taegis.RemoteJWKS,
 ) (*remotehttp.ResolvedTarget, error) {
 	if resolver == nil {
 		return nil, errResolverNotInitialized

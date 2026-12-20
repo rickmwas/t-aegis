@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
 )
 
 // Run a tiny burst so all checks stay in one fixed RL window.

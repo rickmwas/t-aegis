@@ -116,7 +116,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: InferencePool has been accepted by controller agentgateway.dev/agentgateway
+        message: InferencePool has been accepted by controller t-aegis.terraseptsolutions.com/t-aegis
         reason: Accepted
         status: "True"
         type: Accepted
@@ -125,7 +125,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -150,7 +150,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

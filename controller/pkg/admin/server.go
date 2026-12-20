@@ -14,9 +14,9 @@ import (
 
 	"istio.io/istio/pkg/kube/krt"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/controller"
-	"github.com/agentgateway/agentgateway/controller/pkg/version"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/controller"
+	"github.com/rickmwas/t-aegis/controller/pkg/version"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func RunAdminServer(ctx context.Context, setupOpts *controller.SetupOpts) {

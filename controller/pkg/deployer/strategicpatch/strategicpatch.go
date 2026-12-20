@@ -19,20 +19,20 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/strategicpatch"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // ResourceOverlays contains all the overlays that can be applied to rendered objects.
 type ResourceOverlays struct {
-	Deployment              *agentgateway.KubernetesResourceOverlay
-	DaemonSet               *agentgateway.KubernetesResourceOverlay
-	Service                 *agentgateway.KubernetesResourceOverlay
-	ServiceAccount          *agentgateway.KubernetesResourceOverlay
-	PodDisruptionBudget     *agentgateway.KubernetesResourceOverlay
-	HorizontalPodAutoscaler *agentgateway.KubernetesResourceOverlay
-	VerticalPodAutoscaler   *agentgateway.KubernetesResourceOverlay
+	Deployment              *taegis.KubernetesResourceOverlay
+	DaemonSet               *taegis.KubernetesResourceOverlay
+	Service                 *taegis.KubernetesResourceOverlay
+	ServiceAccount          *taegis.KubernetesResourceOverlay
+	PodDisruptionBudget     *taegis.KubernetesResourceOverlay
+	HorizontalPodAutoscaler *taegis.KubernetesResourceOverlay
+	VerticalPodAutoscaler   *taegis.KubernetesResourceOverlay
 }
 
 type gatewayWorkload struct {
@@ -89,12 +89,12 @@ func (w *gatewayWorkload) targetRef() autoscalingv2.CrossVersionObjectReference 
 	}
 }
 
-// FromAgentgatewayParameters converts AgentgatewayParameters overlays to generic ResourceOverlays.
-func FromAgentgatewayParameters(params *agentgateway.AgentgatewayParameters) *ResourceOverlays {
+// FromTaegisParameters converts TaegisParameters overlays to generic ResourceOverlays.
+func FromTaegisParameters(params *taegis.TaegisParameters) *ResourceOverlays {
 	if params == nil {
 		return nil
 	}
-	overlays := params.Spec.AgentgatewayParametersOverlays
+	overlays := params.Spec.TaegisParametersOverlays
 	return &ResourceOverlays{
 		Deployment:              overlays.Deployment,
 		DaemonSet:               overlays.DaemonSet,
@@ -102,7 +102,7 @@ func FromAgentgatewayParameters(params *agentgateway.AgentgatewayParameters) *Re
 		ServiceAccount:          overlays.ServiceAccount,
 		PodDisruptionBudget:     overlays.PodDisruptionBudget,
 		HorizontalPodAutoscaler: overlays.HorizontalPodAutoscaler,
-		// AgentgatewayParameters does not have VPA support
+		// TaegisParameters does not have VPA support
 		VerticalPodAutoscaler: nil,
 	}
 }
@@ -117,16 +117,16 @@ type LayeredOverlayApplier struct {
 	overlays []*ResourceOverlays
 }
 
-// NewOverlayApplier creates a new OverlayApplier from AgentgatewayParameters.
-func NewOverlayApplier(params *agentgateway.AgentgatewayParameters) *OverlayApplier {
-	return &OverlayApplier{overlays: FromAgentgatewayParameters(params)}
+// NewOverlayApplier creates a new OverlayApplier from TaegisParameters.
+func NewOverlayApplier(params *taegis.TaegisParameters) *OverlayApplier {
+	return &OverlayApplier{overlays: FromTaegisParameters(params)}
 }
 
-// NewLayeredOverlayApplier creates a new applier from ordered AgentgatewayParameters layers.
-func NewLayeredOverlayApplier(params ...*agentgateway.AgentgatewayParameters) *LayeredOverlayApplier {
+// NewLayeredOverlayApplier creates a new applier from ordered TaegisParameters layers.
+func NewLayeredOverlayApplier(params ...*taegis.TaegisParameters) *LayeredOverlayApplier {
 	overlays := make([]*ResourceOverlays, 0, len(params))
 	for _, p := range params {
-		if overlay := FromAgentgatewayParameters(p); overlay != nil {
+		if overlay := FromTaegisParameters(p); overlay != nil {
 			overlays = append(overlays, overlay)
 		}
 	}
@@ -187,7 +187,7 @@ func applyOverlayLayers(objs []common.KubeObject, layers ...*ResourceOverlays) (
 
 func applyPrimaryOverlays(objs []common.KubeObject, overlays *ResourceOverlays) ([]common.KubeObject, error) {
 	for i, obj := range objs {
-		var overlay *agentgateway.KubernetesResourceOverlay
+		var overlay *taegis.KubernetesResourceOverlay
 		var gvk schema.GroupVersionKind
 
 		// Use type assertions to determine the object type, as GVK may not be set
@@ -380,7 +380,7 @@ func objectGVK(obj common.KubeObject) schema.GroupVersionKind {
 }
 
 // applyOverlay applies a KubernetesResourceOverlay to a single object.
-func applyOverlay(obj common.KubeObject, overlay *agentgateway.KubernetesResourceOverlay, gvk schema.GroupVersionKind) (common.KubeObject, error) {
+func applyOverlay(obj common.KubeObject, overlay *taegis.KubernetesResourceOverlay, gvk schema.GroupVersionKind) (common.KubeObject, error) {
 	// Apply metadata first
 	if overlay.Metadata != nil {
 		if overlay.Metadata.Labels != nil {
@@ -505,7 +505,7 @@ func deserializeToObject(data []byte, gvk schema.GroupVersionKind) (common.KubeO
 	return clientObj, nil
 }
 
-var quantityPattern = regexp.MustCompile(agentgateway.QuantityPattern)
+var quantityPattern = regexp.MustCompile(taegis.QuantityPattern)
 
 // createPodDisruptionBudget creates a PodDisruptionBudget for the selected workload
 // with a selector matching the workload.
@@ -572,7 +572,7 @@ func createVerticalPodAutoscaler(workload *gatewayWorkload) *unstructured.Unstru
 
 func applyVerticalPodAutoscalerOverlay(
 	vpa *unstructured.Unstructured,
-	overlay *agentgateway.KubernetesResourceOverlay,
+	overlay *taegis.KubernetesResourceOverlay,
 ) (*unstructured.Unstructured, error) {
 	if overlay == nil {
 		return vpa, nil

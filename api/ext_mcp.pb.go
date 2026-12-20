@@ -599,7 +599,7 @@ func (*Pass) Descriptor() ([]byte, []int) {
 
 type AuthorizationError struct {
 	state  protoimpl.MessageState  `protogen:"open.v1"`
-	Code   AuthorizationError_Code `protobuf:"varint,1,opt,name=code,proto3,enum=agentgateway.dev.ext_mcp.AuthorizationError_Code" json:"code,omitempty"`
+	Code   AuthorizationError_Code `protobuf:"varint,1,opt,name=code,proto3,enum=taegis.ext_mcp.AuthorizationError_Code" json:"code,omitempty"`
 	Reason string                  `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
 	// Optional explicit JSON-RPC error payload, as raw JSON bytes. Overrides the
 	// code-derived default.
@@ -663,42 +663,42 @@ var File_ext_mcp_proto protoreflect.FileDescriptor
 
 const file_ext_mcp_proto_rawDesc = "" +
 	"\n" +
-	"\rext_mcp.proto\x12\x18agentgateway.dev.ext_mcp\x1a\x1cgoogle/protobuf/struct.proto\"\x82\x02\n" +
+	"\rext_mcp.proto\x12\x0etaegis.ext_mcp\x1a\x1cgoogle/protobuf/struct.proto\"\xf8\x01\n" +
 	"\n" +
 	"McpRequest\x12#\n" +
 	"\rservice_names\x18\x01 \x03(\tR\fserviceNames\x12\x16\n" +
 	"\x06method\x18\x02 \x01(\tR\x06method\x12B\n" +
 	"\x10metadata_context\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x0fmetadataContext\x12$\n" +
 	"\vmcp_request\x18\x04 \x01(\fH\x00R\n" +
-	"mcpRequest\x88\x01\x01\x12=\n" +
-	"\aheaders\x18\x05 \x03(\v2#.agentgateway.dev.ext_mcp.McpHeaderR\aheadersB\x0e\n" +
+	"mcpRequest\x88\x01\x01\x123\n" +
+	"\aheaders\x18\x05 \x03(\v2\x19.taegis.ext_mcp.McpHeaderR\aheadersB\x0e\n" +
 	"\f_mcp_request\"\xb1\x01\n" +
 	"\vMcpResponse\x12#\n" +
 	"\rservice_names\x18\x01 \x03(\tR\fserviceNames\x12\x16\n" +
 	"\x06method\x18\x02 \x01(\tR\x06method\x12B\n" +
 	"\x10metadata_context\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x0fmetadataContext\x12!\n" +
-	"\fmcp_response\x18\x04 \x01(\fR\vmcpResponse\"\xbc\x02\n" +
-	"\x10McpRequestResult\x124\n" +
-	"\x04pass\x18\x01 \x01(\v2\x1e.agentgateway.dev.ext_mcp.PassH\x00R\x04pass\x12\x1a\n" +
-	"\amutated\x18\x02 \x01(\fH\x00R\amutated\x12D\n" +
-	"\x05error\x18\x03 \x01(\v2,.agentgateway.dev.ext_mcp.AuthorizationErrorH\x00R\x05error\x12Q\n" +
-	"\x0fheader_mutation\x18\x04 \x01(\v2(.agentgateway.dev.ext_mcp.HeaderMutationR\x0eheaderMutation\x123\n" +
+	"\fmcp_response\x18\x04 \x01(\fR\vmcpResponse\"\x9e\x02\n" +
+	"\x10McpRequestResult\x12*\n" +
+	"\x04pass\x18\x01 \x01(\v2\x14.taegis.ext_mcp.PassH\x00R\x04pass\x12\x1a\n" +
+	"\amutated\x18\x02 \x01(\fH\x00R\amutated\x12:\n" +
+	"\x05error\x18\x03 \x01(\v2\".taegis.ext_mcp.AuthorizationErrorH\x00R\x05error\x12G\n" +
+	"\x0fheader_mutation\x18\x04 \x01(\v2\x1e.taegis.ext_mcp.HeaderMutationR\x0eheaderMutation\x123\n" +
 	"\bmetadata\x18\x05 \x01(\v2\x17.google.protobuf.StructR\bmetadataB\b\n" +
-	"\x06result\"\xb5\x01\n" +
-	"\x11McpResponseResult\x124\n" +
-	"\x04pass\x18\x01 \x01(\v2\x1e.agentgateway.dev.ext_mcp.PassH\x00R\x04pass\x12\x1a\n" +
-	"\amutated\x18\x02 \x01(\fH\x00R\amutated\x12D\n" +
-	"\x05error\x18\x03 \x01(\v2,.agentgateway.dev.ext_mcp.AuthorizationErrorH\x00R\x05errorB\b\n" +
-	"\x06result\"_\n" +
-	"\x0eHeaderMutation\x125\n" +
-	"\x03set\x18\x01 \x03(\v2#.agentgateway.dev.ext_mcp.McpHeaderR\x03set\x12\x16\n" +
+	"\x06result\"\xa1\x01\n" +
+	"\x11McpResponseResult\x12*\n" +
+	"\x04pass\x18\x01 \x01(\v2\x14.taegis.ext_mcp.PassH\x00R\x04pass\x12\x1a\n" +
+	"\amutated\x18\x02 \x01(\fH\x00R\amutated\x12:\n" +
+	"\x05error\x18\x03 \x01(\v2\".taegis.ext_mcp.AuthorizationErrorH\x00R\x05errorB\b\n" +
+	"\x06result\"U\n" +
+	"\x0eHeaderMutation\x12+\n" +
+	"\x03set\x18\x01 \x03(\v2\x19.taegis.ext_mcp.McpHeaderR\x03set\x12\x16\n" +
 	"\x06remove\x18\x02 \x03(\tR\x06remove\"3\n" +
 	"\tMcpHeader\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\fR\x05value\"\x06\n" +
-	"\x04Pass\"\xf4\x01\n" +
-	"\x12AuthorizationError\x12E\n" +
-	"\x04code\x18\x01 \x01(\x0e21.agentgateway.dev.ext_mcp.AuthorizationError.CodeR\x04code\x12\x16\n" +
+	"\x04Pass\"\xea\x01\n" +
+	"\x12AuthorizationError\x12;\n" +
+	"\x04code\x18\x01 \x01(\x0e2'.taegis.ext_mcp.AuthorizationError.CodeR\x04code\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\x12 \n" +
 	"\tmcp_error\x18\x03 \x01(\fH\x00R\bmcpError\x88\x01\x01\"O\n" +
 	"\x04Code\x12\v\n" +
@@ -707,10 +707,10 @@ const file_ext_mcp_proto_rawDesc = "" +
 	"\x12RESOURCE_EXHAUSTED\x10\x02\x12\v\n" +
 	"\aINVALID\x10\x03B\f\n" +
 	"\n" +
-	"_mcp_error2\xcf\x01\n" +
-	"\x06ExtMcp\x12`\n" +
-	"\fCheckRequest\x12$.agentgateway.dev.ext_mcp.McpRequest\x1a*.agentgateway.dev.ext_mcp.McpRequestResult\x12c\n" +
-	"\rCheckResponse\x12%.agentgateway.dev.ext_mcp.McpResponse\x1a+.agentgateway.dev.ext_mcp.McpResponseResultB1Z/github.com/agentgateway/agentgateway/go/api;apib\x06proto3"
+	"_mcp_error2\xa7\x01\n" +
+	"\x06ExtMcp\x12L\n" +
+	"\fCheckRequest\x12\x1a.taegis.ext_mcp.McpRequest\x1a .taegis.ext_mcp.McpRequestResult\x12O\n" +
+	"\rCheckResponse\x12\x1b.taegis.ext_mcp.McpResponse\x1a!.taegis.ext_mcp.McpResponseResultB%Z#github.com/rickmwas/t-aegis/api;apib\x06proto3"
 
 var (
 	file_ext_mcp_proto_rawDescOnce sync.Once
@@ -727,33 +727,33 @@ func file_ext_mcp_proto_rawDescGZIP() []byte {
 var file_ext_mcp_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_ext_mcp_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_ext_mcp_proto_goTypes = []any{
-	(AuthorizationError_Code)(0), // 0: agentgateway.dev.ext_mcp.AuthorizationError.Code
-	(*McpRequest)(nil),           // 1: agentgateway.dev.ext_mcp.McpRequest
-	(*McpResponse)(nil),          // 2: agentgateway.dev.ext_mcp.McpResponse
-	(*McpRequestResult)(nil),     // 3: agentgateway.dev.ext_mcp.McpRequestResult
-	(*McpResponseResult)(nil),    // 4: agentgateway.dev.ext_mcp.McpResponseResult
-	(*HeaderMutation)(nil),       // 5: agentgateway.dev.ext_mcp.HeaderMutation
-	(*McpHeader)(nil),            // 6: agentgateway.dev.ext_mcp.McpHeader
-	(*Pass)(nil),                 // 7: agentgateway.dev.ext_mcp.Pass
-	(*AuthorizationError)(nil),   // 8: agentgateway.dev.ext_mcp.AuthorizationError
+	(AuthorizationError_Code)(0), // 0: taegis.ext_mcp.AuthorizationError.Code
+	(*McpRequest)(nil),           // 1: taegis.ext_mcp.McpRequest
+	(*McpResponse)(nil),          // 2: taegis.ext_mcp.McpResponse
+	(*McpRequestResult)(nil),     // 3: taegis.ext_mcp.McpRequestResult
+	(*McpResponseResult)(nil),    // 4: taegis.ext_mcp.McpResponseResult
+	(*HeaderMutation)(nil),       // 5: taegis.ext_mcp.HeaderMutation
+	(*McpHeader)(nil),            // 6: taegis.ext_mcp.McpHeader
+	(*Pass)(nil),                 // 7: taegis.ext_mcp.Pass
+	(*AuthorizationError)(nil),   // 8: taegis.ext_mcp.AuthorizationError
 	(*structpb.Struct)(nil),      // 9: google.protobuf.Struct
 }
 var file_ext_mcp_proto_depIdxs = []int32{
-	9,  // 0: agentgateway.dev.ext_mcp.McpRequest.metadata_context:type_name -> google.protobuf.Struct
-	6,  // 1: agentgateway.dev.ext_mcp.McpRequest.headers:type_name -> agentgateway.dev.ext_mcp.McpHeader
-	9,  // 2: agentgateway.dev.ext_mcp.McpResponse.metadata_context:type_name -> google.protobuf.Struct
-	7,  // 3: agentgateway.dev.ext_mcp.McpRequestResult.pass:type_name -> agentgateway.dev.ext_mcp.Pass
-	8,  // 4: agentgateway.dev.ext_mcp.McpRequestResult.error:type_name -> agentgateway.dev.ext_mcp.AuthorizationError
-	5,  // 5: agentgateway.dev.ext_mcp.McpRequestResult.header_mutation:type_name -> agentgateway.dev.ext_mcp.HeaderMutation
-	9,  // 6: agentgateway.dev.ext_mcp.McpRequestResult.metadata:type_name -> google.protobuf.Struct
-	7,  // 7: agentgateway.dev.ext_mcp.McpResponseResult.pass:type_name -> agentgateway.dev.ext_mcp.Pass
-	8,  // 8: agentgateway.dev.ext_mcp.McpResponseResult.error:type_name -> agentgateway.dev.ext_mcp.AuthorizationError
-	6,  // 9: agentgateway.dev.ext_mcp.HeaderMutation.set:type_name -> agentgateway.dev.ext_mcp.McpHeader
-	0,  // 10: agentgateway.dev.ext_mcp.AuthorizationError.code:type_name -> agentgateway.dev.ext_mcp.AuthorizationError.Code
-	1,  // 11: agentgateway.dev.ext_mcp.ExtMcp.CheckRequest:input_type -> agentgateway.dev.ext_mcp.McpRequest
-	2,  // 12: agentgateway.dev.ext_mcp.ExtMcp.CheckResponse:input_type -> agentgateway.dev.ext_mcp.McpResponse
-	3,  // 13: agentgateway.dev.ext_mcp.ExtMcp.CheckRequest:output_type -> agentgateway.dev.ext_mcp.McpRequestResult
-	4,  // 14: agentgateway.dev.ext_mcp.ExtMcp.CheckResponse:output_type -> agentgateway.dev.ext_mcp.McpResponseResult
+	9,  // 0: taegis.ext_mcp.McpRequest.metadata_context:type_name -> google.protobuf.Struct
+	6,  // 1: taegis.ext_mcp.McpRequest.headers:type_name -> taegis.ext_mcp.McpHeader
+	9,  // 2: taegis.ext_mcp.McpResponse.metadata_context:type_name -> google.protobuf.Struct
+	7,  // 3: taegis.ext_mcp.McpRequestResult.pass:type_name -> taegis.ext_mcp.Pass
+	8,  // 4: taegis.ext_mcp.McpRequestResult.error:type_name -> taegis.ext_mcp.AuthorizationError
+	5,  // 5: taegis.ext_mcp.McpRequestResult.header_mutation:type_name -> taegis.ext_mcp.HeaderMutation
+	9,  // 6: taegis.ext_mcp.McpRequestResult.metadata:type_name -> google.protobuf.Struct
+	7,  // 7: taegis.ext_mcp.McpResponseResult.pass:type_name -> taegis.ext_mcp.Pass
+	8,  // 8: taegis.ext_mcp.McpResponseResult.error:type_name -> taegis.ext_mcp.AuthorizationError
+	6,  // 9: taegis.ext_mcp.HeaderMutation.set:type_name -> taegis.ext_mcp.McpHeader
+	0,  // 10: taegis.ext_mcp.AuthorizationError.code:type_name -> taegis.ext_mcp.AuthorizationError.Code
+	1,  // 11: taegis.ext_mcp.ExtMcp.CheckRequest:input_type -> taegis.ext_mcp.McpRequest
+	2,  // 12: taegis.ext_mcp.ExtMcp.CheckResponse:input_type -> taegis.ext_mcp.McpResponse
+	3,  // 13: taegis.ext_mcp.ExtMcp.CheckRequest:output_type -> taegis.ext_mcp.McpRequestResult
+	4,  // 14: taegis.ext_mcp.ExtMcp.CheckResponse:output_type -> taegis.ext_mcp.McpResponseResult
 	13, // [13:15] is the sub-list for method output_type
 	11, // [11:13] is the sub-list for method input_type
 	11, // [11:11] is the sub-list for extension type_name

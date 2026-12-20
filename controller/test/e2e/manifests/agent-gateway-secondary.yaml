@@ -1,5 +1,5 @@
 gatewayClassName: agentgateway-secondary
-controllerName: test.agentgateway.dev/secondary
+controllerName: test.t-aegis.terraseptsolutions.com/secondary
 
 discoveryNamespaceSelectors:
   - matchExpressions:
@@ -8,4 +8,4 @@ discoveryNamespaceSelectors:
         values:
           - agentgateway-secondary
   - matchLabels:
-      e2e.agentgateway.dev/controller: secondary
+      e2e.t-aegis.terraseptsolutions.com/controller: secondary

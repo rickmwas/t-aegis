@@ -8,7 +8,7 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 func TestResolveCredentialRef(t *testing.T) {
@@ -24,19 +24,19 @@ func TestResolveCredentialRef(t *testing.T) {
 
 	tests := []struct {
 		name            string
-		ref             agentgateway.LocalSecretObjectRef
+		ref             taegis.LocalSecretObjectRef
 		want            map[string][]byte
 		wantErrContains string
 		wantErrType     error
 	}{
 		{
 			name: "default secret",
-			ref:  agentgateway.LocalSecretObjectRef{Name: "creds"},
+			ref:  taegis.LocalSecretObjectRef{Name: "creds"},
 			want: secret.Data,
 		},
 		{
 			name: "explicit core secret",
-			ref: agentgateway.LocalSecretObjectRef{
+			ref: taegis.LocalSecretObjectRef{
 				Name:  "creds",
 				Group: "",
 				Kind:  "Secret",
@@ -45,19 +45,19 @@ func TestResolveCredentialRef(t *testing.T) {
 		},
 		{
 			name:            "missing secret",
-			ref:             agentgateway.LocalSecretObjectRef{Name: "missing"},
+			ref:             taegis.LocalSecretObjectRef{Name: "missing"},
 			wantErrContains: "secret default/missing not found",
 		},
 		{
 			name:            "empty name",
-			ref:             agentgateway.LocalSecretObjectRef{},
+			ref:             taegis.LocalSecretObjectRef{},
 			wantErrContains: "credential ref name is required",
 		},
 		{
 			name: "unsupported kind",
-			ref: agentgateway.LocalSecretObjectRef{
+			ref: taegis.LocalSecretObjectRef{
 				Name:  "creds",
-				Group: "agentgateway.dev",
+				Group: "taegis.dev",
 				Kind:  "FileCredential",
 			},
 			wantErrContains: "unsupported credential kind",
@@ -65,8 +65,8 @@ func TestResolveCredentialRef(t *testing.T) {
 		},
 		{
 			name: "unsupported kind without name",
-			ref: agentgateway.LocalSecretObjectRef{
-				Group: "agentgateway.dev",
+			ref: taegis.LocalSecretObjectRef{
+				Group: "taegis.dev",
 				Kind:  "FileCredential",
 			},
 			wantErrContains: "unsupported credential kind",
@@ -102,7 +102,7 @@ func TestResolveCredentialRef(t *testing.T) {
 func TestChainedCredentialResolver(t *testing.T) {
 	resolver := NewChainedCredentialResolver(
 		staticCredentialResolver{
-			group: "example.agentgateway.dev",
+			group: "example.taegis.dev",
 			kind:  "FileCredential",
 			data:  map[string][]byte{"token": []byte("custom")},
 		},
@@ -118,27 +118,27 @@ func TestChainedCredentialResolver(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		ref       agentgateway.LocalSecretObjectRef
+		ref       taegis.LocalSecretObjectRef
 		wantToken string
 		wantErr   error
 	}{
 		{
 			name: "custom group kind",
-			ref: agentgateway.LocalSecretObjectRef{
+			ref: taegis.LocalSecretObjectRef{
 				Name:  "custom-creds",
-				Group: "example.agentgateway.dev",
+				Group: "example.taegis.dev",
 				Kind:  "FileCredential",
 			},
 			wantToken: "custom",
 		},
 		{
 			name:      "name only defaults to secret",
-			ref:       agentgateway.LocalSecretObjectRef{Name: "secret-creds"},
+			ref:       taegis.LocalSecretObjectRef{Name: "secret-creds"},
 			wantToken: "secret",
 		},
 		{
 			name: "explicit core secret",
-			ref: agentgateway.LocalSecretObjectRef{
+			ref: taegis.LocalSecretObjectRef{
 				Name: "secret-creds",
 				Kind: "Secret",
 			},
@@ -146,9 +146,9 @@ func TestChainedCredentialResolver(t *testing.T) {
 		},
 		{
 			name: "unsupported",
-			ref: agentgateway.LocalSecretObjectRef{
+			ref: taegis.LocalSecretObjectRef{
 				Name:  "custom-creds",
-				Group: "unknown.agentgateway.dev",
+				Group: "unknown.taegis.dev",
 				Kind:  "FileCredential",
 			},
 			wantErr: ErrUnsupportedCredentialKind,
@@ -180,7 +180,7 @@ type staticCredentialResolver struct {
 	data  map[string][]byte
 }
 
-func (r staticCredentialResolver) ResolveCredentialRef(_ krt.HandlerContext, ref agentgateway.LocalSecretObjectRef, _ string) (map[string][]byte, error) {
+func (r staticCredentialResolver) ResolveCredentialRef(_ krt.HandlerContext, ref taegis.LocalSecretObjectRef, _ string) (map[string][]byte, error) {
 	if ref.Group != r.group {
 		return nil, ErrUnsupportedCredentialKind
 	}

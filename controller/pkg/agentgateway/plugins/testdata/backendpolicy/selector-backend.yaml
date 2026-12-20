@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: labeled-be1
   namespace: default
@@ -10,8 +10,8 @@ spec:
     host: example1.com
     port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: labeled-be2
   namespace: default
@@ -33,21 +33,21 @@ spec:
   rules:
     - backendRefs:
         - name: labeled-be1
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
         - name: labeled-be2
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: default
 spec:
   targetSelectors:
-  - kind: AgentgatewayBackend
-    group: agentgateway.dev
+  - kind: TaegisBackend
+    group: t-aegis.terraseptsolutions.com
     matchLabels:
       tier: backend
   backend:
@@ -73,7 +73,7 @@ output:
           unhealthyCondition: response.code >= 500
       key: default/agw:health:default/labeled-be1
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -93,7 +93,7 @@ output:
           unhealthyCondition: response.code >= 500
       key: default/agw:health:default/labeled-be2
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: default
       target:
@@ -101,8 +101,8 @@ output:
           name: labeled-be2
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw
     namespace: default
@@ -125,4 +125,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

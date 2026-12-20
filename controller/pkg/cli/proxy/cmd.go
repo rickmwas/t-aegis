@@ -3,11 +3,11 @@ package proxy
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/flag"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/proxy/config"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/proxy/log"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/proxy/profile"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/proxy/trace"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/flag"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/proxy/config"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/proxy/log"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/proxy/profile"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/proxy/trace"
 )
 
 func Command() *cobra.Command {

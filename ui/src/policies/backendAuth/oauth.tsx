@@ -229,7 +229,7 @@ export function ClientAuthFields(props: {
 					<Input
 						value={draft.clientId}
 						onChange={event => patch({ clientId: event.target.value })}
-						placeholder="agentgateway"
+						placeholder="t-aegis"
 					/>
 				</Field>
 			)}
@@ -239,7 +239,7 @@ export function ClientAuthFields(props: {
 					path={`${at}.clientSecret`}
 					value={draft.clientSecret}
 					onChange={clientSecret => patch({ clientSecret })}
-					filePlaceholder="/etc/agentgateway/client-secret"
+					filePlaceholder="/etc/t-aegis/client-secret"
 					missing={
 						(draft.method === 'clientSecretBasic' || props.secretRequired) &&
 						!secretToValue(draft.clientSecret)
@@ -264,7 +264,7 @@ export function PrivateKeyJwtFields(props: {
 		<SigningKeyFields
 			value={draft}
 			at={at}
-			filePlaceholder="/etc/agentgateway/client-key.pem"
+			filePlaceholder="/etc/t-aegis/client-key.pem"
 			showAdvanced={Boolean(draft.assertionAudience || secretToValue(draft.certificate))}
 			onChange={patch}
 		>
@@ -282,7 +282,7 @@ export function PrivateKeyJwtFields(props: {
 				value={draft.certificate}
 				onChange={certificate => patch({ certificate })}
 				placeholder={'-----BEGIN CERTIFICATE-----\n...'}
-				filePlaceholder="/etc/agentgateway/client-cert.pem"
+				filePlaceholder="/etc/t-aegis/client-cert.pem"
 				multiline
 			/>
 			{secretToValue(draft.certificate) ? (

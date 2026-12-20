@@ -13,7 +13,7 @@ spec:
         mode: Terminate
         options:
           gateway.istio.io/tls-terminate-mode: ISTIO_MUTUAL
-          agentgateway.dev/tls-certificate-source: SPIFFE
+          t-aegis.terraseptsolutions.com/tls-certificate-source: SPIFFE
 
 ---
 # Output

@@ -22,14 +22,14 @@ import (
 	"k8s.io/apimachinery/pkg/labels"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/fsutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/helmutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils/portforward"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/cluster"
-	testruntime "github.com/agentgateway/agentgateway/controller/test/e2e/testutils/runtime"
-	"github.com/agentgateway/agentgateway/controller/test/helpers"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/fsutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/helmutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils/portforward"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/cluster"
+	testruntime "github.com/rickmwas/t-aegis/controller/test/e2e/testutils/runtime"
+	"github.com/rickmwas/t-aegis/controller/test/helpers"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 const (

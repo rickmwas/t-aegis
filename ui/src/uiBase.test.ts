@@ -15,9 +15,9 @@ test('relative builds served at the root', () => {
 });
 
 test('builds served under a base path', () => {
-	const href = 'https://tools.example.com/team/agentgateway/ui/';
-	assert.equal(uiBaseFrom('./', href), '/team/agentgateway/ui/');
-	assert.equal(apiBaseFrom('./', href), '/team/agentgateway');
+	const href = 'https://tools.example.com/team/t-aegis/ui/';
+	assert.equal(uiBaseFrom('./', href), '/team/t-aegis/ui/');
+	assert.equal(apiBaseFrom('./', href), '/team/t-aegis');
 });
 
 test('relative builds without a base element fall back to the root layout', () => {
@@ -27,10 +27,10 @@ test('relative builds without a base element fall back to the root layout', () =
 
 test('login returnTo gets the base path once', () => {
 	assert.equal(withBasePath('/ui/llm', ''), '/ui/llm');
-	assert.equal(withBasePath('/ui/llm', '/team/agentgateway'), '/team/agentgateway/ui/llm');
+	assert.equal(withBasePath('/ui/llm', '/team/t-aegis'), '/team/t-aegis/ui/llm');
 	assert.equal(
-		withBasePath('/team/agentgateway/ui/llm', '/team/agentgateway'),
-		'/team/agentgateway/ui/llm'
+		withBasePath('/team/t-aegis/ui/llm', '/team/t-aegis'),
+		'/team/t-aegis/ui/llm'
 	);
 	assert.equal(withBasePath('/ui', 'http://localhost:15000'), '/ui');
 });

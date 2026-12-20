@@ -26,7 +26,7 @@ export function GenericPolicyEditor(props: {
 	]);
 	const editorPath = useMemo(
 		() =>
-			`agentgateway-policy-${sanitizeEditorPath(props.schemaRoot ?? 'LocalLLMPolicy')}-${sanitizeEditorPath(props.policyKey)}.yaml`,
+			`t-aegis-policy-${sanitizeEditorPath(props.schemaRoot ?? 'LocalLLMPolicy')}-${sanitizeEditorPath(props.policyKey)}.yaml`,
 		[props.policyKey, props.schemaRoot]
 	);
 

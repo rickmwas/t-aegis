@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: example-policy
   namespace: default
@@ -46,7 +46,7 @@ status:
           reason: Attached
           status: "True"
           type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
 ---
 # Output
 output:
@@ -57,7 +57,7 @@ output:
     policy:
       key: traffic/default/example-policy:cors:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: example-policy
         namespace: default
       target:
@@ -70,8 +70,8 @@ output:
           - https://ignored.com
           maxAge: 5s
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: example-policy
     namespace: default
@@ -105,4 +105,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

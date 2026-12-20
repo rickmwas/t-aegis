@@ -32,9 +32,9 @@ pub enum BedrockEndpoint {
 const MANTLE_SIGNING_SERVICE_NAME: &str = "bedrock-mantle";
 
 // Runtime chat uses the native OpenAI/Anthropic APIs, like Mantle, falling back to Converse where
-// they fall short. AGENTGATEWAY_BEDROCK_RUNTIME_CONVERSE=true uses Converse for all Runtime chat.
+// they fall short. TAEGIS_BEDROCK_RUNTIME_CONVERSE=true uses Converse for all Runtime chat.
 static RUNTIME_CONVERSE: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
-	std::env::var("AGENTGATEWAY_BEDROCK_RUNTIME_CONVERSE").is_ok_and(|v| v == "true")
+	std::env::var("TAEGIS_BEDROCK_RUNTIME_CONVERSE").is_ok_and(|v| v == "true")
 });
 
 #[apply(schema!)]

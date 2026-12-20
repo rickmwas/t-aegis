@@ -252,7 +252,7 @@ export function upsertApiKey(
 	}
 	const index = keys.findIndex((item, i) => {
 		const metadata = item.metadata as Record<string, unknown> | undefined;
-		return (metadata?.['agentgateway.dev/id'] || `@index:${i}`) === previousId;
+		return (metadata?.['t-aegis.terraseptsolutions.com/id'] || `@index:${i}`) === previousId;
 	});
 	if (index < 0) throw new Error('This API key no longer exists. Reload the key list.');
 	keys[index] = key;
@@ -352,7 +352,7 @@ export function configWarnings(
 		warnings.push({
 			message: `Duplicate model names: ${Array.from(new Set(duplicateNames)).join(', ')}. List order breaks ties between matching entries that allow the request. Add a unique id to each entry in your configuration to clear this warning.`,
 			docsUrl:
-				'https://agentgateway.dev/docs/standalone/latest/documentation/llm/about/#combine-patterns'
+				'https://t-aegis.terraseptsolutions.com/docs/concepts/llm-routing'
 		});
 	}
 	const duplicateIds = models

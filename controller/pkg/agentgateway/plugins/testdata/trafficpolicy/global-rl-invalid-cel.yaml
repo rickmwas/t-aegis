@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: global-rl-invalid-cel
   namespace: default
@@ -40,7 +40,7 @@ output:
     policy:
       key: traffic/default/global-rl-invalid-cel:rl-global:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: global-rl-invalid-cel
         namespace: default
       target:
@@ -61,8 +61,8 @@ output:
               hostname: rl-svc.default.svc.cluster.local
               namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: global-rl-invalid-cel
     namespace: default
@@ -87,4 +87,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

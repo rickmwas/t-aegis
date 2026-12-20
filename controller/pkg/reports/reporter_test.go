@@ -10,13 +10,13 @@ import (
 	"k8s.io/utils/ptr"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
-const fakeCondition = "agentgateway.dev/SomeCondition"
+const fakeCondition = "t-aegis.terraseptsolutions.com/SomeCondition"
 
 var ctx = context.Background()
 
@@ -88,7 +88,7 @@ func TestBuildGatewayStatus(t *testing.T) {
 	t.Run("preserve conditions set externally", func(t *testing.T) {
 		gw := gw()
 		gw.Status.Conditions = append(gw.Status.Conditions, metav1.Condition{
-			Type:   "gateway.agentgateway.dev/SomeCondition",
+			Type:   "gateway.t-aegis.terraseptsolutions.com/SomeCondition",
 			Status: metav1.ConditionFalse,
 		})
 		rm := reports.NewReportMap()

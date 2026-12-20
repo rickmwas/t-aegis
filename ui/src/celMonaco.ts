@@ -69,12 +69,12 @@ const celMethods: readonly CelCompletionEntry[] = [
 	{
 		label: 'regexReplace',
 		insertText: 'regexReplace($1, $2)',
-		detail: 'agentgateway regex replace'
+		detail: 't-aegis regex replace'
 	},
 	{
 		label: 'regexReplaceAll',
 		insertText: 'regexReplaceAll($1, $2)',
-		detail: 'agentgateway regex replace all matches'
+		detail: 't-aegis regex replace all matches'
 	},
 	{
 		label: 'stripPrefix',
@@ -96,7 +96,7 @@ const celMethods: readonly CelCompletionEntry[] = [
 	{
 		label: 'with',
 		insertText: 'with($1, $2)',
-		detail: 'agentgateway scoped binding helper'
+		detail: 't-aegis scoped binding helper'
 	},
 	{ label: 'filter', insertText: 'filter($1, $2)', detail: 'CEL list filter' },
 	{ label: 'map', insertText: 'map($1, $2)', detail: 'CEL list map' },
@@ -110,58 +110,58 @@ const celMethods: readonly CelCompletionEntry[] = [
 	{
 		label: 'mapValues',
 		insertText: 'mapValues($1, $2)',
-		detail: 'agentgateway map value transform'
+		detail: 't-aegis map value transform'
 	},
 	{
 		label: 'filterKeys',
 		insertText: 'filterKeys($1, $2)',
-		detail: 'agentgateway map key filter'
+		detail: 't-aegis map key filter'
 	},
-	{ label: 'merge', insertText: 'merge($1)', detail: 'agentgateway map merge' },
+	{ label: 'merge', insertText: 'merge($1)', detail: 't-aegis map merge' },
 	{
 		label: 'recurse',
 		insertText: 'recurse("$1")',
-		detail: 'agentgateway follow a field repeatedly, receiver first'
+		detail: 't-aegis follow a field repeatedly, receiver first'
 	},
 	{
 		label: 'flatten',
 		insertText: 'flatten()',
-		detail: 'agentgateway flatten for logging/tracing'
+		detail: 't-aegis flatten for logging/tracing'
 	},
 	{
 		label: 'flattenRecursive',
 		insertText: 'flattenRecursive()',
-		detail: 'agentgateway recursive flatten for logging/tracing'
+		detail: 't-aegis recursive flatten for logging/tracing'
 	},
 	{
 		label: 'redacted',
 		insertText: 'redacted()',
-		detail: 'agentgateway header view redaction'
+		detail: 't-aegis header view redaction'
 	},
 	{
 		label: 'raw',
 		insertText: 'raw()',
-		detail: 'agentgateway header raw values'
+		detail: 't-aegis header raw values'
 	},
 	{
 		label: 'cookie',
 		insertText: 'cookie($1)',
-		detail: 'agentgateway request cookie lookup'
+		detail: 't-aegis request cookie lookup'
 	},
 	{
 		label: 'query',
 		insertText: 'query($1)',
-		detail: 'agentgateway query parameter lookup'
+		detail: 't-aegis query parameter lookup'
 	},
 	{
 		label: 'addQuery',
 		insertText: 'addQuery($1, $2)',
-		detail: 'agentgateway append query parameter'
+		detail: 't-aegis append query parameter'
 	},
 	{
 		label: 'setQuery',
 		insertText: 'setQuery($1, $2)',
-		detail: 'agentgateway set query parameter'
+		detail: 't-aegis set query parameter'
 	},
 	{
 		label: 'getFullYear',

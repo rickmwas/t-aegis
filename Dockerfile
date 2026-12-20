@@ -10,7 +10,7 @@ COPY schema /schema
 
 RUN npm install -g "$(node -p 'require("./package.json").packageManager')"
 
-RUN --mount=type=cache,id=agentgateway-ui-pnpm,target=/pnpm/store \
+RUN --mount=type=cache,id=taegis-ui-pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --store-dir=/pnpm/store
 
 RUN pnpm build
@@ -56,7 +56,7 @@ ARG TARGETARCH
 ARG PROFILE=release
 ARG VERSION
 ARG GIT_REVISION
-ARG CARGO_FEATURES=agentgateway-app/ui
+ARG CARGO_FEATURES=taegis-app/ui
 ARG CARGO_NO_DEFAULT_FEATURES=false
 
 WORKDIR /app
@@ -78,8 +78,6 @@ RUN --mount=type=cache,target=/app/target \
     <<EOF
 export VERSION="${VERSION}"
 export GIT_REVISION="${GIT_REVISION}"
-# Build jemalloc for 64KB pages on arm64 so the image runs on hosts with any page
-# size <= 64KB (4KB/16KB/64KB).
 if [ "${TARGETARCH}" = "arm64" ]; then
   export JEMALLOC_SYS_WITH_LG_PAGE=16
 fi
@@ -89,10 +87,9 @@ else
   cargo build --features "${CARGO_FEATURES}" --target "$(cat /build/target)" --profile ${PROFILE} || exit 1
 fi
 mkdir /out
-mv /app/target/$(cat /build/target)/${PROFILE}/agentgateway /out
-/out/agentgateway --version || exit 1
-# Fail if version is not set
-if /out/agentgateway --version | grep -q '"version": "unknown"'; then
+mv /app/target/$(cat /build/target)/${PROFILE}/t-aegis /out
+/out/t-aegis --version || exit 1
+if /out/t-aegis --version | grep -q '"version": "unknown"'; then
   exit 1
 fi
 EOF
@@ -101,13 +98,16 @@ FROM cgr.dev/chainguard/glibc-dynamic AS runner
 
 ARG TARGETARCH
 
-ENV AGENTGATEWAY_ENV=container
+ENV TAEGIS_ENV=container
 
 WORKDIR /
 
-COPY --from=builder /out/agentgateway /app/agentgateway
+COPY LICENSE NOTICE /
+COPY --from=builder /out/t-aegis /app/t-aegis
 
-LABEL org.opencontainers.image.source=https://github.com/agentgateway/agentgateway
-LABEL org.opencontainers.image.description="Agentgateway is an open source project that is built on AI-native protocols to connect, secure, and observe agent-to-agent and agent-to-tool communication across any agent framework and environment."
+LABEL org.opencontainers.image.title="T-Aegis"
+LABEL org.opencontainers.image.vendor="TerraSept Solutions"
+LABEL org.opencontainers.image.source=https://github.com/rickmwas/t-aegis
+LABEL org.opencontainers.image.description="T-Aegis is an open-source, self-hosted AI and agent gateway providing security, observability, and governance for LLM, MCP, and A2A traffic."
 
-ENTRYPOINT ["/app/agentgateway"]
+ENTRYPOINT ["/app/t-aegis"]

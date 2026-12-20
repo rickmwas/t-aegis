@@ -1,7 +1,7 @@
 use std::fmt::Write;
 
 use agent_core::metrics::{MetricRegistry, PREFIX};
-use agentgateway::HistogramMode;
+use taegis::HistogramMode;
 use anyhow::Result;
 use prometheus_client::metrics::MetricType;
 use prometheus_client::registry::{Metric, Unit};
@@ -66,7 +66,7 @@ impl MetricRegistry for DocumentationRegistry {
 pub fn generate_metrics() -> Result<()> {
 	let mut registry = DocumentationRegistry::default();
 	agent_xds::Metrics::new(&mut registry);
-	agentgateway::telemetry::metrics::Metrics::new(
+	taegis::telemetry::metrics::Metrics::new(
 		&mut registry,
 		Default::default(),
 		HistogramMode::Classic,

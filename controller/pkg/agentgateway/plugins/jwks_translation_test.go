@@ -9,9 +9,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/jwks"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/jwks"
 )
 
 type stubJWKSLookup struct {
@@ -23,20 +23,20 @@ func (s stubJWKSLookup) InlineForOwner(krt.HandlerContext, jwks.RemoteJwksOwner)
 	return s.inline, s.err
 }
 
-func longStringPtr(s string) *agentgateway.LongString {
+func longStringPtr(s string) *taegis.LongString {
 	v := s
 	return &v
 }
 
 func TestProcessJWTAuthenticationPolicyWhenLookupReturnsErrorPreservesRemoteProviderAndReturnsError(t *testing.T) {
 	sentinel := errors.New("lookup failed")
-	jwtAuth := &agentgateway.JWTAuthentication{
-		Mode: agentgateway.JWTAuthenticationModeStrict,
-		Providers: []agentgateway.JWTProvider{{
+	jwtAuth := &taegis.JWTAuthentication{
+		Mode: taegis.JWTAuthenticationModeStrict,
+		Providers: []taegis.JWTProvider{{
 			Issuer:    "issuer.example",
 			Audiences: []string{"aud-a"},
-			JWKS: agentgateway.JWKS{
-				Remote: &agentgateway.RemoteJWKS{
+			JWKS: taegis.JWKS{
+				Remote: &taegis.RemoteJWKS{
 					JwksPath: longStringPtr("/keys"),
 					BackendRef: &gwv1.BackendObjectReference{
 						Name: "jwks-backend",
@@ -83,16 +83,16 @@ func TestProcessJWTAuthenticationPolicyWhenLookupReturnsErrorPreservesRemoteProv
 }
 
 func TestProcessJWKSInvalidInline(t *testing.T) {
-	for name, inlineBad := range map[string]agentgateway.LongString{
+	for name, inlineBad := range map[string]taegis.LongString{
 		"invalid kty":   `{"keys":[{"e":"AQAB","kid":"3161","kty":"RSB","n":"tmzcODUF5T9p"}]}`,
 		"symmetric oct": `{"keys":[{"kty":"oct","kid":"hmac","alg":"HS256","k":"c2VjcmV0"}]}`,
 	} {
 		t.Run(name, func(t *testing.T) {
-			jwtAuth := &agentgateway.JWTAuthentication{
-				Mode: agentgateway.JWTAuthenticationModeStrict,
-				Providers: []agentgateway.JWTProvider{{
+			jwtAuth := &taegis.JWTAuthentication{
+				Mode: taegis.JWTAuthenticationModeStrict,
+				Providers: []taegis.JWTProvider{{
 					Issuer: "cool-issuer.corp",
-					JWKS: agentgateway.JWKS{
+					JWKS: taegis.JWKS{
 						Inline: &inlineBad,
 					},
 				}},
@@ -116,14 +116,14 @@ func TestProcessJWKSInvalidInline(t *testing.T) {
 }
 
 func TestProcessJWTAuthenticationPolicyTranslatesEmptyRequiredClaims(t *testing.T) {
-	inline := agentgateway.LongString(`{"keys":[]}`)
-	jwtAuth := &agentgateway.JWTAuthentication{
-		Mode: agentgateway.JWTAuthenticationModeStrict,
-		Providers: []agentgateway.JWTProvider{{
+	inline := taegis.LongString(`{"keys":[]}`)
+	jwtAuth := &taegis.JWTAuthentication{
+		Mode: taegis.JWTAuthenticationModeStrict,
+		Providers: []taegis.JWTProvider{{
 			Issuer: "issuer.example",
-			JWKS:   agentgateway.JWKS{Inline: &inline},
-			Validation: &agentgateway.JWTValidationOptions{
-				RequiredClaims: new([]agentgateway.JWTClaim{}),
+			JWKS:   taegis.JWKS{Inline: &inline},
+			Validation: &taegis.JWTValidationOptions{
+				RequiredClaims: new([]taegis.JWTClaim{}),
 			},
 		}},
 	}
@@ -133,7 +133,7 @@ func TestProcessJWTAuthenticationPolicyTranslatesEmptyRequiredClaims(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	jwtAuth = &agentgateway.JWTAuthentication{}
+	jwtAuth = &taegis.JWTAuthentication{}
 	if err := json.Unmarshal(wire, jwtAuth); err != nil {
 		t.Fatal(err)
 	}
@@ -158,13 +158,13 @@ func TestProcessJWTAuthenticationPolicyTranslatesEmptyRequiredClaims(t *testing.
 }
 
 func TestProcessJWTAuthenticationPolicyDefaultsRequiredClaimsWhenOptionsEmpty(t *testing.T) {
-	inline := agentgateway.LongString(`{"keys":[]}`)
-	jwtAuth := &agentgateway.JWTAuthentication{
-		Mode: agentgateway.JWTAuthenticationModeStrict,
-		Providers: []agentgateway.JWTProvider{{
+	inline := taegis.LongString(`{"keys":[]}`)
+	jwtAuth := &taegis.JWTAuthentication{
+		Mode: taegis.JWTAuthenticationModeStrict,
+		Providers: []taegis.JWTProvider{{
 			Issuer:     "issuer.example",
-			JWKS:       agentgateway.JWKS{Inline: &inline},
-			Validation: &agentgateway.JWTValidationOptions{},
+			JWKS:       taegis.JWKS{Inline: &inline},
+			Validation: &taegis.JWTValidationOptions{},
 		}},
 	}
 
@@ -185,12 +185,12 @@ func TestProcessJWTAuthenticationPolicyDefaultsRequiredClaimsWhenOptionsEmpty(t 
 }
 
 func TestProcessJWTAuthenticationPolicyOmitsValidationOptionsWhenUnset(t *testing.T) {
-	inline := agentgateway.LongString(`{"keys":[]}`)
-	jwtAuth := &agentgateway.JWTAuthentication{
-		Mode: agentgateway.JWTAuthenticationModeStrict,
-		Providers: []agentgateway.JWTProvider{{
+	inline := taegis.LongString(`{"keys":[]}`)
+	jwtAuth := &taegis.JWTAuthentication{
+		Mode: taegis.JWTAuthenticationModeStrict,
+		Providers: []taegis.JWTProvider{{
 			Issuer: "issuer.example",
-			JWKS:   agentgateway.JWKS{Inline: &inline},
+			JWKS:   taegis.JWKS{Inline: &inline},
 		}},
 	}
 
@@ -210,18 +210,18 @@ func TestProcessJWTAuthenticationPolicyOmitsValidationOptionsWhenUnset(t *testin
 }
 
 func TestTranslateMCPAuthenticationSpecTranslatesEmptyRequiredClaims(t *testing.T) {
-	authn := &agentgateway.MCPAuthentication{
+	authn := &taegis.MCPAuthentication{
 		Issuer: "issuer.example",
-		JWKS: agentgateway.RemoteJWKS{
+		JWKS: taegis.RemoteJWKS{
 			JwksPath: longStringPtr("/keys"),
-			PolicyBackendEndpoint: agentgateway.PolicyBackendEndpoint{
+			PolicyBackendEndpoint: taegis.PolicyBackendEndpoint{
 				BackendRef: &gwv1.BackendObjectReference{
 					Name: "jwks-backend",
 				},
 			},
 		},
-		Validation: &agentgateway.JWTValidationOptions{
-			RequiredClaims: new([]agentgateway.JWTClaim{}),
+		Validation: &taegis.JWTValidationOptions{
+			RequiredClaims: new([]taegis.JWTClaim{}),
 		},
 	}
 
@@ -230,7 +230,7 @@ func TestTranslateMCPAuthenticationSpecTranslatesEmptyRequiredClaims(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	authn = &agentgateway.MCPAuthentication{}
+	authn = &taegis.MCPAuthentication{}
 	if err := json.Unmarshal(wire, authn); err != nil {
 		t.Fatal(err)
 	}
@@ -257,13 +257,13 @@ func TestTranslateMCPAuthenticationSpecTranslatesEmptyRequiredClaims(t *testing.
 
 func TestTranslateMCPAuthenticationSpecWhenLookupReturnsErrorEmitsEmptyKeySetAndReturnsError(t *testing.T) {
 	sentinel := errors.New("lookup failed")
-	authn := &agentgateway.MCPAuthentication{
+	authn := &taegis.MCPAuthentication{
 		Issuer:    "issuer.example",
 		Audiences: []string{"aud-a"},
-		Mode:      agentgateway.JWTAuthenticationModePermissive,
-		JWKS: agentgateway.RemoteJWKS{
+		Mode:      taegis.JWTAuthenticationModePermissive,
+		JWKS: taegis.RemoteJWKS{
 			JwksPath: longStringPtr("/keys"),
-			PolicyBackendEndpoint: agentgateway.PolicyBackendEndpoint{
+			PolicyBackendEndpoint: taegis.PolicyBackendEndpoint{
 				BackendRef: &gwv1.BackendObjectReference{
 					Name: "jwks-backend",
 				},

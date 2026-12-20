@@ -27,7 +27,7 @@ jq -r --rawfile allowlist "${ALLOWLIST}" '
   [$allowlist | splits("\n") | select(test("^(#|$)") | not)] as $allowed
   | [.. | objects | select(has("all_advice")) | .all_advice[]
     | select(.level == "violation")
-    | select(.context.attribute_key // "" | test("^(agw|agentgateway)\\.") | not)
+    | select(.context.attribute_key // "" | test("^taegis\\.") | not)
     | {key: "\(.id) \(.context.attribute_key // "")", message: (.message | gsub("\\s+"; " "))}]
   | unique_by(.key) as $violations
   | [$violations[] | select(.key | IN($allowed[]) | not)] as $new

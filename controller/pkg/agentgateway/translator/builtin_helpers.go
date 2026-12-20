@@ -9,8 +9,8 @@ import (
 	infv1 "sigs.k8s.io/gateway-api-inference-extension/api/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 // ApplyTimeouts applies timeouts to an agw route
@@ -108,11 +108,11 @@ func GetStatus[I, IS any](spec I) IS {
 		return any(t.Status).(IS)
 	case *gwv1.ListenerSet:
 		return any(t.Status).(IS)
-	case *agentgateway.AgentgatewayPolicy:
+	case *taegis.TaegisPolicy:
 		return any(t.Status).(IS)
-	case *agentgateway.AgentgatewayBackend:
+	case *taegis.TaegisBackend:
 		return any(t.Status).(IS)
-	case *agentgateway.AgentgatewayModel:
+	case *taegis.TaegisModel:
 		return any(t.Status).(IS)
 	case *infv1.InferencePool:
 		return any(t.Status).(IS)

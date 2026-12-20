@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-invalid
   namespace: default
@@ -33,7 +33,7 @@ output:
     policy:
       key: traffic/default/oidc-invalid:oidc:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: oidc-invalid
         namespace: default
       target:
@@ -49,8 +49,8 @@ output:
           redirectUri: https://app.example.com/oauth/callback
           tokenEndpoint: https://idp.example.com/token
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: oidc-invalid
     namespace: default
@@ -75,4 +75,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

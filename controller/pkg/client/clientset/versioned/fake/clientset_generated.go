@@ -3,9 +3,9 @@
 package fake
 
 import (
-	clientset "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned"
-	agentgatewayagentgateway "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned/typed/v1alpha1/agentgateway"
-	fakeagentgatewayagentgateway "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned/typed/v1alpha1/agentgateway/fake"
+	clientset "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned"
+	taegistaegis "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned/typed/v1alpha1/taegis"
+	faketaegistaegis "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned/typed/v1alpha1/taegis/fake"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/watch"
@@ -79,7 +79,7 @@ var (
 	_ testing.FakeClient  = &Clientset{}
 )
 
-// AgentgatewayAgentgateway retrieves the AgentgatewayAgentgatewayClient
-func (c *Clientset) AgentgatewayAgentgateway() agentgatewayagentgateway.AgentgatewayAgentgatewayInterface {
-	return &fakeagentgatewayagentgateway.FakeAgentgatewayAgentgateway{Fake: &c.Fake}
+// TaegisTaegis retrieves the TaegisTaegisClient
+func (c *Clientset) TaegisTaegis() taegistaegis.TaegisTaegisInterface {
+	return &faketaegistaegis.FakeTaegisTaegis{Fake: &c.Fake}
 }

@@ -70,7 +70,7 @@ export function SecretField(props: {
 			label: 'File',
 			description: 'Read from a file',
 			icon: <FileText size={14} />,
-			placeholder: props.filePlaceholder ?? '/etc/agentgateway/secret'
+			placeholder: props.filePlaceholder ?? '/etc/t-aegis/secret'
 		}
 	];
 	return (
@@ -107,7 +107,7 @@ export function SecretField(props: {
 							aria-label={props.label}
 							value={props.value.value}
 							onChange={event => set(event.target.value)}
-							placeholder={props.filePlaceholder ?? '/etc/agentgateway/secret'}
+							placeholder={props.filePlaceholder ?? '/etc/t-aegis/secret'}
 						/>
 					) : props.value.mode === 'inline' ? (
 						<Input.TextArea

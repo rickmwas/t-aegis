@@ -14,8 +14,8 @@ spec:
           port: 80
 ---
 ## On a route that is not part of the gw gateway opt in
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: secure-route-policy
   namespace: agentgateway-base

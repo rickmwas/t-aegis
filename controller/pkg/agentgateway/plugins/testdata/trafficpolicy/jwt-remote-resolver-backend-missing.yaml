@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-remote-resolver-backend-missing
   namespace: default
@@ -20,8 +20,8 @@ spec:
           remote:
             backendRef:
               name: test-jwks
-              kind: AgentgatewayBackend
-              group: agentgateway.dev
+              kind: TaegisBackend
+              group: t-aegis.terraseptsolutions.com
             jwksPath: test-path/discovery/v2.0/keys
 ---
 # Output
@@ -33,7 +33,7 @@ output:
     policy:
       key: traffic/default/jwt-remote-resolver-backend-missing:jwt:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: jwt-remote-resolver-backend-missing
         namespace: default
       target:
@@ -50,8 +50,8 @@ output:
             issuer: https://sts.windows.net/test-path/
         phase: GATEWAY
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: jwt-remote-resolver-backend-missing
     namespace: default
@@ -65,7 +65,7 @@ status:
         namespace: default
       conditions:
       - lastTransitionTime: fake
-        message: backend default/test-jwks not found, referenced by AgentgatewayPolicy
+        message: backend default/test-jwks not found, referenced by TaegisPolicy
           default/jwt-remote-resolver-backend-missing
         reason: PartiallyValid
         status: "True"
@@ -75,4 +75,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

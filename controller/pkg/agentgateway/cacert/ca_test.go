@@ -14,8 +14,8 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/cacert"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/cacert"
 )
 
 // TestResolveKinds covers selecting the ConfigMap or Secret a CA bundle is read from.
@@ -26,7 +26,7 @@ func TestResolveKinds(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		ref       agentgateway.LocalCACertificateRef
+		ref       taegis.LocalCACertificateRef
 		configMap *corev1.ConfigMap
 		secret    *corev1.Secret
 		want      []byte
@@ -34,48 +34,48 @@ func TestResolveKinds(t *testing.T) {
 	}{
 		{
 			name:      "ConfigMap",
-			ref:       agentgateway.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca"},
+			ref:       taegis.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: namespace, Data: map[string]string{"ca.crt": string(configMapCA)}},
 			want:      configMapCA,
 		},
 		{
 			name:   "Secret",
-			ref:    agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
+			ref:    taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
 			secret: &corev1.Secret{Name: "ca", Namespace: namespace, Data: map[string][]byte{"ca.crt": secretCA}},
 			want:   secretCA,
 		},
 		{
 			name:      "omitted kind defaults to ConfigMap",
-			ref:       agentgateway.LocalCACertificateRef{Name: "ca"},
+			ref:       taegis.LocalCACertificateRef{Name: "ca"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: namespace, Data: map[string]string{"ca.crt": string(configMapCA)}},
 			want:      configMapCA,
 		},
 		{
 			name:      "Secret ref does not fall back to a same-name ConfigMap",
-			ref:       agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
+			ref:       taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
 			configMap: &corev1.ConfigMap{Name: "ca", Namespace: namespace, Data: map[string]string{"ca.crt": string(configMapCA)}},
 			wantErr:   "Secret default/ca not found",
 		},
 		{
 			name:    "missing ConfigMap",
-			ref:     agentgateway.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca"},
+			ref:     taegis.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca"},
 			wantErr: "ConfigMap default/ca not found",
 		},
 		{
 			name:    "Secret missing ca.crt",
-			ref:     agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
+			ref:     taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
 			secret:  &corev1.Secret{Name: "ca", Namespace: namespace},
 			wantErr: `missing key "ca.crt"`,
 		},
 		{
 			name:    "Secret with invalid PEM",
-			ref:     agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
+			ref:     taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
 			secret:  &corev1.Secret{Name: "ca", Namespace: namespace, Data: map[string][]byte{"ca.crt": []byte("not pem")}},
 			wantErr: `invalid CA certificate in Secret default/ca key "ca.crt"`,
 		},
 		{
 			name:    "unsupported kind",
-			ref:     agentgateway.LocalCACertificateRef{Kind: "Service", Name: "ca"},
+			ref:     taegis.LocalCACertificateRef{Kind: "Service", Name: "ca"},
 			wantErr: `unsupported CA certificate reference kind "Service"`,
 		},
 	}
@@ -118,43 +118,43 @@ func TestResolveKey(t *testing.T) {
 
 	tests := []struct {
 		name    string
-		ref     agentgateway.LocalCACertificateRef
+		ref     taegis.LocalCACertificateRef
 		want    []byte
 		wantErr string
 	}{
 		{
 			name: "ConfigMap omitted key defaults to ca.crt",
-			ref:  agentgateway.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca"},
+			ref:  taegis.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca"},
 			want: defaultCA,
 		},
 		{
 			name: "ConfigMap explicit ca.crt matches the default",
-			ref:  agentgateway.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca", Key: "ca.crt"},
+			ref:  taegis.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca", Key: "ca.crt"},
 			want: defaultCA,
 		},
 		{
 			name: "ConfigMap custom key",
-			ref:  agentgateway.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca", Key: "corporate-roots.pem"},
+			ref:  taegis.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca", Key: "corporate-roots.pem"},
 			want: customCA,
 		},
 		{
 			name: "Secret omitted key defaults to ca.crt",
-			ref:  agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
+			ref:  taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca"},
 			want: defaultCA,
 		},
 		{
 			name: "Secret custom key",
-			ref:  agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca", Key: "corporate-roots.pem"},
+			ref:  taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca", Key: "corporate-roots.pem"},
 			want: customCA,
 		},
 		{
 			name:    "ConfigMap missing custom key names the key",
-			ref:     agentgateway.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca", Key: "absent.pem"},
+			ref:     taegis.LocalCACertificateRef{Kind: "ConfigMap", Name: "ca", Key: "absent.pem"},
 			wantErr: `error extracting CA cert from ConfigMap default/ca: missing key "absent.pem"`,
 		},
 		{
 			name:    "Secret missing custom key names the key",
-			ref:     agentgateway.LocalCACertificateRef{Kind: "Secret", Name: "ca", Key: "absent.pem"},
+			ref:     taegis.LocalCACertificateRef{Kind: "Secret", Name: "ca", Key: "absent.pem"},
 			wantErr: `error extracting CA cert from Secret default/ca: missing key "absent.pem"`,
 		},
 	}
@@ -182,7 +182,7 @@ func TestResolveKey(t *testing.T) {
 func resolve(
 	t *testing.T,
 	namespace string,
-	ref agentgateway.LocalCACertificateRef,
+	ref taegis.LocalCACertificateRef,
 	configMap *corev1.ConfigMap,
 	secret *corev1.Secret,
 ) (string, error) {

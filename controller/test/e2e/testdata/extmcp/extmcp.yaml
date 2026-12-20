@@ -1,6 +1,6 @@
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: extmcp-backend
   namespace: agentgateway-base
@@ -27,18 +27,18 @@ spec:
   rules:
     - backendRefs:
       - name: extmcp-backend
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: extmcp-policy
   namespace: agentgateway-base
 spec:
   targetRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: extmcp-backend
   backend:
     mcp:
@@ -56,8 +56,8 @@ spec:
 # Bound the gRPC call to the ext-mcp policy server. Without a timeout the call has
 # no deadline, so a slow/cold policy backend hangs the request instead of letting
 # failureMode (FailClosed) engage.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ext-mcp-timeout
   namespace: agentgateway-base

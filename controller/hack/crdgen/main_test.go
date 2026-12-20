@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	overrideEmbeddedRootPath = "github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/overrideembedded/api/v1"
-	overrideEmbeddedPkgPath  = "github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/overrideembedded/upstream"
+	overrideEmbeddedRootPath = "github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/overrideembedded/api/v1"
+	overrideEmbeddedPkgPath  = "github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/overrideembedded/upstream"
 )
 
 func newTestParser(t *testing.T, rootPath string) ([]*loader.Package, *crd.Parser) {
@@ -39,7 +39,7 @@ func newTestParser(t *testing.T, rootPath string) ([]*loader.Package, *crd.Parse
 }
 
 func TestAllJSONFieldNamesForTypeIncludesImportedInlineFields(t *testing.T) {
-	const rootPath = "github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/root"
+	const rootPath = "github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/root"
 
 	roots, parser := newTestParser(t, rootPath)
 
@@ -98,7 +98,7 @@ func TestApplyImportedDescriptionOverridesErrorsForMissingField(t *testing.T) {
 	})
 
 	err := applyImportedDescriptionOverrides(parser, roots)
-	require.EqualError(t, err, "field github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/overrideembedded/upstream.FullPolicy.Missing not found")
+	require.EqualError(t, err, "field github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/overrideembedded/upstream.FullPolicy.Missing not found")
 }
 
 func TestApplyImportedDescriptionOverridesSkipsMissingPackage(t *testing.T) {
@@ -267,7 +267,7 @@ func TestApplyIfThenOnlyFieldsUsesVisibleSchemaFields(t *testing.T) {
 }
 
 func TestApplyPostSchemaMarkersToCRDIfThenOnlyFieldsIncludesImportedInlineFields(t *testing.T) {
-	const rootPath = "github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/ifthenembedded/api/v1"
+	const rootPath = "github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/ifthenembedded/api/v1"
 
 	roots, parser := newTestParser(t, rootPath)
 	metav1Pkg := crd.FindMetav1(roots)
@@ -298,7 +298,7 @@ func TestApplyPostSchemaMarkersToCRDIfThenOnlyFieldsIncludesImportedInlineFields
 }
 
 func TestApplyPostSchemaMarkersToCRDOverrideXValidationMatchesSideEffectLoadedInlineType(t *testing.T) {
-	const rootPath = "github.com/agentgateway/agentgateway/controller/hack/crdgen/testdata/overrideembedded/api/v1"
+	const rootPath = "github.com/rickmwas/t-aegis/controller/hack/crdgen/testdata/overrideembedded/api/v1"
 
 	roots, parser := newTestParser(t, rootPath)
 	require.NoError(t, populateInferredMarkerFields(parser))

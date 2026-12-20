@@ -6,9 +6,9 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	"istio.io/istio/pkg/slices"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/krtutil"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/krtutil"
 )
 
 var FetchKeyIndexCollectionFunc = krt.WithIndexCollectionFromString(func(s string) remotehttp.FetchKey {
@@ -16,8 +16,8 @@ var FetchKeyIndexCollectionFunc = krt.WithIndexCollectionFromString(func(s strin
 })
 
 type CollectionInputs struct {
-	AgentgatewayPolicies krt.Collection[*agentgateway.AgentgatewayPolicy]
-	Backends             krt.Collection[*agentgateway.AgentgatewayBackend]
+	TaegisPolicies krt.Collection[*taegis.TaegisPolicy]
+	Backends             krt.Collection[*taegis.TaegisBackend]
 	// Persisted documents, read to find the JWKS of providers that use OIDC discovery.
 	Persisted *PersistedEntries
 	Resolver  Resolver
@@ -48,10 +48,10 @@ func (r ResolvedOwner) Equals(other ResolvedOwner) bool {
 }
 
 func NewCollections(inputs CollectionInputs) Collections {
-	policyOwners := krt.NewManyCollection(inputs.AgentgatewayPolicies, func(kctx krt.HandlerContext, policy *agentgateway.AgentgatewayPolicy) []RemoteJwksOwner {
+	policyOwners := krt.NewManyCollection(inputs.TaegisPolicies, func(kctx krt.HandlerContext, policy *taegis.TaegisPolicy) []RemoteJwksOwner {
 		return OwnersFromPolicy(policy)
 	}, inputs.KrtOpts.ToOptions("jwks/PolicyOwners")...)
-	backendOwners := krt.NewManyCollection(inputs.Backends, func(kctx krt.HandlerContext, backend *agentgateway.AgentgatewayBackend) []RemoteJwksOwner {
+	backendOwners := krt.NewManyCollection(inputs.Backends, func(kctx krt.HandlerContext, backend *taegis.TaegisBackend) []RemoteJwksOwner {
 		return OwnersFromBackend(backend)
 	}, inputs.KrtOpts.ToOptions("jwks/BackendOwners")...)
 	persisted := newKeysetCache(inputs.Persisted)

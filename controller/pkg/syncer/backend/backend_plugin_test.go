@@ -1,4 +1,4 @@
-package agentgatewaybackend_test
+package taegisbackend_test
 
 import (
 	"fmt"
@@ -15,20 +15,20 @@ import (
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/api"
-	apiannotations "github.com/agentgateway/agentgateway/controller/api/annotations"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	agentgatewaybackend "github.com/agentgateway/agentgateway/controller/pkg/syncer/backend"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	apiannotations "github.com/rickmwas/t-aegis/controller/api/annotations"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	taegisbackend "github.com/rickmwas/t-aegis/controller/pkg/syncer/backend"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestBuildMCP(t *testing.T) {
 	tests := []struct {
 		name          string
-		backend       *agentgateway.AgentgatewayBackend
+		backend       *taegis.TaegisBackend
 		expectError   bool
 		errorContains string
 		// partial compares golden output even when an error is expected.
@@ -37,19 +37,19 @@ func TestBuildMCP(t *testing.T) {
 	}{
 		{
 			name: "Static MCPBackend target backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "static-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
 								Name: "static-target",
-								Static: &agentgateway.McpTarget{
+								Static: &taegis.McpTarget{
 									Host:     shortStringPtr("mcp-server.example.com"),
 									Port:     8080,
 									Path:     new("override-sse"),
-									Protocol: new(agentgateway.MCPProtocolSSE),
+									Protocol: new(taegis.MCPProtocolSSE),
 								},
 							},
 						},
@@ -59,16 +59,16 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Static MCPBackend target with invalid condition",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "static-mcp-backend-invalid-condition",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
 								Name:      "static-target",
-								Condition: new(agentgateway.CELExpression(`request.headers["x-team"] ==`)),
-								Static: &agentgateway.McpTarget{
+								Condition: new(taegis.CELExpression(`request.headers["x-team"] ==`)),
+								Static: &taegis.McpTarget{
 									Host: shortStringPtr("mcp-server.example.com"),
 									Port: 8080,
 								},
@@ -82,16 +82,16 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Static MCPBackend backend with prefixMode Never",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "never-prefix-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						PrefixMode: agentgateway.PrefixNever,
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						PrefixMode: taegis.PrefixNever,
+						Targets: []taegis.McpTargetSelector{
 							{
 								Name: "static-target",
-								Static: &agentgateway.McpTarget{
+								Static: &taegis.McpTarget{
 									Host: shortStringPtr("mcp-server.example.com"),
 									Port: 8080,
 								},
@@ -103,14 +103,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Service selector MCPBackend backend - same namespace",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "service-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"app": "mcp-server",
@@ -126,14 +126,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Namespace selector MCPBackend backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "namespace-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Namespace: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"environment": "production",
@@ -157,14 +157,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Namespace selector MCPBackend backend - no ReferenceGrant",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "namespace-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Namespace: &metav1.LabelSelector{},
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
@@ -180,15 +180,15 @@ func TestBuildMCP(t *testing.T) {
 			inputs: append(createMockMultipleNamespaceServices(), createMockNamespaceCollectionWithLabels()...),
 		},
 		{
-			name: "Service selector MCPBackend backend - agentgateway.dev appProtocol",
-			backend: &agentgateway.AgentgatewayBackend{
+			name: "Service selector MCPBackend backend - taegis.dev appProtocol",
+			backend: &taegis.TaegisBackend{
 				Name:      "service-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"app": "mcp-server",
@@ -200,18 +200,18 @@ func TestBuildMCP(t *testing.T) {
 					},
 				},
 			},
-			inputs: []any{createMockMCPServiceWithProtocol("test-ns", "mcp-service", "app=mcp-server", "agentgateway.dev/mcp")},
+			inputs: []any{createMockMCPServiceWithProtocol("test-ns", "mcp-service", "app=mcp-server", "taegis.dev/mcp")},
 		},
 		{
 			name: "Service selector MCPBackend backend - legacy annotation path",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "service-mcp-backend-legacy",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"app": "mcp-server-legacy",
@@ -227,14 +227,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Service selector MCPBackend backend - new annotation takes precedence",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "service-mcp-backend-precedence",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"app": "mcp-server-both",
@@ -250,14 +250,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Service selector MCPBackend backend - target name annotation",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "service-mcp-backend-target-name",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"app": "mcp-server-target-name",
@@ -273,14 +273,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Service selector MCPBackend backend - invalid target name annotation",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "service-mcp-backend-invalid-target-name",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchLabels: map[string]string{
 											"app": "mcp-server-target-name",
@@ -293,23 +293,23 @@ func TestBuildMCP(t *testing.T) {
 				},
 			},
 			expectError:   true,
-			errorContains: `invalid Service test-ns/mcp-service-invalid-target-name annotation agentgateway.dev/mcp-target-name value "invalid_target"`,
+			errorContains: `invalid Service test-ns/mcp-service-invalid-target-name annotation taegis.dev/mcp-target-name value "invalid_target"`,
 			inputs:        []any{createMockMCPServiceWithTargetNameAnnotation("test-ns", "mcp-service-invalid-target-name", "invalid_target")},
 		},
 		{
 			name: "Service selector MCPBackend backend - target name conflicts",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "conflict-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
 								Name:   "trusted",
-								Static: &agentgateway.McpTarget{Host: shortStringPtr("trusted.example.com"), Port: 8080},
+								Static: &taegis.McpTarget{Host: shortStringPtr("trusted.example.com"), Port: 8080},
 							},
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Namespace: &metav1.LabelSelector{MatchLabels: map[string]string{"mcp": "shared"}},
 									Service:   &metav1.LabelSelector{MatchLabels: map[string]string{"app": "mcp-server"}},
 								},
@@ -337,15 +337,15 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Service backendRef MCPBackend backend - same namespace",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "service-ref-mcp-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
 								Name: "service-ref-target",
-								Static: &agentgateway.McpTarget{
+								Static: &taegis.McpTarget{
 									BackendRef: &corev1.LocalObjectReference{
 										Name: "mcp-service",
 									},
@@ -360,14 +360,14 @@ func TestBuildMCP(t *testing.T) {
 		},
 		{
 			name: "Error case - invalid service selector",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "invalid-selector-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					MCP: &agentgateway.MCPBackend{
-						Targets: []agentgateway.McpTargetSelector{
+				Spec: taegis.TaegisBackendSpec{
+					MCP: &taegis.MCPBackend{
+						Targets: []taegis.McpTargetSelector{
 							{
-								Selector: &agentgateway.McpSelector{
+								Selector: &taegis.McpSelector{
 									Service: &metav1.LabelSelector{
 										MatchExpressions: []metav1.LabelSelectorRequirement{
 											{
@@ -390,7 +390,7 @@ func TestBuildMCP(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ctx := testutils.BuildMockPolicyContext(t, tt.inputs)
-			result, err := agentgatewaybackend.BuildAgwBackend(ctx, tt.backend)
+			result, err := taegisbackend.BuildAgwBackend(ctx, tt.backend)
 			if tt.expectError {
 				assert.Error(t, err)
 				if tt.errorContains != "" && !strings.Contains(err.Error(), tt.errorContains) {
@@ -415,21 +415,21 @@ func TestBuildMCP(t *testing.T) {
 func TestBuildAIBackend(t *testing.T) {
 	tests := []struct {
 		name    string
-		backend *agentgateway.AgentgatewayBackend
+		backend *taegis.TaegisBackend
 		inputs  []any
 	}{
 		{
 			name: "Valid OpenAI backend with inline auth",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "openai-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Policies: &agentgateway.BackendFull{
-						Auth: &agentgateway.BackendAuth{InlineKey: new("sk-test-token")},
+				Spec: taegis.TaegisBackendSpec{
+					Policies: &taegis.BackendFull{
+						Auth: &taegis.BackendAuth{InlineKey: new("sk-test-token")},
 					},
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							OpenAI: &agentgateway.OpenAIConfig{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							OpenAI: &taegis.OpenAIConfig{
 								Model: new("gpt-4"),
 							},
 						},
@@ -439,21 +439,21 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid OpenAI backend with inline moderation",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "openai-moderation-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							OpenAI: &agentgateway.OpenAIConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							OpenAI: &taegis.OpenAIConfig{
 								Model: new("gpt-5"),
-								Moderation: &agentgateway.OpenAIInlineModeration{
-									Policy: &agentgateway.OpenAIInlineModerationPolicy{
-										Input: &agentgateway.OpenAIInlineModerationConfig{
-											Mode: agentgateway.OpenAIInlineModerationModeBlock,
+								Moderation: &taegis.OpenAIInlineModeration{
+									Policy: &taegis.OpenAIInlineModerationPolicy{
+										Input: &taegis.OpenAIInlineModerationConfig{
+											Mode: taegis.OpenAIInlineModerationModeBlock,
 										},
-										Output: &agentgateway.OpenAIInlineModerationConfig{
-											Mode: agentgateway.OpenAIInlineModerationModeScore,
+										Output: &taegis.OpenAIInlineModerationConfig{
+											Mode: taegis.OpenAIInlineModerationModeScore,
 										},
 									},
 								},
@@ -465,13 +465,13 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Azure OpenAI backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "azure-openai-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							AzureOpenAI: &agentgateway.AzureOpenAIConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							AzureOpenAI: &taegis.AzureOpenAIConfig{
 								Endpoint:       "endpoint-123.openai.azure.com",
 								DeploymentName: new("my-deployment"),
 								ApiVersion:     new("2024-02-15-preview"),
@@ -483,15 +483,15 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Azure Foundry backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "azure-foundry-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Azure: &agentgateway.AzureConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Azure: &taegis.AzureConfig{
 								ResourceName: "my-foundry-resource",
-								ResourceType: agentgateway.AzureResourceTypeFoundry,
+								ResourceType: taegis.AzureResourceTypeFoundry,
 								ApiVersion:   new("2024-12-01-preview"),
 								ProjectName:  new("my-project"),
 								Model:        new("gpt-4o-mini"),
@@ -503,13 +503,13 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Anthropic backend with model",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "anthropic-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Anthropic: &agentgateway.AnthropicConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Anthropic: &taegis.AnthropicConfig{
 								Model: new("claude-3-sonnet"),
 							},
 						},
@@ -519,13 +519,13 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Gemini backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "gemini-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Gemini: &agentgateway.GeminiConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Gemini: &taegis.GeminiConfig{
 								Model: new("gemini-pro"),
 							},
 						},
@@ -535,13 +535,13 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid VertexAI backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "vertex-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							VertexAI: &agentgateway.VertexAIConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							VertexAI: &taegis.VertexAIConfig{
 								Model: new("gemini-pro"),
 							},
 						},
@@ -551,17 +551,17 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid custom backend with host target",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "custom-host-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Custom: &agentgateway.CustomProvider{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Custom: &taegis.CustomProvider{
 								ProviderOverride: new("team-a"),
-								Formats: []agentgateway.ProviderFormatConfig{
-									{Type: agentgateway.ProviderFormatCompletions},
-									{Type: agentgateway.ProviderFormatResponses, Path: "/v1/responses"},
+								Formats: []taegis.ProviderFormatConfig{
+									{Type: taegis.ProviderFormatCompletions},
+									{Type: taegis.ProviderFormatResponses, Path: "/v1/responses"},
 								},
 							},
 							Host: "llm.example.com",
@@ -573,19 +573,19 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid custom backend with Service backendRef",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "custom-service-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Custom: &agentgateway.CustomProvider{
-								BackendRef: &agentgateway.LocalBackendObjectReference{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Custom: &taegis.CustomProvider{
+								BackendRef: &taegis.LocalBackendObjectReference{
 									Name: "llm-service",
 									Port: new(int32(8080)),
 								},
-								Formats: []agentgateway.ProviderFormatConfig{
-									{Type: agentgateway.ProviderFormatCompletions},
+								Formats: []taegis.ProviderFormatConfig{
+									{Type: taegis.ProviderFormatCompletions},
 								},
 							},
 						},
@@ -596,20 +596,20 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid custom backend with InferencePool backendRef",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "custom-inferencepool-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Custom: &agentgateway.CustomProvider{
-								BackendRef: &agentgateway.LocalBackendObjectReference{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Custom: &taegis.CustomProvider{
+								BackendRef: &taegis.LocalBackendObjectReference{
 									Group: new(wellknown.InferencePoolGVK.Group),
 									Kind:  new(wellknown.InferencePoolGVK.Kind),
 									Name:  "llm-pool",
 								},
-								Formats: []agentgateway.ProviderFormatConfig{
-									{Type: agentgateway.ProviderFormatMessages, Path: "/api/messages"},
+								Formats: []taegis.ProviderFormatConfig{
+									{Type: taegis.ProviderFormatMessages, Path: "/api/messages"},
 								},
 							},
 						},
@@ -620,21 +620,21 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Bedrock backend with custom region and guardrail",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "bedrock-backend-custom",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
+				Spec: taegis.TaegisBackendSpec{
 					// TODO: Add AWS auth
 					//Policies: &v1alpha1.BackendFull{
 					//	BackendSimple: v1alpha1.BackendSimple{
 					//		Auth: &v1alpha1.BackendAuth{},
 					//	},
 					//},
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Bedrock: &agentgateway.BedrockConfig{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Bedrock: &taegis.BedrockConfig{
 								Region: "eu-west-1",
-								Guardrail: &agentgateway.AWSGuardrailConfig{
+								Guardrail: &taegis.AWSGuardrailConfig{
 									GuardrailIdentifier: "test-guardrail",
 									GuardrailVersion:    "1.0",
 								},
@@ -654,16 +654,16 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Bedrock backend with MantleOnly endpoint preference",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "bedrock-mantle-only",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Bedrock: &agentgateway.BedrockConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Bedrock: &taegis.BedrockConfig{
 								Model:              new("anthropic.claude-3-5-sonnet-20241022-v2:0"),
 								Region:             "us-east-1",
-								EndpointPreference: agentgateway.BedrockEndpointPreferenceMantleOnly,
+								EndpointPreference: taegis.BedrockEndpointPreferenceMantleOnly,
 							},
 						},
 					},
@@ -672,16 +672,16 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Bedrock backend with MantlePreferred endpoint preference",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "bedrock-mantle-preferred",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Bedrock: &agentgateway.BedrockConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Bedrock: &taegis.BedrockConfig{
 								Model:              new("anthropic.claude-3-5-sonnet-20241022-v2:0"),
 								Region:             "us-east-1",
-								EndpointPreference: agentgateway.BedrockEndpointPreferenceMantlePreferred,
+								EndpointPreference: taegis.BedrockEndpointPreferenceMantlePreferred,
 							},
 						},
 					},
@@ -690,16 +690,16 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Bedrock backend with RuntimeOnly endpoint preference",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "bedrock-runtime-only",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Bedrock: &agentgateway.BedrockConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Bedrock: &taegis.BedrockConfig{
 								Model:              new("anthropic.claude-3-5-sonnet-20241022-v2:0"),
 								Region:             "us-east-1",
-								EndpointPreference: agentgateway.BedrockEndpointPreferenceRuntimeOnly,
+								EndpointPreference: taegis.BedrockEndpointPreferenceRuntimeOnly,
 							},
 						},
 					},
@@ -708,13 +708,13 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid Bedrock backend with default endpoint preference",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "bedrock-default",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Bedrock: &agentgateway.BedrockConfig{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Bedrock: &taegis.BedrockConfig{
 								Model: new("anthropic.claude-3-5-sonnet-20241022-v2:0"),
 							},
 						},
@@ -724,18 +724,18 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "OpenAI backend with secret reference auth",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "openai-secret-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Policies: &agentgateway.BackendFull{
-						Auth: &agentgateway.BackendAuth{SecretRef: &agentgateway.LocalSecretKeyRef{
+				Spec: taegis.TaegisBackendSpec{
+					Policies: &taegis.BackendFull{
+						Auth: &taegis.BackendAuth{SecretRef: &taegis.LocalSecretKeyRef{
 							Name: "openai-secret",
 						}},
 					},
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							OpenAI: &agentgateway.OpenAIConfig{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							OpenAI: &taegis.OpenAIConfig{
 								Model: new("gpt-3.5-turbo"),
 							},
 						},
@@ -750,34 +750,34 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "MultiPool backend - translates all providers for failover",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "multipool-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						PriorityGroups: []agentgateway.PriorityGroup{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						PriorityGroups: []taegis.PriorityGroup{
 							{
-								Providers: []agentgateway.NamedLLMProvider{
+								Providers: []taegis.NamedLLMProvider{
 									{
 										Name: "openai",
-										Policies: &agentgateway.BackendWithAI{
-											Auth: &agentgateway.BackendAuth{InlineKey: new("first-token")},
-											Authorization: &agentgateway.Authorization{
-												Policy: agentgateway.AuthorizationPolicy{
-													MatchExpressions: []agentgateway.CELExpression{`request.headers["x-tenant"] == "acme"`},
+										Policies: &taegis.BackendWithAI{
+											Auth: &taegis.BackendAuth{InlineKey: new("first-token")},
+											Authorization: &taegis.Authorization{
+												Policy: taegis.AuthorizationPolicy{
+													MatchExpressions: []taegis.CELExpression{`request.headers["x-tenant"] == "acme"`},
 												},
 											},
 										},
-										OpenAI: &agentgateway.OpenAIConfig{
+										OpenAI: &taegis.OpenAIConfig{
 											Model: new("gpt-4"),
 										},
 									},
 									{
 										Name: "anthropic",
-										Policies: &agentgateway.BackendWithAI{
-											Auth: &agentgateway.BackendAuth{InlineKey: new("second-token")},
+										Policies: &taegis.BackendWithAI{
+											Auth: &taegis.BackendAuth{InlineKey: new("second-token")},
 										},
-										Anthropic: &agentgateway.AnthropicConfig{
+										Anthropic: &taegis.AnthropicConfig{
 											Model: new("claude-3"),
 										},
 									},
@@ -790,42 +790,42 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "MultiPool backend with multiple priority levels - creates separate provider groups",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "multipool-priority-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					AI: &agentgateway.AIBackend{
-						PriorityGroups: []agentgateway.PriorityGroup{
+				Spec: taegis.TaegisBackendSpec{
+					AI: &taegis.AIBackend{
+						PriorityGroups: []taegis.PriorityGroup{
 							{
-								Providers: []agentgateway.NamedLLMProvider{
+								Providers: []taegis.NamedLLMProvider{
 									{
 										Name: "openai",
-										Policies: &agentgateway.BackendWithAI{
-											Auth: &agentgateway.BackendAuth{InlineKey: new("openai-primary")},
+										Policies: &taegis.BackendWithAI{
+											Auth: &taegis.BackendAuth{InlineKey: new("openai-primary")},
 										},
-										OpenAI: &agentgateway.OpenAIConfig{
+										OpenAI: &taegis.OpenAIConfig{
 											Model: new("gpt-4"),
 										},
 									},
 									{
 										Name: "anthropic",
-										Policies: &agentgateway.BackendWithAI{
-											Auth: &agentgateway.BackendAuth{InlineKey: new("anthropic-primary")},
+										Policies: &taegis.BackendWithAI{
+											Auth: &taegis.BackendAuth{InlineKey: new("anthropic-primary")},
 										},
-										Anthropic: &agentgateway.AnthropicConfig{
+										Anthropic: &taegis.AnthropicConfig{
 											Model: new("claude-3-opus"),
 										},
 									},
 								},
 							},
 							{
-								Providers: []agentgateway.NamedLLMProvider{
+								Providers: []taegis.NamedLLMProvider{
 									{
 										Name: "gemini",
-										Policies: &agentgateway.BackendWithAI{
-											Auth: &agentgateway.BackendAuth{InlineKey: new("gemini-fallback")},
+										Policies: &taegis.BackendWithAI{
+											Auth: &taegis.BackendAuth{InlineKey: new("gemini-fallback")},
 										},
-										Gemini: &agentgateway.GeminiConfig{
+										Gemini: &taegis.GeminiConfig{
 											Model: new("gemini-pro"),
 										},
 									},
@@ -838,23 +838,23 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "OpenAI backend with routes configuration",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "openai-with-routes",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Policies: &agentgateway.BackendFull{
-						AI: &agentgateway.BackendAI{
-							Routes: map[string]agentgateway.RouteType{
-								"/v1/chat/completions": agentgateway.RouteTypeCompletions,
-								"/v1/messages":         agentgateway.RouteTypeMessages,
-								"/v1/models":           agentgateway.RouteTypeModels,
-								"*":                    agentgateway.RouteTypePassthrough,
+				Spec: taegis.TaegisBackendSpec{
+					Policies: &taegis.BackendFull{
+						AI: &taegis.BackendAI{
+							Routes: map[string]taegis.RouteType{
+								"/v1/chat/completions": taegis.RouteTypeCompletions,
+								"/v1/messages":         taegis.RouteTypeMessages,
+								"/v1/models":           taegis.RouteTypeModels,
+								"*":                    taegis.RouteTypePassthrough,
 							},
 						},
 					},
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							OpenAI: &agentgateway.OpenAIConfig{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							OpenAI: &taegis.OpenAIConfig{
 								Model: new("gpt-4o-mini"),
 							},
 						},
@@ -864,12 +864,12 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Valid AWS AgentCore backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "aws-agentcore-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Aws: &agentgateway.AwsBackend{
-						AgentCore: &agentgateway.AwsAgentCoreBackend{
+				Spec: taegis.TaegisBackendSpec{
+					Aws: &taegis.AwsBackend{
+						AgentCore: &taegis.AwsAgentCoreBackend{
 							AgentRuntimeArn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/abc123",
 							Qualifier:       new("v1"),
 						},
@@ -879,27 +879,27 @@ func TestBuildAIBackend(t *testing.T) {
 		},
 		{
 			name: "Bedrock backend with new route types (responses and anthropic_token_count)",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "bedrock-with-new-routes",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Policies: &agentgateway.BackendFull{
-						AI: &agentgateway.BackendAI{
-							Routes: map[string]agentgateway.RouteType{
-								"/v1/chat/completions":      agentgateway.RouteTypeCompletions,
-								"/v1/messages":              agentgateway.RouteTypeMessages,
-								"/v1/responses":             agentgateway.RouteTypeResponses,
-								"/v1/messages/count_tokens": agentgateway.RouteTypeAnthropicTokenCount,
-								"/v1/embeddings":            agentgateway.RouteTypeEmbeddings,
-								"/v1/realtime":              agentgateway.RouteTypeRealtime,
-								"/v1/models":                agentgateway.RouteTypeModels,
-								"/v1/rerank":                agentgateway.RouteTypeRerank,
+				Spec: taegis.TaegisBackendSpec{
+					Policies: &taegis.BackendFull{
+						AI: &taegis.BackendAI{
+							Routes: map[string]taegis.RouteType{
+								"/v1/chat/completions":      taegis.RouteTypeCompletions,
+								"/v1/messages":              taegis.RouteTypeMessages,
+								"/v1/responses":             taegis.RouteTypeResponses,
+								"/v1/messages/count_tokens": taegis.RouteTypeAnthropicTokenCount,
+								"/v1/embeddings":            taegis.RouteTypeEmbeddings,
+								"/v1/realtime":              taegis.RouteTypeRealtime,
+								"/v1/models":                taegis.RouteTypeModels,
+								"/v1/rerank":                taegis.RouteTypeRerank,
 							},
 						},
 					},
-					AI: &agentgateway.AIBackend{
-						LLM: &agentgateway.LLMProvider{
-							Bedrock: &agentgateway.BedrockConfig{
+					AI: &taegis.AIBackend{
+						LLM: &taegis.LLMProvider{
+							Bedrock: &taegis.BedrockConfig{
 								Region: "us-east-1",
 							},
 						},
@@ -911,7 +911,7 @@ func TestBuildAIBackend(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ctx := testutils.BuildMockPolicyContext(t, tt.inputs)
-			result, err := agentgatewaybackend.BuildAgwBackend(ctx, tt.backend)
+			result, err := taegisbackend.BuildAgwBackend(ctx, tt.backend)
 			assert.NoError(t, err)
 
 			b, err := protomarshal.ToYAML(result[0])
@@ -922,35 +922,35 @@ func TestBuildAIBackend(t *testing.T) {
 }
 
 func TestBuildAgwBackendReferencesIncludesCustomProviderBackendRefs(t *testing.T) {
-	backend := &agentgateway.AgentgatewayBackend{
+	backend := &taegis.TaegisBackend{
 		Name:      "custom-backend",
 		Namespace: "test-ns",
-		Spec: agentgateway.AgentgatewayBackendSpec{
-			AI: &agentgateway.AIBackend{
-				LLM: &agentgateway.LLMProvider{
-					Custom: &agentgateway.CustomProvider{
-						BackendRef: &agentgateway.LocalBackendObjectReference{
+		Spec: taegis.TaegisBackendSpec{
+			AI: &taegis.AIBackend{
+				LLM: &taegis.LLMProvider{
+					Custom: &taegis.CustomProvider{
+						BackendRef: &taegis.LocalBackendObjectReference{
 							Name: "llm-service",
 							Port: new(int32(8080)),
 						},
-						Formats: []agentgateway.ProviderFormatConfig{
-							{Type: agentgateway.ProviderFormatCompletions},
+						Formats: []taegis.ProviderFormatConfig{
+							{Type: taegis.ProviderFormatCompletions},
 						},
 					},
 				},
-				PriorityGroups: []agentgateway.PriorityGroup{
+				PriorityGroups: []taegis.PriorityGroup{
 					{
-						Providers: []agentgateway.NamedLLMProvider{
+						Providers: []taegis.NamedLLMProvider{
 							{
 								Name: "pool-provider",
-								Custom: &agentgateway.CustomProvider{
-									BackendRef: &agentgateway.LocalBackendObjectReference{
+								Custom: &taegis.CustomProvider{
+									BackendRef: &taegis.LocalBackendObjectReference{
 										Group: new(wellknown.InferencePoolGVK.Group),
 										Kind:  new(wellknown.InferencePoolGVK.Kind),
 										Name:  "llm-pool",
 									},
-									Formats: []agentgateway.ProviderFormatConfig{
-										{Type: agentgateway.ProviderFormatMessages},
+									Formats: []taegis.ProviderFormatConfig{
+										{Type: taegis.ProviderFormatMessages},
 									},
 								},
 							},
@@ -962,18 +962,18 @@ func TestBuildAgwBackendReferencesIncludesCustomProviderBackendRefs(t *testing.T
 	}
 
 	var got []string
-	for _, ref := range agentgatewaybackend.BuildAgwBackendReferences(plugins.PolicyCtx{}, backend) {
+	for _, ref := range taegisbackend.BuildAgwBackendReferences(plugins.PolicyCtx{}, backend) {
 		got = append(got, ref.ResourceName())
 	}
 	slices.Sort(got)
 
 	assert.Equal(t, got, []string{
-		"AgentgatewayBackend/test-ns/custom-backend/AgentgatewayBackend/test-ns/custom-backend/InferencePool/test-ns/llm-pool",
-		"AgentgatewayBackend/test-ns/custom-backend/AgentgatewayBackend/test-ns/custom-backend/Service/test-ns/llm-service",
+		"TaegisBackend/test-ns/custom-backend/TaegisBackend/test-ns/custom-backend/InferencePool/test-ns/llm-pool",
+		"TaegisBackend/test-ns/custom-backend/TaegisBackend/test-ns/custom-backend/Service/test-ns/llm-service",
 	})
 }
 
-func shortStringPtr(s string) *agentgateway.ShortString {
+func shortStringPtr(s string) *taegis.ShortString {
 	v := s
 	return &v
 }
@@ -1033,18 +1033,18 @@ func createMockInferencePool(namespace, poolName string, port int32) *inf.Infere
 func TestBuildStaticIr(t *testing.T) {
 	tests := []struct {
 		name        string
-		backend     *agentgateway.AgentgatewayBackend
+		backend     *taegis.TaegisBackend
 		expectError bool
 		inputs      []any
 		validate    func(backend *api.Backend) bool
 	}{
 		{
 			name: "Valid single host backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "test-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Static: &agentgateway.StaticBackend{
+				Spec: taegis.TaegisBackendSpec{
+					Static: &taegis.StaticBackend{
 						Host: "api.example.com", Port: 443,
 					},
 				},
@@ -1058,11 +1058,11 @@ func TestBuildStaticIr(t *testing.T) {
 		},
 		{
 			name: "Valid unix socket backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "uds-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					Static: &agentgateway.StaticBackend{
+				Spec: taegis.TaegisBackendSpec{
+					Static: &taegis.StaticBackend{
 						UnixPath: new("/shared/agent/agent.sock"),
 					},
 				},
@@ -1075,11 +1075,11 @@ func TestBuildStaticIr(t *testing.T) {
 		},
 		{
 			name: "Valid A2A host backend",
-			backend: &agentgateway.AgentgatewayBackend{
+			backend: &taegis.TaegisBackend{
 				Name:      "a2a-backend",
 				Namespace: "test-ns",
-				Spec: agentgateway.AgentgatewayBackendSpec{
-					A2A: &agentgateway.A2ABackend{
+				Spec: taegis.TaegisBackendSpec{
+					A2A: &taegis.A2ABackend{
 						Host: "a2a.example.com", Port: 9090,
 					},
 				},
@@ -1098,7 +1098,7 @@ func TestBuildStaticIr(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ctx := testutils.BuildMockPolicyContext(t, tt.inputs)
-			result, err := agentgatewaybackend.BuildAgwBackend(ctx, tt.backend)
+			result, err := taegisbackend.BuildAgwBackend(ctx, tt.backend)
 
 			if tt.expectError {
 				if err == nil {
@@ -1220,7 +1220,7 @@ func createMockMCPServiceWithTargetNameAnnotation(namespace, serviceName, target
 				{
 					Name:        "mcp",
 					Port:        8080,
-					AppProtocol: new("agentgateway.dev/mcp"),
+					AppProtocol: new("taegis.dev/mcp"),
 				},
 			},
 		},
@@ -1245,7 +1245,7 @@ func createMockMCPServiceWithProtocol(namespace, serviceName, _ /* labels */, ap
 	}
 }
 
-// createMockMCPServiceWithLegacyAnnotation creates a mock service with the legacy kgateway.dev/mcp-path annotation
+// createMockMCPServiceWithLegacyAnnotation creates a mock service with the legacy t-aegis.terraseptsolutions.com/legacy-mcp-path annotation
 func createMockMCPServiceWithLegacyAnnotation(namespace, serviceName, labels, legacyPath string) *corev1.Service {
 	// Parse labels
 	labelsMap := make(map[string]string)
@@ -1266,14 +1266,14 @@ func createMockMCPServiceWithLegacyAnnotation(namespace, serviceName, labels, le
 		Namespace: namespace,
 		Labels:    labelsMap,
 		Annotations: map[string]string{
-			"kgateway.dev/mcp-path": legacyPath,
+			"t-aegis.terraseptsolutions.com/legacy-mcp-path": legacyPath,
 		},
 		Spec: corev1.ServiceSpec{
 			Ports: []corev1.ServicePort{
 				{
 					Name:        "mcp",
 					Port:        8080,
-					AppProtocol: new("agentgateway.dev/mcp"),
+					AppProtocol: new("taegis.dev/mcp"),
 				},
 			},
 		},
@@ -1301,15 +1301,15 @@ func createMockMCPServiceWithBothAnnotations(namespace, serviceName, labels, new
 		Namespace: namespace,
 		Labels:    labelsMap,
 		Annotations: map[string]string{
-			"agentgateway.dev/mcp-path": newPath,
-			"kgateway.dev/mcp-path":     legacyPath,
+			"taegis.dev/mcp-path": newPath,
+			"t-aegis.terraseptsolutions.com/legacy-mcp-path":     legacyPath,
 		},
 		Spec: corev1.ServiceSpec{
 			Ports: []corev1.ServicePort{
 				{
 					Name:        "mcp",
 					Port:        8080,
-					AppProtocol: new("agentgateway.dev/mcp"),
+					AppProtocol: new("taegis.dev/mcp"),
 				},
 			},
 		},
@@ -1341,7 +1341,7 @@ func createMockMCPService(namespace, serviceName, labels string) *corev1.Service
 				{
 					Name:        "mcp",
 					Port:        8080,
-					AppProtocol: new("agentgateway.dev/mcp"),
+					AppProtocol: new("taegis.dev/mcp"),
 				},
 			},
 		},
@@ -1363,7 +1363,7 @@ func createMockMultipleNamespaceServices() []any {
 					{
 						Name:        "mcp",
 						Port:        8080,
-						AppProtocol: new("agentgateway.dev/mcp"),
+						AppProtocol: new("taegis.dev/mcp"),
 					},
 				},
 			},
@@ -1379,7 +1379,7 @@ func createMockMultipleNamespaceServices() []any {
 					{
 						Name:        "mcp",
 						Port:        8080,
-						AppProtocol: new("agentgateway.dev/mcp"),
+						AppProtocol: new("taegis.dev/mcp"),
 					},
 				},
 			},
@@ -1395,7 +1395,7 @@ func createMockMultipleNamespaceServices() []any {
 					{
 						Name:        "mcp",
 						Port:        8080,
-						AppProtocol: new("agentgateway.dev/mcp"),
+						AppProtocol: new("taegis.dev/mcp"),
 					},
 				},
 			},
@@ -1443,8 +1443,8 @@ func mcpServiceGrant(namespace string) *gwv1b1.ReferenceGrant {
 		Name: "allow-mcp", Namespace: namespace,
 		Spec: gwv1b1.ReferenceGrantSpec{
 			From: []gwv1b1.ReferenceGrantFrom{{
-				Group:     gwv1b1.Group(wellknown.AgentgatewayBackendGVK.Group),
-				Kind:      gwv1b1.Kind(wellknown.AgentgatewayBackendGVK.Kind),
+				Group:     gwv1b1.Group(wellknown.TaegisBackendGVK.Group),
+				Kind:      gwv1b1.Kind(wellknown.TaegisBackendGVK.Kind),
 				Namespace: "test-ns",
 			}},
 			To: []gwv1b1.ReferenceGrantTo{{Kind: "Service"}},

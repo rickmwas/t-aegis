@@ -3,7 +3,7 @@
 package fake
 
 import (
-	agentgatewayagentgateway "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	taegistaegis "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 	schema "k8s.io/apimachinery/pkg/runtime/schema"
@@ -15,7 +15,7 @@ var scheme = runtime.NewScheme()
 var codecs = serializer.NewCodecFactory(scheme)
 
 var localSchemeBuilder = runtime.SchemeBuilder{
-	agentgatewayagentgateway.AddToScheme,
+	taegistaegis.AddToScheme,
 }
 
 // AddToScheme adds all types of this clientset into the given scheme. This allows composition

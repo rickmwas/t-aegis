@@ -10,11 +10,11 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestModelServingRuleGuards(t *testing.T) {
@@ -22,8 +22,8 @@ func TestModelServingRuleGuards(t *testing.T) {
 		name := gwv1.SectionName("models")
 		pathType := gwv1.PathMatchPathPrefix
 		path := "/tenant1"
-		group := gwv1.Group(wellknown.AgentgatewayModelGVK.Group)
-		kind := gwv1.Kind(wellknown.AgentgatewayModelGVK.Kind)
+		group := gwv1.Group(wellknown.TaegisModelGVK.Group)
+		kind := gwv1.Kind(wellknown.TaegisModelGVK.Kind)
 		return gwv1.HTTPRouteRule{
 			Name:    &name,
 			Matches: []gwv1.HTTPRouteMatch{{Path: &gwv1.HTTPPathMatch{Type: &pathType, Value: &path}}},
@@ -135,14 +135,14 @@ func TestModelServingRuleMatchesRoot(t *testing.T) {
 
 func TestModelReferenceIgnoresListenerHostname(t *testing.T) {
 	parent := &ParentInfo{
-		AllowedKinds: []gwv1.RouteGroupKind{toRouteKind(wellknown.AgentgatewayModelGVK)},
+		AllowedKinds: []gwv1.RouteGroupKind{toRouteKind(wellknown.TaegisModelGVK)},
 		Hostnames:    []string{"default/models.example.com"},
 	}
 
 	if err := ReferenceAllowed(
 		RouteContext{},
 		parent,
-		wellknown.AgentgatewayModelGVK,
+		wellknown.TaegisModelGVK,
 		ParentReference{},
 		nil,
 		"default",
@@ -151,25 +151,25 @@ func TestModelReferenceIgnoresListenerHostname(t *testing.T) {
 	}
 }
 
-func TestGetAgentgatewayModelStatus(t *testing.T) {
-	model := &agentgateway.AgentgatewayModel{
-		Status: agentgateway.AgentgatewayModelStatus{
+func TestGetTaegisModelStatus(t *testing.T) {
+	model := &taegis.TaegisModel{
+		Status: taegis.TaegisModelStatus{
 			Parents: []gwv1.RouteParentStatus{{
 				ParentRef: gwv1.ParentReference{Name: "gateway"},
 			}},
 		},
 	}
 
-	got := GetStatus[*agentgateway.AgentgatewayModel, agentgateway.AgentgatewayModelStatus](model)
+	got := GetStatus[*taegis.TaegisModel, taegis.TaegisModelStatus](model)
 	if len(got.Parents) != 1 || got.Parents[0].ParentRef.Name != "gateway" {
-		t.Fatalf("status = %#v, want live AgentgatewayModel status", got)
+		t.Fatalf("status = %#v, want live TaegisModel status", got)
 	}
 }
 
 func TestModelLLMProvider(t *testing.T) {
 	t.Run("default provider", func(t *testing.T) {
-		providerType := agentgateway.ModelProviderOpenAI
-		provider, err := modelLLMProvider(&agentgateway.AgentgatewayModelSpec{Provider: &providerType})
+		providerType := taegis.ModelProviderOpenAI
+		provider, err := modelLLMProvider(&taegis.TaegisModelSpec{Provider: &providerType})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -179,10 +179,10 @@ func TestModelLLMProvider(t *testing.T) {
 	})
 
 	t.Run("provider configuration", func(t *testing.T) {
-		providerType := agentgateway.ModelProviderBedrock
-		provider, err := modelLLMProvider(&agentgateway.AgentgatewayModelSpec{
+		providerType := taegis.ModelProviderBedrock
+		provider, err := modelLLMProvider(&taegis.TaegisModelSpec{
 			Provider: &providerType,
-			Bedrock:  &agentgateway.BedrockSettings{Region: "us-west-2"},
+			Bedrock:  &taegis.BedrockSettings{Region: "us-west-2"},
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -193,8 +193,8 @@ func TestModelLLMProvider(t *testing.T) {
 	})
 
 	t.Run("provider configuration is required", func(t *testing.T) {
-		providerType := agentgateway.ModelProviderBedrock
-		_, err := modelLLMProvider(&agentgateway.AgentgatewayModelSpec{Provider: &providerType})
+		providerType := taegis.ModelProviderBedrock
+		_, err := modelLLMProvider(&taegis.TaegisModelSpec{Provider: &providerType})
 		if err == nil || err.Error() != "bedrock provider requires bedrock configuration" {
 			t.Fatalf("error = %v, want missing Bedrock configuration error", err)
 		}
@@ -202,25 +202,25 @@ func TestModelLLMProvider(t *testing.T) {
 }
 
 func TestModelProviderInlinePolicies(t *testing.T) {
-	providerType := agentgateway.ModelProviderOpenAI
+	providerType := taegis.ModelProviderOpenAI
 	apiKey := "test-api-key"
-	model := &agentgateway.AgentgatewayModelSpec{
+	model := &taegis.TaegisModelSpec{
 		Provider: &providerType,
-		Policies: &agentgateway.ModelPolicies{
-			Transformations: []agentgateway.FieldTransformation{{Field: "temperature", Expression: "0.5"}},
-			Auth:            &agentgateway.ModelBackendAuth{InlineKey: &apiKey},
-			Health:          &agentgateway.Health{UnhealthyCondition: new(agentgateway.CELExpression("response.code >= 500"))},
-			TLS:             &agentgateway.BackendTLS{InsecureSkipVerify: new(agentgateway.InsecureTLSModeAll)},
-			Headers: &agentgateway.HeaderModifiers{
+		Policies: &taegis.ModelPolicies{
+			Transformations: []taegis.FieldTransformation{{Field: "temperature", Expression: "0.5"}},
+			Auth:            &taegis.ModelBackendAuth{InlineKey: &apiKey},
+			Health:          &taegis.Health{UnhealthyCondition: new(taegis.CELExpression("response.code >= 500"))},
+			TLS:             &taegis.BackendTLS{InsecureSkipVerify: new(taegis.InsecureTLSModeAll)},
+			Headers: &taegis.HeaderModifiers{
 				Request:  &gwv1.HTTPHeaderFilter{Add: []gwv1.HTTPHeader{{Name: "x-model-request-policy", Value: "enabled"}}},
 				Response: &gwv1.HTTPHeaderFilter{Add: []gwv1.HTTPHeader{{Name: "x-model-response-policy", Value: "enabled"}}},
 			},
-			PromptGuard: &agentgateway.AIPromptGuard{Request: []agentgateway.PromptguardRequest{{
-				Regex: &agentgateway.Regex{Action: new(agentgateway.REJECT), Matches: []agentgateway.LongString{"blocked"}},
+			PromptGuard: &taegis.AIPromptGuard{Request: []taegis.PromptguardRequest{{
+				Regex: &taegis.Regex{Action: new(taegis.REJECT), Matches: []taegis.LongString{"blocked"}},
 			}}},
 		},
 	}
-	owner := &agentgateway.AgentgatewayModel{Namespace: "default", Spec: *model}
+	owner := &taegis.TaegisModel{Namespace: "default", Spec: *model}
 
 	provider, err := translateModelLLMProvider(RouteContext{}, owner, "openai", nil)
 	if err != nil {
@@ -258,30 +258,30 @@ func TestModelProviderInlinePolicies(t *testing.T) {
 
 func TestModelSourcePolicies(t *testing.T) {
 	gvk := schema.GroupVersionKind{Group: "test.example", Version: "v1", Kind: "TestModel"}
-	concrete := &agentgateway.AgentgatewayModel{Name: "primary", Namespace: "default"}
+	concrete := &taegis.TaegisModel{Name: "primary", Namespace: "default"}
 	concrete.SetGroupVersionKind(gvk)
-	concrete.Spec.Provider = new(agentgateway.ModelProviderOpenAI)
-	concrete.Spec.Policies = &agentgateway.ModelPolicies{
-		TLS: &agentgateway.BackendTLS{InsecureSkipVerify: new(agentgateway.InsecureTLSModeAll)},
+	concrete.Spec.Provider = new(taegis.ModelProviderOpenAI)
+	concrete.Spec.Policies = &taegis.ModelPolicies{
+		TLS: &taegis.BackendTLS{InsecureSkipVerify: new(taegis.InsecureTLSModeAll)},
 	}
-	virtual := &agentgateway.AgentgatewayModel{Name: "virtual", Namespace: "default"}
+	virtual := &taegis.TaegisModel{Name: "virtual", Namespace: "default"}
 	virtual.SetGroupVersionKind(gvk)
-	target := agentgateway.FailoverModelTarget{}
+	target := taegis.FailoverModelTarget{}
 	target.ModelRef.Name = "primary"
-	virtual.Spec.VirtualModel = &agentgateway.VirtualModel{
-		Failover: &agentgateway.FailoverModelRouting{Targets: []agentgateway.FailoverModelTarget{target}},
+	virtual.Spec.VirtualModel = &taegis.VirtualModel{
+		Failover: &taegis.FailoverModelRouting{Targets: []taegis.FailoverModelTarget{target}},
 	}
 
 	extra := &api.BackendPolicySpec{Kind: &api.BackendPolicySpec_RequestHeaderModifier{RequestHeaderModifier: &api.HeaderModifier{}}}
 	source := plugins.ModelSource{
 		GVK:    gvk,
-		Models: krt.NewStaticCollection(nil, []*agentgateway.AgentgatewayModel{concrete, virtual}),
-		Policies: func(ctx plugins.PolicyCtx, model *agentgateway.AgentgatewayModel) ([]*api.BackendPolicySpec, error) {
+		Models: krt.NewStaticCollection(nil, []*taegis.TaegisModel{concrete, virtual}),
+		Policies: func(ctx plugins.PolicyCtx, model *taegis.TaegisModel) ([]*api.BackendPolicySpec, error) {
 			require.Equal(t, gvk, ctx.SourceGVK)
 			require.Equal(t, concrete.Name, model.Name)
 			return []*api.BackendPolicySpec{extra}, nil
 		},
-		BackendReferences: func(_ krt.HandlerContext, model *agentgateway.AgentgatewayModel, add func(gwv1.BackendObjectReference)) {
+		BackendReferences: func(_ krt.HandlerContext, model *taegis.TaegisModel, add func(gwv1.BackendObjectReference)) {
 			require.Equal(t, concrete.Name, model.Name)
 			add(gwv1.BackendObjectReference{Name: "guard"})
 		},
@@ -295,7 +295,7 @@ func TestModelSourcePolicies(t *testing.T) {
 	require.NoError(t, err)
 	failover, err := modelFailoverBackend(ctx, virtual, parent)
 	require.NoError(t, err)
-	for model, backend := range map[*agentgateway.AgentgatewayModel]*api.Backend{concrete: direct, virtual: failover} {
+	for model, backend := range map[*taegis.TaegisModel]*api.Backend{concrete: direct, virtual: failover} {
 		policies := backend.GetAi().GetProviderGroups()[0].GetProviders()[0].GetInlinePolicies()
 		require.Len(t, policies, 2)
 		require.NotNil(t, policies[0].GetBackendTls())
@@ -311,19 +311,19 @@ func TestModelSourcePolicies(t *testing.T) {
 }
 
 func TestModelAuthorization(t *testing.T) {
-	providerType := agentgateway.ModelProviderOpenAI
-	model := &agentgateway.AgentgatewayModel{
-		Spec: agentgateway.AgentgatewayModelSpec{
+	providerType := taegis.ModelProviderOpenAI
+	model := &taegis.TaegisModel{
+		Spec: taegis.TaegisModelSpec{
 			Provider: &providerType,
-			Policies: &agentgateway.ModelPolicies{
-				Authorization: &agentgateway.Authorization{
-					Policy: agentgateway.AuthorizationPolicy{MatchExpressions: []agentgateway.CELExpression{"request.headers['x-model-access'] == 'allowed'"}},
+			Policies: &taegis.ModelPolicies{
+				Authorization: &taegis.Authorization{
+					Policy: taegis.AuthorizationPolicy{MatchExpressions: []taegis.CELExpression{"request.headers['x-model-access'] == 'allowed'"}},
 				},
 			},
 		},
 	}
 	parent := RouteParentReference{ListenerKey: "default/gateway.llm"}
-	resources, err := convertAgentgatewayModel(RouteContext{}, model, parent)
+	resources, err := convertTaegisModel(RouteContext{}, model, parent)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -342,21 +342,21 @@ func TestModelAuthorization(t *testing.T) {
 func TestValidateModelBaseURL(t *testing.T) {
 	tests := []struct {
 		name     string
-		provider agentgateway.ModelProvider
-		baseURL  *agentgateway.LongString
+		provider taegis.ModelProvider
+		baseURL  *taegis.LongString
 		wantErr  string
 	}{
-		{name: "public address", provider: agentgateway.ModelProviderOpenAI, baseURL: new(agentgateway.LongString("https://api.example.com/v1"))},
-		{name: "ollama requires base URL", provider: agentgateway.ModelProviderOllama, wantErr: "ollama requires baseURL"},
-		{name: "localhost", provider: agentgateway.ModelProviderOllama, baseURL: new(agentgateway.LongString("http://localhost:11434/v1")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
-		{name: "loopback IPv4", provider: agentgateway.ModelProviderOpenAI, baseURL: new(agentgateway.LongString("https://127.0.0.1/v1")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
-		{name: "loopback IPv6", provider: agentgateway.ModelProviderOpenAI, baseURL: new(agentgateway.LongString("https://[::1]/v1")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
-		{name: "link local", provider: agentgateway.ModelProviderOpenAI, baseURL: new(agentgateway.LongString("http://169.254.169.254/latest/meta-data")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
-		{name: "unspecified", provider: agentgateway.ModelProviderOpenAI, baseURL: new(agentgateway.LongString("http://0.0.0.0")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
+		{name: "public address", provider: taegis.ModelProviderOpenAI, baseURL: new(taegis.LongString("https://api.example.com/v1"))},
+		{name: "ollama requires base URL", provider: taegis.ModelProviderOllama, wantErr: "ollama requires baseURL"},
+		{name: "localhost", provider: taegis.ModelProviderOllama, baseURL: new(taegis.LongString("http://localhost:11434/v1")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
+		{name: "loopback IPv4", provider: taegis.ModelProviderOpenAI, baseURL: new(taegis.LongString("https://127.0.0.1/v1")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
+		{name: "loopback IPv6", provider: taegis.ModelProviderOpenAI, baseURL: new(taegis.LongString("https://[::1]/v1")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
+		{name: "link local", provider: taegis.ModelProviderOpenAI, baseURL: new(taegis.LongString("http://169.254.169.254/latest/meta-data")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
+		{name: "unspecified", provider: taegis.ModelProviderOpenAI, baseURL: new(taegis.LongString("http://0.0.0.0")), wantErr: "cannot target localhost, loopback, link-local, or unspecified"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			model := &agentgateway.AgentgatewayModelSpec{Provider: &tt.provider}
+			model := &taegis.TaegisModelSpec{Provider: &tt.provider}
 			model.BaseURL = tt.baseURL
 			err := validateModelBaseURL(model)
 			if tt.wantErr == "" {
@@ -373,11 +373,11 @@ func TestValidateModelBaseURL(t *testing.T) {
 }
 
 func TestTranslatePresetProviderBaseURL(t *testing.T) {
-	providerType := agentgateway.ModelProviderOllama
-	baseURL := agentgateway.LongString("https://ollama.example/v2")
+	providerType := taegis.ModelProviderOllama
+	baseURL := taegis.LongString("https://ollama.example/v2")
 	provider, err := translateModelLLMProvider(
 		RouteContext{},
-		&agentgateway.AgentgatewayModel{Namespace: "default", Spec: agentgateway.AgentgatewayModelSpec{
+		&taegis.TaegisModel{Namespace: "default", Spec: taegis.TaegisModelSpec{
 			Provider: &providerType,
 			BaseURL:  &baseURL,
 		}},

@@ -250,7 +250,7 @@ export function implicitDefaultGatewayConfig(): TestConfig {
 }
 
 // Key formats follow the controller golden files in
-// controller/pkg/agentgateway/translator/testdata/models/.
+// controller/pkg/t-aegis/translator/testdata/models/.
 export function xdsDumpModels(): DumpModel[] {
 	const listenerKey = 'default/model-gateway.llm';
 	return [
@@ -509,7 +509,7 @@ export function fileResources(config: TestConfig, filter?: string) {
 	const apiKeys = (kind: string, values: unknown) =>
 		array(values).map((value, index) => ({
 			kind,
-			id: stringValue(record(record(value).metadata)['agentgateway.dev/id']) || `@index:${index}`,
+			id: stringValue(record(record(value).metadata)['t-aegis.terraseptsolutions.com/id']) || `@index:${index}`,
 			source: 'file',
 			value
 		}));
@@ -973,7 +973,7 @@ function upsertFileConfigResource(
 			? keys.findIndex((key, keyIndex) => {
 					const keyValue = record(key);
 					return (
-						(stringValue(record(keyValue.metadata)['agentgateway.dev/id']) ||
+						(stringValue(record(keyValue.metadata)['t-aegis.terraseptsolutions.com/id']) ||
 							`@index:${keyIndex}`) === previousId
 					);
 				})
@@ -981,8 +981,8 @@ function upsertFileConfigResource(
 		if (!previousId?.startsWith('@index:')) {
 			value.metadata = {
 				...record(value.metadata),
-				'agentgateway.dev/id': previousId ?? `test-key-${keys.length + 1}`,
-				'agentgateway.dev/createdAt': 1783641600
+				't-aegis.terraseptsolutions.com/id': previousId ?? `test-key-${keys.length + 1}`,
+				't-aegis.terraseptsolutions.com/createdAt': 1783641600
 			};
 		}
 		if (index >= 0) keys[index] = value;
@@ -1067,7 +1067,7 @@ function deleteFileConfigResource(config: TestConfig, kind: string, id: string) 
 		policy[field] = array(policy[field]).filter((key, index) => {
 			const value = record(key);
 			return (
-				(stringValue(record(value.metadata)['agentgateway.dev/id']) || `@index:${index}`) !== id
+				(stringValue(record(value.metadata)['t-aegis.terraseptsolutions.com/id']) || `@index:${index}`) !== id
 			);
 		});
 		return;

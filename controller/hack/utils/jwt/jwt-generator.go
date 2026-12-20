@@ -38,29 +38,29 @@ func main() {
 		os.Exit(1)
 	}
 
-	jwt, err := generateJwt("ignore@agentgateway.dev", *audience, kid, key, nil)
+	jwt, err := generateJwt("ignore@t-aegis.terraseptsolutions.com", *audience, kid, key, nil)
 	if err != nil {
 		fmt.Printf("error generating jwt: %s", err.Error())
 		os.Exit(1)
 	}
 
-	jwt1, err := generateJwt("boom@agentgateway.dev", *audience, kid, key, nil)
+	jwt1, err := generateJwt("boom@t-aegis.terraseptsolutions.com", *audience, kid, key, nil)
 	if err != nil {
 		fmt.Printf("error generating jwt: %s", err.Error())
 		os.Exit(1)
 	}
 
 	fmt.Printf("jwks: %s\n", string(serializedJwks))
-	fmt.Printf("jwt, sub: 'ignore@agentgateway.dev': %s\n", jwt)
-	fmt.Printf("jwt, sub: 'boom@agentgateway.dev': %s\n", jwt1)
+	fmt.Printf("jwt, sub: 'ignore@t-aegis.terraseptsolutions.com': %s\n", jwt)
+	fmt.Printf("jwt, sub: 'boom@t-aegis.terraseptsolutions.com': %s\n", jwt1)
 
 	for _, chain := range actors {
-		token, err := generateJwt("ignore@agentgateway.dev", *audience, kid, key, strings.Split(chain, ","))
+		token, err := generateJwt("ignore@t-aegis.terraseptsolutions.com", *audience, kid, key, strings.Split(chain, ","))
 		if err != nil {
 			fmt.Printf("error generating jwt: %s", err.Error())
 			os.Exit(1)
 		}
-		fmt.Printf("jwt, sub: 'ignore@agentgateway.dev', actors: '%s': %s\n", chain, token)
+		fmt.Printf("jwt, sub: 'ignore@t-aegis.terraseptsolutions.com', actors: '%s': %s\n", chain, token)
 	}
 }
 
@@ -115,7 +115,7 @@ func generateJwt(sub, audience, kid string, key *rsa.PrivateKey, actors []string
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodRS256, claims{
 		RegisteredClaims: jwt.RegisteredClaims{
-			Issuer:    "https://agentgateway.dev",
+			Issuer:    "https://t-aegis.terraseptsolutions.com",
 			Subject:   sub,
 			Audience:  audiences,
 			IssuedAt:  jwt.NewNumericDate(time.Now()),

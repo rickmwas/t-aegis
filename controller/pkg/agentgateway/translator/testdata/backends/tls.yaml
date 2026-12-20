@@ -6,18 +6,18 @@ metadata:
   labels:
     app: mcp-app
   annotations:
-    agentgateway.dev/mcp-path: /test
+    t-aegis.terraseptsolutions.com/mcp-path: /test
 spec:
   selector:
     test: test
   ports:
     - protocol: TCP
-      appProtocol: agentgateway.dev/mcp
+      appProtocol: t-aegis.terraseptsolutions.com/mcp
       port: 80
       targetPort: test
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: mcp-backend
@@ -43,8 +43,8 @@ metadata:
 spec:
   targetRefs:
     - name: mcp-backend
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
       sectionName: mcp-static
     - name: mcp-svc
       kind: Service
@@ -127,8 +127,8 @@ data:
     SWP+58ApfCcURLpMxUmxkO1ayfecNJbmSQ==
     -----END CERTIFICATE-----
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: ai-groups
@@ -159,8 +159,8 @@ type: Opaque
 data:
   Authorization: QmVhcmVyIHNrLW9wZW5haS1wcmltYXJ5LWtleQ== # Bearer sk-openai-primary-key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: openai-single
@@ -174,8 +174,8 @@ spec:
       secretRef:
         name: openai-primary-secret
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: anthropic-single
   namespace: default
@@ -196,12 +196,12 @@ metadata:
 spec:
   targetRefs:
     - name: ai-groups
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
       sectionName: anthropic
     - name: openai-single
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
   validation:
     hostname: foo
     wellKnownCACertificates: System
@@ -214,8 +214,8 @@ metadata:
 spec:
   targetRefs:
     - name: ai-groups
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
   validation:
     hostname: baz
     wellKnownCACertificates: System
@@ -435,8 +435,8 @@ output:
   ports:
   - servicePort: 80
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: ai-groups
     namespace: default
@@ -471,7 +471,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
 - apiVersion: gateway.networking.k8s.io/v1
   kind: BackendTLSPolicy
   metadata:
@@ -495,9 +495,9 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: anthropic-single
     namespace: default
@@ -509,8 +509,8 @@ status:
       reason: Accepted
       status: "True"
       type: Accepted
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: mcp-backend
     namespace: default
@@ -545,7 +545,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
 - apiVersion: gateway.networking.k8s.io/v1
   kind: BackendTLSPolicy
   metadata:
@@ -569,9 +569,9 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: openai-single
     namespace: default

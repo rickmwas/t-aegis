@@ -29,14 +29,14 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 
-	"github.com/agentgateway/agentgateway/api"
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // ConvertHTTPRouteToAgw converts a HTTPRouteRule to an agentgateway HTTPRoute
@@ -908,7 +908,7 @@ func ReferenceAllowed(
 }
 
 // kindNotAllowedMessage names the rejecting parent and the kinds it does accept, e.g.
-// "kind AgentgatewayModel is not allowed by ServiceEntry default/egress (allowed kinds: HTTPRoute, GRPCRoute)".
+// "kind TaegisModel is not allowed by ServiceEntry default/egress (allowed kinds: HTTPRoute, GRPCRoute)".
 func kindNotAllowedMessage(routeKind schema.GroupVersionKind, parent *ParentInfo, parentRef ParentReference) string {
 	target := fmt.Sprintf("%s %s/%s", parentRef.Kind, parentRef.Namespace, parentRef.Name)
 	if parent.SectionName != "" {
@@ -1042,7 +1042,7 @@ type RouteParentReference struct {
 	ParentSection   gwv1.SectionName
 	Accepted        bool
 	ParentGateway   types.NamespacedName
-	// Model-serving metadata populated when an AgentgatewayModel attaches to an
+	// Model-serving metadata populated when an TaegisModel attaches to an
 	// HTTPRoute rule. The existing model conversion still uses the resolved
 	// Gateway listeners, while this key links it to the translated route backend.
 	ModelRouterKey string
@@ -1480,10 +1480,10 @@ var dummyTls = &TLSInfo{
 
 const (
 	gatewayTLSTerminateModeKey          = "gateway.istio.io/tls-terminate-mode"
-	agentgatewayTLSCertificateSourceKey = "agentgateway.dev/tls-certificate-source"
+	agentgatewayTLSCertificateSourceKey = "taegis.dev/tls-certificate-source"
 	// Comma-separated federated trust domains accepted for inbound client SVIDs. Only valid on a
 	// listener whose certificate source is SPIFFE; the local trust domain is always implicit.
-	agentgatewaySpiffeAdditionalTrustDomainsKey = "agentgateway.dev/spiffe-additional-trust-domains"
+	agentgatewaySpiffeAdditionalTrustDomainsKey = "taegis.dev/spiffe-additional-trust-domains"
 )
 
 // parseAdditionalTrustDomains splits a comma-separated trust-domain list, trimming whitespace and
@@ -1953,7 +1953,7 @@ func GetCommonRouteInfo(spec any) ([]gwv1.ParentReference, []gwv1.Hostname, sche
 		return t.Spec.ParentRefs, t.Spec.Hostnames, wellknown.HTTPRouteGVK
 	case *gwv1.GRPCRoute:
 		return t.Spec.ParentRefs, t.Spec.Hostnames, wellknown.GRPCRouteGVK
-	case *agentgateway.AgentgatewayModel:
+	case *taegis.TaegisModel:
 		return t.Spec.ParentRefs, nil, modelGVK(t)
 	default:
 		log.Fatalf("unknown type %T", t)

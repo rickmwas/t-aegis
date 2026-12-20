@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: token-endpoint
@@ -8,8 +8,8 @@ spec:
     host: sts.example.com
     port: 443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   namespace: default
   name: static-backend
@@ -21,8 +21,8 @@ spec:
     auth:
       oauthTokenExchange:
         backendRef:
-          group: agentgateway.dev
-          kind: AgentgatewayBackend
+          group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: token-endpoint
         grantType: JwtBearer
         subjectToken:
@@ -71,8 +71,8 @@ output:
         host: sts.example.com
         port: 443
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: static-backend
     namespace: default
@@ -84,8 +84,8 @@ status:
       reason: Accepted
       status: "True"
       type: Accepted
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: token-endpoint
     namespace: default

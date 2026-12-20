@@ -16,10 +16,10 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/policyselection"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/policyselection"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
 )
 
 func TestResolveSecretCAReactsToRotation(t *testing.T) {
@@ -34,14 +34,14 @@ func TestResolveSecretCAReactsToRotation(t *testing.T) {
 	}, krt.WithStop(stop))
 	secrets := krt.NewMutableCollection(nil, []*corev1.Secret{secret}, krt.WithStop(stop))
 	configMaps := krt.NewStaticCollection[*corev1.ConfigMap](nil, nil, krt.WithStop(stop))
-	policies := krt.NewStaticCollection(nil, []*agentgateway.AgentgatewayPolicy{{
+	policies := krt.NewStaticCollection(nil, []*taegis.TaegisPolicy{{
 		Name: "backend-policy", Namespace: namespace,
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+		Spec: taegis.TaegisPolicySpec{
+			TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 				Kind: "Service", Name: "oauth2-discovery",
 			}},
-			Backend: &agentgateway.BackendFull{
-				TLS: &agentgateway.BackendTLS{CACertificateRefs: []agentgateway.LocalCACertificateRef{{Name: "ca", Kind: "Secret"}}}},
+			Backend: &taegis.BackendFull{
+				TLS: &taegis.BackendTLS{CACertificateRefs: []taegis.LocalCACertificateRef{{Name: "ca", Kind: "Secret"}}}},
 		},
 	}}, krt.WithStop(stop))
 	backendTLSPolicies := krt.NewStaticCollection[*gwv1.BackendTLSPolicy](nil, nil, krt.WithStop(stop))
@@ -51,7 +51,7 @@ func TestResolveSecretCAReactsToRotation(t *testing.T) {
 		Services:       services,
 		PolicySelector: policyselection.NewSelector(policies, backendTLSPolicies),
 	})
-	resolved := krt.NewCollection(policies, func(ctx krt.HandlerContext, policy *agentgateway.AgentgatewayPolicy) *resolvedCABundleHash {
+	resolved := krt.NewCollection(policies, func(ctx krt.HandlerContext, policy *taegis.TaegisPolicy) *resolvedCABundleHash {
 		target, err := resolver.Resolve(ctx, remotehttp.ResolveInput{
 			ParentName:       policy.Name,
 			DefaultNamespace: namespace,
@@ -103,14 +103,14 @@ func TestResolveSecretCA(t *testing.T) {
 			Name: "ca", Namespace: namespace,
 			Data: map[string][]byte{"ca.crt": testCAPEM(t)},
 		},
-		&agentgateway.AgentgatewayPolicy{
+		&taegis.TaegisPolicy{
 			Name: "backend-policy", Namespace: namespace,
-			Spec: agentgateway.AgentgatewayPolicySpec{
-				TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+			Spec: taegis.TaegisPolicySpec{
+				TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 					Group: "", Kind: "Service", Name: "oauth2-discovery",
 				}},
-				Backend: &agentgateway.BackendFull{
-					TLS: &agentgateway.BackendTLS{CACertificateRefs: []agentgateway.LocalCACertificateRef{{Name: "ca", Kind: "Secret"}}}},
+				Backend: &taegis.BackendFull{
+					TLS: &taegis.BackendTLS{CACertificateRefs: []taegis.LocalCACertificateRef{{Name: "ca", Kind: "Secret"}}}},
 			},
 		},
 	})
@@ -130,46 +130,46 @@ func TestResolveCAReferenceKindsAndErrors(t *testing.T) {
 	validCA := testCAPEM(t)
 	tests := []struct {
 		name    string
-		ref     agentgateway.LocalCACertificateRef
+		ref     taegis.LocalCACertificateRef
 		source  any
 		wantErr string
 	}{
 		{
 			name:   "name-only ConfigMap",
-			ref:    agentgateway.LocalCACertificateRef{Name: "ca"},
+			ref:    taegis.LocalCACertificateRef{Name: "ca"},
 			source: &corev1.ConfigMap{Name: "ca", Namespace: namespace, Data: map[string]string{"ca.crt": string(validCA)}},
 		},
 		{
 			name:   "explicit ConfigMap",
-			ref:    agentgateway.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
+			ref:    taegis.LocalCACertificateRef{Name: "ca", Kind: "ConfigMap"},
 			source: &corev1.ConfigMap{Name: "ca", Namespace: namespace, Data: map[string]string{"ca.crt": string(validCA)}},
 		},
 		{
 			name:    "missing Secret",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			wantErr: "Secret default/ca not found",
 		},
 		{
 			name:    "Secret missing ca.crt",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			source:  &corev1.Secret{Name: "ca", Namespace: namespace},
 			wantErr: `missing key "ca.crt"`,
 		},
 		{
 			name:    "Secret with invalid PEM",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			source:  &corev1.Secret{Name: "ca", Namespace: namespace, Data: map[string][]byte{"ca.crt": []byte("invalid")}},
 			wantErr: `invalid CA certificate in Secret default/ca key "ca.crt"`,
 		},
 		{
 			name:    "Secret does not fall back to ConfigMap",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Secret"},
 			source:  &corev1.ConfigMap{Name: "ca", Namespace: namespace, Data: map[string]string{"ca.crt": string(validCA)}},
 			wantErr: "Secret default/ca not found",
 		},
 		{
 			name:    "unsupported kind",
-			ref:     agentgateway.LocalCACertificateRef{Name: "ca", Kind: "Other"},
+			ref:     taegis.LocalCACertificateRef{Name: "ca", Kind: "Other"},
 			wantErr: "unsupported CA certificate reference kind \"Other\"",
 		},
 	}
@@ -178,14 +178,14 @@ func TestResolveCAReferenceKindsAndErrors(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			inputs := []any{
 				testService([]corev1.ServicePort{{Name: "https", Port: 8443}}),
-				&agentgateway.AgentgatewayPolicy{
+				&taegis.TaegisPolicy{
 					Name: "backend-policy", Namespace: namespace,
-					Spec: agentgateway.AgentgatewayPolicySpec{
-						TargetRefs: []agentgateway.LocalPolicyTargetReferenceWithSectionName{{
+					Spec: taegis.TaegisPolicySpec{
+						TargetRefs: []taegis.LocalPolicyTargetReferenceWithSectionName{{
 							Kind: "Service", Name: "oauth2-discovery",
 						}},
-						Backend: &agentgateway.BackendFull{
-							TLS: &agentgateway.BackendTLS{CACertificateRefs: []agentgateway.LocalCACertificateRef{tt.ref}}},
+						Backend: &taegis.BackendFull{
+							TLS: &taegis.BackendTLS{CACertificateRefs: []taegis.LocalCACertificateRef{tt.ref}}},
 					},
 				},
 			}

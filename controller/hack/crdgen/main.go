@@ -24,7 +24,7 @@ import (
 	"sigs.k8s.io/controller-tools/pkg/markers"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 const (
@@ -156,7 +156,7 @@ func generateCRDs(paths []string, outputDir string, maxDescLen int, crdVersion s
 				{Type: "integer"},
 				{Type: "string"},
 			},
-			Pattern: agentgateway.QuantityPattern,
+			Pattern: taegis.QuantityPattern,
 		}
 	}
 	boundIntegers(parser, roots)

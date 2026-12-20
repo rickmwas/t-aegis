@@ -14,8 +14,8 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type NamedStatus[T any] struct {
@@ -122,12 +122,12 @@ func enqueueStatus[T any](sw WorkerQueue, obj controllers.Object, ws T, extraGVK
 		res.GroupVersionKind = wellknown.UDPRouteGVK
 	case *gwv1.GRPCRoute:
 		res.GroupVersionKind = wellknown.GRPCRouteGVK
-	case *agentgateway.AgentgatewayPolicy:
-		res.GroupVersionKind = wellknown.AgentgatewayPolicyGVK
-	case *agentgateway.AgentgatewayBackend:
-		res.GroupVersionKind = wellknown.AgentgatewayBackendGVK
-	case *agentgateway.AgentgatewayModel:
-		res.GroupVersionKind = wellknown.AgentgatewayModelGVK
+	case *taegis.TaegisPolicy:
+		res.GroupVersionKind = wellknown.TaegisPolicyGVK
+	case *taegis.TaegisBackend:
+		res.GroupVersionKind = wellknown.TaegisBackendGVK
+	case *taegis.TaegisModel:
+		res.GroupVersionKind = wellknown.TaegisModelGVK
 	case *gwv1.ListenerSet:
 		res.GroupVersionKind = wellknown.ListenerSetGVK
 	case *gwv1.BackendTLSPolicy:

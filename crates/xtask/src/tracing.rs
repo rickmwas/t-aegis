@@ -1,6 +1,6 @@
 use std::fmt::Write;
 
-use agentgateway::telemetry::trace_attributes::{RequestKind, SpanAttribute, span_attributes};
+use taegis::telemetry::trace_attributes::{RequestKind, SpanAttribute, span_attributes};
 use anyhow::Result;
 
 pub fn generate_tracing() -> Result<()> {

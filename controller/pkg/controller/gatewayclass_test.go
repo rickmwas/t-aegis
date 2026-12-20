@@ -7,13 +7,13 @@ import (
 	"k8s.io/apimachinery/pkg/util/sets"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
 )
 
 func TestGatewayClassReconcilerUsesConfiguredControllerName(t *testing.T) {
 	const (
 		gatewayClassName = "agentgateway-secondary"
-		controllerName   = "test.agentgateway.dev/secondary"
+		controllerName   = "test.t-aegis.terraseptsolutions.com/secondary"
 	)
 
 	reconciler := &gatewayClassReconciler{
@@ -28,5 +28,5 @@ func TestGatewayClassReconcilerUsesConfiguredControllerName(t *testing.T) {
 	assert.Equal(t, gatewayClassName, gatewayClass.Name)
 	assert.Equal(t, gwv1.GatewayController(controllerName), gatewayClass.Spec.ControllerName)
 	assert.True(t, isOurGatewayClass(gatewayClass, sets.New(controllerName)))
-	assert.False(t, isOurGatewayClass(gatewayClass, sets.New("test.agentgateway.dev/primary")))
+	assert.False(t, isOurGatewayClass(gatewayClass, sets.New("test.t-aegis.terraseptsolutions.com/primary")))
 }

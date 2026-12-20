@@ -6,10 +6,10 @@ import (
 	"istio.io/istio/pkg/kube/krt"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	"github.com/agentgateway/agentgateway/api"
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func TestBackendKindsUseDistinctKeys(t *testing.T) {
@@ -27,7 +27,7 @@ func TestBackendKindsUseDistinctKeys(t *testing.T) {
 	agw := &AgwCollections{
 		Settings:  apisettings.Settings{EnableXBackend: true},
 		XBackends: backends,
-		Backends: krt.NewStaticCollection(nil, []*agentgateway.AgentgatewayBackend{{
+		Backends: krt.NewStaticCollection(nil, []*taegis.TaegisBackend{{
 			Name: "shared", Namespace: "default",
 		}}, krt.WithName("plugins/TestBackendKindsUseDistinctKeys")),
 	}
@@ -56,7 +56,7 @@ func TestBackendKindsUseDistinctKeys(t *testing.T) {
 		krt.TestingDummyContext{},
 		agw,
 		"default",
-		wellknown.AgentgatewayBackendGVK.GroupKind(),
+		wellknown.TaegisBackendGVK.GroupKind(),
 		"shared",
 		nil,
 		nil,
@@ -66,10 +66,10 @@ func TestBackendKindsUseDistinctKeys(t *testing.T) {
 	}
 	resolvedAgwBackend, ok := agwBackendRef.Kind.(*api.BackendReference_Backend)
 	if !ok {
-		t.Fatalf("AgentgatewayBackend reference kind = %T, want backend", agwBackendRef.Kind)
+		t.Fatalf("TaegisBackend reference kind = %T, want backend", agwBackendRef.Kind)
 	}
 	if resolvedAgwBackend.Backend != "default/shared" {
-		t.Fatalf("unexpected AgentgatewayBackend reference: %+v", agwBackendRef)
+		t.Fatalf("unexpected TaegisBackend reference: %+v", agwBackendRef)
 	}
 	if resolvedXBackend.Backend == resolvedAgwBackend.Backend {
 		t.Fatalf("backend references collide at %q", resolvedXBackend.Backend)

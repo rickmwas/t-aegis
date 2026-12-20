@@ -9,7 +9,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/reports"
+	"github.com/rickmwas/t-aegis/controller/pkg/reports"
 )
 
 type Condition struct {
@@ -77,7 +77,7 @@ func MergeAncestors(controllerName string, existing []gwv1.PolicyAncestorStatus,
 		trimmed = append(trimmed, existing[lastOwned+1:16]...)
 		trimmed = append(trimmed, gwv1.PolicyAncestorStatus{
 			AncestorRef: gwv1.ParentReference{
-				Group: new(gwv1.Group("agentgateway.dev")),
+				Group: new(gwv1.Group("t-aegis.terraseptsolutions.com")),
 				Name:  "StatusSummary",
 			},
 			ControllerName: gwv1.GatewayController(controllerName),

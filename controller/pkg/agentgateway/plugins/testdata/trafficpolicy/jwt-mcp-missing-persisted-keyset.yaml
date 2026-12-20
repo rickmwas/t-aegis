@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: test-jwks
   namespace: default
@@ -10,8 +10,8 @@ spec:
   policies:
     tls: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-mcp-missing-persisted-keyset
   namespace: default
@@ -32,8 +32,8 @@ spec:
           remote:
             backendRef:
               name: test-jwks
-              kind: AgentgatewayBackend
-              group: agentgateway.dev
+              kind: TaegisBackend
+              group: t-aegis.terraseptsolutions.com
             jwksPath: test-path/discovery/v2.0/keys
       mcp:
         provider: Auth0
@@ -51,7 +51,7 @@ output:
     policy:
       key: traffic/default/jwt-mcp-missing-persisted-keyset:jwt:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: jwt-mcp-missing-persisted-keyset
         namespace: default
       target:
@@ -74,8 +74,8 @@ output:
             issuer: https://sts.windows.net/test-path/
         phase: GATEWAY
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: jwt-mcp-missing-persisted-keyset
     namespace: default
@@ -99,4 +99,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

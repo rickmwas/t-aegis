@@ -1,6 +1,6 @@
 # The client authenticates with a private_key_jwt client assertion instead of a client secret.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-private-key-jwt
   namespace: default
@@ -45,7 +45,7 @@ output:
     policy:
       key: traffic/default/oidc-private-key-jwt:oidc:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: oidc-private-key-jwt
         namespace: default
       target:
@@ -69,8 +69,8 @@ output:
           redirectUri: https://app.example.com/oauth/callback
           tokenEndpoint: https://idp.example.com/token
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: oidc-private-key-jwt
     namespace: default
@@ -93,4 +93,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

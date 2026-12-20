@@ -8,7 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/remotehttp"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/remotehttp"
 )
 
 func TestJwksSourceMarshalJSONOmitsTLSConfigObjects(t *testing.T) {
@@ -30,7 +30,7 @@ func TestJwksSourceMarshalJSONOmitsTLSConfigObjects(t *testing.T) {
 	require.NoError(t, err)
 	require.JSONEq(t, `{
 		"ownerKey": {
-			"Kind": "AgentgatewayPolicy",
+			"Kind": "TaegisPolicy",
 			"Namespace": "agentgateway-base",
 			"Name": "route-policy",
 			"Path": "spec.traffic.jwtAuthentication.providers[0].jwks.remote"

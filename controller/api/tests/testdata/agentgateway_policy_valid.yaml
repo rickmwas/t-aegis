@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-basic
 spec:
@@ -11,8 +11,8 @@ spec:
     tls:
       sni: example.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-spiffe-federated-sans
 spec:
@@ -28,8 +28,8 @@ spec:
         - spiffe://Prod_1.example/ns/backend/sa/app
         - api.partner.example
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-spiffe-dns-sans
 spec:
@@ -43,8 +43,8 @@ spec:
       verifySubjectAltNames:
         - api.partner.example
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-spiffe-local-only
 spec:
@@ -56,8 +56,8 @@ spec:
     tls:
       certificateSource: SPIFFE
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-configmap-ca
 spec:
@@ -71,8 +71,8 @@ spec:
         - name: ca-bundle
           kind: ConfigMap
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-secret-ca
 spec:
@@ -86,8 +86,8 @@ spec:
         - name: ca-bundle
           kind: Secret
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-custom-ca-key
 spec:
@@ -102,8 +102,8 @@ spec:
           kind: Secret
           key: corporate-roots.pem
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-explicit-default-ca-key
 spec:
@@ -117,8 +117,8 @@ spec:
         - name: ca-bundle
           key: ca.crt
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls
 spec:
@@ -132,8 +132,8 @@ spec:
         - name: client-cert
       sni: api.example.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-ca
 spec:
@@ -151,8 +151,8 @@ spec:
         - "*.example.com"
         - "api.example.com"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-insecure
 spec:
@@ -164,8 +164,8 @@ spec:
     tls:
       insecureSkipVerify: All
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-insecure-hostname
 spec:
@@ -179,8 +179,8 @@ spec:
         - name: ca-bundle
       insecureSkipVerify: Hostname
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tls-alpn
 spec:
@@ -194,8 +194,8 @@ spec:
         - h2
         - http/1.1
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-keepalive
 spec:
@@ -210,8 +210,8 @@ spec:
         time: 60s
         interval: 30s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-tcp-timeout
 spec:
@@ -223,14 +223,14 @@ spec:
     tcp:
       connectTimeout: 5s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-ai-prompt
 spec:
   targetRefs:
-    - group: "agentgateway.dev"
-      kind: AgentgatewayBackend
+    - group: "t-aegis.terraseptsolutions.com"
+      kind: TaegisBackend
       name: dummy
   backend:
     ai:
@@ -238,8 +238,8 @@ spec:
         fast: gpt-3.5-turbo
         smart: gpt-4-turbo
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-inline
 spec:
@@ -251,8 +251,8 @@ spec:
     auth:
       key: "sk-test-token-12345"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-secret
 spec:
@@ -265,8 +265,8 @@ spec:
       secretRef:
         name: api-key-secret
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-guardrails-api-key
 spec:
@@ -287,8 +287,8 @@ spec:
               secretRef:
                 name: bedrock-api-key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: bedrock-guardrails-inline-key-location
 spec:
@@ -311,8 +311,8 @@ spec:
                 header:
                   name: X-Api-Key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-full
 spec:
@@ -354,8 +354,8 @@ spec:
                 header:
                   name: Ocp-Apim-Subscription-Key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http
 spec:
@@ -374,8 +374,8 @@ spec:
       - DecodeUnreserved
       - RejectEscapedSlash
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-http2
 spec:
@@ -392,8 +392,8 @@ spec:
       http2KeepaliveInterval: 30s
       http2KeepaliveTimeout: 10s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tls
 spec:
@@ -405,8 +405,8 @@ spec:
     tls:
       handshakeTimeout: 10s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tcp
 spec:
@@ -421,8 +421,8 @@ spec:
         time: 120s
         interval: 60s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-transform
 spec:
@@ -442,8 +442,8 @@ spec:
         remove:
           - Authorization
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-body-transform
 spec:
@@ -456,8 +456,8 @@ spec:
       request:
         body: 'request.body + " modified"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extproc
 spec:
@@ -473,8 +473,8 @@ spec:
         kind: Service
         port: 123
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth
 spec:
@@ -493,8 +493,8 @@ spec:
           env: production
           region: us-west
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-body
 spec:
@@ -507,14 +507,14 @@ spec:
       grpc: {}
       backendRef:
         name: auth-server
-        kind: AgentgatewayBackend
-        group: agentgateway.dev
+        kind: TaegisBackend
+        group: t-aegis.terraseptsolutions.com
       failureMode: FailOpen
       forwardBody:
         maxSize: 1048576
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-extauth-http-body
 spec:
@@ -528,11 +528,11 @@ spec:
         body: '{"path": request.path}'
       backendRef:
         name: auth-server
-        kind: AgentgatewayBackend
-        group: agentgateway.dev
+        kind: TaegisBackend
+        group: t-aegis.terraseptsolutions.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-local-requests
 spec:
@@ -547,8 +547,8 @@ spec:
           unit: Minutes
           burst: 20
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-local-tokens
 spec:
@@ -562,8 +562,8 @@ spec:
         - tokens: 10000
           unit: Hours
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-global
 spec:
@@ -585,8 +585,8 @@ spec:
               - name: client-ip
                 expression: 'source.address'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-ratelimit-global-tokens
 spec:
@@ -608,8 +608,8 @@ spec:
                 expression: 'request.headers["x-user-id"]'
             unit: Tokens
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-cors
 spec:
@@ -631,8 +631,8 @@ spec:
         - Authorization
       maxAge: 3600
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-csrf
 spec:
@@ -646,8 +646,8 @@ spec:
         - "https://trusted.example.com"
         - "https://app.example.com:8443"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-timeouts
 spec:
@@ -659,8 +659,8 @@ spec:
     timeouts:
       request: 30s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-inheritance-override
 spec:
@@ -674,8 +674,8 @@ spec:
     timeouts:
       request: 30s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-access-log
 spec:
@@ -694,8 +694,8 @@ spec:
         remove:
           - http.method
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-tracing-http-path
 spec:
@@ -715,8 +715,8 @@ spec:
       clientSampling: '1.0'
       parentNotSampled: 'true'
 #---
-#apiVersion: agentgateway.dev/v1alpha1
-#kind: AgentgatewayPolicy
+#apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+#kind: TaegisPolicy
 #metadata:
 #  name: traffic-tracing-http
 #spec:
@@ -734,8 +734,8 @@ spec:
 #      randomSampling: '0.1'
 #      clientSampling: '1.0'
 #---
-#apiVersion: agentgateway.dev/v1alpha1
-#kind: AgentgatewayPolicy
+#apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+#kind: TaegisPolicy
 #metadata:
 #  name: traffic-tracing-grpc
 #spec:
@@ -753,8 +753,8 @@ spec:
 #      randomSampling: 'false'
 #      clientSampling: 'true'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-gateway-phase
 spec:
@@ -770,8 +770,8 @@ spec:
           - name: X-Gateway
             value: '"true"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-route-phase
 spec:
@@ -787,8 +787,8 @@ spec:
           - name: X-Route
             value: '"true"'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-combined
 spec:
@@ -811,8 +811,8 @@ spec:
       secretRef:
         name: backend-token
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-combined
 spec:
@@ -835,8 +835,8 @@ spec:
       http2WindowSize: 65536
       http2ConnectionWindowSize: 131072
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-complex
 spec:
@@ -878,8 +878,8 @@ spec:
     accessLog:
       filter: 'true'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-multi-ratelimit
 spec:
@@ -898,8 +898,8 @@ spec:
           unit: Seconds
           burst: 5
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-proxy
 spec:
@@ -912,8 +912,8 @@ spec:
       version: All
       mode: Optional
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ext-auth-conditional
 spec:
@@ -931,8 +931,8 @@ spec:
               port: 1234
             grpc: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ext-auth-conditional-fallback
 spec:
@@ -955,8 +955,8 @@ spec:
               port: 1234
             grpc: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: transformation-conditional
 spec:
@@ -974,8 +974,8 @@ spec:
                 - name: x-test
                   value: "'transform'"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: transformation-conditional-fallback
 spec:
@@ -998,8 +998,8 @@ spec:
                 - name: x-fallback
                   value: "'true'"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ext-proc-conditional
 spec:
@@ -1016,8 +1016,8 @@ spec:
               name: processor
               port: 1234
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: ext-proc-conditional-fallback
 spec:
@@ -1038,8 +1038,8 @@ spec:
               name: fallback-processor
               port: 1234
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: rate-limit-conditional
 spec:
@@ -1056,8 +1056,8 @@ spec:
               - requests: 10
                 unit: Seconds
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: rate-limit-conditional-fallback
 spec:
@@ -1078,8 +1078,8 @@ spec:
               - requests: 1
                 unit: Minutes
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: buffer-request-and-response
 spec:
@@ -1094,8 +1094,8 @@ spec:
       response:
         maxBytes: 5Mi
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: buffer-request-body
 spec:
@@ -1109,8 +1109,8 @@ spec:
         maxBytes: 10Mi
         failureMode: "FailClosed"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: buffer-response-body
 spec:
@@ -1124,8 +1124,8 @@ spec:
         maxBytes: 5Mi
         failureMode: "FailOpen"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: buffer-response-body
 spec:
@@ -1138,8 +1138,8 @@ spec:
       request: {}
       response: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: buffer-response-body
 spec:
@@ -1152,8 +1152,8 @@ spec:
       request: {}
       response: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: direct-response-conditional
 spec:
@@ -1172,8 +1172,8 @@ spec:
               - name: x-direct
                 value: "'blocked'"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: direct-response-conditional-fallback
 spec:
@@ -1192,8 +1192,8 @@ spec:
             status: 404
             bodyExpression: "'missing ' + request.path"
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-auth-expression-location
 spec:
@@ -1210,8 +1210,8 @@ spec:
           jwks:
             inline: '{"keys":[]}'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: api-key-auth-expression-location
 spec:
@@ -1226,8 +1226,8 @@ spec:
       secretRef:
         name: api-keys
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: basic-auth-expression-location
 spec:
@@ -1242,8 +1242,8 @@ spec:
       secretRef:
         name: basic-users
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-credential-ref-explicit-secret
 spec:
@@ -1258,8 +1258,8 @@ spec:
         group: ""
         kind: Secret
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-credential-ref-empty-secret-kind
 spec:
@@ -1274,8 +1274,8 @@ spec:
         group: ""
         kind: ""
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-credential-ref-secret-kind
 spec:
@@ -1289,8 +1289,8 @@ spec:
         name: api-key-secret
         kind: Secret
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tcp-port
 spec:
@@ -1304,8 +1304,8 @@ spec:
       keepalive:
         retries: 5
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-tracing-listener
 spec:
@@ -1321,8 +1321,8 @@ spec:
         kind: Service
         port: 4317
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-accesslog-port
 spec:
@@ -1336,8 +1336,8 @@ spec:
     accessLog:
       filter: 'true'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-connect-port
 spec:
@@ -1350,8 +1350,8 @@ spec:
     connect:
       mode: Tunnel
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign
 spec:
@@ -1370,8 +1370,8 @@ spec:
           iss: acct.user
         ttl: 300s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign-without-static-claims
 spec:
@@ -1385,8 +1385,8 @@ spec:
         signingKeyRef:
           name: jwt-sign-secret
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: traffic-url-backends
 spec:
@@ -1425,8 +1425,8 @@ spec:
           - name: client
             expression: 'request.headers["x-client"]'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign-sub-second-ttl
 spec:
@@ -1443,8 +1443,8 @@ spec:
           iss: acct.user
         ttl: 1500ms
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-url-telemetry
 spec:
@@ -1461,8 +1461,8 @@ spec:
         url: https://otel.example.com:4318/v1/logs
         protocol: HTTP
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: frontend-otlp-retry-export
 spec:
@@ -1495,8 +1495,8 @@ spec:
           batch:
             interval: 500ms
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign-custom-location
 spec:
@@ -1515,8 +1515,8 @@ spec:
           header:
             name: x-signed-jwt
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-url-integrations
 spec:
@@ -1541,8 +1541,8 @@ spec:
       oauthTokenExchange:
         url: https://oauth.example.com/token
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-cross-app-access-url
 spec:
@@ -1565,8 +1565,8 @@ spec:
             method: ClientSecretPost
         audience: https://resource.example.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-required-claims-default
 spec:
@@ -1582,8 +1582,8 @@ spec:
             inline: '{"keys":[]}'
           validation: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-required-claims-empty
 spec:
@@ -1599,8 +1599,8 @@ spec:
             inline: '{"keys":[]}'
           validation: {requiredClaims: []}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: jwt-required-claims-supported
 spec:
@@ -1617,8 +1617,8 @@ spec:
           validation: {requiredClaims: [exp, nbf, aud, sub]}
 
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-default-response
 spec:
@@ -1635,8 +1635,8 @@ spec:
           response: {}
 
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-credential-gcp
 spec:
@@ -1656,8 +1656,8 @@ spec:
           type: IdToken
           audience: iap-client-id
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-deprecated-provider-policies
 spec:
@@ -1689,8 +1689,8 @@ spec:
               auth:
                 gcp: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-mtls-files
 spec:
@@ -1708,8 +1708,8 @@ spec:
             root: /etc/certs/ca.crt
       sni: api.example.com
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: prompt-guard-retry
 spec:
@@ -1738,8 +1738,8 @@ spec:
                 attempts: 1
                 condition: 'json(response.body).error.retryable'
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-content-safety-category-thresholds
 spec:
@@ -1760,8 +1760,8 @@ spec:
                 sexual: 4
                 violence: 6
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc
 spec:
@@ -1797,8 +1797,8 @@ spec:
       logout:
         path: /auth/logout
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign-claim-expressions
 spec:
@@ -1822,8 +1822,8 @@ spec:
           - iss
         ttl: 60s
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-discovery
 spec:
@@ -1841,8 +1841,8 @@ spec:
           name: oidc-client
       redirectURI: https://app.example.com/oauth/callback
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign-required-expression-claim
 spec:
@@ -1860,8 +1860,8 @@ spec:
         requiredClaims:
           - sub
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-auth-jwt-sign-required-static-claim
 spec:
@@ -1879,8 +1879,8 @@ spec:
         requiredClaims:
           - iss
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc-private-key-jwt
 spec:

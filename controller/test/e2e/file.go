@@ -5,7 +5,7 @@ package e2e
 import (
 	"path/filepath"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/fsutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/fsutils"
 )
 
 var (

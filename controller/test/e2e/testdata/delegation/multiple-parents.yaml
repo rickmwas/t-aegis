@@ -73,6 +73,6 @@ spec:
         type: Exact
         value: /anything/team2/foo
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: svc2

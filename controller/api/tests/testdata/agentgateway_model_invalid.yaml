@@ -1,6 +1,6 @@
 _err: bedrock must be set if and only if provider is Bedrock
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: bedrock-without-settings
 spec:
@@ -10,8 +10,8 @@ spec:
   provider: Bedrock
 ---
 _err: model wildcards must be '*', a suffix like 'gpt-*', or a prefix like '*-latest'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: invalid-wildcard
 spec:
@@ -23,8 +23,8 @@ spec:
   provider: OpenAI
 ---
 _err: virtual model match.model must be an exact name
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: wildcard-virtual-model
 spec:
@@ -40,8 +40,8 @@ spec:
           name: concrete-model
 ---
 _err: unknown fields [spec.custom.model]
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: custom-model-setting
 spec:
@@ -55,8 +55,8 @@ spec:
     - type: Completions
 ---
 _err: 'Unsupported value: "AzureOpenAI"'
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: legacy-azure-openai
 spec:
@@ -66,8 +66,8 @@ spec:
   provider: AzureOpenAI
 ---
 _err: baseURL must be an absolute http or https URL with a host
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: incomplete-upstream-endpoint
 spec:
@@ -78,8 +78,8 @@ spec:
   baseURL: ftp://api.openai.com
 ---
 _err: baseURL requires provider
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: virtual-model-with-upstream-overrides
 spec:
@@ -94,8 +94,8 @@ spec:
           name: concrete-model
 ---
 _err: ollama requires baseURL
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: ollama-without-base-url
 spec:
@@ -105,8 +105,8 @@ spec:
   provider: Ollama
 ---
 _err: baseURL cannot target localhost, loopback, or link-local addresses
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: local-base-url
 spec:
@@ -117,8 +117,8 @@ spec:
   baseURL: http://169.254.169.254/latest/meta-data
 ---
 _err: policies cannot be used with virtualModel
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: virtual-model-with-policies
 spec:
@@ -140,8 +140,8 @@ spec:
           name: concrete-model
 ---
 _err: azure must be set if and only if provider is Azure
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: azure-settings-for-openai
 spec:
@@ -154,8 +154,8 @@ spec:
     resourceType: OpenAI
 ---
 _err: unknown fields [spec.policies.auth.crossAppAccess]
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: model-cross-app-access
 spec:
@@ -168,8 +168,8 @@ spec:
       crossAppAccess: {}
 ---
 _err: Bedrock guardrails cannot be used with MantlePreferred or MantleOnly
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayModel
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisModel
 metadata:
   name: bedrock-model-mantlepreferred-guardrail
 spec:

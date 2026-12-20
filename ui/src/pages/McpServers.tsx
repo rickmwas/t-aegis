@@ -820,7 +820,7 @@ export function McpSettingsDrawer(props: {
 								value={server.name}
 								disabled={serverReadOnly}
 								onChange={event => setServer({ ...server, name: event.target.value })}
-								placeholder="agentgateway"
+								placeholder="t-aegis"
 							/>
 						</Field>
 						<Field
@@ -1233,7 +1233,7 @@ function McpServerEditor(props: {
 										onChange={event => update({ schemaValue: event.target.value })}
 										placeholder={
 											schemaMode === 'file'
-												? '/etc/agentgateway/openapi.yaml'
+												? '/etc/t-aegis/openapi.yaml'
 												: 'https://example.com/openapi.json'
 										}
 									/>

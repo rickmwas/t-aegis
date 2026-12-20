@@ -1,15 +1,15 @@
-module github.com/agentgateway/agentgateway
+module github.com/rickmwas/t-aegis
 
 go 1.27.1
 
 toolchain go1.27.5
 
-replace github.com/agentgateway/agentgateway/api => ./api
+replace github.com/rickmwas/t-aegis/api => ./api
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/Masterminds/sprig/v3 v3.3.0
-	github.com/agentgateway/agentgateway/api v0.0.0
+	github.com/rickmwas/t-aegis/api v0.0.0
 	github.com/avast/retry-go/v4 v4.7.0
 	github.com/cespare/xxhash/v2 v2.3.0
 	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2

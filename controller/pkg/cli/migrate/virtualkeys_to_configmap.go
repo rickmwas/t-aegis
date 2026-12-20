@@ -20,15 +20,15 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/kubeutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/kubeutil"
 )
 
 // virtualkeysAPIGroup is discovered at runtime, so this migration keeps working if agentgateway
 // adds new Kinds to the group later, without needing code changes here.
-const virtualkeysAPIGroup = "agentgateway.dev"
+const virtualkeysAPIGroup = "t-aegis.terraseptsolutions.com"
 
 // virtualkeysMigratedLabelKey is the configMapSelector matchLabels key (no ref-by-name alternative exists).
-const virtualkeysMigratedLabelKey = "agentgateway.dev/migrated-from-secret"
+const virtualkeysMigratedLabelKey = "t-aegis.terraseptsolutions.com/migrated-from-secret"
 
 func init() {
 	flags := &struct{ policy string }{}

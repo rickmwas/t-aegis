@@ -14,9 +14,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/cacert"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/cacert"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 func caBundleFromBackendTLSRefs(
@@ -24,7 +24,7 @@ func caBundleFromBackendTLSRefs(
 	cfgmaps krt.Collection[*corev1.ConfigMap],
 	secrets krt.Collection[*corev1.Secret],
 	namespace string,
-	refs []agentgateway.LocalCACertificateRef,
+	refs []taegis.LocalCACertificateRef,
 ) (*x509.CertPool, string, error) {
 	certPool := x509.NewCertPool()
 	h := sha256.New()

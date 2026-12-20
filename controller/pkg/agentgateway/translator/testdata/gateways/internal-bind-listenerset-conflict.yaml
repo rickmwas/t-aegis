@@ -20,7 +20,7 @@ metadata:
   name: foo
   namespace: default
   annotations:
-    agentgateway.dev/internal-ports: "8080"
+    t-aegis.terraseptsolutions.com/internal-ports: "8080"
 spec:
   parentRef:
     name: example

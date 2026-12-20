@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/utils"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/utils"
 )
 
 func TestRouteAttachmentEquality(t *testing.T) {

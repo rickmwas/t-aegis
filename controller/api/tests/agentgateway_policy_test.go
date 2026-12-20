@@ -90,8 +90,8 @@ func TestAttachments(t *testing.T) {
 			},
 		},
 	}
-	tm := `apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+	tm := `apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 spec:
   {{if .ref}}targetRefs{{else}}targetSelectors{{end}}:
   - group: {{.group}}
@@ -135,16 +135,16 @@ spec:
 				eval("gateway.networking.k8s.io/Gateway/sec1", tt.attachments.Listener)
 				eval("gateway.networking.k8s.io/HTTPRoute", tt.attachments.Route)
 				eval("gateway.networking.k8s.io/HTTPRoute/sec1", tt.attachments.RouteRule)
-				eval("agentgateway.dev/AgentgatewayBackend", tt.attachments.Backend)
-				eval("agentgateway.dev/AgentgatewayBackend/sec1", tt.attachments.SubBackend)
+				eval("t-aegis.terraseptsolutions.com/TaegisBackend", tt.attachments.Backend)
+				eval("t-aegis.terraseptsolutions.com/TaegisBackend/sec1", tt.attachments.SubBackend)
 			})
 		}
 	}
 }
 
 func TestAzureManagedIdentityScopeValidation(t *testing.T) {
-	const policy = `apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+	const policy = `apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: azure-auth
 spec:

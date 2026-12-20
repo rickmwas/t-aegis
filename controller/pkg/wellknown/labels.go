@@ -1,6 +1,6 @@
 package wellknown
 
 const (
-	AgentgatewayLabel      = "agentgateway"
-	AgentgatewayLabelValue = "agentgateway"
+	AgentgatewayLabel      = "t-aegis"
+	AgentgatewayLabelValue = "t-aegis"
 )

@@ -14,8 +14,8 @@ spec:
       port: 80
 ---
 # jwks were generated using hack/utils/jwt/jwt-generator.go
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: gw-policy
   namespace: agentgateway-base
@@ -28,27 +28,27 @@ spec:
     jwtAuthentication:
       mode: Strict
       providers:
-      - issuer: https://agentgateway.dev
+      - issuer: https://t-aegis.terraseptsolutions.com
         jwks:
           remote:
             jwksPath: org-one/keys
             backendRef:
-              group: agentgateway.dev
-              kind: AgentgatewayBackend
+              group: t-aegis.terraseptsolutions.com
+              kind: TaegisBackend
               name: dummy-idp-1
               port: 8443
-      - issuer: https://agentgateway.dev
+      - issuer: https://t-aegis.terraseptsolutions.com
         jwks:
           remote:
             jwksPath: org-two/keys
             backendRef:
-              group: agentgateway.dev
-              kind: AgentgatewayBackend
+              group: t-aegis.terraseptsolutions.com
+              kind: TaegisBackend
               name: dummy-idp
               port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: dummy-idp
   namespace: agentgateway-base
@@ -60,8 +60,8 @@ spec:
     host: dummy-idp.default
     port: 8443
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: dummy-idp-1
   namespace: agentgateway-base

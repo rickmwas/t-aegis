@@ -17,7 +17,7 @@ import (
 	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
 	gwxv1a1 "sigs.k8s.io/gateway-api/apisx/v1alpha1"
 
-	agwv1a1 "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
+	agwv1a1 "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
 )
 
 func init() {
@@ -54,7 +54,7 @@ func AddToScheme(s *runtime.Scheme) error {
 	return SchemeBuilder.AddToScheme(s)
 }
 
-// DefaultScheme returns a scheme with all the types registered for agentgateway.
+// DefaultScheme returns a scheme with all the types registered for taegis.
 // We intentionally do not perform this operation in an init!!
 // See https://github.com/kgateway-dev/kgateway/pull/9692 for context
 func DefaultScheme() *runtime.Scheme {

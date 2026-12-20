@@ -13,8 +13,8 @@ spec:
         - name: backend
           port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: inheritance-gateway
   namespace: agentgateway-base
@@ -32,8 +32,8 @@ spec:
         - name: x-policy-inheritance
           value: gateway
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: inheritance-route
   namespace: agentgateway-base

@@ -22,8 +22,8 @@ stringData:
   clientSecret: oidc-e2e-secret
 ---
 # The provider is the OIDC endpoint set of hack/testbox/dummy_oidc.go.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: oidc
   namespace: agentgateway-base

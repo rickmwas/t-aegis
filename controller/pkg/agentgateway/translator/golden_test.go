@@ -11,11 +11,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/ir"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/testutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/syncer"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/ir"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/testutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/syncer"
 )
 
 func TestReferences(t *testing.T) {
@@ -35,7 +35,7 @@ func TestReferences(t *testing.T) {
 func TestReferenceGrants(t *testing.T) {
 	testutils.RunForDirectory(t, "testdata/references-policy-refgrants", func(t *testing.T, ctx plugins.PolicyCtx) (any, []ir.AgwResource) {
 		ctx.Collections.Settings.BackendRefGrantMode = apisettings.BackendRefGrantModeRouteAndPolicy
-		sq, ri := testutils.Syncer(t, ctx, "AgentgatewayPolicy", "AgentgatewayBackend")
+		sq, ri := testutils.Syncer(t, ctx, "TaegisPolicy", "TaegisBackend")
 		r := ri.Outputs.Resources.List()
 		r = slices.FilterInPlace(r, func(resource ir.AgwResource) bool {
 			x := ir.GetAgwResourceName(resource.Resource)
@@ -63,7 +63,7 @@ func TestRouteCollection(t *testing.T) {
 
 func TestModels(t *testing.T) {
 	testutils.RunForDirectory(t, "testdata/models", func(t *testing.T, ctx plugins.PolicyCtx) (any, []ir.AgwResource) {
-		sq, ri := testutils.Syncer(t, ctx, "Gateway", "AgentgatewayModel", "HTTPRoute", "InferencePool")
+		sq, ri := testutils.Syncer(t, ctx, "Gateway", "TaegisModel", "HTTPRoute", "InferencePool")
 		r := ri.Outputs.Resources.List()
 		return sq.Dump(), slices.SortBy(r, func(a ir.AgwResource) string {
 			return a.ResourceName()
@@ -103,7 +103,7 @@ func TestBackends(t *testing.T) {
 			ctx.Collections.HTTPRoutes,
 			krt.NewStaticCollection(nil, dummyRoutes, ctx.Collections.KrtOpts.ToOptions("translator/GoldenHTTPRouteOverrides")...),
 		}, ctx.Collections.KrtOpts.ToOptions("translator/HTTPRoutesWithGoldenOverrides")...)
-		sq, ri := testutils.Syncer(t, ctx, "AgentgatewayBackend", "BackendTLSPolicy", "InferencePool", "XBackend")
+		sq, ri := testutils.Syncer(t, ctx, "TaegisBackend", "BackendTLSPolicy", "InferencePool", "XBackend")
 		r := ri.Outputs.Resources.List()
 		r = slices.SortBy(r, func(a ir.AgwResource) string {
 			return a.ResourceName()

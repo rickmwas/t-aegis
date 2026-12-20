@@ -9,6 +9,6 @@ The default dashboard uses Kubernetes namespace, gateway, and pod filters. Use `
 To update the Helm chart copies:
 
 ```bash
-controller/install/dashboards/agentgateway-dashboard.py --legacy > controller/install/helm/agentgateway/files/agentgateway-dashboard.json
-controller/install/dashboards/agentgateway-dashboard.py --standalone --legacy > controller/install/helm/agentgateway-standalone/files/agentgateway-dashboard.json
+controller/install/dashboards/agentgateway-dashboard.py --legacy > controller/install/helm/t-aegis/files/agentgateway-dashboard.json
+controller/install/dashboards/agentgateway-dashboard.py --standalone --legacy > controller/install/helm/t-aegis-standalone/files/agentgateway-dashboard.json
 ```

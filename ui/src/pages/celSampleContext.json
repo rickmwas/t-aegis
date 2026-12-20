@@ -55,7 +55,7 @@
 	"jwt": {
 		"exp": 1900650294,
 		"sub": "test-user",
-		"iss": "agentgateway.dev"
+		"iss": "t-aegis.terraseptsolutions.com"
 	},
 	"apiKey": {
 		"key": "<redacted>",

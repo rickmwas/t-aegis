@@ -13,17 +13,17 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
-	testmatchers "github.com/agentgateway/agentgateway/controller/test/gomega/matchers"
-	"github.com/agentgateway/agentgateway/controller/test/gomega/transforms"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
-	"github.com/agentgateway/agentgateway/controller/test/testutils/testjwt"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
+	testmatchers "github.com/rickmwas/t-aegis/controller/test/gomega/matchers"
+	"github.com/rickmwas/t-aegis/controller/test/gomega/transforms"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
+	"github.com/rickmwas/t-aegis/controller/test/testutils/testjwt"
 )
 
-const invalidOAuthTokenType = agentgateway.OAuthTokenType("not-a-token-type")
+const invalidOAuthTokenType = taegis.OAuthTokenType("not-a-token-type")
 
 func TestOAuthTokenExchange(tt *testing.T) {
 	t := New(tt)
@@ -73,22 +73,22 @@ func TestOAuthTokenExchange(tt *testing.T) {
 
 	t.Run("InvalidUpdate", func(t base.Test) {
 		policyKey := types.NamespacedName{Name: "oauth-token-exchange", Namespace: base.Namespace}
-		policy := &agentgateway.AgentgatewayPolicy{}
+		policy := &taegis.TaegisPolicy{}
 		if err := t.E2EClusterContext().ControllerClient.Get(t.E2EContext(), policyKey, policy); err != nil {
 			t.Fatalf("failed to get valid OAuth policy: %v", err)
 		}
 		validAuth := policy.Spec.Backend.Auth.OAuthTokenExchange.DeepCopy()
 		testutils.Cleanup(t, func() {
-			updateOAuthTokenExchange(t, policyKey, func(auth *agentgateway.OAuthTokenExchange) {
+			updateOAuthTokenExchange(t, policyKey, func(auth *taegis.OAuthTokenExchange) {
 				*auth = *validAuth.DeepCopy()
 			})
-			waitForOAuthPolicyReason(t, policyKey, agentgateway.PolicyReasonValid, "")
+			waitForOAuthPolicyReason(t, policyKey, taegis.PolicyReasonValid, "")
 		})
 
-		updateOAuthTokenExchange(t, policyKey, func(auth *agentgateway.OAuthTokenExchange) {
-			auth.SubjectToken = &agentgateway.OAuthTokenSpec{TokenType: new(invalidOAuthTokenType)}
+		updateOAuthTokenExchange(t, policyKey, func(auth *taegis.OAuthTokenExchange) {
+			auth.SubjectToken = &taegis.OAuthTokenSpec{TokenType: new(invalidOAuthTokenType)}
 		})
-		waitForOAuthPolicyReason(t, policyKey, agentgateway.PolicyReasonPartiallyValid, "oauth subjectToken tokenType")
+		waitForOAuthPolicyReason(t, policyKey, taegis.PolicyReasonPartiallyValid, "oauth subjectToken tokenType")
 		t.Send("oauth-token-exchange.com",
 			&testmatchers.HttpResponse{
 				StatusCode: http.StatusInternalServerError,
@@ -104,7 +104,7 @@ func TestOAuthTokenExchange(tt *testing.T) {
 		waitForOAuthPolicyReason(
 			t,
 			types.NamespacedName{Name: "invalid-oauth-token-exchange", Namespace: base.Namespace},
-			agentgateway.PolicyReasonPartiallyValid,
+			taegis.PolicyReasonPartiallyValid,
 			"oauth subjectToken tokenType",
 		)
 
@@ -148,11 +148,11 @@ func TestOAuthTokenExchange(tt *testing.T) {
 func updateOAuthTokenExchange(
 	t base.Test,
 	policyKey types.NamespacedName,
-	mutate func(*agentgateway.OAuthTokenExchange),
+	mutate func(*taegis.OAuthTokenExchange),
 ) {
 	t.Helper()
 	retry.UntilSuccessOrFail(t, func() error {
-		policy := &agentgateway.AgentgatewayPolicy{}
+		policy := &taegis.TaegisPolicy{}
 		if err := t.E2EClusterContext().ControllerClient.Get(t.E2EContext(), policyKey, policy); err != nil {
 			return err
 		}
@@ -169,13 +169,13 @@ func waitForOAuthPolicyReason(
 ) {
 	t.Helper()
 	retry.UntilSuccessOrFail(t, func() error {
-		policy := &agentgateway.AgentgatewayPolicy{}
+		policy := &taegis.TaegisPolicy{}
 		if err := t.E2EClusterContext().ControllerClient.Get(t.E2EContext(), policyKey, policy); err != nil {
 			return err
 		}
 		for _, ancestor := range policy.Status.Ancestors {
 			for _, condition := range ancestor.Conditions {
-				if condition.Type == agentgateway.PolicyConditionAccepted &&
+				if condition.Type == taegis.PolicyConditionAccepted &&
 					condition.Status == metav1.ConditionTrue &&
 					condition.Reason == reason &&
 					strings.Contains(condition.Message, message) {

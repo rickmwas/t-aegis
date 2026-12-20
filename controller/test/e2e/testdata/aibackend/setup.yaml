@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: openai
   namespace: default
@@ -14,8 +14,8 @@ spec:
     auth:
       key: openai-key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: anthropic
   namespace: default
@@ -44,8 +44,8 @@ spec:
   rules:
   - name: openai
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: openai
     matches:
     - path:
@@ -53,8 +53,8 @@ spec:
         value: /v1/chat/completions
   - name: anthropic-0
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: anthropic
     matches:
     - path:
@@ -66,8 +66,8 @@ spec:
         value: request        
   - name: anthropic-1
     backendRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: anthropic
     matches:
     - path:
@@ -78,15 +78,15 @@ spec:
         name: x-direction
         value: response          
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: openai-prompt-guard
   namespace: default
 spec:
   targetRefs:
-  - group: agentgateway.dev
-    kind: AgentgatewayBackend
+  - group: t-aegis.terraseptsolutions.com
+    kind: TaegisBackend
     name: openai
   backend:
     ai:
@@ -105,15 +105,15 @@ spec:
             builtins:
               - Ssn
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: anthropic-guardrails
   namespace: default
 spec:
   targetRefs:
-    - group: agentgateway.dev
-      kind: AgentgatewayBackend
+    - group: t-aegis.terraseptsolutions.com
+      kind: TaegisBackend
       name: anthropic
   backend:
     ai:

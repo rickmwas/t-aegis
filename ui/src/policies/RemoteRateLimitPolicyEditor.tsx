@@ -146,7 +146,7 @@ export function RemoteRateLimitPolicyEditor(props: {
 									<Input
 										value={domain}
 										onChange={event => setDomain(event.target.value)}
-										placeholder="agentgateway"
+										placeholder="t-aegis"
 									/>
 								</Field>
 								<FailureModeField

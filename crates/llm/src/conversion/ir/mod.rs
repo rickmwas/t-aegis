@@ -180,7 +180,7 @@ fn unsigned_call(item: &mut Item) -> Option<(&str, &mut Option<(Location, String
 }
 
 /// Keeps its Gemini name: clients replay carriers already in their histories.
-const CARRIER_PREFIX: &str = "agentgateway.gemini.thought-signature.v1:";
+const CARRIER_PREFIX: &str = "taegis.gemini.thought-signature.v1:";
 
 /// Opaque reasoning carries the signature through clients that lack a signature field.
 /// The call ID ties it to the right parallel call without lengthening the public ID.

@@ -6,8 +6,8 @@ metadata:
 data:
   Authorization: dmljdGltLWtleQ==
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: victim-llm
   namespace: victim
@@ -20,8 +20,8 @@ spec:
       secretRef:
         name: victim-llm-key
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: application
   namespace: default
@@ -32,8 +32,8 @@ spec:
   policies:
     tunnel:
       backendRef:
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
         name: victim-llm
         namespace: victim
 ---
@@ -47,8 +47,8 @@ spec:
     - name: test
   rules:
     - backendRefs:
-        - group: agentgateway.dev
-          kind: AgentgatewayBackend
+        - group: t-aegis.terraseptsolutions.com
+          kind: TaegisBackend
           name: application
 
 ---
@@ -69,8 +69,8 @@ output:
         host: application.example.com
         port: 80
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: application
     namespace: default
@@ -79,12 +79,12 @@ status:
     conditions:
     - lastTransitionTime: fake
       message: 'failed to translate backend: backendRef victim/victim-llm not accessible
-        to an AgentgatewayBackend in namespace "default" (missing a ReferenceGrant?)'
+        to an TaegisBackend in namespace "default" (missing a ReferenceGrant?)'
       reason: PartiallyValid
       status: "True"
       type: Accepted
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayBackend
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisBackend
   metadata:
     name: victim-llm
     namespace: victim

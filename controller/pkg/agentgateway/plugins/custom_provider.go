@@ -7,13 +7,13 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/api"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/api"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 // TranslateCustomProviderFormats converts Kubernetes custom-provider formats to xDS formats.
-func TranslateCustomProviderFormats(formats []agentgateway.ProviderFormatConfig) ([]*api.AIBackend_ProviderFormatConfig, error) {
+func TranslateCustomProviderFormats(formats []taegis.ProviderFormatConfig) ([]*api.AIBackend_ProviderFormatConfig, error) {
 	translated := make([]*api.AIBackend_ProviderFormatConfig, 0, len(formats))
 	for _, format := range formats {
 		formatType, err := translateCustomProviderFormat(format.Type)
@@ -29,39 +29,39 @@ func TranslateCustomProviderFormats(formats []agentgateway.ProviderFormatConfig)
 	return translated, nil
 }
 
-func translateCustomProviderFormat(format agentgateway.ProviderFormat) (api.AIBackend_ProviderFormat, error) {
+func translateCustomProviderFormat(format taegis.ProviderFormat) (api.AIBackend_ProviderFormat, error) {
 	switch format {
-	case agentgateway.ProviderFormatCompletions:
+	case taegis.ProviderFormatCompletions:
 		return api.AIBackend_COMPLETIONS, nil
-	case agentgateway.ProviderFormatMessages:
+	case taegis.ProviderFormatMessages:
 		return api.AIBackend_MESSAGES, nil
-	case agentgateway.ProviderFormatResponses:
+	case taegis.ProviderFormatResponses:
 		return api.AIBackend_RESPONSES, nil
-	case agentgateway.ProviderFormatEmbeddings:
+	case taegis.ProviderFormatEmbeddings:
 		return api.AIBackend_EMBEDDINGS, nil
-	case agentgateway.ProviderFormatAnthropicTokenCount:
+	case taegis.ProviderFormatAnthropicTokenCount:
 		return api.AIBackend_ANTHROPIC_TOKEN_COUNT, nil
-	case agentgateway.ProviderFormatRealtime:
+	case taegis.ProviderFormatRealtime:
 		return api.AIBackend_REALTIME, nil
-	case agentgateway.ProviderFormatRerank:
+	case taegis.ProviderFormatRerank:
 		return api.AIBackend_RERANK, nil
-	case agentgateway.ProviderFormatDecisions:
+	case taegis.ProviderFormatDecisions:
 		return api.AIBackend_DECISIONS, nil
-	case agentgateway.ProviderFormatSystemOne:
+	case taegis.ProviderFormatSystemOne:
 		return api.AIBackend_SYSTEM_ONE, nil
-	case agentgateway.ProviderFormatTranscription:
+	case taegis.ProviderFormatTranscription:
 		return api.AIBackend_TRANSCRIPTION, nil
-	case agentgateway.ProviderFormatSpeech:
+	case taegis.ProviderFormatSpeech:
 		return api.AIBackend_SPEECH, nil
-	case agentgateway.ProviderFormatAudioTranslation:
+	case taegis.ProviderFormatAudioTranslation:
 		return api.AIBackend_AUDIO_TRANSLATION, nil
-	case agentgateway.ProviderFormatImageGeneration:
+	case taegis.ProviderFormatImageGeneration:
 		return api.AIBackend_IMAGE_GENERATION, nil
-	case agentgateway.ProviderFormatImageEdit:
+	case taegis.ProviderFormatImageEdit:
 		return api.AIBackend_IMAGE_EDIT, nil
-	case agentgateway.ProviderFormatImageVariation:
+	case taegis.ProviderFormatImageVariation:
 		return api.AIBackend_IMAGE_VARIATION, nil
-	case agentgateway.ProviderFormatOCR:
+	case taegis.ProviderFormatOCR:
 		return api.AIBackend_OCR, nil
 	default:
 		return api.AIBackend_PROVIDER_FORMAT_UNSPECIFIED, fmt.Errorf("unsupported custom provider format %q", format)
@@ -83,7 +83,7 @@ func TranslateCustomProviderBackendRef(
 	krtctx krt.HandlerContext,
 	routeBackend RouteBackendResolver,
 	namespace string,
-	ref agentgateway.LocalBackendObjectReference,
+	ref taegis.LocalBackendObjectReference,
 ) (*api.BackendReference, error) {
 	kind := wellknown.ServiceKind
 	if ref.Kind != nil {

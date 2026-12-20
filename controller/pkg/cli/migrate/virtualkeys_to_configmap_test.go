@@ -20,9 +20,9 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	gatewayapiclient "sigs.k8s.io/gateway-api/pkg/client/clientset/versioned"
 
-	agentgateway "github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/kubeutil"
-	agentgatewayclient "github.com/agentgateway/agentgateway/controller/pkg/client/clientset/versioned"
+	agentgateway "github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/kubeutil"
+	agentgatewayclient "github.com/rickmwas/t-aegis/controller/pkg/client/clientset/versioned"
 )
 
 // fakeCLIClient is a minimal kubeutil.CLIClient backed by fake clientsets.
@@ -42,9 +42,9 @@ func (f fakeCLIClient) NewPortForwarder(string, string, string, int, int) (kubeu
 	return nil, fmt.Errorf("not implemented")
 }
 
-var virtualkeysPolicyGVR = schema.GroupVersionResource{Group: virtualkeysAPIGroup, Version: "v1alpha1", Resource: "agentgatewaypolicies"}
+var virtualkeysPolicyGVR = schema.GroupVersionResource{Group: virtualkeysAPIGroup, Version: "v1alpha1", Resource: "taegispolicies"}
 
-// virtualkeysFakeClient seeds discovery with agentgatewaypolicies and a dynamic client with policyObjects.
+// virtualkeysFakeClient seeds discovery with taegispolicies and a dynamic client with policyObjects.
 func virtualkeysFakeClient(t *testing.T, secret *corev1.Secret, policyObjects ...runtime.Object) fakeCLIClient {
 	t.Helper()
 
@@ -53,7 +53,7 @@ func virtualkeysFakeClient(t *testing.T, secret *corev1.Secret, policyObjects ..
 		{
 			GroupVersion: virtualkeysPolicyGVR.GroupVersion().String(),
 			APIResources: []metav1.APIResource{
-				{Name: virtualkeysPolicyGVR.Resource, Namespaced: true, Kind: "AgentgatewayPolicy"},
+				{Name: virtualkeysPolicyGVR.Resource, Namespaced: true, Kind: "TaegisPolicy"},
 			},
 		},
 	}
@@ -67,20 +67,20 @@ func virtualkeysFakeClient(t *testing.T, secret *corev1.Secret, policyObjects ..
 		unstructuredObjs = append(unstructuredObjs, &unstructured.Unstructured{Object: m})
 	}
 	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(),
-		map[schema.GroupVersionResource]string{virtualkeysPolicyGVR: "AgentgatewayPolicyList"},
+		map[schema.GroupVersionResource]string{virtualkeysPolicyGVR: "TaegisPolicyList"},
 		unstructuredObjs...)
 
 	return fakeCLIClient{kube: kube, dyn: dyn}
 }
 
-func virtualkeysFixturePolicy(name, namespace string) *agentgateway.AgentgatewayPolicy {
-	return &agentgateway.AgentgatewayPolicy{
-		APIVersion: virtualkeysPolicyGVR.GroupVersion().String(), Kind: "AgentgatewayPolicy",
+func virtualkeysFixturePolicy(name, namespace string) *taegis.TaegisPolicy {
+	return &taegis.TaegisPolicy{
+		APIVersion: virtualkeysPolicyGVR.GroupVersion().String(), Kind: "TaegisPolicy",
 		Name: name, Namespace: namespace,
-		Spec: agentgateway.AgentgatewayPolicySpec{
-			Traffic: &agentgateway.Traffic{
-				APIKeyAuthentication: &agentgateway.APIKeyAuthentication{
-					SecretRef: &agentgateway.LocalSecretObjectRef{Name: gwv1.ObjectName("api-key")},
+		Spec: taegis.TaegisPolicySpec{
+			Traffic: &taegis.Traffic{
+				APIKeyAuthentication: &taegis.APIKeyAuthentication{
+					SecretRef: &taegis.LocalSecretObjectRef{Name: gwv1.ObjectName("api-key")},
 				},
 			},
 		},
@@ -214,8 +214,8 @@ func TestVirtualkeysDryRunOutputIsApplyableYAML(t *testing.T) {
 	if !bytes.Contains(out.Bytes(), []byte("kind: ConfigMap")) {
 		t.Errorf("expected a ConfigMap document, got:\n%s", out.String())
 	}
-	if !bytes.Contains(out.Bytes(), []byte("kind: AgentgatewayPolicy")) {
-		t.Errorf("expected an AgentgatewayPolicy document, got:\n%s", out.String())
+	if !bytes.Contains(out.Bytes(), []byte("kind: TaegisPolicy")) {
+		t.Errorf("expected an TaegisPolicy document, got:\n%s", out.String())
 	}
 }
 

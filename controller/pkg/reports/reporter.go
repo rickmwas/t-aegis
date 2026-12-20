@@ -10,9 +10,9 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/pluginsdk/reporter"
-	"github.com/agentgateway/agentgateway/controller/pkg/wellknown"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/pluginsdk/reporter"
+	"github.com/rickmwas/t-aegis/controller/pkg/wellknown"
 )
 
 type ReportMap struct {
@@ -97,7 +97,7 @@ func (r *ReportMap) newGatewayReport(gateway *gwv1.Gateway) *GatewayReport {
 // * TLSRoute
 // * UDPRoute
 // * GRPCRoute
-// * AgentgatewayModel
+// * TaegisModel
 func (r *ReportMap) route(obj metav1.Object) *RouteReport {
 	key := key(obj)
 
@@ -112,7 +112,7 @@ func (r *ReportMap) route(obj metav1.Object) *RouteReport {
 		return r.UDPRoutes[key]
 	case *gwv1.GRPCRoute:
 		return r.GRPCRoutes[key]
-	case *agentgateway.AgentgatewayModel:
+	case *taegis.TaegisModel:
 		return r.Models[key]
 	default:
 		slog.Warn("unsupported route type", "route_type", fmt.Sprintf("%T", obj))
@@ -138,7 +138,7 @@ func (r *ReportMap) newRouteReport(obj metav1.Object) *RouteReport {
 		r.UDPRoutes[key] = rr
 	case *gwv1.GRPCRoute:
 		r.GRPCRoutes[key] = rr
-	case *agentgateway.AgentgatewayModel:
+	case *taegis.TaegisModel:
 		rr.sectionScopedParents = true
 		r.Models[key] = rr
 	default:

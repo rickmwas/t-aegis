@@ -11,10 +11,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/requestutils/curl"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/base"
-	"github.com/agentgateway/agentgateway/controller/test/e2e/testutils/assertions"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/requestutils/curl"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/base"
+	"github.com/rickmwas/t-aegis/controller/test/e2e/testutils/assertions"
 )
 
 //
@@ -23,15 +23,15 @@ import (
 //
 
 const (
-	// jwt subject is "ignore@agentgateway.dev"
+	// jwt subject is "ignore@taegis.dev"
 	jwt1 = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjUzNTg0ODg0MTQ2NzkzMTE2NDQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJpZ25vcmVAYWdlbnRnYXRld2F5LmRldiIsImV4cCI6MjA4NTMxNzExNSwibmJmIjoxNzc3NzMzMTE1LCJpYXQiOjE3Nzc3MzMxMTV9.dCvD5WQYRYTcHlULa9WisRTxJYTYINbJGX_QCk9x_nA6NcDETxtYXpFe6zivWkBzkEDLby9U0JfcrdeuNc2fVWlm1VjWSzFBCdf15xQBTmqfblC1Fd_0KsW17lUA01lq-p4yomV4XGPLYWTx9TiQ2zOrQSmKkIWzWRouI-eTWBpnkP6x3cQkjXWZPgZoCRyxkOXXyJTkGP5JxlaeJb3J_v94i53ZYt9jDC2gXN5HZz7IZB-IWaZSlBbCgaAl3EJtg06npQZQtlYs-QkacmA9MZMYTTZS5xB3AaqVWltEau9zbJnkqpzVH1DmsOwvT-hiJVXZoqfGHw7vvMFrbQbK-g"
 	jwt2 = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNzA4NjQ1NDE4MzI5NzA3ODkiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJpZ25vcmVAYWdlbnRnYXRld2F5LmRldiIsImV4cCI6MjA4NTMxNzExNCwibmJmIjoxNzc3NzMzMTE0LCJpYXQiOjE3Nzc3MzMxMTR9.n1nH82Kcn3uCnnFUcol5e0yNM5M9jZijjZtPtjtJQiuVRqB6nHGeFLLCEtjbpgzYjK_Saxyv91aCFHNkbin0dHJOFf9HaxdmH_DrAycZtbUp8Runj8VoZeOUtlU7qvutbi7vKRO_I11EoNOjpA4PIi9IJouEgdjKeP9eZTt4TDrfYKME8DXa-OqvrHYRqgntjg7_i_6k23qhlTO1GFCXRWNc9pmMSSFML_nt0xpUxIHJ8SifvPrujtQ3NIB4iEM9d4XTNk7-sCfHPAyk5tFFZTO_mxOiNthxbqB1jeyS_ZHGhTDEJ9ww78yqpkc4sxwT-2NEPcgSUCQ_k_PMMxpd9g"
 	jwt3 = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ijc5NzEzODI2NzkxNzg1NDk2MjAiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJpZ25vcmVAYWdlbnRnYXRld2F5LmRldiIsImV4cCI6MjA4NTMxNzExNCwibmJmIjoxNzc3NzMzMTE0LCJpYXQiOjE3Nzc3MzMxMTR9.SPuJpi6W_UM-cUWDYw3AcIGRGIGSjjogeqWzf-_rrHZ7FsOY4566FmKaqxai0T3a6z4TYj30qIItgftQEVXrFxXVkMLLN7PoPSmiqp2T8FOmPZODOKio_IVwfOPlc99I9y0_cGsyEOsilxm1qje0gRovqUyVd3wWnsoknf3YWLbBWwNCWawteumDBAN4A7CVncDXKNNjk_uXdUwO-ah_Cwao-nLdU2GPiVGtP-V3_5ClK-khWvk8qthEuTOkZ0jeRTcMNQKHkTONALqLsnXEhZOOFjQ8d-ueTk2tYduSqJ8uiiF9Uvzz-tNVrC1-nvXcpKb0Ob3YnMH1VycK1invNA"
 	jwt4 = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjcwNzMwMjQzNTI5MTkzMjkwOTQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJpZ25vcmVAYWdlbnRnYXRld2F5LmRldiIsImV4cCI6MjA4NTMxNzExNSwibmJmIjoxNzc3NzMzMTE1LCJpYXQiOjE3Nzc3MzMxMTV9.BZqclslF020OmjLY8ZmLhtx-LCqwUxn1Wsdq7SeUtzZ7NI64MwH37Bxd2z9AGSVOhliBB8otcRdiWRHMhHfaKu4l9NDYpsmFWIYViiuZQd4OUPtS5d2NmRXAl4noZ5EzmtMHrTYhv1wBB8bWQGs20mimTjdcdJbmzHcEqmNMMHxX93Wk25xAn4habR8b8Z2HlxlU-MZj40gL_iPsH088e8gf-Qb4JCqrQc4_UI8EpsO4vWk42gwJGU9ZLDFDt6mWs88OWMgs0c0DB82lX5xyVZtmFyVmq1p7mW9Ez9olUg64iOBIhdnv7560Ilc6_9AwJ9zU2fcDGaBP0ZaF1vxOsg"
-	// jwt subject is "boom@agentgateway.dev"
+	// jwt subject is "boom@taegis.dev"
 	jwt5 = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjcwNzMwMjQzNTI5MTkzMjkwOTQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJib29tQGFnZW50Z2F0ZXdheS5kZXYiLCJleHAiOjIwODUzMTcxMTUsIm5iZiI6MTc3NzczMzExNSwiaWF0IjoxNzc3NzMzMTE1fQ.MS9PaXb81m8tBEs1qtTBD6LSD8lTYJuP2ygvmrzwnwiYLb7-QbLJUwtxwCSxu6icwOU50OHQiFsyLnYnmpACvJ0Nc3co_a2q4lThUNuUyLxwxqJWRRFiFqF78hv3E3A3Nrdpuvk5qF4M8yqusPcpOd6dhAwwlSoEM8_2q5__PuNNFIx6Z37LS507rKcmYfk7kCvpBbddi5n9tyYcHpvZEckPhNdWn_E7yyEi_WrIhAq1OcgrwbS2JFrLoeUap2FrpSVvkk-dfRzR2QreTehc4WihFCPTPc0edhHeb0AW8wfsyjSQvq4DkXw_SWMdonRWqxQYqnYiDv1v49bC-ro6Xg"
 	// TODO: generate these tokens in the test if more are needed.
-	// signed by the jwks in testdata/jwtauth/secured-route-with-actors.yaml, subject is "ignore@agentgateway.dev"
+	// signed by the jwks in testdata/jwtauth/secured-route-with-actors.yaml, subject is "ignore@taegis.dev"
 	jwtNoActors = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ijc5NTE0NzExNTk5NTY3NTY4NDMiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJpZ25vcmVAYWdlbnRnYXRld2F5LmRldiIsImV4cCI6MjEwMTkwMzY2MCwibmJmIjoxNzk0MzE5NjYwLCJpYXQiOjE3OTQzMTk2NjB9.XmWQzzo7uwUOTqNGlSctgjIYBiwNUsgf7-83ZcjF9cHFrSErU6sh41L2RaXo-HsgVY1x5DH8i9qXcfYdd5SIUzwHh_KnYVOUu2I0WElcOIcQrP9VwG9CljAF0HeAUsam5esDXpgH5JjvociJPv8JhQfX7xXw_WAdqI_c4kMO3hjM436lKjuXcqjg4W26LTxKoLFGq1XE6GD0DIWH3rKXQk6RdJ6zg5a9AZ4yjz_W63LFLqYLxgUyHR4Hjt51BzV8mG10NlhAx4GgB32SICOoZ408DcwcYVSOSVeY8G5eY_nvcxrj6vzqbClPmaF_bpS2YGmfa2JIY29PnHFapprDgA"
 	// act chains, current actor first: [agent-a], [agent-a, agent-b], [agent-a, agent-b, agent-c]
 	jwtActorsA   = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ijc5NTE0NzExNTk5NTY3NTY4NDMiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2FnZW50Z2F0ZXdheS5kZXYiLCJzdWIiOiJpZ25vcmVAYWdlbnRnYXRld2F5LmRldiIsImV4cCI6MjEwMTkwMzY2MCwibmJmIjoxNzk0MzE5NjYwLCJpYXQiOjE3OTQzMTk2NjAsImFjdCI6eyJzdWIiOiJhZ2VudC1hIn19.DAMU6ubyYH9BEmBoY7D7j20teg65rIr79Tygp_kGSIC6G4XQA93Dj4SADdHR7qCrZIAu6yBDwZvtUxXbCmuh7cge8tW096fdvj9ilqRsc-9T9nNk1HwAmrAWr-jhlfGhYGoIbD-oBj4MrOyToAhyO4PAZvslP7or_YFrxcIF0VbshIZTtg3FEbw6BQwlzEWYcYfj3oHaMK-Z16ihTMg8CAucAsydieSdkjQHvNHCuzEoCeNR3NrhOtE1uXzBzm7Jl1rOcZ4y3lBqQLNrR79d2Drz81yZeIEEXkEV2ic5QtBpFWbkJ3qyucScpD83Vm1tFN01PEFlPwF2MCJmJpyEfg"
@@ -78,9 +78,9 @@ func testJwtAuthInvalidInlineJwks(t base.Test) {
 	assertions.EventuallyAgwPolicyStatus(t, "route-invalid-inline-jwks-policy", base.Namespace, func(status gwv1.PolicyStatus) error {
 		for _, ancestor := range status.Ancestors {
 			for _, condition := range ancestor.Conditions {
-				if condition.Type == agentgateway.PolicyConditionAccepted &&
+				if condition.Type == taegis.PolicyConditionAccepted &&
 					condition.Status == metav1.ConditionTrue &&
-					condition.Reason == agentgateway.PolicyReasonPartiallyValid &&
+					condition.Reason == taegis.PolicyReasonPartiallyValid &&
 					strings.Contains(condition.Message, "invalid inline") {
 					return nil
 				}

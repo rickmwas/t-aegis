@@ -123,8 +123,8 @@ spec:
     kind: InferencePool
     name: pool-with-grant
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: policy-be
   namespace: team1
@@ -135,8 +135,8 @@ spec:
 ---
 # Policy is attached to gateway via Route -> Route -> Gateway
 # policy-be should be attached via BE -> Policy -> Route -> Route -> Gateway
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw
   namespace: team1
@@ -150,8 +150,8 @@ spec:
       grpc: {}
       backendRef:
         name: policy-be
-        group: agentgateway.dev
-        kind: AgentgatewayBackend
+        group: t-aegis.terraseptsolutions.com
+        kind: TaegisBackend
 ---
 apiVersion: gateway.networking.k8s.io/v1beta1
 kind: ReferenceGrant
@@ -229,7 +229,7 @@ output:
     policy:
       key: traffic/team1/agw:extauth:team1/child-team1-foo
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw
         namespace: team1
       target:
@@ -314,7 +314,7 @@ status:
     parents:
     - conditions:
       - lastTransitionTime: fake
-        message: InferencePool has been accepted by controller agentgateway.dev/agentgateway
+        message: InferencePool has been accepted by controller t-aegis.terraseptsolutions.com/t-aegis
         reason: Accepted
         status: "True"
         type: Accepted
@@ -323,7 +323,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway
@@ -355,7 +355,7 @@ status:
         reason: ResolvedRefs
         status: "True"
         type: ResolvedRefs
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis
       parentRef:
         group: gateway.networking.k8s.io
         kind: Gateway

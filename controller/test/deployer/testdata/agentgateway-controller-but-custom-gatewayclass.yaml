@@ -3,7 +3,7 @@ kind: GatewayClass
 metadata:
   name: a-lot-like-agentgateway-but-not-named-agentgateway
 spec:
-  controllerName: agentgateway.dev/agentgateway
+  controllerName: t-aegis.terraseptsolutions.com/t-aegis
   description: agentgateway but by another name
 ---
 kind: Gateway

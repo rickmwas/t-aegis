@@ -37,8 +37,8 @@ spec:
         - name: backend
           port: 80
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: extproc-default-policy
   namespace: agentgateway-base
@@ -53,8 +53,8 @@ spec:
         name: ext-proc-grpc
         port: 4444
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: extproc-request-header-skip-policy
   namespace: agentgateway-base

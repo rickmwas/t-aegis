@@ -1,6 +1,6 @@
 # Deprecated provider-level policies must translate the same as guard-level policies.
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: agw-deprecated-guard-policies
   namespace: default
@@ -120,7 +120,7 @@ output:
                 templateId: template
       key: backend/default/agw-deprecated-guard-policies:ai:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: agw-deprecated-guard-policies
         namespace: default
       target:
@@ -129,8 +129,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: agw-deprecated-guard-policies
     namespace: default
@@ -153,4 +153,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -1,7 +1,7 @@
 import { defaultApiBase } from '@/basePath';
 import { withBasePath } from '@/uiBase';
 
-export const apiBase = import.meta.env.VITE_AGENTGATEWAY_API ?? defaultApiBase();
+export const apiBase = import.meta.env.VITE_TAEGIS_API ?? defaultApiBase();
 
 /** A failed API request, with the HTTP status the server answered with. */
 export class ApiError extends Error {

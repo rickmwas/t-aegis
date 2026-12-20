@@ -14,16 +14,16 @@ import (
 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
 	"sigs.k8s.io/yaml"
 
-	apisettings "github.com/agentgateway/agentgateway/controller/api/settings"
-	apitests "github.com/agentgateway/agentgateway/controller/api/tests"
-	"github.com/agentgateway/agentgateway/controller/api/v1alpha1/agentgateway"
-	"github.com/agentgateway/agentgateway/controller/pkg/agentgateway/plugins"
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
-	"github.com/agentgateway/agentgateway/controller/pkg/common"
-	"github.com/agentgateway/agentgateway/controller/pkg/deployer"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/envutils"
-	"github.com/agentgateway/agentgateway/controller/pkg/utils/kubeutils"
-	"github.com/agentgateway/agentgateway/controller/test/testutils"
+	apisettings "github.com/rickmwas/t-aegis/controller/api/settings"
+	apitests "github.com/rickmwas/t-aegis/controller/api/tests"
+	"github.com/rickmwas/t-aegis/controller/api/v1alpha1/taegis"
+	"github.com/rickmwas/t-aegis/controller/pkg/agentgateway/plugins"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/common"
+	"github.com/rickmwas/t-aegis/controller/pkg/deployer"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/envutils"
+	"github.com/rickmwas/t-aegis/controller/pkg/utils/kubeutils"
+	"github.com/rickmwas/t-aegis/controller/test/testutils"
 )
 
 const testSessionKey = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
@@ -258,8 +258,8 @@ func DefaultDeployerInputs(dt DeployerTester, agwCols *plugins.AgwCollections) *
 		},
 		AgentgatewayClassName:      dt.AgwClassName,
 		AgentgatewayControllerName: dt.AgwControllerName,
-		ImageDefaults: &agentgateway.Image{
-			Registry:   new("cr.agentgateway.dev"),
+		ImageDefaults: &taegis.Image{
+			Registry:   new("cr.taegis.dev"),
 			Repository: new("agentgateway"),
 			Tag:        new("99.99.99"),
 			Digest:     nil,

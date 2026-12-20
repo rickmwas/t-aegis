@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: cors-pre-routing
   namespace: default
@@ -25,7 +25,7 @@ output:
     policy:
       key: traffic/default/cors-pre-routing:cors:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: cors-pre-routing
         namespace: default
       target:
@@ -41,8 +41,8 @@ output:
           maxAge: 0s
         phase: GATEWAY
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: cors-pre-routing
     namespace: default
@@ -65,4 +65,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

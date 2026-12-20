@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: be
   namespace: default
@@ -13,8 +13,8 @@ spec:
           protocol: StreamableHTTP
           path: override-sse
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayBackend
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisBackend
 metadata:
   name: test-jwks
   namespace: default
@@ -25,16 +25,16 @@ spec:
   policies:
     tls: {}
 ---
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: mcp-auth-missing-persisted-keyset
   namespace: default
 spec:
   targetRefs:
     - name: be
-      kind: AgentgatewayBackend
-      group: agentgateway.dev
+      kind: TaegisBackend
+      group: t-aegis.terraseptsolutions.com
   backend:
     mcp:
       authentication:
@@ -42,8 +42,8 @@ spec:
         jwks:
           jwksPath: test-path/discovery/v2.0/keys
           backendRef:
-            group: agentgateway.dev
-            kind: AgentgatewayBackend
+            group: t-aegis.terraseptsolutions.com
+            kind: TaegisBackend
             name: test-jwks
         audiences:
           - api://test
@@ -65,7 +65,7 @@ output:
           resourceMetadata: {}
       key: default/mcp-auth-missing-persisted-keyset:mcp-authentication:default/be
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: mcp-auth-missing-persisted-keyset
         namespace: default
       target:
@@ -73,8 +73,8 @@ output:
           name: be
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: mcp-auth-missing-persisted-keyset
     namespace: default
@@ -98,4 +98,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

@@ -15,7 +15,7 @@ use tracing_core::field::Value;
 use crate::strng::{RichStrng, Strng};
 pub use crate::tokio_metrics::TokioCollector;
 
-pub const PREFIX: &str = "agentgateway";
+pub const PREFIX: &str = "taegis";
 
 /// The metric registration operations used by agentgateway metric groups.
 pub trait MetricRegistry {

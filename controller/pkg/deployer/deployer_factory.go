@@ -3,7 +3,7 @@ package deployer
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/apiclient"
+	"github.com/rickmwas/t-aegis/controller/pkg/apiclient"
 )
 
 func NewGatewayDeployer(agwControllerName, agwGatewayClassName string, scheme *runtime.Scheme, client apiclient.Client, gwParams *GatewayParameters, opts ...Option) (*Deployer, error) {

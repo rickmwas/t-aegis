@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: backend-http-authorization
   namespace: default
@@ -27,7 +27,7 @@ output:
           - request.headers["x-tenant"] == "acme"
       key: backend/default/backend-http-authorization:backend-authorization:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: backend-http-authorization
         namespace: default
       target:
@@ -36,8 +36,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: backend-http-authorization
     namespace: default
@@ -60,4 +60,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

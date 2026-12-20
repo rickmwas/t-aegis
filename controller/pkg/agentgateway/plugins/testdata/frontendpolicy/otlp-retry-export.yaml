@@ -1,5 +1,5 @@
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
+apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+kind: TaegisPolicy
 metadata:
   name: otlp-retry-export
   namespace: default
@@ -75,7 +75,7 @@ output:
                 namespace: default
       key: frontend/default/otlp-retry-export:frontend-logging:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: otlp-retry-export
         namespace: default
       target:
@@ -113,7 +113,7 @@ output:
               namespace: default
       key: frontend/default/otlp-retry-export:frontend-tracing:default/test
       name:
-        kind: AgentgatewayPolicy
+        kind: TaegisPolicy
         name: otlp-retry-export
         namespace: default
       target:
@@ -121,8 +121,8 @@ output:
           name: test
           namespace: default
 status:
-- apiVersion: agentgateway.dev/v1alpha1
-  kind: AgentgatewayPolicy
+- apiVersion: t-aegis.terraseptsolutions.com/v1alpha1
+  kind: TaegisPolicy
   metadata:
     name: otlp-retry-export
     namespace: default
@@ -145,4 +145,4 @@ status:
         reason: Attached
         status: "True"
         type: Attached
-      controllerName: agentgateway.dev/agentgateway
+      controllerName: t-aegis.terraseptsolutions.com/t-aegis

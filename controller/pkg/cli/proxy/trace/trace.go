@@ -29,7 +29,7 @@ import (
 	"golang.design/x/clipboard"
 	"sigs.k8s.io/yaml"
 
-	"github.com/agentgateway/agentgateway/controller/pkg/cli/kubeutil"
+	"github.com/rickmwas/t-aegis/controller/pkg/cli/kubeutil"
 )
 
 const (
