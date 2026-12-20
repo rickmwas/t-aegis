@@ -1,6 +1,6 @@
 # T-Aegis — Architecture Decision Records (ADRs)
 
-This document records the foundational product, security, licensing, and infrastructure decisions governing **T-Aegis** across `t-aegis` and `t-aegis-web`.
+This document records the foundational product, security, licensing, and infrastructure decisions governing **T-Aegis** for `t-aegis`.
 
 ### Status Legend
 - **Accepted:** Locked strategic or technical direction established by project leadership.
@@ -12,27 +12,27 @@ This document records the foundational product, security, licensing, and infrast
 ## ADR-001: Self-Hosted, Open-Source-First Product Model
 
 - **Status:** Accepted
-- **Context:** The initial audit (`TAEGIS_CURRENT_SYSTEM_ARCHITECTURE.md`) revealed a sharp split: `t-aegis` is a self-hosted Rust/Go AI and agent gateway forked from `agentgateway/agentgateway`, whereas `t-aegis-web` marketed an unbuilt multi-tenant SaaS Cloud Console (`console.aegis.terraseptsolutions.com`) with Pro/Enterprise pricing tiers.
+- **Context:** The initial audit (`TAEGIS_CURRENT_SYSTEM_ARCHITECTURE.md`) revealed a sharp split: `t-aegis` is a self-hosted Rust/Go AI and agent gateway forked from `agentgateway/agentgateway`, whereas the public website marketed an unbuilt multi-tenant SaaS Cloud Console (`console.aegis.terraseptsolutions.com`) with Pro/Enterprise pricing tiers.
 - **Decision:** T-Aegis is officially a **free, open-source, self-hosted AI and agent gateway** maintained under the stewardship of Erick Mwangi and TerraSept Solutions. All core capabilities (LLM/MCP/A2A routing, OIDC/JWT/API-key auth, CEL RBAC, guardrails, budgets, request logging, embedded operator UI, and Kubernetes controller) ship unrestricted in the open-source distribution.
 - **Rationale:** Matches the actual strengths of the codebase, eliminates months of speculative SaaS control-plane construction, builds immediate developer trust, and lowers adoption barriers for students, researchers, independent developers, and self-hosting enterprises.
 - **Consequences:**
   - Zero open-core feature gating or artificial paywalls.
   - Engineering focus goes 100% into binary reliability, secure defaults, Docker/Kubernetes packaging, and documentation quality.
-  - All SaaS Cloud Console promises must be removed from `t-aegis-web`.
+  - All SaaS Cloud Console promises must be removed from the public website.
 
 ---
 
-## ADR-002: Strict Separation of Public Website (`t-aegis-web`) and Gateway (`t-aegis`)
+## ADR-002: Strict Separation of Public Website (`t-aegis.terraseptsolutions.com`) and Gateway (`t-aegis`)
 
 - **Status:** Accepted
-- **Context:** `t-aegis-web` (`Next.js 16.5.3`) has zero runtime API calls to `t-aegis` (`Rust/Go/Vite`), yet contained `/login`, `/signup`, and `/onboarding` routes pretending to provision workspaces against a hosted gateway.
-- **Decision:** Keep `t-aegis-web` and `t-aegis` strictly decoupled in both build and runtime architecture:
-  1. `t-aegis-web` is solely a public documentation, release, architecture, and community website.
+- **Context:** the public website (`Next.js 16.5.3`) has zero runtime API calls to `t-aegis` (`Rust/Go/Vite`), yet contained `/login`, `/signup`, and `/onboarding` routes pretending to provision workspaces against a hosted gateway.
+- **Decision:** Keep the public website and `t-aegis` strictly decoupled in both build and runtime architecture:
+  1. the public website is solely a public documentation, release, architecture, and community website.
   2. `t-aegis` is the downloadable, self-hosted software distribution.
-- **Rationale:** Self-hosted infrastructure software should never depend on—or communicate with—its project's public marketing website. Decoupling allows `t-aegis-web` to be deployed as pure static HTML/CSS/JS at zero hosting cost while `t-aegis` runs inside private user networks.
+- **Rationale:** Self-hosted infrastructure software should never depend on—or communicate with—its project's public marketing website. Decoupling allows the public website to be deployed as pure static HTML/CSS/JS at zero hosting cost while `t-aegis` runs inside private user networks.
 - **Consequences:**
-  - `t-aegis-web` carries zero user state, zero authentication cookies, and zero backend databases.
-  - `/login`, `/signup`, mock `/onboarding`, and `NEXT_PUBLIC_CONSOLE_URL` will be removed from `t-aegis-web` in Phase 4.
+  - the public website carries zero user state, zero authentication cookies, and zero backend databases.
+  - `/login`, `/signup`, mock `/onboarding`, and `NEXT_PUBLIC_CONSOLE_URL` will be removed from the public website in Phase 4.
 
 ---
 
@@ -117,7 +117,7 @@ This document records the foundational product, security, licensing, and infrast
 
 - **Status:** Accepted (Runner Migration Proposed for Phase 1; GHCR Namespace Requiring Confirmation)
 - **Context:** Upstream workflows (`.github/workflows/pull_request.yml` and `release.yml`) depend on paid third-party `blacksmith-*` runners (`blacksmith-8vcpu-ubuntu-2404`, `blacksmith-8vcpu-ubuntu-2404-arm`, `blacksmith-4vcpu-ubuntu-2404`), and image references vary across `ghcr.io/t-aegis/t-aegis` (`Makefile:3-4`), `ghcr.io/${{ github.repository_owner }}/agentgateway` (`release.yml:41`), and `cr.agentgateway.dev/*` (`controller/api/settings/settings.go:196`).
-- **Decision:** Use **GitHub** (`rickmwas/t-aegis`, `rickmwas/t-aegis-web`) for source code, issues, advisories, and binary releases; **standard free GitHub-hosted runners** (`ubuntu-24.04`, `ubuntu-24.04-arm`, `macos-15`, `windows-2025`) for CI/CD; and **GitHub Container Registry (GHCR)** for public OCI container images and Helm charts.
+- **Decision:** Use **GitHub** (`rickmwas/t-aegis`) for source code, issues, advisories, and binary releases; **standard free GitHub-hosted runners** (`ubuntu-24.04`, `ubuntu-24.04-arm`, `macos-15`, `windows-2025`) for CI/CD; and **GitHub Container Registry (GHCR)** for public OCI container images and Helm charts.
 - **Rationale:** Achieves $0 recurring CI/CD and artifact distribution cost for public open-source repositories while keeping code, advisories, binaries, checksums, and container packages in one auditable place.
 - **Consequences:**
   - All `blacksmith-*` runner labels in `.github/workflows/*.yml` must be replaced with standard GitHub-hosted runner labels in Phase 1/2.
@@ -128,8 +128,8 @@ This document records the foundational product, security, licensing, and infrast
 ## ADR-010: Static Export (`output: 'export'`) and Cloudflare Pages for Public Website
 
 - **Status:** Proposed (Domain Choice Requiring Confirmation)
-- **Context:** `t-aegis-web` uses zero dynamic server features (`cookies()`, `headers()`, API routes, `next/image`) and already implements `generateStaticParams()` in `app/docs/[...slug]/page.tsx`. Its only barrier to static export is `cacheComponents: true` and `partialPrefetching: true` in `next.config.ts:5-6`, which Next.js 16 documentation (`node_modules/next/dist/docs/app/guides/static-exports.md:318-323`) explicitly marks incompatible with `output: 'export'`.
-- **Decision:** Disable `cacheComponents` and `partialPrefetching`, configure `output: 'export'` in `t-aegis-web/next.config.ts`, and deploy the generated static `out/` bundle to **Cloudflare Pages**.
+- **Context:** the public website uses zero dynamic server features (`cookies()`, `headers()`, API routes, `next/image`) and already implements `generateStaticParams()` in `app/docs/[...slug]/page.tsx`. Its only barrier to static export is `cacheComponents: true` and `partialPrefetching: true` in `next.config.ts:5-6`, which Next.js 16 documentation (`node_modules/next/dist/docs/app/guides/static-exports.md:318-323`) explicitly marks incompatible with `output: 'export'`.
+- **Decision:** Disable `cacheComponents` and `partialPrefetching`, configure `output: 'export'` in `the public website Next.js config`, and deploy the generated static `out/` bundle to **Cloudflare Pages**.
 - **Rationale:** Eliminates any need for a Node.js server or paid compute tier, runs at $0 recurring hosting cost within Cloudflare Pages' static site limits, and provides fast global CDN delivery for documentation.
 - **Consequences:**
   - Future website additions (such as docs search) must use client-side static indexes (e.g., Pagefind or static JSON) rather than server-side Node API routes.
@@ -155,12 +155,12 @@ This document records the foundational product, security, licensing, and infrast
 - **Context:**
   1. Commit `4e8d7957` deleted Apache License 2.0 Subsections `4(a)–4(d)` from root [`LICENSE`](../LICENSE).
   2. Root [`CHARTER.md`](../CHARTER.md), [`SECURITY.md`](../SECURITY.md), [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md), and [`CODEOWNERS`](../CODEOWNERS) still assert Linux Foundation (`LF Projects, LLC`) Series governance, LF trademark ownership, and LF EU CRA stewardship.
-  3. `t-aegis-web` currently has no `LICENSE` file.
+  3. the public website currently has no `LICENSE` file.
 - **Decision (Proposed for Confirmation):**
   1. Restore `t-aegis/LICENSE` verbatim to the canonical, unmodified Apache License, Version 2.0 text from `upstream/main` (`a2b0f71a`), preserving existing Solo.io appendix text and all file-level copyright headers (`Istio`, `Sean McArthur` in `crates/pool/LICENSE`, `cel-rust`, `htpasswd-verify`).
   2. Add a root `t-aegis/NOTICE` file clearly attributing `agentgateway` (`https://github.com/agentgateway/agentgateway`) and detailing T-Aegis modifications by Erick Mwangi / TerraSept Solutions.
   3. Update root governance files (`SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`) to reflect T-Aegis stewardship without claiming Linux Foundation or LF Projects affiliation, and archive or clearly annotate inherited `CHARTER.md`.
-  4. Adopt Apache License 2.0 (or Maintainer-selected open-source license) for `t-aegis-web`, reserving T-Aegis and TerraSept Solutions trademarks under standard Apache-2.0 Section 6 principles.
+  4. Adopt Apache License 2.0 (or Maintainer-selected open-source license) for the public website, reserving T-Aegis and TerraSept Solutions trademarks under standard Apache-2.0 Section 6 principles.
 - **Rationale:** Required for strict compliance with Apache License 2.0 Section 4 redistribution rules, honest representation of project governance, and legal clarity for contributors and adopters.
 - **Consequences:**
   - Blocks all binary/image releases (`Phase 5`) until confirmed and executed in `Phase 0`.

@@ -1,7 +1,7 @@
 # T-Aegis — Open-Source Project Charter
 
 **Status:** Proposed Foundation Document (Requires Maintainer & Legal Sign-Off on Section 7)  
-**Repository:** `https://github.com/rickmwas/t-aegis` (`t-aegis`) and `https://github.com/rickmwas/t-aegis-web` (`t-aegis-web`)  
+**Repository:** `https://github.com/rickmwas/t-aegis` (`t-aegis`)  
 **Proposed Maintainer:** Erick Mwangi  
 **Proposed Organizational Steward:** TerraSept Solutions  
 **Upstream Lineage:** Forked from [`agentgateway/agentgateway`](https://github.com/agentgateway/agentgateway) (Apache License 2.0)
@@ -35,7 +35,7 @@ The downloadable, self-hosted software stack, comprising:
 - **Built-in Gateway Operator UI (`ui/`):** An embedded single-gateway React/Vite administration console served directly by the Rust binary (`/ui/`) for configuring models, providers, MCP targets, routes, policies, virtual API keys, budgets, playgrounds, and request log analytics on **that individual gateway installation**.
 - **Go Kubernetes Controller & CLI (`controller/cmd/agentgateway`, `controller/cmd/agctl`):** An optional Kubernetes Gateway API + `agentgateway.dev/v1alpha1` CRD control plane communicating with gateway pods over gRPC xDS v3, paired with an operator CLI.
 
-### 3.2 T-Aegis Public Website & Documentation Portal (`t-aegis-web` repository)
+### 3.2 T-Aegis Public Website & Documentation Portal (`t-aegis.terraseptsolutions.com`)
 A public, static informational website and documentation portal whose sole responsibilities are:
 - Explaining what T-Aegis does and how its architecture works.
 - Providing accurate installation, configuration, security, and operational documentation.
@@ -121,8 +121,8 @@ Repository evidence (`git log upstream/main..HEAD` and `origin/main`) establishe
   - `4e8d7957` (`chore: rebrand to t-aegis` — touched 7 files: `LICENSE`, `Makefile`, `README.md`, `controller/cmd/agentgateway/main.go`, `crates/agentgateway-app/Cargo.toml`, `ui/index.html`, `ui/package.json`).
   - `c8c90454` (`docs: refactor README for t-aegis` on local `main`).
   - `6ce46578` / `705cb442` (Dependabot weekly Cargo bump merged on `origin/main`).
-- **Original T-Aegis Work in `t-aegis-web`:**
-  - `3fe1517`, `494472a`, `583fd8e` — Next.js marketing and documentation website authored in `rickmwas/t-aegis-web`.
+- **Original T-Aegis Work in the public website:**
+  - `3fe1517`, `494472a`, `583fd8e` — Next.js marketing and documentation website for `https://t-aegis.terraseptsolutions.com`.
 
 ### 7.2 Mandatory Attribution Principles
 
@@ -145,9 +145,9 @@ Inspection of the repositories identified **five concrete licensing and governan
    - **Required Action (Human Confirmation):** Update `SECURITY.md`, `CONTRIBUTION.md` / `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `CODEOWNERS` for T-Aegis, and either archive or annotate upstream `CHARTER.md` so T-Aegis never misrepresents affiliation with the Linux Foundation or LF Projects, LLC.
 3. **Missing `NOTICE` File for Upstream & Sub-Crate Attribution (P0/P1):**
    - Neither `upstream/main` nor `HEAD` currently includes a root `NOTICE` file. Creating a clear `NOTICE` file in `t-aegis` recording upstream `agentgateway`, Solo.io, Istio `ztunnel`, and embedded MIT/Apache-2.0 forks (`crates/pool`, `crates/cel-fork`, `crates/htpasswd-verify-fork`) provides clean, transparent attribution for source and binary distributions.
-4. **Unlicensed `t-aegis-web` Repository (P1):**
-   - `t-aegis-web` contains **no `LICENSE` file** and sets `"private": true` in `package.json`.
-   - **Required Action (Human Decision):** Choose and add an explicit license for `t-aegis-web` (e.g., Apache-2.0 for code and CC-BY-4.0 or Apache-2.0 for documentation, while keeping TerraSept Solutions / T-Aegis brand marks under standard trademark reservation).
+4. **Unlicensed the public website Repository (P1):**
+   - the public website contains **no `LICENSE` file** and sets `"private": true` in `package.json`.
+   - **Required Action (Human Decision):** Choose and add an explicit license for the public website (e.g., Apache-2.0 for code and CC-BY-4.0 or Apache-2.0 for documentation, while keeping TerraSept Solutions / T-Aegis brand marks under standard trademark reservation).
 5. **Third-Party Dependency License Verification:**
    - Rust dependencies are checked via [`deny.toml`](../deny.toml), which allows permissive licenses (Apache-2.0, MIT, BSD, ISC, Unicode-3.0, Zlib, etc.) plus `CDLA-Permissive-2.0` for `webpki-roots`. Note that `Cargo.toml` patches 5 crates (`schemars`, `http-serde`, `wiremock`, `async-openai`, `yaml-serde-edit`) from `howardjohn` Git repositories and `google-cloud-auth` from `googleapis/google-cloud-rust`; `cargo deny check licenses` should be executed in CI on every PR.
    - Go dependencies (`go.mod`) and Node/UI dependencies (`ui/package.json`) lack automated license-compliance checks in `deny.toml` and should be scanned prior to `v0.1.0`.
@@ -156,7 +156,7 @@ Inspection of the repositories identified **five concrete licensing and governan
 
 | Document | Target Location | Purpose |
 | --- | --- | --- |
-| `LICENSE` | Root of `t-aegis` (and `t-aegis-web`) | Unmodified canonical Apache License 2.0 text |
+| `LICENSE` | Root of `t-aegis` | Unmodified canonical Apache License 2.0 text |
 | `NOTICE` | Root of `t-aegis` | Attribution to upstream `agentgateway`, Solo.io, Istio, and embedded forks |
 | `docs/OPEN_SOURCE_PROJECT_CHARTER.md` | `docs/` (this file) | Project mission, scope, stewardship, and open-source commitments |
 | `CONTRIBUTING.md` | Root of `t-aegis` (updating `CONTRIBUTION.md`) | Fork/PR workflow, DCO/license terms, test requirements, AI usage rules |
@@ -177,7 +177,7 @@ Inspection of the repositories identified **five concrete licensing and governan
 ### What T-Aegis Will Not Become
 - **Not a hosted multi-tenant SaaS Cloud Console:** There is no `console.aegis.terraseptsolutions.com` user portal, no hosted tenant database, and no central T-Aegis control plane required to use the software.
 - **Not a subscription, billing, or seat-licensing product:** No Stripe/payment walls, no feature-locked enterprise binaries, and no mandatory user registration.
-- **Not a disguised marketing funnel:** The public website (`t-aegis-web`) will never collect fake onboarding credentials or link users to dead SaaS sign-up pages.
+- **Not a disguised marketing funnel:** The public website (`t-aegis.terraseptsolutions.com`) will never collect fake onboarding credentials or link users to dead SaaS sign-up pages.
 - **Not an unattributed proprietary fork:** T-Aegis will always credit `agentgateway` and honor every upstream license obligation.
 
 ---

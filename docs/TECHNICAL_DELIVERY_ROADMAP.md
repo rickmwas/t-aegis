@@ -3,7 +3,7 @@
 **Status:** Baseline Engineering Strategy (Documentation-Only Foundation Phase)  
 **Verified Against:**
 - `t-aegis` (`c:\Users\rickm\Downloads\agentgateway`): local `main` @ `c8c90454` (diverged from `origin/main` @ `705cb442`, forked from `upstream/main` @ `a2b0f71a`)
-- `t-aegis-web` (`c:\Users\rickm\Downloads\t-aegis-web`): `main` @ `583fd8e`
+- Public website: `https://t-aegis.terraseptsolutions.com`
 
 ---
 
@@ -14,7 +14,7 @@
 | Repository | Branch | Local HEAD | `origin/main` | Upstream Base | Working Tree Status |
 | --- | --- | --- | --- | --- | --- |
 | **`t-aegis`** | `main` | `c8c90454` (`docs: refactor README for t-aegis`) | `705cb442` (Dependabot Cargo bump PR #1 `6ce46578`) | `a2b0f71a` (`agentgateway/agentgateway`) | Untracked audit/foundation docs only; **local `main` is 1 commit ahead and 2 commits behind `origin/main`** (diverged at `4e8d7957`) |
-| **`t-aegis-web`** | `main` | `583fd8e` (`feat(redesign): enterprise SaaS redesign...`) | `583fd8e` | None (greenfield Next.js 16 repo) | Clean |
+| **the public website** | `main` | `583fd8e` (`feat(redesign): enterprise SaaS redesign...`) | `583fd8e` | None (greenfield Next.js 16 repo) | Clean |
 
 ### 1.2 Verified Component Inventory
 
@@ -36,7 +36,7 @@
    - **Go:** `184` `*_test.go` files across `controller/` (translator, plugins, deployer, Helm tests).
    - **UI:** `16` test files in `ui/tests/` (Playwright E2E + visual regression harness).
    - *Runtime pass/fail status is currently **UNKNOWN** until executed in Phase 1.*
-5. **Public Website (`t-aegis-web`):**
+5. **Public Website (`t-aegis.terraseptsolutions.com`):**
    - Next.js `16.5.3` + React `19.3.1` + Tailwind CSS `4.3.3`. Zero API routes, zero backend calls.
    - Contains dead links to `https://console.aegis.terraseptsolutions.com` (`/login`, `/signup`, `Nav.tsx`, `app/page.tsx`, `app/pricing/page.tsx`), a client-side fake key generator at `/onboarding`, conflicting domain defaults across `README.md` / `.env.example` / `lib/config.ts`, 4 `[TODO]` markers in `lib/docs.ts`, and an unused `components/ui/pricing-section.tsx`.
 
@@ -48,7 +48,7 @@
 flowchart LR
   subgraph PublicInfra["Zero-Cost Public Distribution & Docs"]
     GH["GitHub (rickmwas/t-aegis)\nSource, Issues, Releases,\nChecksums, GHCR Images"]
-    CF["Cloudflare Pages\nStatic Export of t-aegis-web\n(Docs, Quickstart, Releases)"]
+    CF["Cloudflare Pages\nStatic Website & Docs\n(Docs, Quickstart, Releases)"]
   end
 
   subgraph UserEnv["User-Controlled Self-Hosted Environment (Laptop / VPS / Docker / K8s)"]
@@ -102,7 +102,7 @@ flowchart LR
 | **P0-4** | **Build / Docker / Release** | `crates/agentgateway-app/Cargo.toml:9` builds binary `t-aegis`, whereas [`Dockerfile:91-93,107,112`](../Dockerfile#L91-L112), [`Dockerfile.s390x:132`](../Dockerfile.s390x#L132), [`Dockerfile.windows:39`](../Dockerfile.windows#L39), [`Tiltfile:132`](../Tiltfile#L132), and [`.github/workflows/release.yml:398-401,455-461`](../.github/workflows/release.yml#L398-L461) copy and execute `agentgateway` / `agentgateway.exe`. All container and release builds currently fail. | Align binary output paths, OCI `ENTRYPOINT`s, OCI labels, `Tiltfile`, and `release.yml` artifact steps consistently around `t-aegis` (optionally providing an `/app/agentgateway` symlink in containers for drop-in backward compatibility). |
 | **P0-5** | **CI / Free Runners** | [`.github/workflows/pull_request.yml:36,96,174,204`](../.github/workflows/pull_request.yml#L36) and [`release.yml:82-84`](../.github/workflows/release.yml#L82-L84) target paid third-party `blacksmith-8vcpu-ubuntu-2404*` and `blacksmith-4vcpu-ubuntu-2404` runners not available on `rickmwas/t-aegis`. Workflows will stall/fail on GitHub's free tier. | Migrate all GitHub Actions `runs-on` targets to standard free public-repository GitHub-hosted runners (`ubuntu-24.04`, `ubuntu-24.04-arm`, `macos-15`, `windows-2025`). |
 | **P0-6** | **Git Hygiene** | Local `main` (`c8c90454`) and `origin/main` (`705cb442`) have diverged since `4e8d7957`. | Reconcile local `main` with `origin/main` cleanly (fast-forward/rebase) before starting Phase 1 code commits so Dependabot updates are not overwritten. |
-| **P0-7** | **Website Misrepresentation** | `t-aegis-web` routes users to dead `https://console.aegis.terraseptsolutions.com` links (`/login`, `/signup`, `Nav.tsx`, `/pricing`, `/`) and serves a fake API-key onboarding form (`/onboarding`) asking for `"PROVIDER API KEY (ENCRYPTED AT REST)"`. | Remove `/login`, `/signup`, `/onboarding`, SaaS pricing tiers, and `CONSOLE_URL` CTAs; replace with honest open-source installation and GitHub release CTAs. |
+| **P0-7** | **Website Misrepresentation** | the public website routes users to dead `https://console.aegis.terraseptsolutions.com` links (`/login`, `/signup`, `Nav.tsx`, `/pricing`, `/`) and serves a fake API-key onboarding form (`/onboarding`) asking for `"PROVIDER API KEY (ENCRYPTED AT REST)"`. | Remove `/login`, `/signup`, `/onboarding`, SaaS pricing tiers, and `CONSOLE_URL` CTAs; replace with honest open-source installation and GitHub release CTAs. |
 
 ### P1 — Required for a Usable, Trustworthy Initial Open-Source Release (`v0.1.0`)
 
@@ -114,7 +114,7 @@ flowchart LR
   - Refuse or loudly warn if an operator binds an unauthenticated `ui` gateway to `0.0.0.0` / `::`.
 - **P1-3 (Docker Compose & Turnkey Self-Hosting Blueprints):** Provide a root `docker-compose.yml` (default SQLite volume at `/config`, loopback-bound admin port `127.0.0.1:15000:15000`, plus an optional `--profile postgres` with `postgres:17-alpine`) and `.env.example`.
 - **P1-4 (Registry & Helm Image Alignment):** Update `release.yml`, `controller/Makefile`, `controller/api/settings/settings.go:196`, and `controller/install/helm/{agentgateway,agentgateway-standalone}/values.yaml` so published images (`ghcr.io/rickmwas/t-aegis` or `ghcr.io/t-aegis/*`) match what Helm charts and the controller deploy.
-- **P1-5 (Website Static Export & Cloudflare Pages Compatibility):** Disable `cacheComponents` and `partialPrefetching`, enable `output: 'export'` in `t-aegis-web/next.config.ts`, add an explicit `LICENSE` to `t-aegis-web`, unify canonical domain variables (`lib/config.ts`, `.env.example`, `app/sitemap.ts`, `app/robots.ts`), and eliminate all `[TODO]` strings in `lib/docs.ts`.
+- **P1-5 (Website Static Export & Cloudflare Pages Compatibility):** Disable `cacheComponents` and `partialPrefetching`, enable `output: 'export'` in `the public website Next.js config`, add an explicit `LICENSE` to the public website, unify canonical domain variables (`lib/config.ts`, `.env.example`, `app/sitemap.ts`, `app/robots.ts`), and eliminate all `[TODO]` strings in `lib/docs.ts`.
 - **P1-6 (Core Verification & Smoke Test Suite):** Execute and pass Rust unit/integration tests, SQLite & Postgres migrations, Go controller tests, UI build + Playwright E2E tests, and container startup smoke tests.
 
 ### P2 — Usability, Branding Polish & Operational Maturity
@@ -176,18 +176,18 @@ No release tag may be cut unless all of the following pass in CI:
 
 ---
 
-## 6. Public Website (`t-aegis-web`) Transformation Strategy
+## 6. Public Website (`t-aegis.terraseptsolutions.com`) Transformation Strategy
 
 ### 6.1 Static Hosting & Cloudflare Pages Compatibility Verdict
 
-**Verified against `t-aegis-web/next.config.ts` and `node_modules/next/dist/docs/app/guides/static-exports.md:318-323`:**
-- **Structural compatibility:** **HIGH.** `t-aegis-web` has zero API route handlers, zero `cookies()`/`headers()`/server actions, zero `next/image` calls requiring a server loader, and `app/docs/[...slug]/page.tsx` already implements `generateStaticParams()`. `app/sitemap.ts`, `app/robots.ts`, and `app/manifest.ts` prerender cleanly at build time.
-- **Current config blocker:** [`next.config.ts`](../../t-aegis-web/next.config.ts#L5-L6) sets `cacheComponents: true` and `partialPrefetching: true`. Next.js 16's official documentation explicitly states: *"Cache Components and Partial Prefetching are not yet supported with static exports. Disable `cacheComponents` and `partialPrefetching` when using `output: 'export'`."*
+**Verified against `the public website Next.js config` and `node_modules/next/dist/docs/app/guides/static-exports.md:318-323`:**
+- **Structural compatibility:** **HIGH.** the public website has zero API route handlers, zero `cookies()`/`headers()`/server actions, zero `next/image` calls requiring a server loader, and `app/docs/[...slug]/page.tsx` already implements `generateStaticParams()`. `app/sitemap.ts`, `app/robots.ts`, and `app/manifest.ts` prerender cleanly at build time.
+- **Current config blocker:** [`next.config.ts`](../../the public website Next.js config#L5-L6) sets `cacheComponents: true` and `partialPrefetching: true`. Next.js 16's official documentation explicitly states: *"Cache Components and Partial Prefetching are not yet supported with static exports. Disable `cacheComponents` and `partialPrefetching` when using `output: 'export'`."*
 - **Recommended solution:** Remove `cacheComponents: true` and `partialPrefetching: true`, set `output: 'export'` in `next.config.ts`, run `npm run build` to emit static HTML/CSS/JS into `out/`, and deploy `out/` directly to **Cloudflare Pages** (zero recurring hosting cost, global CDN, automatic GitHub PR previews, zero Node server maintenance).
 
 ### 6.2 Content Migration Plan
 
-| Action | Files / Routes in `t-aegis-web` | Specific Transformation |
+| Action | Files / Routes in the public website | Specific Transformation |
 | --- | --- | --- |
 | **REMOVE (SaaS Artifacts)** | `app/login/page.tsx`, `app/signup/page.tsx`, `app/onboarding/page.tsx`, `components/ui/pricing-section.tsx`, `CONSOLE_URL` in `lib/config.ts` | Delete dead Cloud Console redirect pages, delete fake key-generating onboarding wizard, delete unused `[TODO: $/mo]` pricing component, and remove `NEXT_PUBLIC_CONSOLE_URL`. |
 | **REMOVE / REPLACE** | `app/pricing/page.tsx` | Remove "Pricing" from primary nav (`T-Aegis is 100% free & open source`). Either remove `/pricing` or replace with `/install` / `/deployments` explaining free self-hosted options. |
@@ -205,9 +205,9 @@ No release tag may be cut unless all of the following pass in CI:
 - **Required Work:**
   1. Reconcile local `main` (`c8c90454`) with `origin/main` (`705cb442`).
   2. Restore canonical unmodified Apache License 2.0 text in `t-aegis/LICENSE` (`P0-1`) and add `t-aegis/NOTICE`.
-  3. Add explicit `LICENSE` to `t-aegis-web`.
+  3. Add explicit `LICENSE` to the public website.
   4. Update `SECURITY.md`, `CONTRIBUTING.md` (replacing `CONTRIBUTION.md`), `CODE_OF_CONDUCT.md`, and `CODEOWNERS` for T-Aegis; archive or clearly annotate inherited LF `CHARTER.md` (`P0-2`).
-  5. Enable GitHub Private Vulnerability Reporting and branch protection on `rickmwas/t-aegis` and `rickmwas/t-aegis-web`.
+  5. Enable GitHub Private Vulnerability Reporting and branch protection on `rickmwas/t-aegis`.
 - **Dependencies:** Maintainer sign-off from Erick Mwangi on licensing/governance decisions (`ADR-012`).
 - **Deliverables:** Clean `main` history, valid `LICENSE` + `NOTICE`, updated root governance docs, accepted ADRs.
 - **Definition of Done:** Zero corrupted license files, zero false Linux Foundation claims, `cargo deny check licenses` passes, both repos have clean synced `main` branches.
@@ -250,22 +250,22 @@ No release tag may be cut unless all of the following pass in CI:
   1. Author verified guides: 3-Minute Quick Start (Standalone Binary + SQLite), Docker & Docker Compose Guide, Configuration Reference (`config.yaml` & `hybrid` storage mode), LLM Provider Setup (OpenAI, Anthropic, Gemini, Bedrock, Ollama), MCP & A2A Gateway Guide, Security & Authentication Guide (`Strict` API keys, OIDC, CEL RBAC, loopback admin safety, safe reverse-proxy/tunnel rules), Kubernetes & Helm Guide, Backup/Restore/Upgrade Runbook, and Troubleshooting.
   2. Synchronize `t-aegis/README.md` and `DEVELOPMENT.md` with actual binary names (`t-aegis`), ports, and build commands.
 - **Dependencies:** Phase 1 and Phase 2 (so documented commands, flags, ports, and image names are final and tested).
-- **Deliverables:** Complete technical documentation corpus ready for both `t-aegis/docs/` and `t-aegis-web`.
+- **Deliverables:** Complete technical documentation corpus ready for both `t-aegis/docs/` and the public website.
 - **Definition of Done:** Zero `[TODO]` markers remain; every documented command and YAML snippet has been executed or validated against `t-aegis --validate-only`.
 - **Risks:** Documentation drifting from config schema if not validated against generated JSON Schema (`make generate-schema`).
 - **Verification Strategy:** Run `t-aegis --validate-only -f <snippet.yaml>` across all doc config examples; manual walkthrough of Quick Start on a clean environment.
 - **Estimated Complexity:** **Medium**
 
-### Phase 4 — Public Website (`t-aegis-web`) Repositioning & Static Hosting
-- **Objective:** Transform `t-aegis-web` into an honest, fast, zero-cost static open-source product and documentation site hosted on Cloudflare Pages.
+### Phase 4 — Public Website (`t-aegis.terraseptsolutions.com`) Repositioning & Static Hosting
+- **Objective:** Transform the public website into an honest, fast, zero-cost static open-source product and documentation site hosted on Cloudflare Pages.
 - **Required Work:**
   1. Update `next.config.ts` (remove `cacheComponents` & `partialPrefetching`, enable `output: 'export'`).
   2. Delete `/login`, `/signup`, `/onboarding`, `components/ui/pricing-section.tsx`, SaaS `/pricing`, and `CONSOLE_URL` (`P0-7`, `P1-5`).
   3. Rewrite Homepage, Solutions/Capabilities, Security, Nav, and Footer for open-source self-hosting; add `/install`, `/architecture`, `/community`, and `/about` (stewardship & `agentgateway` attribution).
-  4. Integrate Phase 3 documentation into `t-aegis-web` and unify canonical `NEXT_PUBLIC_SITE_URL` across `lib/config.ts`, `sitemap.ts`, and `robots.ts`.
+  4. Integrate Phase 3 documentation into the public website and unify canonical `NEXT_PUBLIC_SITE_URL` across `lib/config.ts`, `sitemap.ts`, and `robots.ts`.
   5. Configure Cloudflare Pages static build (`npm run build` → `out/`).
 - **Dependencies:** Phase 0 (website license/domain confirmation) and Phase 3 (verified documentation content).
-- **Deliverables:** Static-exportable `t-aegis-web`, live Cloudflare Pages preview/production configuration.
+- **Deliverables:** Static-exportable the public website, live Cloudflare Pages preview/production configuration.
 - **Definition of Done:** `npm run lint` and `npm run build` emit a pure static `out/` bundle with zero broken links, zero references to `console.aegis.terraseptsolutions.com`, and accurate install instructions.
 - **Risks:** Broken internal links after removing `/login`, `/signup`, `/pricing`, and `/onboarding` if every CTA and `sitemap.ts`/`robots.ts` entry is not audited.
 - **Verification Strategy:** Automated link/grep audit over generated `out/*.html` confirming zero `console.` URLs and zero `[TODO]` strings; local static file server test (`npx serve out`).
@@ -277,7 +277,7 @@ No release tag may be cut unless all of the following pass in CI:
   1. Cut signed Git tag `v0.1.0` on `rickmwas/t-aegis`.
   2. Publish GitHub Release with cross-platform native binaries, `SHA256SUMS`, SBOM/attestations, and release notes explicitly crediting upstream `agentgateway`.
   3. Publish public multi-arch OCI container images and Helm charts to GitHub Container Registry (`ghcr.io`).
-  4. Deploy the updated `t-aegis-web` pointing download/install links at `v0.1.0`.
+  4. Deploy the updated the public website pointing download/install links at `v0.1.0`.
 - **Dependencies:** Phases 0–4 complete.
 - **Deliverables:** Public GitHub Release `v0.1.0`, public GHCR packages, live updated documentation website.
 - **Definition of Done:** A new user on a clean machine can follow the website Quick Start, download `v0.1.0`, verify its SHA-256 checksum, launch `t-aegis`, configure a model in the local UI, and complete a proxied request without errors.
@@ -304,7 +304,7 @@ No release tag may be cut unless all of the following pass in CI:
 
 | Need | Selected Free Platform | Realistic Limits & Operational Rules |
 | --- | --- | --- |
-| **Source, Issues, Releases, Binary Hosting** | **GitHub** (Public repositories `rickmwas/t-aegis`, `rickmwas/t-aegis-web`) | Free for public repos; individual release assets limited to 2 GiB per file (T-Aegis binaries are well under this). |
+| **Source, Issues, Releases, Binary Hosting** | **GitHub** (Public repositories `rickmwas/t-aegis`) | Free for public repos; individual release assets limited to 2 GiB per file (T-Aegis binaries are well under this). |
 | **CI/CD Pipelines** | **GitHub Actions** (Standard public-repo hosted runners) | Free for public repos on standard runners (`ubuntu-24.04`, `ubuntu-24.04-arm`, `windows-2025`, `macos-15`), subject to concurrency limits (20 total / 5 macOS jobs) and ~14 GB runner disk space. Third-party `blacksmith-*` runners are **not** free and must be removed. |
 | **Container & Helm Registry** | **GitHub Container Registry (GHCR)** | Free storage and anonymous pull bandwidth for **public** packages linked to public repos. Must explicitly set package visibility to Public after initial publish. |
 | **Website & Docs Hosting** | **Cloudflare Pages** (Static `out/` upload/Git integration) | Free plan covers static assets (`output: 'export'`), custom domains, SSL, and 500 builds/month. **Cannot** run a stateful Node server or proxy data plane for free—nor does our static architecture need one. |
@@ -320,5 +320,5 @@ No release tag may be cut unless all of the following pass in CI:
 
 ### Explicit Unknowns (`UNKNOWN`)
 - **Current Test Suite Pass Status (`UNKNOWN`):** 66 Rust test files, 184 Go test files, and 16 UI test files exist, but no builds or tests were executed during this read-only planning phase.
-- **Canonical Public Domain Choice (`UNKNOWN`):** `t-aegis-web` references three conflicting domains (`t-aegis.dev`, `aegis.terraseptsolutions.com`, `t-aegis.terraseptsolutions.com`). Erick Mwangi / TerraSept Solutions must confirm which domain they own and will point to Cloudflare Pages.
+- **Canonical Public Domain Choice (`UNKNOWN`):** the public website references three conflicting domains (`t-aegis.dev`, `aegis.terraseptsolutions.com`, `t-aegis.terraseptsolutions.com`). Erick Mwangi / TerraSept Solutions must confirm which domain they own and will point to Cloudflare Pages.
 - **Canonical GHCR Namespace (`UNKNOWN`):** Whether container images will publish under `ghcr.io/rickmwas/t-aegis` (current GitHub owner) or a dedicated GitHub Organization `ghcr.io/t-aegis/t-aegis` (currently assumed by `Makefile:3-4`).
